@@ -1,0 +1,1 @@
+Read ROADMAP.md and README.md first. Keep source, logs and checks here. Use source work/env then lean -o work/P21481/Name.olean P21481/Name.lean. Never modify shared dependencies. No placeholders or custom axioms. Coordinator owns git and root files.
