@@ -1,6 +1,6 @@
 # P21481 · Lean 4
 Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://doi.org/10.5281/zenodo.25606870), v4. All four main theorems remain open. See ROADMAP.md. Run lake build with Lean 4.34.1.
- 
+
 ## Differentiability at the singularity
 
 [central_differentiability](P21481/Central.lean) proves the first assertion of th:local under the original two-sided full measure comparison. On any open convex neighborhood of zero the supporting slope at zero is unique and gives the Fréchet derivative. The argument first subtracts a supporting plane and restricts to a smaller closed ball. Dilation preserves the slope sets and multiplies radial mass by the radius. The unit theorem below and compact convergence of slope regions finish the proof. The sharp quantitative rate remains open.
@@ -39,3 +39,9 @@ Write F(r) for the integral of u on this ball against the singular measure divid
 - Packing and Boundary prove the O(t) boundary contribution in uniqueness.tex by a finite covering and disjoint translates. If a unit maximizing rank has inner product above 1/2 with e, adding 2t e takes its slope out of the section. Copies of this exit layer spaced by 2t e cannot intersect by convexity. At least 1/t copies fit in a fixed ball.
 - Inverse.lean derives the inverse image mass and conditional law under almost sure uniqueness of the corresponding rank. Verification of this hypothesis for the transport potential is pending.
 - Slab, Annulus and Dyadic prove the interior radial slab bound C t log(e/t) by a scaled translation estimate on each annulus. Contract covers the midpoint image by boundary slopes and slab slopes, with the exact volume factor.
+
+## Reproduction
+
+Run `python3 scripts/audit.py` at the repository root with Python 3.10+ and the pinned Lean toolchain. The script builds the import root, checks the module graph and compares public theorem names with the results of Lean's axiom inspection. It expects the project's current convention of one direct import per module and public theorem declarations starting at column one in namespace P21481. The source scan is a supplementary check.
+
+[Source manifest](verification/central.sha256) and [axiom output](verification/central-axioms.txt) refer to [the differentiability milestone](https://github.com/Alex-Sanchez-666/singular-monge-ampere-lean/commit/7293c3b94810e0a3681a1c463bf7ef4759542ef4). To inspect the recorded output with this script, use the corresponding source snapshot. These files document a clean dependency-ordered Lean build with the pinned Mathlib and 136 theorem checks. They do not certify semantic correspondence or independent kernel replay.

@@ -9,3 +9,4 @@
 2026-12-29. Rebuilt 22 modules and root from scratch with 96 standard axiom checks in 26.31 s. Next combine the segment bounds with a dyadic potential increment.
 2026-12-29. unit_singleton proved on the closed unit ball. Independent clean rebuild of 32 modules and root with 122 theorem audits passed in 38.69 seconds. Next lift to arbitrary neighborhoods and obtain differentiability before quantitative estimates.
 2026-12-29. central_differentiability from ComparableMA, open domain and convexity. 36 modules and root rebuilt in a fresh directory, 136 theorem audits in 49.69 s. Remaining local target: quantitative positive-height section bound.
+2026-12-29. Added a reproducible source manifest and axiom report for the differentiability milestone. Static checks passed on the exact snapshot, including rejection of mismatched theorem names, nonstandard axioms, missing or duplicate reports and a missing module. Full Lake execution of the script remains to be tested.
