@@ -7,3 +7,8 @@ Partial formalization of [A singular Monge–Ampère equation and the center-out
 - Cutoff.lean removes the height restriction by shrinking any offending slope into the last bounded section. The section estimate is still a hypothesis.
 - Regions.lean proves compactness and Hausdorff convergence in uniqueness.tex (lem:regions) for closed locally bounded relations with nonempty central fiber. The transport identity remains open.
 - Ray.lean proves the quadratic positivity and block determinant in ray.tex (eq:HessianH and eq:detH), and the four-dimensional density factor decreases from 1 to 1/25. The actual Hessian computation and transport map remain open.
+- Diameter.lean obtains the matching lower bound from linear mass growth using Haar volume of closed balls. Together with the section estimate this yields the sharp two-sided diameter rate for closed rank balls.
+- Derivative.lean gives the zero Fréchet derivative under the section estimate and nearby existence of supporting slopes.
+- Contact.lean proves the disk test and transverse estimate, then separately excludes equality in the dimension bound given the two tube volume estimates with vanishing error. Blow-up and construction of the comparison sets are open.
+
+[Statement inventory](Claims.md) lists 39 results in source order. None is yet claimed in full.
