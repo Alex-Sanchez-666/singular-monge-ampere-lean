@@ -1,6 +1,14 @@
 # P21481 · Lean 4
 Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://doi.org/10.5281/zenodo.25606870), v4. All four main theorems remain open. See ROADMAP.md. Run lake build with Lean 4.34.1.
 
+## Singleton theorem on the closed unit ball
+
+[unit_singleton](P21481/UnitSingleton.lean) proves that a continuous convex potential normalized by u(0) = min u = 0 has exactly one supporting slope at zero under the two-sided Alexandrov comparison on the open unit ball. The proof uses no differentiability or measurable selection of slopes.
+
+For a possible second slope, [segment_upper](P21481/SegmentUpper.lean) bounds the volume of the conjugate section at height t by C t log(e/t). Set g(x) = u(2x) − 2u(x). Testing a supporting slope at 2x places every slope at a point with g(x) ≤ t in this section. For r = 2⁻⁽ⁿ⁺¹⁾ and t = c r/n with c small, the lower mass comparison leaves at least half the radial mass of the r-ball above that threshold.
+
+Write F(r) for the integral of u on this ball against the singular measure divided by r². Dilation gives the integral of g as 2r²(F(2r) − F(r)). Thus F(2r) − F(r) ≥ c/(4n) eventually. Summing contradicts nonnegativity. See [average_drop](P21481/Drop.lean) and [Harmonic](P21481/Harmonic.lean). The original reciprocal-integral argument has separate partial results in [Reciprocal](P21481/Reciprocal.lean).
+
 ## Verified steps
 - P21481.local_rates (namespace P21481, file Local.lean). For a normalized potential, a power bound on all small conjugate sections gives the two pointwise bounds of introduction.tex, eq:localrate, at slopes with norm product at most the height cutoff. Deriving the section bound from the measure comparison remains open.
 - Source archive SHA-256 d9196e06c70c01383e54853d45eb64296fa999d3eb3ad03efc15304085d8c20d. Lean proofs developed with Codex.

@@ -20,3 +20,13 @@ import P21481.Slab
 import P21481.Annulus
 import P21481.Dyadic
 import P21481.Contract
+import P21481.Reciprocal
+import P21481.Segment
+import P21481.SegmentUpper
+import P21481.Harmonic
+import P21481.Dilation
+import P21481.Threshold
+import P21481.Increment
+import P21481.Drop
+import P21481.UnitSingleton
+import P21481.Restriction
