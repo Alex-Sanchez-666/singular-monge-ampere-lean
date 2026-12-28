@@ -12,3 +12,6 @@ Partial formalization of [A singular Monge–Ampère equation and the center-out
 - Contact.lean proves the disk test and transverse estimate, then separately excludes equality in the dimension bound given the two tube volume estimates with vanishing error. Blow-up and construction of the comparison sets are open.
 
 [Statement inventory](Claims.md) lists 39 results in source order. None is yet claimed in full.
+- Support, Graph and ConvexRegions prove the first sentence of lem:regions for a convex potential on the open unit ball, including all radii below one. Support uses strict epigraph separation and Riesz representation.
+- Radial proves eq:source gives mass r on both open and closed rank balls. Comparison derives the required linear bounds on region volume from the full Alexandrov comparison on Borel sets.
+- Normalize transports slope images, volume and diameter under subtraction of a supporting plane.

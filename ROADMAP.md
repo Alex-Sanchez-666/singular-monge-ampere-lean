@@ -3,3 +3,4 @@
 2026-12-28. Local.lean verifies the conditional dual-to-primal estimates including x=0. Next remove the product cutoff by a local slope bound.
 2026-12-28. Independent rebuild of Local, Cutoff, Regions, Ray and root passed. Checked 24 theorem dependencies against standard axioms. Next: diameter, contact disk, specialization of the region lemma.
 2026-12-28. Seven modules rebuilt in a clean output directory and 34 theorems checked (standard axioms only). The diameter proof uses the plain slope image, without a convexity assumption on that image. Still need measure comparison to imply the section estimate.
+2026-12-29. Rebuilt twelve modules (61 theorem checks), then checked Comparison and the complete import file. The main remaining local input is control of normalized conjugate sections.

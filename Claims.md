@@ -8,7 +8,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | open |
 | introduction.tex 405 | theorem | th:range | af61360fcd38406f | open |
-| uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | open |
+| uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | first sentence proved in unitBall_regions, probability statements open |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | open |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | open |
 | compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | open |

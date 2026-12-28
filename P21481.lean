@@ -5,3 +5,9 @@ import P21481.Ray
 import P21481.Diameter
 import P21481.Contact
 import P21481.Derivative
+import P21481.Normalize
+import P21481.Support
+import P21481.Radial
+import P21481.Graph
+import P21481.ConvexRegions
+import P21481.Comparison
