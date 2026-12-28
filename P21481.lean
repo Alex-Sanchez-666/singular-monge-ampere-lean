@@ -30,3 +30,7 @@ import P21481.Increment
 import P21481.Drop
 import P21481.UnitSingleton
 import P21481.Restriction
+import P21481.ScalePotential
+import P21481.ScaleMeasure
+import P21481.SingletonDerivative
+import P21481.Central

@@ -8,3 +8,4 @@
 2026-12-29. Seventeen modules cleanly rebuilt in 25.82 s, including all 79 theorem audits. Inverse additionally compiled and integrated. Boundary contribution now proved without chord integration. Need the interior slab and reciprocal estimates.
 2026-12-29. Rebuilt 22 modules and root from scratch with 96 standard axiom checks in 26.31 s. Next combine the segment bounds with a dyadic potential increment.
 2026-12-29. unit_singleton proved on the closed unit ball. Independent clean rebuild of 32 modules and root with 122 theorem audits passed in 38.69 seconds. Next lift to arbitrary neighborhoods and obtain differentiability before quantitative estimates.
+2026-12-29. central_differentiability from ComparableMA, open domain and convexity. 36 modules and root rebuilt in a fresh directory, 136 theorem audits in 49.69 s. Remaining local target: quantitative positive-height section bound.

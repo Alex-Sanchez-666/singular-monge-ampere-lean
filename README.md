@@ -1,5 +1,10 @@
 # P21481 · Lean 4
 Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://doi.org/10.5281/zenodo.25606870), v4. All four main theorems remain open. See ROADMAP.md. Run lake build with Lean 4.34.1.
+ 
+## Differentiability at the singularity
+
+[central_differentiability](P21481/Central.lean) proves the first assertion of th:local under the original two-sided full measure comparison. On any open convex neighborhood of zero the supporting slope at zero is unique and gives the Fréchet derivative. The argument first subtracts a supporting plane and restricts to a smaller closed ball. Dilation preserves the slope sets and multiplies radial mass by the radius. The unit theorem below and compact convergence of slope regions finish the proof. The sharp quantitative rate remains open.
+
 
 ## Singleton theorem on the closed unit ball
 
