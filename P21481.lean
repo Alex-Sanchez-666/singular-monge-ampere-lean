@@ -16,3 +16,7 @@ import P21481.Packing
 import P21481.Sections
 import P21481.Boundary
 import P21481.Inverse
+import P21481.Slab
+import P21481.Annulus
+import P21481.Dyadic
+import P21481.Contract

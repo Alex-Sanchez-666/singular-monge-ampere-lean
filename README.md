@@ -25,3 +25,4 @@ Partial formalization of [A singular Monge–Ampère equation and the center-out
 - Sections.lean establishes compact convex sections and slab constraints from a segment of minima.
 - Packing and Boundary prove the O(t) boundary contribution in uniqueness.tex by a finite covering and disjoint translates. If a unit maximizing rank has inner product above 1/2 with e, adding 2t e takes its slope out of the section. Copies of this exit layer spaced by 2t e cannot intersect by convexity. At least 1/t copies fit in a fixed ball.
 - Inverse.lean derives the inverse image mass and conditional law under almost sure uniqueness of the corresponding rank. Verification of this hypothesis for the transport potential is pending.
+- Slab, Annulus and Dyadic prove the interior radial slab bound C t log(e/t) by a scaled translation estimate on each annulus. Contract covers the midpoint image by boundary slopes and slab slopes, with the exact volume factor.

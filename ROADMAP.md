@@ -6,3 +6,4 @@
 2026-12-29. Rebuilt twelve modules (61 theorem checks), then checked Comparison and the complete import file. The main remaining local input is control of normalized conjugate sections.
 2026-12-29. Local theorem reduced to SectionEstimate. Dependency-ordered rebuild of 14 modules and root, 64 theorem audits in 26.2 seconds. Next: the zero section and height distribution.
 2026-12-29. Seventeen modules cleanly rebuilt in 25.82 s, including all 79 theorem audits. Inverse additionally compiled and integrated. Boundary contribution now proved without chord integration. Need the interior slab and reciprocal estimates.
+2026-12-29. Rebuilt 22 modules and root from scratch with 96 standard axiom checks in 26.31 s. Next combine the segment bounds with a dyadic potential increment.

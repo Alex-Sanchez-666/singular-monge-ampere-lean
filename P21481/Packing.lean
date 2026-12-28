@@ -24,12 +24,12 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 /-- Packing translated copies controls boundary volume without differentiating
 a conjugate or integrating along chords. -/
-theorem exit_volume (μ : Measure E) [μ.IsAddHaarMeasure] {K : Set E} (hc : Convex ℝ K)
+theorem exit_volume_scaled (μ : Measure E) [μ.IsAddHaarMeasure] {K : Set E} (hc : Convex ℝ K)
     (hm : MeasurableSet K) {R t : ℝ} (hb : K ⊆ closedBall 0 R)
-    (ht : 0 < t) {v : E} (hv : ‖v‖ ≤ 2*t) :
-    μ.real (exitLayer K v) ≤ t * μ.real (closedBall (0:E) (R+2)) := by
+    (ht : 0 < t) {L B : ℝ} (hL : 0 < L) (hB : 0 ≤ B) {v : E} (hv : ‖v‖ ≤ B*t) :
+    L * μ.real (exitLayer K v) ≤ t * μ.real (closedBall (0:E) (R+B*L)) := by
   let S := exitLayer K v
-  let N := ⌊1/t⌋₊ + 1
+  let N := ⌊L/t⌋₊ + 1
   let f (i : ℕ) := (fun x : E => x + (i:ℝ) • v) ⁻¹' S
   have hS : MeasurableSet S := hm.diff (hm.preimage (measurable_id.add_const v))
   have hdis : (Finset.range N : Set ℕ).PairwiseDisjoint f := by
@@ -39,16 +39,16 @@ theorem exit_volume (μ : Measure E) [μ.IsAddHaarMeasure] {K : Set E} (hc : Con
     · exact (exit_disjoint hc v h x hi hj.1).elim
     · exact h
     exact (exit_disjoint hc v h x hj hi.1).elim
-  have hsub (i : ℕ) (hi : i ∈ Finset.range N) : f i ⊆ closedBall 0 (R+2) := by
+  have hsub (i : ℕ) (hi : i ∈ Finset.range N) : f i ⊆ closedBall 0 (R+B*L) := by
     intro x hx
-    have hle : (i:ℝ) ≤ 1/t := by
-      have hnat : i ≤ ⌊1/t⌋₊ := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
+    have hle : (i:ℝ) ≤ L/t := by
+      have hnat : i ≤ ⌊L/t⌋₊ := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
       exact (Nat.cast_le.mpr hnat).trans (Nat.floor_le (by positivity))
     have hx' : x + (i:ℝ) • v ∈ K := hx.1
     have hn : ‖x + (i:ℝ) • v‖ ≤ R := by simpa using hb hx'
-    have hstep : ‖(i:ℝ) • v‖ ≤ 2 := by
+    have hstep : ‖(i:ℝ) • v‖ ≤ B*L := by
       rw [norm_smul, Real.norm_of_nonneg (Nat.cast_nonneg _)]
-      nlinarith [(le_div_iff₀ ht).mp hle, mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg i)]
+      nlinarith [mul_le_mul_of_nonneg_left ((le_div_iff₀ ht).mp hle) hB, mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg i)]
     rw [mem_closedBall, dist_zero_right]
     exact (by simpa using norm_sub_le (x + (i:ℝ) • v) ((i:ℝ) • v) :
       ‖x‖ ≤ ‖x + (i:ℝ) • v‖ + ‖(i:ℝ) • v‖).trans (add_le_add hn hstep)
@@ -59,9 +59,14 @@ theorem exit_volume (μ : Measure E) [μ.IsAddHaarMeasure] {K : Set E} (hc : Con
   have hval (i : ℕ) : μ.real (f i) = μ.real S := by
     simp only [f, measureReal_def, measure_preimage_add_right]
   simp only [hval, Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hvol
-  have hN : 1/t ≤ (N:ℝ) := by simpa [N] using (Nat.lt_floor_add_one (1/t)).le
+  have hN : L/t ≤ (N:ℝ) := by simpa [N] using (Nat.lt_floor_add_one (L/t)).le
   have hNt := (div_le_iff₀ ht).mp hN
-  change μ.real S ≤ _
+  change L * μ.real S ≤ _
   nlinarith [mul_le_mul_of_nonneg_left hvol ht.le,
     mul_le_mul_of_nonneg_right hNt (measureReal_nonneg (μ := μ) (s := S))]
+theorem exit_volume (μ : Measure E) [μ.IsAddHaarMeasure] {K : Set E} (hc : Convex ℝ K)
+    (hm : MeasurableSet K) {R t : ℝ} (hb : K ⊆ closedBall 0 R)
+    (ht : 0 < t) {v : E} (hv : ‖v‖ ≤ 2*t) :
+    μ.real (exitLayer K v) ≤ t * μ.real (closedBall (0:E) (R+2)) := by
+  simpa using exit_volume_scaled μ hc hm hb ht (L:=1) (by norm_num) (by norm_num) hv
 end P21481
