@@ -4,7 +4,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 
 | Source | Kind | Label | Statement SHA-256 prefix | Status |
 |---|---|---|---|---|
-| introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | open |
+| introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | reduced to SectionEstimate in Reduction.lean |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | open |
 | introduction.tex 405 | theorem | th:range | af61360fcd38406f | open |

@@ -4,3 +4,4 @@
 2026-12-28. Independent rebuild of Local, Cutoff, Regions, Ray and root passed. Checked 24 theorem dependencies against standard axioms. Next: diameter, contact disk, specialization of the region lemma.
 2026-12-28. Seven modules rebuilt in a clean output directory and 34 theorems checked (standard axioms only). The diameter proof uses the plain slope image, without a convexity assumption on that image. Still need measure comparison to imply the section estimate.
 2026-12-29. Rebuilt twelve modules (61 theorem checks), then checked Comparison and the complete import file. The main remaining local input is control of normalized conjugate sections.
+2026-12-29. Local theorem reduced to SectionEstimate. Dependency-ordered rebuild of 14 modules and root, 64 theorem audits in 26.2 seconds. Next: the zero section and height distribution.

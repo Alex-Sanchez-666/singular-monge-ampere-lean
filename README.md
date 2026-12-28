@@ -15,3 +15,7 @@ Partial formalization of [A singular Monge–Ampère equation and the center-out
 - Support, Graph and ConvexRegions prove the first sentence of lem:regions for a convex potential on the open unit ball, including all radii below one. Support uses strict epigraph separation and Riesz representation.
 - Radial proves eq:source gives mass r on both open and closed rank balls. Comparison derives the required linear bounds on region volume from the full Alexandrov comparison on Borel sets.
 - Normalize transports slope images, volume and diameter under subtraction of a supporting plane.
+
+## Main local reduction
+
+[Reduction.lean](P21481/Reduction.lean) gives the full target LocalRegularity and proves local_of_section_estimate. Its one outstanding analytic input, SectionEstimate, is uniform in small heights for each normalized potential. The bound includes height zero, so it also requires the singleton result. The proof does not assume differentiability, slope existence, or a ball mass estimate separately.
