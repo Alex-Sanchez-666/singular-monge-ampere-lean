@@ -182,4 +182,12 @@ For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a =
 
 [LongSection](P21481/LongSection.lean) obtains one constant for all v ≥ 1 from the last positive axis ratio and the diameter envelope. With β = 1/(d+1), [TubeSlopes](P21481/TubeSlopes.lean) proves that normalized ranks r x with ‖x‖ ≤ 1 and every short coordinate of x bounded by v^β/v have all truncated slopes in the height v t section when 0 < r and r M v^β < v. The index threshold can depend on v and r but is uniform in x and the paired map.
 
-The audit covers 165 modules and 337 public theorems. Concentration, the cap lower bound and the strip volume comparison remain open.
+The audit covers 165 modules and 337 public theorems. The cap lower bound and the strip volume comparison remain open.
+
+## Prove concentration on the long subspace by packing disjoint bands
+
+[AngularConcentration](P21481/AngularConcentration.lean) bounds the relative singular radial mass in the paired unit ball where some short coordinate exceeds h times the rank norm in absolute value. For every h and ε positive, this mass is at most ε times the total for all sufficiently large indices, uniformly over paired maps.
+
+[TailPacking](P21481/TailPacking.lean) uses a finite family of maps fixing the first axis and contracting its orthogonal complement by a. On the short-coordinate tail the axis gap bounds the physical norm by 2a times its original value. The determinant a^(d−1) cancels the scale in the density estimate. Each disjoint band therefore carries at least 2^(1−d) times the tail mass. This works even for k = 1. Removing a central ball of relative radius ε/2 yields the directional statement.
+
+The audit covers 174 modules and 347 public theorems. A lower mass bound for every narrow cap centered in the long subspace and the strip comparison are still needed for the long-axis lemma.

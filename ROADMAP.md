@@ -56,3 +56,5 @@
 2026-12-29. Prove the compression lemma on the common blow-up sequence. See verification/compression-lemma-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Bound long coordinates and localize slopes in dilated sections. See verification/tube-slopes-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove concentration on the long subspace by packing disjoint bands. See verification/angular-concentration-axioms.txt and README.md for assumptions and remaining steps.
