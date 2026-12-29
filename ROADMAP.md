@@ -100,3 +100,5 @@
 2026-12-29. Differentiate the angular integral and prove the cone gradient and sublevel estimates. See verification/cone-calculus-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Derive strict cone geometry and smooth density from the angular estimates. See verification/cone-shape-reduction-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Derive both cone power concavity claims from directional estimates. See verification/power-lines-axioms.txt and README.md for assumptions and remaining steps.

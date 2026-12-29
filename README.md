@@ -386,3 +386,7 @@ For positive τ and α, a nonnegative kernel with closed finite sublevels gives 
 The squared gradient norm is a positive sum of two quotients. For a positive concave height B, the scalar tangent inequality proves strict convexity of (‖y‖²)^m / B(y)^n when m > n. Lifting the two inverse powers from the section gives strict convexity of both the potential and the squared gradient norm. Homogeneity handles chords from the origin. JacobianSmooth proves smoothness of the density wherever the gradient and determinant are nonzero.
 
 The theorem cone_realization_of_estimates combines these arguments with the image, median and transport results. It still requires a smooth nonnegative kernel with closed finite sublevels, both inverse-power concavity inequalities and two-sided density bounds. These are open obligations of the paper. Guarded root compilation and axiom audit passed for 365 modules and 659 theorems.
+
+## Derive both cone power concavity claims from directional estimates
+
+PowerLines proves the line criterion for negative powers. PowerFactor applies it to the weighted angular integral. PowerSize uses the squared norm and Euler identity, with separate compact and collar estimates for the derivatives of k and the squared gradient norm. The kernel, directional estimates and uniform density bounds are still required. No additional literature assumptions were introduced. Root import passed for 375 modules and the axiom audit covered 674 theorems.

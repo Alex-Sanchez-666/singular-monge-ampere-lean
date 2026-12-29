@@ -363,3 +363,13 @@ import P21481.ConePositive
 import P21481.JacobianSmooth
 import P21481.ConeShape
 import P21481.ConeRealization
+import P21481.PowerCurvature
+import P21481.LineJet
+import P21481.PowerSum
+import P21481.PowerLines
+import P21481.JetOperations
+import P21481.CompactPower
+import P21481.CollarPower
+import P21481.PowerFactor
+import P21481.PowerSquareSum
+import P21481.PowerSize
