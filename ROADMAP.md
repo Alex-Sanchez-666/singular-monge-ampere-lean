@@ -102,3 +102,5 @@
 2026-12-29. Derive strict cone geometry and smooth density from the angular estimates. See verification/cone-shape-reduction-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Derive both cone power concavity claims from directional estimates. See verification/power-lines-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove simultaneous small parameter concavity from compact and collar data. See verification/cone-powers-axioms.txt and README.md for assumptions and remaining steps.

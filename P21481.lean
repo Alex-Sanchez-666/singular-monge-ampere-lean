@@ -373,3 +373,5 @@ import P21481.CollarPower
 import P21481.PowerFactor
 import P21481.PowerSquareSum
 import P21481.PowerSize
+import P21481.CompactJet
+import P21481.ConePowers

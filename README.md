@@ -390,3 +390,7 @@ The theorem cone_realization_of_estimates combines these arguments with the imag
 ## Derive both cone power concavity claims from directional estimates
 
 PowerLines proves the line criterion for negative powers. PowerFactor applies it to the weighted angular integral. PowerSize uses the squared norm and Euler identity, with separate compact and collar estimates for the derivatives of k and the squared gradient norm. The kernel, directional estimates and uniform density bounds are still required. No additional literature assumptions were introduced. Root import passed for 375 modules and the axiom audit covered 674 theorems.
+
+## Prove simultaneous small parameter concavity from compact and collar data
+
+CompactJet derives all compact-region bounds from smoothness and a uniform lower Hessian bound for k. ConePowers combines them with the collar inequalities and the directional angular integral bound for all sufficiently small positive τ. These latter estimates, the coercive kernel and density estimates remain to be established. The root import passed for 377 modules and the audit verified 678 theorem dependencies.
