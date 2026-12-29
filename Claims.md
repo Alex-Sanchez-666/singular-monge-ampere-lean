@@ -7,13 +7,13 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | proved by local_regularity in LongAxes.lean, including both pointwise rates and closed-ball diameter bounds |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | phase 1 proved in MedianRates and FullSupport, given the McCann transport and using Figalli off zero only for full support |
-| introduction.tex 405 | theorem | th:range | af61360fcd38406f | all continuity, fiber, homeomorphism and image clauses proved in RangeTopology with ContactSum, dimension and realization open |
+| introduction.tex 405 | theorem | th:range | af61360fcd38406f | all continuity, fiber, homeomorphism and image clauses proved in RangeTopology with ContactSum, dimension bound and low-dimensional full range proved in RangeDimension, realization open |
 | uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | proved for the given transport potential via ConvexRegions, GradientRegions and MedianRates |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | proved in OneSided.lean with effective domain and open test sets |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | proved in JohnMass.lean in adjoint coordinates with fixed ball volumes retained |
 | compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | proved in Compression.lean for the common SectionBlowup sequence |
 | long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | proved by long_axis_count in LongAxes.lean on the common SectionBlowup sequence |
-| contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | global zero-ray dimension proved in ZeroRayDimension, local blow-up transfer open |
+| contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | proved by contact_dimension in ContactDimension, including the tangent mass limit |
 | monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | open |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |
 | height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open |

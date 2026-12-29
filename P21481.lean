@@ -264,3 +264,13 @@ import P21481.GlobalTubeLower
 import P21481.GlobalTubeUpper
 import P21481.GlobalContactDimension
 import P21481.ZeroRayDimension
+import P21481.TangentScale
+import P21481.LimitSlopePair
+import P21481.SlopeMassLimit
+import P21481.TangentBounds
+import P21481.TangentPointLimit
+import P21481.TangentLimitGeometry
+import P21481.TangentLimitMass
+import P21481.ContactDimension
+import P21481.NormalSpan
+import P21481.RangeDimension

@@ -301,3 +301,20 @@ along the span gives the upper image volume bound and excludes equality.
 This proves the global step in contact.tex. Passing from local data to
 an entire limit with the required mass inequality remains open.
 The root audit covers 266 modules and 486 public theorems.
+
+## Prove the local contact dimension theorem and normal cone bound
+
+Theorem contact_dimension gives the strict bound 2j < d − 1 for a
+normalized potential under the local two-sided mass comparison. Rescaling
+space by r^d and height by r^(d+1) preserves the lower mass bound. Along
+an ultrafilter at zero the scaled functions have an entire convex limit.
+Compactness of supporting pairs and outer regularity transfer the lower
+bound on every compact test set. The proof needs no additional weak
+continuity hypothesis.
+
+Theorem range_dimension applies the bound to the actual normal cone,
+using the contact lemma with its explicit ContactSum input. In dimensions
+two and three, low_dimension_full_range proves interiority of the median
+and the homeomorphism onto the full rank ball. Realization of the
+admissible dimensions remains open. The root audit covers 276 modules
+and 502 public theorems.
