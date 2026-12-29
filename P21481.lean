@@ -454,3 +454,9 @@ import P21481.ScaledNorm
 import P21481.AngularModel
 import P21481.NormalCoefficient
 import P21481.AngularModelBounds
+import P21481.DetRankIncrease
+import P21481.PositiveRankDecomposition
+import P21481.GradientHessian
+import P21481.DetCompareForms
+import P21481.AngularModelPositive
+import P21481.AngularHessianDet

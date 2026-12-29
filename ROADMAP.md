@@ -126,3 +126,5 @@
 2026-12-29. Reduce curved realization to the Jacobian determinant comparison. See verification/cone-rank-scale-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Compute the angular model determinant and control its normal coefficient. See verification/angular-model-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Transfer quadratic form bounds to the angular Hessian determinant. See verification/angular-hessian-det-axioms.txt and README.md for assumptions and remaining steps.

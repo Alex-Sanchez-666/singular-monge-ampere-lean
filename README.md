@@ -438,3 +438,7 @@ ConeRankBounds derives positive two-sided bounds for the full gradient norm divi
 ## Compute the angular model determinant and control its normal coefficient
 
 AngularModel realizes the angular comparison form by a rank-one correction. Its determinant is exactly (δ + ‖∇q‖²)/(δ (δ^β)^n). NormalCoefficient bounds the numerator above and away from zero using homogeneity and boundedness. AngularModelBounds combines this with the Hessian comparison on intervals and curved sections. The full cone Jacobian still requires a determinant comparison and the radial and mixed terms. Root and axiom checks passed for 456 modules and 797 theorems.
+
+## Transfer quadratic form bounds to the angular Hessian determinant
+
+DetCompareForms proves a two-sided determinant comparison for symmetric maps by decomposing positive differences into rank-one increments. GradientHessian identifies the derivative of the gradient with the symmetric Hessian. AngularHessianDet proves that the absolute determinant of the actual angular Hessian is comparable to 1/(δ (δ^β)^n) throughout the section. The full cone still needs the radial and mixed estimates and the change of coordinates. Root and axiom checks passed for 462 modules and 805 theorems.
