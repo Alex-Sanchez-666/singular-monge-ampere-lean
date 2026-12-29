@@ -204,7 +204,7 @@ The audit covers 186 modules and 366 public theorems. The strip comparison remai
 
 [SectionVolumeGrowth](P21481/SectionVolumeGrowth.lean) proves the volume-v inequality on the common sequence. For a continuous nonnegative potential vanishing at zero with ComparableMA on the truncation, there is c > 0 such that for each v ≥ 1 the normalized section eventually has volume at least c (v^(1/(d+1)))^d.
 
-[RankLower](P21481/RankLower.lean) and [RankUpper](P21481/RankUpper.lean) compare relative rank mass and normalized slope volume on every fixed bounded window. The proof uses concentration to retain half the unit rank mass, dilates by a fixed multiple of v^(d/(d+1)), and applies tube slope inclusion. The audit covers 196 modules and 377 public theorems. The strip estimate is still needed.
+[RankLower](P21481/RankLower.lean) and [RankUpper](P21481/RankUpper.lean) compare relative rank mass and normalized slope volume on every fixed bounded window. The proof uses concentration to retain half the unit rank mass, dilates by a fixed multiple of v^(d/(d+1)), and applies tube slope inclusion. The audit covers 196 modules and 377 public theorems.
 
 ## Bound the central short fiber by eight times the dimension
 
@@ -212,4 +212,10 @@ The audit covers 186 modules and 366 public theorems. The strip comparison remai
 
 [FiberInverse](P21481/FiberInverse.lean) takes an exact maximizer on the compact truncation. A violation gives inverse ranks of norm below 5v with pairing against w above one on the entire ball of radius 1/(16v) around a + w/2. [TailNoBall](P21481/TailNoBall.lean) excludes this by concentration and the upper comparison. This proof needs no almost-everywhere gradient selection.
 
-The audit covers 201 modules and 382 public theorems. Constructing a long direction of uniformly bounded support and comparing its cap with the strip remain open.
+The audit covers 201 modules and 382 public theorems. BoundedDirection below supplies the direction and strip volume.
+
+## Construct a bounded support direction and prove the strip volume bound
+
+[BoundedDirection](P21481/BoundedDirection.lean) chooses a long unit direction e with support at most A on the dilated section, bounds its radius by A R and bounds the volume where the pairing with e is at least −A by B R^(k−1). Here R = v^(1/(d+1)) and A,B are independent of the height and index.
+
+[StripThreshold](P21481/StripThreshold.lean) uses a single lifted coordinate and the slab volume estimate to bound the sum of signed lifts away from zero. [StripTransform](P21481/StripTransform.lean) combines all lifted coordinates with a rank-one determinant estimate to map the strip into a bounded ball. The audit covers 210 modules and 395 public theorems. Cap slope inclusion and the final comparison remain open.
