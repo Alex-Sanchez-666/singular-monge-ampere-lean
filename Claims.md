@@ -7,7 +7,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | proved by local_regularity in LongAxes.lean, including both pointwise rates and closed-ball diameter bounds |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | phase 1 proved in MedianRates and FullSupport, given the McCann transport and using Figalli off zero only for full support |
-| introduction.tex 405 | theorem | th:range | af61360fcd38406f | normal cone inclusion, unique interior ranks and continuity of F proved in MedianRates, InteriorUnique and FullSupport, remaining statements open |
+| introduction.tex 405 | theorem | th:range | af61360fcd38406f | exact rank image, median subgradient fiber and continuity of F proved, general Q continuity, homeomorphisms, dimension and realization open |
 | uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | proved for the given transport potential via ConvexRegions, GradientRegions and MedianRates |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | proved in OneSided.lean with effective domain and open test sets |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | proved in JohnMass.lean in adjoint coordinates with fixed ball volumes retained |
@@ -32,7 +32,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | open |
 | fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | open |
-| range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | open |
+| range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | open |
 | inverse-scale.tex 11 | corollary | cor:inverse | 09b043600f6163c3 | open |
 | inverse-scale.tex 36 | proposition | pr:flat | 7842970d5f33b811 | open |
@@ -64,3 +64,15 @@ is outside phase 1. An assumption on a new assertion of v4 does not close it.
   singleton and both rates without figalli. The former takes the local
   density bounds around the entire median set. The latter takes the
   convex support and density bounds on its bounded pieces.
+
+### lem:contact and th:range
+
+Rockafellar, Convex Analysis, Theorem 23.8, as cited in range.tex.
+ContactSum assumes the decomposition of a slope of the restriction of
+the finite continuous dual potential to the closed convex support into
+an unrestricted slope and an outer normal. The contact set for the
+extension is identified with these restricted slopes in ext_contact.
+The assumption is used in contact_rigidity, then boundary_output,
+median_fiber and rank_image. The singleton median input follows from
+median_scale_convex_support. No range theorem from prior literature
+is assumed.

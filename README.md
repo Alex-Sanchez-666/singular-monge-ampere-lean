@@ -259,3 +259,17 @@ See Claims.md for the literature assumptions. The continuity of the
 inverse gradient on any open convex support is proved separately by
 continuous_interior_ranks. The root audit covers 232 modules and 437
 public theorems.
+
+## Prove the contact lemma and identify the exact image of the rank map
+
+For an open convex support X, rank_image proves that F(X) is the unit
+ball if the median belongs to X and the ball minus its outer normal cone
+otherwise. MedianFiber identifies the ranks whose subdifferential contains
+the median. NormalSingleton proves that these ranks have no other output.
+
+The proof continues the potential on its effective domain. Separation of
+a forward point outside the closed support gives an interior neighborhood
+of a spherical contact. A quadratic perturbation on the compact summand
+then handles unbounded contact sets. See Claims.md for the Rockafellar
+input. General quantile continuity and the dimension and realization
+claims remain open. The root audit covers 248 modules and 463 public theorems.
