@@ -142,3 +142,5 @@
 2026-12-29. Collapse the normal directions by a continuous sphere surjection. See verification/sphere-collapse-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove the boundary closed ball conclusion and simultaneous contour images. See verification/tangent-contour-images-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove the global homeomorphism for all boundary contours. See verification/boundary-contours-axioms.txt and README.md for assumptions and remaining steps.

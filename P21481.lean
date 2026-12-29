@@ -508,3 +508,11 @@ import P21481.ContourMap
 import P21481.CompactImageDescend
 import P21481.ContourMapImages
 import P21481.ContourMapBijective
+import P21481.CompactRankDescent
+import P21481.QuantileNormalBound
+import P21481.QuantileNormalLimit
+import P21481.BoundaryQuantileImage
+import P21481.MedianDualNormal
+import P21481.ContourMapContinuous
+import P21481.ContourMapInverseContinuous
+import P21481.BoundaryContours

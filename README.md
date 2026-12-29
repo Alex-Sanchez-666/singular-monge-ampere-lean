@@ -470,3 +470,7 @@ SphereCollapse constructs the sphere map for the boundary case of cor:contours. 
 ## Prove the boundary closed ball conclusion and simultaneous contour images
 
 Given RangeTopology, a boundary median and a CollapseAxis, contourMap_bijOn gives one bijection sending the median to zero. With e = -n, contourMap_images maps each closed quantile region to the closed ball centered at a • e of radius a and each contour to its sphere. Compact descent gives the closed ball homeomorphism at each level. Global continuity in both directions still requires a separate argument. Guarded root check and axiom audit passed for 510 modules and 894 theorems.
+
+## Prove the global homeomorphism for all boundary contours
+
+Theorem boundary_contours completes cor:contours together with quantile_contour_properties. It constructs one homeomorphism on the support with the median adjoined and proves both image formulas for every radius in (0,1). The forward limit uses closedness of the dual slope graph and contact rigidity. For the inverse, quantile_normal_bound tests the slope inequalities in the output direction and works even at unit normal ranks. The transport hypotheses and the cited Rockafellar decomposition ContactSum suffice. Guarded root check and axiom audit passed for 518 modules and 902 theorems. The support flatness proposition is still open.
