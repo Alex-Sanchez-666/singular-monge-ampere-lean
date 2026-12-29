@@ -50,3 +50,9 @@ import P21481.LevelTest
 import P21481.PolarInclusion
 import P21481.ZeroCone
 import P21481.SectionWidth
+import P21481.ZeroExtreme
+import P21481.ExtremePoint
+import P21481.CompactJoin
+import P21481.CompactPatches
+import P21481.PolarInterior
+import P21481.LocalizedWidth

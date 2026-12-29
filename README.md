@@ -73,3 +73,9 @@ The [convex support manifest](verification/convex.sha256) and [axiom report](ver
 [LevelTest](P21481/LevelTest.lean) proves the level test before linear rescaling. [PolarInclusion](P21481/PolarInclusion.lean) proves the polar inclusion used in one-sided localization by minimizing a tilted function on the compact section closure.
 
 [ZeroCone](P21481/ZeroCone.lean) proves the uniform sublevel estimate on compact sets of polar directions. [SectionWidth](P21481/SectionWidth.lean) deduces that the shortest semiaxis divided by the height tends to infinity, assuming a ball in the polar cone of the zero set and the enclosing strip from John normalization. Deriving those hypotheses is still open.
+
+## Derive extremality at zero and reduce polar interior to localization
+
+[ZeroExtreme](P21481/ZeroExtreme.lean) excludes symmetric zeroes by bounding the mass of the slope region inside a thin strip. [ExtremePoint](P21481/ExtremePoint.lean) deduces extremality at zero. Finite compact convex patches avoiding zero enclose the spherical zeroes. Separation and Krein–Milman then give a polar ball if all nonzero extreme points are on the sphere.
+
+[LocalizedWidth](P21481/LocalizedWidth.lean) combines the argument with the section width bound. The localization statement about nonzero extreme points and the enclosing strip hypothesis remain open. The import root and 184 theorem reports passed for 58 modules.
