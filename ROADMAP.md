@@ -104,3 +104,5 @@
 2026-12-29. Derive both cone power concavity claims from directional estimates. See verification/power-lines-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove simultaneous small parameter concavity from compact and collar data. See verification/cone-powers-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Bound the angular integral and its directional gradient by radial integration. See verification/angular-gradient-bound-axioms.txt and README.md for assumptions and remaining steps.

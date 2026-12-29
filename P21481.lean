@@ -375,3 +375,10 @@ import P21481.PowerSquareSum
 import P21481.PowerSize
 import P21481.CompactJet
 import P21481.ConePowers
+import P21481.IntegralQuadratic
+import P21481.RadialJet
+import P21481.KernelJet
+import P21481.RadialQuadratic
+import P21481.AngularGradientBound
+import P21481.AngularMajorant
+import P21481.ConeCollar

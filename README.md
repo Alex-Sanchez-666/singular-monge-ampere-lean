@@ -394,3 +394,7 @@ PowerLines proves the line criterion for negative powers. PowerFactor applies it
 ## Prove simultaneous small parameter concavity from compact and collar data
 
 CompactJet derives all compact-region bounds from smoothness and a uniform lower Hessian bound for k. ConePowers combines them with the collar inequalities and the directional angular integral bound for all sufficiently small positive τ. These latter estimates, the coercive kernel and density estimates remain to be established. The root import passed for 377 modules and the audit verified 678 theorem dependencies.
+
+## Bound the angular integral and its directional gradient by radial integration
+
+RadialJet differentiates the weighted integral twice along lines. AngularMajorant bounds it uniformly using the homogeneous gauge and the integrable edge exponent. AngularGradientBound integrates a quadratic inequality to control the squared directional derivative by the directional Hessian. ConeCollar uses these results to discharge the angular gradient hypothesis of ConePowers. The compact kernel and collar hypotheses remain explicit. The two-sided Hessian asymptotics and density estimates are separate outstanding steps. Root import passed for 384 modules and the axiom audit covered 687 theorems.
