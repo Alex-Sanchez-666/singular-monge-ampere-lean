@@ -45,3 +45,7 @@ Write F(r) for the integral of u on this ball against the singular measure divid
 Run `python3 scripts/audit.py` at the repository root with Python 3.10+ and the pinned Lean toolchain. The script builds the import root, checks the module graph and compares public theorem names with the results of Lean's axiom inspection. It expects the project's current convention of one direct import per module and public theorem declarations starting at column one in namespace P21481. The source scan is a supplementary check.
 
 [Source manifest](verification/central.sha256) and [axiom output](verification/central-axioms.txt) refer to [the differentiability milestone](https://github.com/Alex-Sanchez-666/singular-monge-ampere-lean/commit/7293c3b94810e0a3681a1c463bf7ef4759542ef4). To inspect the recorded output with this script, use the corresponding source snapshot. These files document a clean dependency-ordered Lean build with the pinned Mathlib and 136 theorem checks. They do not certify semantic correspondence or independent kernel replay.
+
+## Long and short axes
+
+[AxisCounts](P21481/AxisCounts.lean) proves the final exponent comparisons in lem:compression and lem:long. A uniform small-scale inequality implies 2k ≤ d+1, while the cap and strip bound at all sufficiently large scales implies 2k ≥ d+3. The geometric estimates yielding these inequalities remain open.
