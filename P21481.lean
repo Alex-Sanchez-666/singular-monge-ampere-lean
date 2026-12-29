@@ -89,3 +89,9 @@ import P21481.RayDilation
 import P21481.NormalizedPolar
 import P21481.CartesianComparison
 import P21481.PolarIdentity
+import P21481.JohnMax
+import P21481.RankDet
+import P21481.JohnTrial
+import P21481.JohnVariation
+import P21481.JohnUnit
+import P21481.JohnCoordinates

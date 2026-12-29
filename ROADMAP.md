@@ -34,3 +34,5 @@
 2026-12-29. Prove uniform two-sided mass bounds for normalized sections. See verification/normal-mass-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Identify the Cartesian and angular representations on Borel sets. See verification/polar-identity-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove the sharp John ellipsoid inclusions in finite dimensions. See verification/john-axioms.txt and README.md for assumptions and remaining steps.
