@@ -434,3 +434,7 @@ For positive τ, AngularSizeBounds proves that δ^(2β) G² has positive lower a
 ## Reduce curved realization to the Jacobian determinant comparison
 
 ConeRankBounds derives positive two-sided bounds for the full gradient norm divided by L δ^(-β) throughout the cone. ConeDetAlgebra proves the exact power identity for the model determinant. ScaleDensity transfers the norm and determinant estimates to inverse density bounds. ConeDetReduction applies this to the transport theorem for small positive τ. The Jacobian determinant comparison remains an explicit unproved premise, not a literature input. Root and axiom checks passed for 453 modules and 793 theorems.
+
+## Compute the angular model determinant and control its normal coefficient
+
+AngularModel realizes the angular comparison form by a rank-one correction. Its determinant is exactly (δ + ‖∇q‖²)/(δ (δ^β)^n). NormalCoefficient bounds the numerator above and away from zero using homogeneity and boundedness. AngularModelBounds combines this with the Hessian comparison on intervals and curved sections. The full cone Jacobian still requires a determinant comparison and the radial and mixed terms. Root and axiom checks passed for 456 modules and 797 theorems.

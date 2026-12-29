@@ -451,3 +451,6 @@ import P21481.ConeDetReduction
 import P21481.ConeRankBounds
 import P21481.ScaleDensity
 import P21481.ScaledNorm
+import P21481.AngularModel
+import P21481.NormalCoefficient
+import P21481.AngularModelBounds
