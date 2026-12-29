@@ -501,3 +501,10 @@ import P21481.AxisShift
 import P21481.AxisShiftRange
 import P21481.ConeDirection
 import P21481.SphereCollapse
+import P21481.TangentRank
+import P21481.TangentRadius
+import P21481.TangentImages
+import P21481.ContourMap
+import P21481.CompactImageDescend
+import P21481.ContourMapImages
+import P21481.ContourMapBijective

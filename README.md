@@ -466,3 +466,7 @@ ConeShear removes the angular drift with determinant one. OrthogonalBlocks and A
 ## Collapse the normal directions by a continuous sphere surjection
 
 SphereCollapse constructs the sphere map for the boundary case of cor:contours. For a positive functional p on the nonzero normals and a unit normal n, normalize dist(x,N) x + max(0,⟨p,x⟩)^2 n. The resulting map hits every direction and is injective outside N, with fiber N intersected with the sphere over n. The radial extension and continuity of the inverse at the median remain open. The audit now reads qualified theorem names. The preceding 850 entries were checked against the old report and all 18 CollapseAxis methods were identified separately. Root and axiom checks passed for 503 modules and 875 theorems.
+
+## Prove the boundary closed ball conclusion and simultaneous contour images
+
+Given RangeTopology, a boundary median and a CollapseAxis, contourMap_bijOn gives one bijection sending the median to zero. With e = -n, contourMap_images maps each closed quantile region to the closed ball centered at a • e of radius a and each contour to its sphere. Compact descent gives the closed ball homeomorphism at each level. Global continuity in both directions still requires a separate argument. Guarded root check and axiom audit passed for 510 modules and 894 theorems.
