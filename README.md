@@ -158,10 +158,16 @@ For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a =
 
 [StoppingHeight](P21481/StoppingHeight.lean) minimizes height on the prescribed sphere in any nontrivial fiber by compactness of a truncated epigraph. Interpolation proves the first contact property, the upper bound on the whole fiber and v* > 2 under the John outer bound.
 
-[ConeRegion](P21481/ConeRegion.lean) constructs the nonempty strict comparison set and checks its compact closure, exclusion of zero and frontier inequality. [ConeCompression](P21481/ConeCompression.lean) then gives the power inequality assuming domain inclusions, shear determinant, contraction and the upper bound on the sheared tilted potential. See StoppingLimit.lean for the asymptotic stopping-height estimate. The shear construction is open. The audit covers 135 modules and 296 public theorems.
+[ConeRegion](P21481/ConeRegion.lean) constructs the nonempty strict comparison set and checks its compact closure, exclusion of zero and frontier inequality. [ConeCompression](P21481/ConeCompression.lean) then gives the power inequality assuming domain inclusions, shear determinant, contraction and the upper bound on the sheared tilted potential. See StoppingLimit.lean for the asymptotic stopping-height estimate. The shear estimates are given below. The audit covers 135 modules and 296 public theorems.
 
 ## Control the stopping height relative to every short axis
 
 [FiberStop](P21481/FiberStop.lean) constructs a first contact in the short-axis subspace of each principal frame. [StoppingLimit](P21481/StoppingLimit.lean) proves t v* / l_j → 0 for every short axis j. The proof transfers the translated-ball estimate to the actual truncation radius, corrects both endpoints of a short-axis chord by the same point of the John ball and applies minimality. Compactness and the singleton slope at zero give shrinking of all axes.
 
-[StoppingDomain](P21481/StoppingDomain.lean) shows that the paired rank image of any fixed multiple of the stopping ball eventually lies in any prescribed origin ball. A norm contraction then keeps both comparison images there. Construction of a shear with the required contraction, determinant and potential bound remains open. The audit covers 144 modules and 307 public theorems.
+[StoppingDomain](P21481/StoppingDomain.lean) shows that the paired rank image of any fixed multiple of the stopping ball eventually lies in any prescribed origin ball. A norm contraction then keeps both comparison images there. See ConeCorrection, ShearEquiv, ShearContraction and ShearValue for the shear estimates. The audit covers 144 modules and 307 public theorems.
+
+## Construct the shear and prove determinant, contraction and potential estimates
+
+[FiberLift](P21481/FiberLift.lean) separates the body from an affine hyperplane at twice the fiber radius. [ConeCorrection](P21481/ConeCorrection.lean) combines opposite lifts for each short coordinate using coefficients (4bq ± xᵢ)/2. This yields a linear correction with support and norm at most 8bMdq on the cone.
+
+[ShearEquiv](P21481/ShearEquiv.lean) proves invertibility and the determinant η^d λ^(d−k). [ShearContraction](P21481/ShearContraction.lean) gives the physical norm bound under an explicit adjacent-axis gap. [ShearValue](P21481/ShearValue.lean) uses a supporting slope at the image point and interpolation down to the stopping height. Assembly on the common sequence remains open. The audit covers 155 modules and 323 public theorems.
