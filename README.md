@@ -418,3 +418,7 @@ AngularExtension differentiates the fixed-cut integral decomposition, constructs
 ## Construct the smooth cone kernel and reduce realization to density estimates
 
 SmoothPlus integrates a smooth monotone transition. Adding it to the quadratic base yields the exact edge power when the gap exceeds one and differs from the base by a constant near the origin. KernelHessian proves the uniform lower bound min(2, β c) from the gauge Hessian bound c. ConeKernelData obtains closed finite sublevels and both concavity conclusions. ConeDensityReduction gives the realization for sufficiently small positive parameters under the stated gauge and density hypotheses. Deriving the gauge from the input geometry and proving the density bounds remain open. The root import passed for 420 modules and the audit covered 743 theorems.
+
+## Derive the squared gauge bounds from section geometry including intervals
+
+PositiveBoundaryCurvature uses smooth local defining functions with nonzero outward differential and positive tangent Hessian. Convexity yields radial transversality. In dimension one the proof uses the isolated frontier points directly. ScalarImplicit gives smoothness away from zero. Differentiating the normalized boundary curve twice and using homogeneity gives positive Hessian and uniform two-sided bounds on the squared gauge. CurvedRealization now uses the section geometry directly. Its inverse density bound still needs proof. Root import passed for 434 modules and the axiom audit covered 763 theorems.

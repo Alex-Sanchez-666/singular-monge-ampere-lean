@@ -418,3 +418,17 @@ import P21481.ConeKernel
 import P21481.KernelHessian
 import P21481.ConeKernelData
 import P21481.ConeDensityReduction
+import P21481.BoundarySupport
+import P21481.CurveJet
+import P21481.CurveJetOps
+import P21481.CurvedPath
+import P21481.CurvedRealization
+import P21481.CurvedSection
+import P21481.GaugeBounds
+import P21481.GaugeSquare
+import P21481.GaugeStrict
+import P21481.HomogeneousHessian
+import P21481.IntervalSection
+import P21481.ScalarImplicit
+import P21481.UniformHessian
+import P21481.SectionGeometry

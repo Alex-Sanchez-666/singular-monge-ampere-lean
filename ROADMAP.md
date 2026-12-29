@@ -116,3 +116,5 @@
 2026-12-29. Construct the scaled gradient extension and prove both cone power inequalities. See verification/kernel-powers-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Construct the smooth cone kernel and reduce realization to density estimates. See verification/cone-kernel-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Derive the squared gauge bounds from section geometry including intervals. See verification/curved-section-axioms.txt and README.md for assumptions and remaining steps.
