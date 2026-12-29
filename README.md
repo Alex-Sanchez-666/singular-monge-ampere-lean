@@ -87,3 +87,11 @@ The [convex support manifest](verification/convex.sha256) and [axiom report](ver
 [ExposedTilt](P21481/ExposedTilt.lean) proves sphere positivity, the depth bound and shrinking in the exposing direction. The volume contradiction in one-sided localization remains open. [Coordinates](P21481/Coordinates.lean) proves the transformation of supporting pairs, sublevels and slope images under paired linear equivalences. The two volume factors still need verification.
 
 The root and [194 public theorem reports](verification/exposure-axioms.txt) passed with 64 modules.
+
+## Prove interior localization by packing translated polar patches
+
+[InteriorLocalization](P21481/InteriorLocalization.lean) excludes an exposed zero in a nontrivial zero set if the Alexandrov measure has both local density bounds in a ball about that zero. The one-sided boundary case of lem:exposed remains open.
+
+The argument avoids ellipsoid normalization in this step. Let e be the proposed exposed point and a another zero in the negative tilted section S. Take the half-size copy of S centered at the midpoint of e and a. Secants to three points put its slope image, scaled by 1/32, in a closed polar patch of width H/2 in the pairing with a−e. Lower comparison gives that patch a fixed fraction of the volume of S. As the exposing width shrinks, arbitrarily many disjoint translates fit in the polar of S scaled by H/2. The polar inclusion and upper comparison bound their combined volume by a fixed multiple of the volume of S.
+
+[SectionPacking](P21481/SectionPacking.lean) records the quantitative contradiction. The closed patch makes the finite union measurable even for slope images measured by outer volume.
