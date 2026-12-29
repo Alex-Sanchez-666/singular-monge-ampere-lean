@@ -132,3 +132,5 @@
 2026-12-29. Prove the full cone Hessian estimate including the mixed term. See verification/cone-hessian-energy-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Compute the full comparison determinant in sheared cone coordinates. See verification/cone-model-det-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove the prescribed normal cone theorem for all admissible sections. See verification/prescribed-cone-axioms.txt and README.md for assumptions and remaining steps.

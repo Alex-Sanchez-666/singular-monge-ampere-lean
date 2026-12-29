@@ -479,3 +479,8 @@ import P21481.ProjectedEnergy
 import P21481.EnergyTransfer
 import P21481.BlockEnergy
 import P21481.ConeModelDet
+import P21481.ConeModelScale
+import P21481.ConeJacobianForm
+import P21481.ConeModelEnergy
+import P21481.ConeJacobianBounds
+import P21481.PrescribedCone

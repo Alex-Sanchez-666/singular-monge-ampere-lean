@@ -1,5 +1,5 @@
 # P21481 · Lean 4
-Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://doi.org/10.5281/zenodo.25606870), v4. The local regularity theorem is proved. The global classification, transport theorem and range theorem remain incomplete. See [Claims.md](Claims.md) for the current statement inventory. See ROADMAP.md. Run lake build with Lean 4.34.1.
+Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://doi.org/10.5281/zenodo.25606870), v4. Local regularity and [prescribed normal cones](P21481/PrescribedCone.lean) are proved. The phase 1 transport and range results use the external inputs listed in Claims.md. Global classification and several corollaries remain open. See [Claims.md](Claims.md) for the current statement inventory. See ROADMAP.md. Run lake build with Lean 4.34.1.
 
 ## Local regularity theorem proved
 
@@ -450,3 +450,7 @@ ConePotentialSecond computes the second derivative including the acceleration of
 ## Compute the full comparison determinant in sheared cone coordinates
 
 ConeShear removes the angular drift with determinant one. OrthogonalBlocks and AxialBlock split the transformed form into angular and complementary components. ConeModelDet identifies its scaled determinant as (δ+‖∇q‖²)(1+b²/A) S^(l+n). BlockEnergy controls the error from the projected component using boundedness of the section. Transfer to the actual Jacobian remains open. Root and axiom checks passed for 481 modules and 834 theorems.
+
+## Prove the prescribed normal cone theorem for all admissible sections
+
+[cone_shape](P21481/PrescribedCone.lean) proves th:cone-shape with j = dim V + 1, 2 ≤ j and 2j < d-1. The axis is a unit vector perpendicular to V. W is a bounded open convex neighborhood of zero in V, with either dim V = 1 or positive boundary curvature in the local defining-function formulation of SectionGeometry. The construction gives a probability with smooth density bounded above and away from zero, strictly convex bounded support, median zero on its boundary and the prescribed normal cone. ConeJacobianBounds proves the remaining determinant comparison for all sufficiently small positive τ. No literature hypothesis or unproved analytic estimate is needed for this theorem. The root and axiom checks passed for 486 modules and 839 theorems. The [audit](verification/prescribed-cone-axioms.txt) lists only propext, Classical.choice and Quot.sound for cone_shape.
