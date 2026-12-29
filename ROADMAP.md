@@ -90,3 +90,5 @@
 2026-12-29. Realize the zero-dimensional median normal cone on the centered ball. See verification/ball-realization-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove the exact Hessian determinant and smooth density bounds for the missing radius. See verification/ray-density-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove strict convexity and boundedness of the missing radius domain. See verification/ray-shape-axioms.txt and README.md for assumptions and remaining steps.

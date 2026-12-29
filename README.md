@@ -352,3 +352,9 @@ Guarded root compilation and dependency audit passed for 297 modules and 537 the
 In dimension d = a + 3 with a positive, take a unit vertical vector e, b = ⟪e,y⟫ > 0 and H = (‖y‖²)^(a+2) / b^a. RayJacobian differentiates H and its gradient. TwoUpdates reduces the Hessian determinant to a two by two determinant without a choice of plane at points on the axis. RayDeterminant and RayNorm prove both identities in (detH). RayDensityBounds and RayDensitySmooth give uniform positive lower and finite upper bounds and smoothness on the entire half-space for the density defined by the Jacobian formula.
 
 The guarded root and axiom checks passed for 309 modules and 559 theorems. The shape of the support, gradient image and probability transport for this example remain to be proved.
+
+## Prove strict convexity and boundedness of the missing radius domain
+
+For n < m, the function ‖y‖^(2m) / b^n lies strictly above its tangent at every different point in the positive half-space and at the origin. The scalar inequality follows from three applications of log x ≤ x − 1. Applied to H, this gives the supporting planes and gradient injectivity. Applied to the two terms of the squared gradient norm, it puts every open chord of the closure inside the domain, including chords from zero.
+
+The guarded root build and axiom audit passed for 316 modules and 576 theorems. The image and the probability transport still require verification.

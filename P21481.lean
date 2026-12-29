@@ -307,3 +307,10 @@ import P21481.RayRatio
 import P21481.RayDensity
 import P21481.RayDensityBounds
 import P21481.RayDensitySmooth
+import P21481.QuotientTangent
+import P21481.RayDomain
+import P21481.RayStrict
+import P21481.RayClosure
+import P21481.RayChord
+import P21481.RaySupporting
+import P21481.RayShape
