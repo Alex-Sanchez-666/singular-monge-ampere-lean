@@ -281,3 +281,9 @@ import P21481.SphereLower
 import P21481.InverseSlopeScale
 import P21481.InvertPowers
 import P21481.InverseRankScale
+import P21481.SupportConjugate
+import P21481.RadialImageChange
+import P21481.ConstructedLaw
+import P21481.ConstructedRank
+import P21481.RankCoverage
+import P21481.InverseConstruction

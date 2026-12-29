@@ -84,3 +84,5 @@
 2026-12-29. Prove the local contact dimension theorem and normal cone bound. See verification/contact-dimension-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove both inverse scale estimates in dimensions two and three. See verification/inverse-scale-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Derive the probability and transport law from an inverse potential. See verification/inverse-construction-axioms.txt and README.md for assumptions and remaining steps.

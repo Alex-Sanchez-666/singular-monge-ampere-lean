@@ -328,3 +328,15 @@ ray of the limit, contradicting the strict dimension bound.
 The transport estimate inverse_rank_scale then gives both bounds for
 the norm of F near the median, with the same literature inputs as
 range_dimension. The root audit covers 283 modules and 509 public theorems.
+
+## Derive the probability and transport law from an inverse potential
+
+Theorem realize_inverse_potential constructs a convex quantile potential,
+proves the gradient pushforward law by the Jacobian formula, and identifies
+the singleton median, the dual potential and its gradient on the support.
+It requires a bounded convex open support, supporting planes including the
+origin, differentiability, injectivity, almost everywhere coverage and
+density bounds. RankCoverage reduces the coverage condition to avoiding
+a proper linear subspace. The concrete examples still require their own
+geometric and derivative proofs. The audit covers 289 modules and 522
+public theorems.
