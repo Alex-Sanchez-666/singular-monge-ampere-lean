@@ -374,3 +374,9 @@ With a unit vector e orthogonal to a subspace V, the angle is the projection ont
 HomogeneousRankImage proves coverage by a separate argument. The complement of the normal cone inside the ball is star-convex about e/2. The image is open by the inverse function theorem. For relative closedness, compactness produces a limiting preimage. Monotonicity and homogeneity force every limit of ranks with preimages tending to zero into the normal cone.
 
 SectionTransport applies this to give the probability, transport law, median and exact range. It assumes strict support, differentiability, homogeneity, a bounded convex sublevel whose closure stays in the cone except at zero, and density estimates. Proving these for the angular potential, smoothness of the density and strict convexity of the closure is still required for th:cone-shape. Guarded root compilation and axiom audit passed for 335 modules and 606 theorems.
+
+## Differentiate the angular integral and prove the cone gradient and sublevel estimates
+
+WeightedDerivative and WeightedSmooth prove differentiation under the radial integral and preservation of smoothness by induction. AngularEuler derives the radial identity by a change of variables and the fundamental theorem of calculus. ConeCalculus proves the gradient and squared norm formulas in (De) for the integral potential with a smooth kernel on an open convex section containing zero.
+
+For positive τ and α, a nonnegative kernel with closed finite sublevels gives a bounded rank sublevel whose closure lies in the cone together with the origin. The gradient scales with degree d when 2l = d + α + 1. The kernel construction, edge and Hessian estimates, strict convexity and density verification are still needed. Guarded root compilation and axiom audit passed for 351 modules and 632 theorems.
