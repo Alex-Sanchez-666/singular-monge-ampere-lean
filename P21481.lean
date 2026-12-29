@@ -399,3 +399,8 @@ import P21481.GradientAmplitude
 import P21481.ThinCollar
 import P21481.ChooseEdgeCollar
 import P21481.ConeExtension
+import P21481.EdgeTail
+import P21481.EdgeTailDerivative
+import P21481.RadialTail
+import P21481.AngularTail
+import P21481.RegularPart

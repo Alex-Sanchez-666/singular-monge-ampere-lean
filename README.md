@@ -406,3 +406,7 @@ KernelCollar proves the kernel inequality from the power formula and nonnegative
 ## Select a uniform collar from the smooth scaled gradient extension
 
 ConeExtension constructs the amplitude from the scaled gradient and uses compactness to obtain its positive minimum and two derivative bounds. ChooseEdgeCollar selects a single compact complement for the two smallness conditions. The actual smooth nonzero extension and gauge and kernel data are still hypotheses. The root import passed for 401 modules and the audit verified 709 theorem dependencies.
+
+## Resolve the radial edge integral by a smooth tail primitive
+
+EdgeTail proves smoothness across zero after substituting the l-th root of the defining function. EdgeTailDerivative and RadialTail identify its derivative along a ray. AngularTail proves the exact angular integral decomposition wherever the kernel has the prescribed edge formula along the outer segment. RegularPart proves smoothness of the regular term at a fixed contraction. The gradient extension and the kernel and density estimates remain to be proved. Root import passed for 406 modules and the audit verified 716 theorem dependencies.
