@@ -321,3 +321,15 @@ import P21481.RayImage
 import P21481.RayNormals
 import P21481.RayRealization
 import P21481.RayFrontier
+import P21481.SectionCone
+import P21481.SectionConvex
+import P21481.SectionPolar
+import P21481.SectionSpan
+import P21481.RankSublevel
+import P21481.SectionNormals
+import P21481.NonnormalConnected
+import P21481.RankLimit
+import P21481.StrictImage
+import P21481.RankImageClosed
+import P21481.HomogeneousRankImage
+import P21481.SectionTransport

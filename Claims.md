@@ -39,7 +39,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | tangent.tex 13 | theorem | th:tangent | c1c11c892af8921e | open |
 | tangent.tex 41 | theorem | th:contrast | 8486fbc7aed5270a | open |
 | tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | open |
-| cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | open |
+| cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | SectionNormals proves the polar formula and dimension for homogeneous sublevels. SectionTransport proves image and transport under explicit analytic hypotheses. Construction and estimates for the potential, strict convexity and smooth density remain open |
 | planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | open |
 | planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | open |
 | log-balance.tex 133 | corollary | cor:planar-transverse | 5a4f8c63493868a1 | open |

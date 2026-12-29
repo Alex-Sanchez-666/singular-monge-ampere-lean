@@ -366,3 +366,11 @@ The theorem `ray_realization` proves Proposition pr:ray for d = a + 3 and a > 0.
 RayHeight and RayDirection solve a scalar quadratic for the positive vertical coordinate. RayScale rescales the resulting vector to an exact preimage off the negative vertical ray. The positive pairing of y and its gradient excludes the entire ray. The ray is contained in a proper line, which suffices for the change of variables.
 
 The guarded root compilation and axiom audit passed for 323 modules and 587 theorems. The higher-dimensional cone constructions and Liouville rigidity remain open.
+
+## Prove the section polar formula and transport reduction for higher-dimensional normal cones
+
+With a unit vector e orthogonal to a subspace V, the angle is the projection onto V divided by vertical height. SectionNormals proves the exact polar formula from (cone-normal), its dimension dim V + 1 and boundary membership of zero for homogeneous rank sublevels.
+
+HomogeneousRankImage proves coverage by a separate argument. The complement of the normal cone inside the ball is star-convex about e/2. The image is open by the inverse function theorem. For relative closedness, compactness produces a limiting preimage. Monotonicity and homogeneity force every limit of ranks with preimages tending to zero into the normal cone.
+
+SectionTransport applies this to give the probability, transport law, median and exact range. It assumes strict support, differentiability, homogeneity, a bounded convex sublevel whose closure stays in the cone except at zero, and density estimates. Proving these for the angular potential, smoothness of the density and strict convexity of the closure is still required for th:cone-shape. Guarded root compilation and axiom audit passed for 335 modules and 606 theorems.
