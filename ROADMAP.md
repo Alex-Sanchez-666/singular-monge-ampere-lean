@@ -40,3 +40,5 @@
 2026-12-29. Construct paired section coordinates and prove the uniform shortest-axis and mass bounds. See verification/john-mass-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Construct principal frames and bound the shortest axis of small sections. See verification/section-spectrum-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Extract a proper limiting rank split from critical diameter blow-up. See verification/axis-split-axioms.txt and README.md for assumptions and remaining steps.
