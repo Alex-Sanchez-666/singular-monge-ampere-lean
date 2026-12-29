@@ -153,3 +153,9 @@ JohnMax maximizes the absolute determinant over inscribed affine images by compa
 [CompressionRegion](P21481/CompressionRegion.lean) takes an open comparison region and a shear satisfying the domain, boundary, determinant and contraction conditions of compression.tex. It uses the original measure inequalities on two physical images. ShearMass gives one determinant factor by slope comparison. RadialCompression gives the second factor and the density gain. RadialOpen proves positivity and finiteness before cancellation.
 
 For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a = c η^(2d) / (C (2η)^(d−1)) is independent of λ for fixed η. Constructing the regions for all λ with one fixed η remains open. The audit covers 128 modules and 283 public theorems.
+
+## Construct the stopping height and open cone comparison region
+
+[StoppingHeight](P21481/StoppingHeight.lean) minimizes height on the prescribed sphere in any nontrivial fiber by compactness of a truncated epigraph. Interpolation proves the first contact property, the upper bound on the whole fiber and v* > 2 under the John outer bound.
+
+[ConeRegion](P21481/ConeRegion.lean) constructs the nonempty strict comparison set and checks its compact closure, exclusion of zero and frontier inequality. [ConeCompression](P21481/ConeCompression.lean) then gives the power inequality assuming domain inclusions, shear determinant, contraction and the upper bound on the sheared tilted potential. The asymptotic stopping-height estimate and construction of the required shear are open. The audit covers 135 modules and 296 public theorems.

@@ -46,3 +46,5 @@
 2026-12-29. Select record heights and reduce local regularity to two estimates on one sequence. See verification/record-heights-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Derive the compression power inequality from a comparison region. See verification/compression-region-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Construct the stopping height and open cone comparison region. See verification/stopping-cone-axioms.txt and README.md for assumptions and remaining steps.
