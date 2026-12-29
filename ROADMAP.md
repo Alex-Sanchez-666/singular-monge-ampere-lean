@@ -108,3 +108,5 @@
 2026-12-29. Bound the angular integral and its directional gradient by radial integration. See verification/angular-gradient-bound-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Derive cone collar inequalities from the quantitative gradient expansion. See verification/edge-expansion-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Select a uniform collar from the smooth scaled gradient extension. See verification/cone-extension-axioms.txt and README.md for assumptions and remaining steps.

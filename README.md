@@ -402,3 +402,7 @@ RadialJet differentiates the weighted integral twice along lines. AngularMajoran
 ## Derive cone collar inequalities from the quantitative gradient expansion
 
 KernelCollar proves the kernel inequality from the power formula and nonnegative gauge Hessian. EdgeExpansion bounds both derivative errors of the smooth amplitude on the graph of the defining function raised to β. ConeExpansion applies this to the squared gradient norm and derives both concavity claims for sufficiently small positive τ. The positive expansion, uniform derivative bounds, collar size and kernel hypotheses remain explicit. Deriving them and proving the density estimates remain open. The guarded root import passed for 396 modules and the axiom audit covered 702 theorems.
+
+## Select a uniform collar from the smooth scaled gradient extension
+
+ConeExtension constructs the amplitude from the scaled gradient and uses compactness to obtain its positive minimum and two derivative bounds. ChooseEdgeCollar selects a single compact complement for the two smallness conditions. The actual smooth nonzero extension and gauge and kernel data are still hypotheses. The root import passed for 401 modules and the audit verified 709 theorem dependencies.

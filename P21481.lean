@@ -394,3 +394,8 @@ import P21481.AmplitudeNorm
 import P21481.GraphCurvature
 import P21481.EdgeExpansion
 import P21481.ConeExpansion
+import P21481.CompactAmplitude
+import P21481.GradientAmplitude
+import P21481.ThinCollar
+import P21481.ChooseEdgeCollar
+import P21481.ConeExtension
