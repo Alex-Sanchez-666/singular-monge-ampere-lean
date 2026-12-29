@@ -10,7 +10,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | introduction.tex 405 | theorem | th:range | af61360fcd38406f | open |
 | uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | unitBall_regions, transport_inverse, transport_conditional and local_transport_comparison plus convex_transport_comparison under the transport selection hypothesis |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | proved in OneSided.lean with effective domain and open test sets |
-| scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | open |
+| scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | uniform_normal_mass in UniformMass.lean for supplied normalized axes, John construction open |
 | compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | slope comparison and final exponent deduction proved, geometric estimates open |
 | long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | final exponent deduction proved, cap and strip estimates open |
 | contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | open |

@@ -84,7 +84,7 @@ The [convex support manifest](verification/convex.sha256) and [axiom report](ver
 
 [ExposedTest](P21481/ExposedTest.lean) uses a positive quadratic perturbation to test linear inequalities on exposed points. [ExposedDensity](P21481/ExposedDensity.lean) shows that any closed set containing the exposed points of a compact convex set contains all its extreme points. Thus [ExposedWidth](P21481/ExposedWidth.lean) requires localization only for exposed points and the enclosing strip bound.
 
-[ExposedTilt](P21481/ExposedTilt.lean) proves sphere positivity, the depth bound and shrinking in the exposing direction. [Coordinates](P21481/Coordinates.lean) proves the transformation of supporting pairs, sublevels and slope images under paired linear equivalences. The two volume factors still need verification.
+[ExposedTilt](P21481/ExposedTilt.lean) proves sphere positivity, the depth bound and shrinking in the exposing direction. [Coordinates](P21481/Coordinates.lean) proves the transformation of supporting pairs, sublevels and slope images under paired linear equivalences. See VolumeFactor.lean for the slope Jacobian.
 
 The root and [194 public theorem reports](verification/exposure-axioms.txt) passed with 64 modules.
 
@@ -111,3 +111,9 @@ The updated import root and 213 public theorem reports passed for 75 modules.
 Choose a second zero in U and approach e along the segment. The midpoint of e and a fixed nearby zero lies in U even when e belongs to its boundary. [TransferLower](P21481/TransferLower.lean) contracts the inner copy about that midpoint into a compact ball in U. The contraction factor is uniform in the tilt parameter, so the packing contradiction still applies.
 
 The [source manifest](verification/one-sided.sha256) and [axiom report](verification/one-sided-axioms.txt) cover 77 modules plus root and 218 public theorem checks. The diameter upper bound and the remaining main results are open.
+
+## Prove uniform two-sided mass bounds for normalized sections
+
+[UniformMass](P21481/UniformMass.lean) proves the bounds of lem:normal-mass for every paired normalization satisfying the inner and outer ball inclusions. The constants are displayed before division by fixed ball volumes. The height cutoff is uniform in the maps. RankWidth uses the strip estimate to fit the test balls inside the comparison region. MassGeometry tests slopes on a half-radius ball by maximizing on the compact rank domain. This gives the reverse inequality without the integrated variation estimate.
+
+SingularPolar proves the radial integration formula and EllipsoidMass computes the angular moment contribution to each test ball. Construction of John coordinates, the general angular pushforward and the quantitative rate remain open. The root audit covers 86 modules and 232 public theorems.

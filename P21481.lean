@@ -75,3 +75,12 @@ import P21481.RadialLocalization
 import P21481.RadialWidth
 import P21481.TransferLower
 import P21481.OneSided
+import P21481.HaarPolar
+import P21481.SingularPolar
+import P21481.EllipsoidMass
+import P21481.VolumeFactor
+import P21481.EllipsoidComparison
+import P21481.MassGeometry
+import P21481.RankWidth
+import P21481.NormalMass
+import P21481.UniformMass
