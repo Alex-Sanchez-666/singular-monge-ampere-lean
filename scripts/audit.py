@@ -25,7 +25,7 @@ def inventory(paths):
         require(not re.search(r"\b(?:sorry|admit|axiom|native_decide)\b", source),
                 f"inspect forbidden token in {path}")
         graph[module] = re.findall(r"^import (P21481(?:\.\w+)*)\s*$", source, re.M)
-        for match in re.finditer(r"^(?:theorem|lemma) ([\w']+)", source, re.M):
+        for match in re.finditer(r"^(?:theorem|lemma) ([\w']+(?:\.[\w']+)*)", source, re.M):
             name = "P21481." + match[1]
             require(name not in declarations, f"duplicate theorem {name}")
             declarations[name] = (path, source.count("\n", 0, match.start()) + 1)

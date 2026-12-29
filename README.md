@@ -462,3 +462,7 @@ ConeShear removes the angular drift with determinant one. OrthogonalBlocks and A
 ## Identify all contour frontiers and their exact boundary intersections
 
 [quantile_contour_properties](P21481/ContourProperties.lean) identifies the original slope region with the closed rank ball image and proves that its ambient frontier is the corresponding quantile contour for every radius in (0,1). When the median is interior it proves the closed ball homeomorphism and the concentric sphere formula. When the median lies on the support boundary, every contour contains it and distinct contours intersect only there. This uses the phase 1 inputs of distribution_range. The simultaneous tangent sphere coordinates and the boundary case of the closed ball assertion are still open. Root and axiom checks passed for 496 modules and 850 theorems.
+
+## Collapse the normal directions by a continuous sphere surjection
+
+SphereCollapse constructs the sphere map for the boundary case of cor:contours. For a positive functional p on the nonzero normals and a unit normal n, normalize dist(x,N) x + max(0,⟨p,x⟩)^2 n. The resulting map hits every direction and is injective outside N, with fiber N intersected with the sphere over n. The radial extension and continuity of the inverse at the median remain open. The audit now reads qualified theorem names. The preceding 850 entries were checked against the old report and all 18 CollapseAxis methods were identified separately. Root and axiom checks passed for 503 modules and 875 theorems.

@@ -138,3 +138,5 @@
 2026-12-29. Prove all admissible normal dimensions and assemble the range theorem. See verification/distribution-range-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Identify all contour frontiers and their exact boundary intersections. See verification/contour-frontiers-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Collapse the normal directions by a continuous sphere surjection. See verification/sphere-collapse-axioms.txt and README.md for assumptions and remaining steps.

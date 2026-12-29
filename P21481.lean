@@ -494,3 +494,10 @@ import P21481.ContourMedian
 import P21481.ContourIntersection
 import P21481.ContourFrontier
 import P21481.ContourProperties
+import P21481.CollapseAxis
+import P21481.PolarUnit
+import P21481.ConeDistance
+import P21481.AxisShift
+import P21481.AxisShiftRange
+import P21481.ConeDirection
+import P21481.SphereCollapse
