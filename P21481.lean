@@ -95,3 +95,7 @@ import P21481.JohnTrial
 import P21481.JohnVariation
 import P21481.JohnUnit
 import P21481.JohnCoordinates
+import P21481.PairedCoordinates
+import P21481.SectionJohn
+import P21481.AxisLower
+import P21481.JohnMass
