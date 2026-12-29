@@ -4,7 +4,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 
 | Source | Kind | Label | Statement SHA-256 prefix | Status |
 |---|---|---|---|---|
-| introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | differentiability proved in Central.lean, rates reduced to the long-axis inequality in LongReduction.lean |
+| introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | proved by local_regularity in LongAxes.lean, including both pointwise rates and closed-ball diameter bounds |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | singleton in both cases given a measurable transport selection, rate and homeomorphism open |
 | introduction.tex 405 | theorem | th:range | af61360fcd38406f | open |
@@ -12,7 +12,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | proved in OneSided.lean with effective domain and open test sets |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | proved in JohnMass.lean in adjoint coordinates with fixed ball volumes retained |
 | compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | proved in Compression.lean for the common SectionBlowup sequence |
-| long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | long coordinates and tube slope inclusion proved in LongSection and TubeSlopes, final exponent deduction proved, concentration proved in AngularConcentration, cap lower bound proved in AngularCap, volume growth proved in SectionVolumeGrowth, central fiber proved in CentralFiber, bounded support and strip volume proved in BoundedDirection, cap inclusion and assembly open |
+| long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | proved by long_axis_count in LongAxes.lean on the common SectionBlowup sequence |
 | contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | open |
 | monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | open |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |

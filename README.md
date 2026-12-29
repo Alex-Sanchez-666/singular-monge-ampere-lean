@@ -1,9 +1,15 @@
 # P21481 · Lean 4
-Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://doi.org/10.5281/zenodo.25606870), v4. All four main theorems remain open. See ROADMAP.md. Run lake build with Lean 4.34.1.
+Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://doi.org/10.5281/zenodo.25606870), v4. The local regularity theorem is proved. The global classification, transport theorem and range theorem remain incomplete. See [Claims.md](Claims.md) for the current statement inventory. See ROADMAP.md. Run lake build with Lean 4.34.1.
+
+## Local regularity theorem proved
+
+[P21481.local_regularity](P21481/LongAxes.lean) proves [LocalRegularity](P21481/Reduction.lean) for d ≥ 2 under [ComparableMA](P21481/Comparison.lean). This includes differentiability at zero, the tangent-plane remainder of order 1+1/d, the bound of order 1/d for every subgradient after subtracting the tangent slope, and matching upper and lower diameter bounds on closed rank balls. [Axiom report](verification/local-regularity-axioms.txt) and [source manifest](verification/local-regularity.sha256).
+
+The development notes below record intermediate results in chronological order.
 
 ## Differentiability at the singularity
 
-[central_differentiability](P21481/Central.lean) proves the first assertion of th:local under the original two-sided full measure comparison. On any open convex neighborhood of zero the supporting slope at zero is unique and gives the Fréchet derivative. The argument first subtracts a supporting plane and restricts to a smaller closed ball. Dilation preserves the slope sets and multiplies radial mass by the radius. The unit theorem below and compact convergence of slope regions finish the proof. The sharp quantitative rate remains open.
+[central_differentiability](P21481/Central.lean) proves the first assertion of th:local under the original two-sided full measure comparison. On any open convex neighborhood of zero the supporting slope at zero is unique and gives the Fréchet derivative. The argument first subtracts a supporting plane and restricts to a smaller closed ball. Dilation preserves the slope sets and multiplies radial mass by the radius. The unit theorem below and compact convergence of slope regions finish the proof.
 
 
 ## Singleton theorem on the closed unit ball
@@ -15,9 +21,9 @@ For a possible second slope, [segment_upper](P21481/SegmentUpper.lean) bounds th
 Write F(r) for the integral of u on this ball against the singular measure divided by r². Dilation gives the integral of g as 2r²(F(2r) − F(r)). Thus F(2r) − F(r) ≥ c/(4n) eventually. Summing contradicts nonnegativity. See [average_drop](P21481/Drop.lean) and [Harmonic](P21481/Harmonic.lean). The original reciprocal-integral argument has separate partial results in [Reciprocal](P21481/Reciprocal.lean).
 
 ## Verified steps
-- P21481.local_rates (namespace P21481, file Local.lean). For a normalized potential, a power bound on all small conjugate sections gives the two pointwise bounds of introduction.tex, eq:localrate, at slopes with norm product at most the height cutoff. Deriving the section bound from the measure comparison remains open.
+- P21481.local_rates (namespace P21481, file Local.lean). For a normalized potential, a power bound on all small conjugate sections gives the two pointwise bounds of introduction.tex, eq:localrate, at slopes with norm product at most the height cutoff.
 - Source archive SHA-256 d9196e06c70c01383e54853d45eb64296fa999d3eb3ad03efc15304085d8c20d. Lean proofs developed with Codex.
-- Cutoff.lean removes the height restriction by shrinking any offending slope into the last bounded section. The section estimate is still a hypothesis.
+- Cutoff.lean removes the height restriction by shrinking any offending slope into the last bounded section.
 - Regions.lean proves compactness and Hausdorff convergence in uniqueness.tex (lem:regions) for closed locally bounded relations with nonempty central fiber.
 - Ray.lean proves the quadratic positivity and block determinant in ray.tex (eq:HessianH and eq:detH), and the four-dimensional density factor decreases from 1 to 1/25. The actual Hessian computation and transport map remain open.
 - Diameter.lean obtains the matching lower bound from linear mass growth using Haar volume of closed balls. Together with the section estimate this yields the sharp two-sided diameter rate for closed rank balls.
@@ -31,7 +37,7 @@ Write F(r) for the integral of u on this ball against the singular measure divid
 
 ## Main local reduction
 
-[Reduction.lean](P21481/Reduction.lean) gives the full target LocalRegularity and proves local_of_section_estimate. Its one outstanding analytic input, SectionEstimate, is uniform in small heights for each normalized potential. The bound includes height zero, so it also requires the singleton result. The proof does not assume differentiability, slope existence, or a ball mass estimate separately.
+[Reduction.lean](P21481/Reduction.lean) gives the full target LocalRegularity and proves local_of_section_estimate. Its analytic input, SectionEstimate, is uniform in small heights for each normalized potential. The bound includes height zero, so it also requires the singleton result. The proof does not assume differentiability, slope existence, or a ball mass estimate separately.
 
 ## Rank zero
 
@@ -48,7 +54,7 @@ Run `python3 scripts/audit.py` at the repository root with Python 3.10+ and the 
 
 ## Long and short axes
 
-[AxisCounts](P21481/AxisCounts.lean) proves the final exponent comparisons in lem:compression and lem:long. A uniform small-scale inequality implies 2k ≤ d+1, while the cap and strip bound at all sufficiently large scales implies 2k ≥ d+3. The geometric estimates yielding these inequalities remain open.
+[AxisCounts](P21481/AxisCounts.lean) proves the final exponent comparisons in lem:compression and lem:long. A uniform small-scale inequality implies 2k ≤ d+1, while the cap and strip bound at all sufficiently large scales implies 2k ≥ d+3.
 
 ## Median under local density bounds
 
@@ -78,7 +84,7 @@ The [convex support manifest](verification/convex.sha256) and [axiom report](ver
 
 [ZeroExtreme](P21481/ZeroExtreme.lean) excludes symmetric zeroes by bounding the mass of the slope region inside a thin strip. [ExtremePoint](P21481/ExtremePoint.lean) deduces extremality at zero. Finite compact convex patches avoiding zero enclose the spherical zeroes. Separation and Krein–Milman then give a polar ball if all nonzero extreme points are on the sphere.
 
-[LocalizedWidth](P21481/LocalizedWidth.lean) combines the argument with the section width bound. The radial localization step is proved below. The John enclosure remains open. The import root and 184 theorem reports passed for 58 modules.
+[LocalizedWidth](P21481/LocalizedWidth.lean) combines the argument with the section width bound. The radial localization step is proved below. The import root and 184 theorem reports passed for 58 modules.
 
 ## Connect exposed points to the shortest axis and verify tilt bounds
 
@@ -116,7 +122,7 @@ The [source manifest](verification/one-sided.sha256) and [axiom report](verifica
 
 [UniformMass](P21481/UniformMass.lean) proves the bounds of lem:normal-mass for every paired normalization satisfying the inner and outer ball inclusions. The constants are displayed before division by fixed ball volumes. The height cutoff is uniform in the maps. RankWidth uses the strip estimate to fit the test balls inside the comparison region. MassGeometry tests slopes on a half-radius ball by maximizing on the compact rank domain. This gives the reverse inequality without the integrated variation estimate.
 
-SingularPolar proves the radial integration formula and EllipsoidMass computes the angular moment contribution to each test ball. The quantitative rate remains open. See JohnCoordinates.lean for the geometric normalization. The root audit covers 86 modules and 232 public theorems.
+SingularPolar proves the radial integration formula and EllipsoidMass computes the angular moment contribution to each test ball. See JohnCoordinates.lean for the geometric normalization. The root audit covers 86 modules and 232 public theorems.
 
 ## Identify the Cartesian and angular representations on Borel sets
 
@@ -136,7 +142,7 @@ JohnMax maximizes the absolute determinant over inscribed affine images by compa
 
 [SectionSpectrum](P21481/SectionSpectrum.lean) constructs orthonormal frames for small sections under the normalized convex potential and full measure comparison. The diameter lies between twice the longest semiaxis and 2d times that length. Every common positive lower bound m for the axes satisfies m^(d+1) ≤ A t with A independent of t. In particular this applies to the shortest axis.
 
-[PrincipalFrame](P21481/PrincipalFrame.lean) diagonalizes the slope and paired rank maps in the two frames, with coefficients lᵢ and t/lᵢ. [ShortestRate](P21481/ShortestRate.lean) fits the rank image of the unit ball in the ball of radius t/m and uses the determinant product and the upper mass comparison. The critical bound on the longest axis remains open. The audit covers 108 modules and 261 public theorems.
+[PrincipalFrame](P21481/PrincipalFrame.lean) diagonalizes the slope and paired rank maps in the two frames, with coefficients lᵢ and t/lᵢ. [ShortestRate](P21481/ShortestRate.lean) fits the rank image of the unit ball in the ball of radius t/m and uses the determinant product and the upper mass comparison. The audit covers 108 modules and 261 public theorems.
 
 ## Extract a proper limiting rank split from critical diameter blow-up
 
@@ -176,13 +182,13 @@ For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a =
 
 [Compression](P21481/Compression.lean) proves lem:compression, 2k ≤ d+1. The theorem uses the normalized convex potential, full measure comparison and the SectionBlowup sequence at an interior truncation. It chooses η before λ. For each 0 < λ < 1, the stopping-domain and axis-gap estimates hold simultaneously at a sufficiently large index. The constructed shear and cone yield the power inequality with a uniform positive coefficient.
 
-[LongReduction](P21481/LongReduction.lean) now derives LocalRegularity from the large-scale cap-versus-strip estimate alone. That estimate and the full local rate remain open. The audit covers 160 modules and 330 public theorems.
+[LongReduction](P21481/LongReduction.lean) now derives LocalRegularity from the large-scale cap-versus-strip estimate alone. The audit covers 160 modules and 330 public theorems.
 
 ## Bound long coordinates and localize slopes in dilated sections
 
 [LongSection](P21481/LongSection.lean) obtains one constant for all v ≥ 1 from the last positive axis ratio and the diameter envelope. With β = 1/(d+1), [TubeSlopes](P21481/TubeSlopes.lean) proves that normalized ranks r x with ‖x‖ ≤ 1 and every short coordinate of x bounded by v^β/v have all truncated slopes in the height v t section when 0 < r and r M v^β < v. The index threshold can depend on v and r but is uniform in x and the paired map.
 
-The audit covers 165 modules and 337 public theorems. The strip volume comparison remains open.
+The audit covers 165 modules and 337 public theorems.
 
 ## Prove concentration on the long subspace by packing disjoint bands
 
@@ -198,7 +204,7 @@ The audit covers 174 modules and 347 public theorems. AngularCap below supplies 
 
 [RankCapMass](P21481/RankCapMass.lean) covers the outer part of the ball outside the short-coordinate tail with 4d patches. A rank-one correction to long-axis scaling sends each patch to a narrow tube around the prescribed ray. The determinant is at least half the scale to power k−1 and the physical norm distortion is bounded uniformly. This finite comparison works for k = 1 as well.
 
-The audit covers 186 modules and 366 public theorems. The strip comparison remains open in the long-axis argument.
+The audit covers 186 modules and 366 public theorems.
 
 ## Prove volume growth for the dilated sections
 
@@ -218,4 +224,10 @@ The audit covers 201 modules and 382 public theorems. BoundedDirection below sup
 
 [BoundedDirection](P21481/BoundedDirection.lean) chooses a long unit direction e with support at most A on the dilated section, bounds its radius by A R and bounds the volume where the pairing with e is at least −A by B R^(k−1). Here R = v^(1/(d+1)) and A,B are independent of the height and index.
 
-[StripThreshold](P21481/StripThreshold.lean) uses a single lifted coordinate and the slab volume estimate to bound the sum of signed lifts away from zero. [StripTransform](P21481/StripTransform.lean) combines all lifted coordinates with a rank-one determinant estimate to map the strip into a bounded ball. The audit covers 210 modules and 395 public theorems. Cap slope inclusion and the final comparison remain open.
+[StripThreshold](P21481/StripThreshold.lean) uses a single lifted coordinate and the slab volume estimate to bound the sum of signed lifts away from zero. [StripTransform](P21481/StripTransform.lean) combines all lifted coordinates with a rank-one determinant estimate to map the strip into a bounded ball. The audit covers 210 modules and 395 public theorems.
+
+## Prove the long-axis lemma and the local regularity theorem
+
+[SectorSlopes](P21481/SectorSlopes.lean) places the slope image of the scaled sector in the strip. [LongAxes](P21481/LongAxes.lean) combines its lower mass with the strip volume bound at the same index. This yields d+3 ≤ 2k, contradicting the compression bound 2k ≤ d+1 on any counterexample sequence.
+
+The root import and axiom audit passed for 213 modules and 400 public theorems. The only dependencies reported for P21481.local_regularity are propext, Classical.choice and Quot.sound. No independent kernel replay is claimed. Three main theorems remain incomplete.

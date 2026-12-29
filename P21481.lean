@@ -208,3 +208,6 @@ import P21481.StripTransform
 import P21481.StripVolume
 import P21481.CenteredBounds
 import P21481.BoundedDirection
+import P21481.SectorSlopes
+import P21481.SectorPowers
+import P21481.LongAxes

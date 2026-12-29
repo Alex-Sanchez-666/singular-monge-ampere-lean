@@ -66,3 +66,5 @@
 2026-12-29. Bound the central short fiber by eight times the dimension. See verification/central-fiber-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Construct a bounded support direction and prove the strip volume bound. See verification/bounded-direction-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove the long-axis lemma and the local regularity theorem. See verification/local-regularity-axioms.txt and README.md for assumptions and remaining steps.
