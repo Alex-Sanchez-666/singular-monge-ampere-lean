@@ -358,3 +358,11 @@ The guarded root and axiom checks passed for 309 modules and 559 theorems. The s
 For n < m, the function ‖y‖^(2m) / b^n lies strictly above its tangent at every different point in the positive half-space and at the origin. The scalar inequality follows from three applications of log x ≤ x − 1. Applied to H, this gives the supporting planes and gradient injectivity. Applied to the two terms of the squared gradient norm, it puts every open chord of the closure inside the domain, including chords from zero.
 
 The guarded root build and axiom audit passed for 316 modules and 576 theorems. The image and the probability transport still require verification.
+
+## Realize a missing radius and a one-dimensional median normal cone in every dimension at least four
+
+The theorem `ray_realization` proves Proposition pr:ray for d = a + 3 and a > 0. It gives the normalized probability, gradient pushforward, smooth positive bounded density on a bounded strictly convex domain, zero median, one-dimensional normal cone and exact image of the gradient of the dual. RayFrontier proves that zero lies on the boundary.
+
+RayHeight and RayDirection solve a scalar quadratic for the positive vertical coordinate. RayScale rescales the resulting vector to an exact preimage off the negative vertical ray. The positive pairing of y and its gradient excludes the entire ray. The ray is contained in a proper line, which suffices for the change of variables.
+
+The guarded root compilation and axiom audit passed for 323 modules and 587 theorems. The higher-dimensional cone constructions and Liouville rigidity remain open.

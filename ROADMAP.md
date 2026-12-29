@@ -92,3 +92,5 @@
 2026-12-29. Prove the exact Hessian determinant and smooth density bounds for the missing radius. See verification/ray-density-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove strict convexity and boundedness of the missing radius domain. See verification/ray-shape-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Realize a missing radius and a one-dimensional median normal cone in every dimension at least four. See verification/ray-realization-axioms.txt and README.md for assumptions and remaining steps.

@@ -7,7 +7,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | proved by local_regularity in LongAxes.lean, including both pointwise rates and closed-ball diameter bounds |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | phase 1 proved in MedianRates and FullSupport, given the McCann transport and using Figalli off zero only for full support |
-| introduction.tex 405 | theorem | th:range | af61360fcd38406f | all continuity, fiber, homeomorphism and image clauses proved in RangeTopology with ContactSum, dimension bound and low-dimensional full range proved in RangeDimension, j=0 realized in BallRealization, positive-dimensional realizations open |
+| introduction.tex 405 | theorem | th:range | af61360fcd38406f | all continuity, fiber, homeomorphism and image clauses proved in RangeTopology with ContactSum, dimension bound and low-dimensional full range proved in RangeDimension, j=0 realized in BallRealization, j=1 realized in RayRealization, higher-dimensional realizations open |
 | uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | proved for the given transport potential via ConvexRegions, GradientRegions and MedianRates |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | proved in OneSided.lean with effective domain and open test sets |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | proved in JohnMass.lean in adjoint coordinates with fixed ball volumes retained |
@@ -31,7 +31,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | open |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | open |
 | fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open |
-| ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | exact derivative, determinant, smooth density and two-sided bounds proved on the half-space in RayJacobian through RayDensitySmooth. Strict convexity of the closure, boundedness, openness and gradient injectivity proved in RayShape, RayClosure and RaySupporting. Image and probability realization open |
+| ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | exact derivative, determinant, smooth density and two-sided bounds proved on the half-space in RayJacobian through RayDensitySmooth. Strict convexity of the closure, boundedness, openness and gradient injectivity proved in RayShape, RayClosure and RaySupporting. Exact image, probability, median and normal cone proved in RayRealization, boundary membership in RayFrontier |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | open |
 | inverse-scale.tex 11 | corollary | cor:inverse | 09b043600f6163c3 | phase 1 proved by inverse_slope_scale and inverse_rank_scale, with ContactSum only for the distribution function |

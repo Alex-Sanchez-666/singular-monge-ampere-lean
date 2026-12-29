@@ -314,3 +314,10 @@ import P21481.RayClosure
 import P21481.RayChord
 import P21481.RaySupporting
 import P21481.RayShape
+import P21481.RayHeight
+import P21481.RayScale
+import P21481.RayDirection
+import P21481.RayImage
+import P21481.RayNormals
+import P21481.RayRealization
+import P21481.RayFrontier
