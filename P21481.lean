@@ -484,3 +484,7 @@ import P21481.ConeJacobianForm
 import P21481.ConeModelEnergy
 import P21481.ConeJacobianBounds
 import P21481.PrescribedCone
+import P21481.BallCurvature
+import P21481.ConeFrame
+import P21481.RealizeNormalDimension
+import P21481.DistributionRange
