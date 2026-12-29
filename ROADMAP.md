@@ -48,3 +48,5 @@
 2026-12-29. Derive the compression power inequality from a comparison region. See verification/compression-region-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Construct the stopping height and open cone comparison region. See verification/stopping-cone-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Control the stopping height relative to every short axis. See verification/stopping-limit-axioms.txt and README.md for assumptions and remaining steps.
