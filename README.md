@@ -177,3 +177,9 @@ For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a =
 [Compression](P21481/Compression.lean) proves lem:compression, 2k ≤ d+1. The theorem uses the normalized convex potential, full measure comparison and the SectionBlowup sequence at an interior truncation. It chooses η before λ. For each 0 < λ < 1, the stopping-domain and axis-gap estimates hold simultaneously at a sufficiently large index. The constructed shear and cone yield the power inequality with a uniform positive coefficient.
 
 [LongReduction](P21481/LongReduction.lean) now derives LocalRegularity from the large-scale cap-versus-strip estimate alone. That estimate and the full local rate remain open. The audit covers 160 modules and 330 public theorems.
+
+## Bound long coordinates and localize slopes in dilated sections
+
+[LongSection](P21481/LongSection.lean) obtains one constant for all v ≥ 1 from the last positive axis ratio and the diameter envelope. With β = 1/(d+1), [TubeSlopes](P21481/TubeSlopes.lean) proves that normalized ranks r x with ‖x‖ ≤ 1 and every short coordinate of x bounded by v^β/v have all truncated slopes in the height v t section when 0 < r and r M v^β < v. The index threshold can depend on v and r but is uniform in x and the paired map.
+
+The audit covers 165 modules and 337 public theorems. Concentration, the cap lower bound and the strip volume comparison remain open.

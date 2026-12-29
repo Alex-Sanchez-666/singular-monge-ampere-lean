@@ -158,3 +158,8 @@ import P21481.StopCorrection
 import P21481.EventualShear
 import P21481.Compression
 import P21481.LongReduction
+import P21481.LongSection
+import P21481.ScaledRadius
+import P21481.TubeSupport
+import P21481.DilatedTube
+import P21481.TubeSlopes
