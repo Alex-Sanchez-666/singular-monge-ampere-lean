@@ -349,3 +349,17 @@ import P21481.AngularBound
 import P21481.AngularClosure
 import P21481.ConeFactor
 import P21481.ConeCalculus
+import P21481.QuotientChord
+import P21481.LiftedHeight
+import P21481.AngularTwoTerms
+import P21481.LiftedQuotient
+import P21481.AngularPower
+import P21481.RankChords
+import P21481.AngularStrict
+import P21481.RankStrict
+import P21481.AngularSupport
+import P21481.AngularSmooth
+import P21481.ConePositive
+import P21481.JacobianSmooth
+import P21481.ConeShape
+import P21481.ConeRealization

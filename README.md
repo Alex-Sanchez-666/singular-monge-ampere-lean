@@ -380,3 +380,9 @@ SectionTransport applies this to give the probability, transport law, median and
 WeightedDerivative and WeightedSmooth prove differentiation under the radial integral and preservation of smoothness by induction. AngularEuler derives the radial identity by a change of variables and the fundamental theorem of calculus. ConeCalculus proves the gradient and squared norm formulas in (De) for the integral potential with a smooth kernel on an open convex section containing zero.
 
 For positive τ and α, a nonnegative kernel with closed finite sublevels gives a bounded rank sublevel whose closure lies in the cone together with the origin. The gradient scales with degree d when 2l = d + α + 1. The kernel construction, edge and Hessian estimates, strict convexity and density verification are still needed. Guarded root compilation and axiom audit passed for 351 modules and 632 theorems.
+
+## Derive strict cone geometry and smooth density from the angular estimates
+
+The squared gradient norm is a positive sum of two quotients. For a positive concave height B, the scalar tangent inequality proves strict convexity of (‖y‖²)^m / B(y)^n when m > n. Lifting the two inverse powers from the section gives strict convexity of both the potential and the squared gradient norm. Homogeneity handles chords from the origin. JacobianSmooth proves smoothness of the density wherever the gradient and determinant are nonzero.
+
+The theorem cone_realization_of_estimates combines these arguments with the image, median and transport results. It still requires a smooth nonnegative kernel with closed finite sublevels, both inverse-power concavity inequalities and two-sided density bounds. These are open obligations of the paper. Guarded root compilation and axiom audit passed for 365 modules and 659 theorems.
