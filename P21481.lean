@@ -153,3 +153,8 @@ import P21481.ConeCorrection
 import P21481.ShearInterpolation
 import P21481.ShearValue
 import P21481.ShearContraction
+import P21481.RankConvex
+import P21481.StopCorrection
+import P21481.EventualShear
+import P21481.Compression
+import P21481.LongReduction

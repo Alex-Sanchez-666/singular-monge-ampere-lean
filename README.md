@@ -130,7 +130,7 @@ JohnMax maximizes the absolute determinant over inscribed affine images by compa
 
 ## Construct paired section coordinates and prove the uniform shortest-axis and mass bounds
 
-[JohnMass](P21481/JohnMass.lean) proves john_mass_and_width from convexity, supporting-plane normalization and ComparableMA. A single truncation radius works for both conclusions. For every W > 0 and all sufficiently small t, every unit e satisfies ‖L* e‖ ≥ Wt whenever the outer John inclusion holds. For every sufficiently small t the theorem constructs L and its center with both sharp inclusions. For each positive scale l it then constructs T and B = L*/l and proves the two inequalities of lem:normal-mass with fixed ball volumes retained. In principal coordinates L* has the same diagonal as L. The construction works without presupposing a diagonal basis. See SectionSplit.lean for the limiting rank split. Compression estimates are still needed. Root and axiom audit passed for 101 modules and 249 public theorems.
+[JohnMass](P21481/JohnMass.lean) proves john_mass_and_width from convexity, supporting-plane normalization and ComparableMA. A single truncation radius works for both conclusions. For every W > 0 and all sufficiently small t, every unit e satisfies ‖L* e‖ ≥ Wt whenever the outer John inclusion holds. For every sufficiently small t the theorem constructs L and its center with both sharp inclusions. For each positive scale l it then constructs T and B = L*/l and proves the two inequalities of lem:normal-mass with fixed ball volumes retained. In principal coordinates L* has the same diagonal as L. The construction works without presupposing a diagonal basis. See SectionSplit.lean for the limiting rank split. Root and axiom audit passed for 101 modules and 249 public theorems.
 
 ## Construct principal frames and bound the shortest axis of small sections
 
@@ -146,13 +146,13 @@ JohnMax maximizes the absolute determinant over inscribed affine images by compa
 
 [SectionBlowup](P21481/SectionBlowup.lean) derives a single sequence from failure of the normalized section estimate. Heights decrease strictly to zero. The ratio t / diam(K_t)^(d+1) tends to zero and diam(K_vt) ≤ v^(1/(d+1)) diam(K_t) for every 1 ≤ v ≤ δ/t. The same truncation radius and subsequence give John coordinates, a proper rank split, vanishing short-to-long ratios and uniform divergence of every semiaxis divided by height.
 
-[AxisReduction](P21481/AxisReduction.lean) applies both estimates to that same sequence and obtains LocalRegularity by contradiction. Its small-scale compression and large-scale cap-versus-strip inequalities remain hypotheses. The root audit covers 120 modules and 274 public theorems.
+[AxisReduction](P21481/AxisReduction.lean) applies both estimates to that same sequence and obtains LocalRegularity by contradiction. LongReduction.lean now discharges its compression hypothesis. The root audit covers 120 modules and 274 public theorems.
 
 ## Derive the compression power inequality from a comparison region
 
 [CompressionRegion](P21481/CompressionRegion.lean) takes an open comparison region and a shear satisfying the domain, boundary, determinant and contraction conditions of compression.tex. It uses the original measure inequalities on two physical images. ShearMass gives one determinant factor by slope comparison. RadialCompression gives the second factor and the density gain. RadialOpen proves positivity and finiteness before cancellation.
 
-For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a = c η^(2d) / (C (2η)^(d−1)) is independent of λ for fixed η. Constructing the regions for all λ with one fixed η remains open. The audit covers 128 modules and 283 public theorems.
+For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a = c η^(2d) / (C (2η)^(d−1)) is independent of λ for fixed η. Compression.lean supplies these regions for one fixed η. The audit covers 128 modules and 283 public theorems.
 
 ## Construct the stopping height and open cone comparison region
 
@@ -170,4 +170,10 @@ For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a =
 
 [FiberLift](P21481/FiberLift.lean) separates the body from an affine hyperplane at twice the fiber radius. [ConeCorrection](P21481/ConeCorrection.lean) combines opposite lifts for each short coordinate using coefficients (4bq ± xᵢ)/2. This yields a linear correction with support and norm at most 8bMdq on the cone.
 
-[ShearEquiv](P21481/ShearEquiv.lean) proves invertibility and the determinant η^d λ^(d−k). [ShearContraction](P21481/ShearContraction.lean) gives the physical norm bound under an explicit adjacent-axis gap. [ShearValue](P21481/ShearValue.lean) uses a supporting slope at the image point and interpolation down to the stopping height. Assembly on the common sequence remains open. The audit covers 155 modules and 323 public theorems.
+[ShearEquiv](P21481/ShearEquiv.lean) proves invertibility and the determinant η^d λ^(d−k). [ShearContraction](P21481/ShearContraction.lean) gives the physical norm bound under an explicit adjacent-axis gap. [ShearValue](P21481/ShearValue.lean) uses a supporting slope at the image point and interpolation down to the stopping height. The audit covers 155 modules and 323 public theorems.
+
+## Prove the compression lemma on the common blow-up sequence
+
+[Compression](P21481/Compression.lean) proves lem:compression, 2k ≤ d+1. The theorem uses the normalized convex potential, full measure comparison and the SectionBlowup sequence at an interior truncation. It chooses η before λ. For each 0 < λ < 1, the stopping-domain and axis-gap estimates hold simultaneously at a sufficiently large index. The constructed shear and cone yield the power inequality with a uniform positive coefficient.
+
+[LongReduction](P21481/LongReduction.lean) now derives LocalRegularity from the large-scale cap-versus-strip estimate alone. That estimate and the full local rate remain open. The audit covers 160 modules and 330 public theorems.
