@@ -248,3 +248,14 @@ the open unit ball. NoForwardSupport excludes unit slopes by comparing
 a forward ball with a spherical cap. CompactContact applies localization
 at a maximum-norm point. This leaves boundary contacts and continuity open.
 The root audit covers 230 modules and 433 public theorems.
+
+## Extend the quantile homeomorphism through rank zero
+
+The phase 1 proof of th:unique combines MedianRates with
+full_support_homeomorphism. The latter constructs a Lean homeomorphism
+and identifies both functions pointwise with the specified gradients.
+Its input from Figalli concerns differentiability only away from zero.
+See Claims.md for the literature assumptions. The continuity of the
+inverse gradient on any open convex support is proved separately by
+continuous_interior_ranks. The root audit covers 232 modules and 437
+public theorems.

@@ -228,3 +228,5 @@ import P21481.InteriorRanks
 import P21481.CompactContact
 import P21481.RadiusComparison
 import P21481.InteriorUnique
+import P21481.SingletonPoint
+import P21481.FullSupport

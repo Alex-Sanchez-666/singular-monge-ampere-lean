@@ -6,8 +6,8 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 |---|---|---|---|---|
 | introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | proved by local_regularity in LongAxes.lean, including both pointwise rates and closed-ball diameter bounds |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
-| introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | singleton and sharp rate proved in MedianRates for both density alternatives from the gradient pushforward law, full support homeomorphism open |
-| introduction.tex 405 | theorem | th:range | af61360fcd38406f | normal cone inclusion and unique interior ranks proved in MedianRates and InteriorUnique, converse and remaining statements open |
+| introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | phase 1 proved in MedianRates and FullSupport, given the McCann transport and using Figalli off zero only for full support |
+| introduction.tex 405 | theorem | th:range | af61360fcd38406f | normal cone inclusion, unique interior ranks and continuity of F proved in MedianRates, InteriorUnique and FullSupport, remaining statements open |
 | uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | proved for the given transport potential via ConvexRegions, GradientRegions and MedianRates |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | proved in OneSided.lean with effective domain and open test sets |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | proved in JohnMass.lean in adjoint coordinates with fixed ball volumes retained |
@@ -51,3 +51,16 @@ results as explicit hypotheses, with their source and use. In particular,
 the transport results start from the convex potential and gradient law
 supplied by McCann as cited in introduction.tex. Existence of that transport
 is outside phase 1. An assumption on a new assertion of v4 does not close it.
+
+### th:unique
+
+* McCann, Main Theorem (introduction.tex). The inputs hc and hlaw
+  specify convexity and the gradient pushforward of the given potential.
+* [Figalli, Theorem 1.1](https://doi.org/10.1016/j.na.2018.05.008)
+  (uniqueness.tex, extension through rank zero). In full_support_homeomorphism
+  the parameter figalli requires differentiability on the punctured ball
+  under full support. No extension at zero or inverse continuity is assumed.
+* median_scale_local_density and median_scale_convex_support prove the
+  singleton and both rates without figalli. The former takes the local
+  density bounds around the entire median set. The latter takes the
+  convex support and density bounds on its bounded pieces.
