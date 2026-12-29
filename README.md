@@ -95,3 +95,11 @@ The root and [194 public theorem reports](verification/exposure-axioms.txt) pass
 The argument avoids ellipsoid normalization in this step. Let e be the proposed exposed point and a another zero in the negative tilted section S. Take the half-size copy of S centered at the midpoint of e and a. Secants to three points put its slope image, scaled by 1/32, in a closed polar patch of width H/2 in the pairing with a−e. Lower comparison gives that patch a fixed fraction of the volume of S. As the exposing width shrinks, arbitrarily many disjoint translates fit in the polar of S scaled by H/2. The polar inclusion and upper comparison bound their combined volume by a fixed multiple of the volume of S.
 
 [SectionPacking](P21481/SectionPacking.lean) records the quantitative contradiction. The closed patch makes the finite union measurable even for slope images measured by outer volume.
+
+## Prove uniform section width from the singular measure comparison
+
+[RadialLocalization](P21481/RadialLocalization.lean) obtains the exposed point condition for a truncation strictly inside the comparison neighborhood by comparing the radial density to positive constants away from zero.
+
+[radial_section_width](P21481/RadialWidth.lean) now derives the translated ball property for K_t/t directly from normalized convexity and full Alexandrov comparison. For every M > 0, every strip containing the truncated dual section K_t has half-width at least M t for all sufficiently small t. This proves the width step without auxiliary geometric hypotheses. The upper bound on the diameter is still open.
+
+The updated import root and 213 public theorem reports passed for 75 modules.
