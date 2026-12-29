@@ -31,7 +31,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | open |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | open |
 | fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open |
-| ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | open |
+| ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | exact derivative, determinant, smooth density and two-sided bounds proved on the half-space in RayJacobian through RayDensitySmooth. Support geometry, image and probability realization open |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | open |
 | inverse-scale.tex 11 | corollary | cor:inverse | 09b043600f6163c3 | phase 1 proved by inverse_slope_scale and inverse_rank_scale, with ContactSum only for the distribution function |

@@ -295,3 +295,15 @@ import P21481.BallDensity
 import P21481.BallGeometry
 import P21481.BallLaw
 import P21481.BallRealization
+import P21481.RayPotential
+import P21481.TwoUpdates
+import P21481.RayMonoDerivative
+import P21481.RayCoefficients
+import P21481.RayScalars
+import P21481.RayJacobian
+import P21481.RayNorm
+import P21481.RayDeterminant
+import P21481.RayRatio
+import P21481.RayDensity
+import P21481.RayDensityBounds
+import P21481.RayDensitySmooth

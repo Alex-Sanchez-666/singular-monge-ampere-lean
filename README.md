@@ -346,3 +346,9 @@ public theorems.
 For dimension d = n + 1, `ball_realization` uses H(y) = ‖y‖^(n+2)/(n+2) and F(y) = ‖y‖^n y. The Jacobian determinant on the punctured ball cancels the singular radial factor. Removing the null singleton gives the constant probability density on the whole open unit ball. The theorem proves the median, full image, smooth positive constant density, strict convexity of the closure and zero normal dimension. No external transport hypothesis is needed for this example.
 
 Guarded root compilation and dependency audit passed for 297 modules and 537 theorems. Positive-dimensional examples and Liouville rigidity remain open.
+
+## Prove the exact Hessian determinant and smooth density bounds for the missing radius
+
+In dimension d = a + 3 with a positive, take a unit vertical vector e, b = ⟪e,y⟫ > 0 and H = (‖y‖²)^(a+2) / b^a. RayJacobian differentiates H and its gradient. TwoUpdates reduces the Hessian determinant to a two by two determinant without a choice of plane at points on the axis. RayDeterminant and RayNorm prove both identities in (detH). RayDensityBounds and RayDensitySmooth give uniform positive lower and finite upper bounds and smoothness on the entire half-space for the density defined by the Jacobian formula.
+
+The guarded root and axiom checks passed for 309 modules and 559 theorems. The shape of the support, gradient image and probability transport for this example remain to be proved.

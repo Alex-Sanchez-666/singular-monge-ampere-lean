@@ -88,3 +88,5 @@
 2026-12-29. Derive the probability and transport law from an inverse potential. See verification/inverse-construction-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Realize the zero-dimensional median normal cone on the centered ball. See verification/ball-realization-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove the exact Hessian determinant and smooth density bounds for the missing radius. See verification/ray-density-axioms.txt and README.md for assumptions and remaining steps.
