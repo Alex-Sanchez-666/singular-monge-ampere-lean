@@ -76,3 +76,5 @@
 2026-12-29. Extend the quantile homeomorphism through rank zero. See verification/full-support-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove the contact lemma and identify the exact image of the rank map. See verification/rank-image-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Construct the two homeomorphisms for general convex supports. See verification/range-topology-axioms.txt and README.md for assumptions and remaining steps.

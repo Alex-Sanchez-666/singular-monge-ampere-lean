@@ -7,7 +7,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | proved by local_regularity in LongAxes.lean, including both pointwise rates and closed-ball diameter bounds |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | phase 1 proved in MedianRates and FullSupport, given the McCann transport and using Figalli off zero only for full support |
-| introduction.tex 405 | theorem | th:range | af61360fcd38406f | exact rank image, median subgradient fiber and continuity of F proved, general Q continuity, homeomorphisms, dimension and realization open |
+| introduction.tex 405 | theorem | th:range | af61360fcd38406f | all continuity, fiber, homeomorphism and image clauses proved in RangeTopology with ContactSum, dimension and realization open |
 | uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | proved for the given transport potential via ConvexRegions, GradientRegions and MedianRates |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | proved in OneSided.lean with effective domain and open test sets |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | proved in JohnMass.lean in adjoint coordinates with fixed ball volumes retained |

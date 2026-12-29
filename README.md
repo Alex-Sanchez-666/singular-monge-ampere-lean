@@ -273,3 +273,17 @@ of a spherical contact. A quadratic perturbation on the compact summand
 then handles unbounded contact sets. See Claims.md for the Rockafellar
 input. General quantile continuity and the dimension and realization
 claims remain open. The root audit covers 248 modules and 463 public theorems.
+
+## Construct the two homeomorphisms for general convex supports
+
+The theorem range_topology proves all topological assertions of th:range.
+Both subdifferentials are singletons on their respective open domains.
+The quantile gradient is continuous on the whole ball and its median
+fiber is exactly the intersection with the normal cone. The two subtype
+homeomorphisms identify the maps pointwise in both directions, including
+the case in which the median is on the boundary. This uses the McCann
+transport and ContactSum inputs listed in Claims.md, without the punctured
+regularity hypothesis used earlier for full support.
+
+The sharp dimension restriction and its realization remain open.
+The root audit covers 254 modules and 469 public theorems.

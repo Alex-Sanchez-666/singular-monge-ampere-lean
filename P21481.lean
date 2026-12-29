@@ -246,3 +246,9 @@ import P21481.ContactExclusion
 import P21481.ContactRigidity
 import P21481.MedianFiber
 import P21481.RankImage
+import P21481.DualSlopeMass
+import P21481.DualBounds
+import P21481.RankFiberCompact
+import P21481.QuantileSingleton
+import P21481.QuantileHomeomorphism
+import P21481.RangeTopology
