@@ -211,3 +211,10 @@ import P21481.BoundedDirection
 import P21481.SectorSlopes
 import P21481.SectorPowers
 import P21481.LongAxes
+import P21481.RankDifferentiable
+import P21481.GradientSlope
+import P21481.MedianScale
+import P21481.NormalCollapse
+import P21481.GradientTransport
+import P21481.MedianRates
+import P21481.GradientRegions

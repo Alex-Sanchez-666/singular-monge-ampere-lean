@@ -62,7 +62,7 @@ Run `python3 scripts/audit.py` at the repository root with Python 3.10+ and the 
 
 [Conjugate](P21481/Conjugate.lean) proves that the dual potential is 1-Lipschitz and reverses supporting pairs. [RankUnique](P21481/RankUnique.lean) uses Rademacher’s theorem to recover a unique rank almost everywhere. [Transport](P21481/Transport.lean) derives the inverse mass identity and conditional law. [Median](P21481/Median.lean) transfers the local measure bounds to Alexandrov comparison, then applies central differentiability.
 
-The sharp rate and global homeomorphism are still open. [ShearComparison](P21481/ShearComparison.lean) gives the slope-image comparison for the compression argument.
+MedianRates below proves the sharp rate. The global homeomorphism is open. [ShearComparison](P21481/ShearComparison.lean) gives the slope-image comparison for the compression argument.
 
 The [median manifest](verification/median.sha256) and [axiom report](verification/median-axioms.txt) cover 46 Lean modules plus the root and 165 public theorem checks. These record compiler verification and axiom dependencies. Independent kernel replay has not been performed.
 
@@ -231,3 +231,11 @@ The audit covers 201 modules and 382 public theorems. BoundedDirection below sup
 [SectorSlopes](P21481/SectorSlopes.lean) places the slope image of the scaled sector in the strip. [LongAxes](P21481/LongAxes.lean) combines its lower mass with the strip volume bound at the same index. This yields d+3 ≤ 2k, contradicting the compression bound 2k ≤ d+1 on any counterexample sequence.
 
 The root import and axiom audit passed for 213 modules and 400 public theorems. The only dependencies reported for P21481.local_regularity are propext, Classical.choice and Quot.sound. No independent kernel replay is claimed. Three main theorems remain incomplete.
+
+## Prove both median scale estimates from the gradient transport law
+
+[MedianRates](P21481/MedianRates.lean) proves the singleton and sharp diameter statements of th:unique in dimension d ≥ 2 for both density hypotheses. Given a convex potential on the rank ball whose gradient pushes the radial law to the stated density, the diameter of the closed central region is bounded above and below by positive constants times a^(1/d) for all sufficiently small positive a.
+
+[GradientTransport](P21481/GradientTransport.lean) derives the measurable selection and almost-everywhere inverse identities for the gradients. [GradientRegions](P21481/GradientRegions.lean) gives the inverse mass formula, the conditional law and the zero probability of the median. [NormalCollapse](P21481/NormalCollapse.lean) identifies the median with the dual zero set for the normalized potential and proves one direction of normal collapse.
+
+The audit covers 220 modules and 417 public theorems. Existence of the moment-free transport potential is not proved here. The full-support homeomorphism and the converse collapse inclusion remain open.
