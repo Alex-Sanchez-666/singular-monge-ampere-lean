@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import P21481.ConvexRegions
 
 /-!

@@ -35,3 +35,12 @@ import P21481.ScaleMeasure
 import P21481.SingletonDerivative
 import P21481.Central
 import P21481.AxisCounts
+import P21481.SlopeCore
+import P21481.RankUnique
+import P21481.Conjugate
+import P21481.Neighborhood
+import P21481.TargetSupport
+import P21481.Transport
+import P21481.Median
+import P21481.ShearComparison
+import P21481.Density

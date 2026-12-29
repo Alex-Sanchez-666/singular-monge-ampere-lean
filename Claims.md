@@ -6,13 +6,13 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 |---|---|---|---|---|
 | introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | differentiability proved in Central.lean, rates reduced to SectionEstimate |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
-| introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | open |
+| introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | local density singleton in Density.lean given a measurable transport selection, other claims open |
 | introduction.tex 405 | theorem | th:range | af61360fcd38406f | open |
-| uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | first sentence proved in unitBall_regions, probability statements open |
+| uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | unitBall_regions, transport_inverse, transport_conditional and local_transport_comparison under selection and local bounds, convex support branch open |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | open |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | open |
-| compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | open |
-| long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | open |
+| compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | slope comparison and final exponent deduction proved, geometric estimates open |
+| long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | final exponent deduction proved, cap and strip estimates open |
 | contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | open |
 | monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | open |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |

@@ -18,7 +18,7 @@ Write F(r) for the integral of u on this ball against the singular measure divid
 - P21481.local_rates (namespace P21481, file Local.lean). For a normalized potential, a power bound on all small conjugate sections gives the two pointwise bounds of introduction.tex, eq:localrate, at slopes with norm product at most the height cutoff. Deriving the section bound from the measure comparison remains open.
 - Source archive SHA-256 d9196e06c70c01383e54853d45eb64296fa999d3eb3ad03efc15304085d8c20d. Lean proofs developed with Codex.
 - Cutoff.lean removes the height restriction by shrinking any offending slope into the last bounded section. The section estimate is still a hypothesis.
-- Regions.lean proves compactness and Hausdorff convergence in uniqueness.tex (lem:regions) for closed locally bounded relations with nonempty central fiber. The transport identity remains open.
+- Regions.lean proves compactness and Hausdorff convergence in uniqueness.tex (lem:regions) for closed locally bounded relations with nonempty central fiber.
 - Ray.lean proves the quadratic positivity and block determinant in ray.tex (eq:HessianH and eq:detH), and the four-dimensional density factor decreases from 1 to 1/25. The actual Hessian computation and transport map remain open.
 - Diameter.lean obtains the matching lower bound from linear mass growth using Haar volume of closed balls. Together with the section estimate this yields the sharp two-sided diameter rate for closed rank balls.
 - Derivative.lean gives the zero Fréchet derivative under the section estimate and nearby existence of supporting slopes.
@@ -37,7 +37,7 @@ Write F(r) for the integral of u on this ball against the singular measure divid
 
 - Sections.lean establishes compact convex sections and slab constraints from a segment of minima.
 - Packing and Boundary prove the O(t) boundary contribution in uniqueness.tex by a finite covering and disjoint translates. If a unit maximizing rank has inner product above 1/2 with e, adding 2t e takes its slope out of the section. Copies of this exit layer spaced by 2t e cannot intersect by convexity. At least 1/t copies fit in a fixed ball.
-- Inverse.lean derives the inverse image mass and conditional law under almost sure uniqueness of the corresponding rank. Verification of this hypothesis for the transport potential is pending.
+- Inverse.lean derives the inverse image mass and conditional law under almost sure uniqueness of the corresponding rank. RankUnique and Conjugate establish this hypothesis for the transport law in Transport.
 - Slab, Annulus and Dyadic prove the interior radial slab bound C t log(e/t) by a scaled translation estimate on each annulus. Contract covers the midpoint image by boundary slopes and slab slopes, with the exact volume factor.
 
 ## Reproduction
@@ -49,3 +49,13 @@ Run `python3 scripts/audit.py` at the repository root with Python 3.10+ and the 
 ## Long and short axes
 
 [AxisCounts](P21481/AxisCounts.lean) proves the final exponent comparisons in lem:compression and lem:long. A uniform small-scale inequality implies 2k ≤ d+1, while the cap and strip bound at all sufficiently large scales implies 2k ≥ d+3. The geometric estimates yielding these inequalities remain open.
+
+## Median under local density bounds
+
+[median_of_density](P21481/Density.lean) proves the singleton conclusion of th:unique under the local density hypothesis. Start with a finite convex potential on the open unit ball and a measurable transport map selecting a supporting slope almost surely under the radial law. Its pushforward has a density bounded above and bounded away from zero almost everywhere on an open neighborhood of the central fiber. Existence of this transport is an input.
+
+[Conjugate](P21481/Conjugate.lean) proves that the dual potential is 1-Lipschitz and reverses supporting pairs. [RankUnique](P21481/RankUnique.lean) uses Rademacher’s theorem to recover a unique rank almost everywhere. [Transport](P21481/Transport.lean) derives the inverse mass identity and conditional law. [Median](P21481/Median.lean) transfers the local measure bounds to Alexandrov comparison, then applies central differentiability.
+
+The open convex support case, sharp rate and global homeomorphism are still open. [ShearComparison](P21481/ShearComparison.lean) gives the slope-image comparison for the compression argument.
+
+The [median manifest](verification/median.sha256) and [axiom report](verification/median-axioms.txt) cover 46 Lean modules plus the root and 165 public theorem checks. These record compiler verification and axiom dependencies. Independent kernel replay has not been performed.

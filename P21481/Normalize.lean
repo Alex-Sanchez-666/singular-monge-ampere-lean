@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import P21481.Local
 import P21481.Regions
 open MeasureTheory Metric

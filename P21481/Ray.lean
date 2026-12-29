@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
 
 namespace P21481
 

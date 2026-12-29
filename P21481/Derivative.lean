@@ -1,3 +1,5 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Analysis.Calculus.FDeriv.Basic
 import P21481.Cutoff
 open Filter Topology Asymptotics
 namespace P21481

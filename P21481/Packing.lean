@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
 open MeasureTheory Metric Set
 namespace P21481
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

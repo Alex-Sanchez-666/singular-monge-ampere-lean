@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.PSeries
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Dyadic estimates for the height-mass contradiction

@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Tactic.Linarith
 
 /-! A threshold lower bound for the dyadic convex-gap integral. -/
 namespace P21481

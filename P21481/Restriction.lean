@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.Extrema
 import P21481.Comparison
 
 /-! Restriction of a convex potential preserves all slopes at interior points. -/

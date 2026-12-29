@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import P21481.Radial
 
 /-! Exact linear scaling of the singular radial reference measure. -/

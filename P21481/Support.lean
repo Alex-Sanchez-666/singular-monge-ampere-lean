@@ -1,4 +1,9 @@
-import P21481.Local
+import P21481.SlopeCore
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 open scoped RealInnerProductSpace
 namespace P21481

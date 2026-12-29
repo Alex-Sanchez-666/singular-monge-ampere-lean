@@ -1,13 +1,14 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Analysis.InnerProductSpace.Dual
+import P21481.SlopeCore
 
 open scoped RealInnerProductSpace
 namespace P21481
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-/-- Slopes over the domain on which the potential is finite. -/
-def slopes (D : Set E) (u : E → ℝ) (x : E) : Set E :=
-  {y | ∀ z ∈ D, u x + ⟪y, z - x⟫ ≤ u z}
 
 /-- A conjugate sublevel written without extended-real arithmetic. -/
 def sectionAt (D : Set E) (u : E → ℝ) (t : ℝ) : Set E :=

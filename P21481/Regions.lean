@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 Compactness and convergence of regions in Lemma regions of Zenodo 25606870.
