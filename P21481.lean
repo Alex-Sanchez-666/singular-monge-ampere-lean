@@ -172,3 +172,15 @@ import P21481.TailGap
 import P21481.TailPacking
 import P21481.TailSmall
 import P21481.AngularConcentration
+import P21481.LongScale
+import P21481.CapUpdate
+import P21481.CapDistortion
+import P21481.CapForms
+import P21481.LongScaleBounds
+import P21481.CapTransport
+import P21481.CapPatch
+import P21481.CapSum
+import P21481.CapCover
+import P21481.RankCapMass
+import P21481.CapSector
+import P21481.AngularCap

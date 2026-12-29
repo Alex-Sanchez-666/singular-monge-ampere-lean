@@ -182,7 +182,7 @@ For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a =
 
 [LongSection](P21481/LongSection.lean) obtains one constant for all v ≥ 1 from the last positive axis ratio and the diameter envelope. With β = 1/(d+1), [TubeSlopes](P21481/TubeSlopes.lean) proves that normalized ranks r x with ‖x‖ ≤ 1 and every short coordinate of x bounded by v^β/v have all truncated slopes in the height v t section when 0 < r and r M v^β < v. The index threshold can depend on v and r but is uniform in x and the paired map.
 
-The audit covers 165 modules and 337 public theorems. The cap lower bound and the strip volume comparison remain open.
+The audit covers 165 modules and 337 public theorems. The strip volume comparison remains open.
 
 ## Prove concentration on the long subspace by packing disjoint bands
 
@@ -190,4 +190,12 @@ The audit covers 165 modules and 337 public theorems. The cap lower bound and th
 
 [TailPacking](P21481/TailPacking.lean) uses a finite family of maps fixing the first axis and contracting its orthogonal complement by a. On the short-coordinate tail the axis gap bounds the physical norm by 2a times its original value. The determinant a^(d−1) cancels the scale in the density estimate. Each disjoint band therefore carries at least 2^(1−d) times the tail mass. This works even for k = 1. Removing a central ball of relative radius ε/2 yields the directional statement.
 
-The audit covers 174 modules and 347 public theorems. A lower mass bound for every narrow cap centered in the long subspace and the strip comparison are still needed for the long-axis lemma.
+The audit covers 174 modules and 347 public theorems. AngularCap below supplies the lower mass bound.
+
+## Prove the uniform angular cap lower bound in paired coordinates
+
+[AngularCap](P21481/AngularCap.lean) proves the cap estimate for the singular radial mass pulled back by the paired rank map. There are ρ,C > 0 such that for each 0 < h ≤ 1, eventually every long unit vector e has relative mass at least C h^(k−1) in the unit ball sector ρ < ‖x‖ < 1, ‖x − ‖x‖ e‖ < h ‖x‖. The threshold is uniform in the center and paired map.
+
+[RankCapMass](P21481/RankCapMass.lean) covers the outer part of the ball outside the short-coordinate tail with 4d patches. A rank-one correction to long-axis scaling sends each patch to a narrow tube around the prescribed ray. The determinant is at least half the scale to power k−1 and the physical norm distortion is bounded uniformly. This finite comparison works for k = 1 as well.
+
+The audit covers 186 modules and 366 public theorems. Section volume growth, the central fiber estimate and the strip comparison remain open in the long-axis argument.
