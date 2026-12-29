@@ -112,3 +112,5 @@
 2026-12-29. Select a uniform collar from the smooth scaled gradient extension. See verification/cone-extension-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Resolve the radial edge integral by a smooth tail primitive. See verification/angular-tail-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Construct the scaled gradient extension and prove both cone power inequalities. See verification/kernel-powers-axioms.txt and README.md for assumptions and remaining steps.

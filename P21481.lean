@@ -404,3 +404,8 @@ import P21481.EdgeTailDerivative
 import P21481.RadialTail
 import P21481.AngularTail
 import P21481.RegularPart
+import P21481.ScaledGradient
+import P21481.ScaledSmooth
+import P21481.GaugeGradient
+import P21481.AngularExtension
+import P21481.KernelPowers

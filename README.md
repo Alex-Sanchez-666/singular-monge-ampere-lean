@@ -410,3 +410,7 @@ ConeExtension constructs the amplitude from the scaled gradient and uses compact
 ## Resolve the radial edge integral by a smooth tail primitive
 
 EdgeTail proves smoothness across zero after substituting the l-th root of the defining function. EdgeTailDerivative and RadialTail identify its derivative along a ray. AngularTail proves the exact angular integral decomposition wherever the kernel has the prescribed edge formula along the outer segment. RegularPart proves smoothness of the regular term at a fixed contraction. The gradient extension and the kernel and density estimates remain to be proved. Root import passed for 406 modules and the audit verified 716 theorem dependencies.
+
+## Construct the scaled gradient extension and prove both cone power inequalities
+
+AngularExtension differentiates the fixed-cut integral decomposition, constructs a smooth extension of the scaled gradient and proves its boundary value is half the gauge gradient. Homogeneity gives nonvanishing on the boundary and continuity yields a collar. KernelPowers derives both inverse-power concavity inequalities for every sufficiently small positive parameter. It requires a continuous homogeneous squared gauge, smooth off its zero set with a uniform Hessian lower bound, and a smooth coercive kernel with the prescribed edge formula. Constructing these data and proving the Hessian and density estimates remain open. The guarded root import passed for 411 modules and the axiom audit covered 724 theorems.
