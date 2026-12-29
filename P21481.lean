@@ -99,3 +99,10 @@ import P21481.PairedCoordinates
 import P21481.SectionJohn
 import P21481.AxisLower
 import P21481.JohnMass
+import P21481.AxisProduct
+import P21481.PrincipalAxes
+import P21481.AxisNorm
+import P21481.PrincipalFrame
+import P21481.AxisDiameter
+import P21481.ShortestRate
+import P21481.SectionSpectrum
