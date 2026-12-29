@@ -7,7 +7,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | proved by local_regularity in LongAxes.lean, including both pointwise rates and closed-ball diameter bounds |
 | introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | singleton and sharp rate proved in MedianRates for both density alternatives from the gradient pushforward law, full support homeomorphism open |
-| introduction.tex 405 | theorem | th:range | af61360fcd38406f | normal cone inclusion in NormalCollapse and MedianRates, converse and remaining statements open |
+| introduction.tex 405 | theorem | th:range | af61360fcd38406f | normal cone inclusion and unique interior ranks proved in MedianRates and InteriorUnique, converse and remaining statements open |
 | uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | proved for the given transport potential via ConvexRegions, GradientRegions and MedianRates |
 | scale.tex 50 | lemma | lem:exposed | 90327c2af479e959 | proved in OneSided.lean with effective domain and open test sets |
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | proved in JohnMass.lean in adjoint coordinates with fixed ball volumes retained |
@@ -43,3 +43,11 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | open |
 | planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | open |
 | log-balance.tex 133 | corollary | cor:planar-transverse | 5a4f8c63493868a1 | open |
+
+## Phase 1
+
+Prove the new arguments of v4 relative to prior literature. Record external
+results as explicit hypotheses, with their source and use. In particular,
+the transport results start from the convex potential and gradient law
+supplied by McCann as cited in introduction.tex. Existence of that transport
+is outside phase 1. An assumption on a new assertion of v4 does not close it.

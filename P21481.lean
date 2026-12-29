@@ -218,3 +218,13 @@ import P21481.NormalCollapse
 import P21481.GradientTransport
 import P21481.MedianRates
 import P21481.GradientRegions
+import P21481.BoundaryCapGeometry
+import P21481.BoundaryCapMass
+import P21481.ForwardBallUpper
+import P21481.SupportFraction
+import P21481.DualPairs
+import P21481.NoForwardSupport
+import P21481.InteriorRanks
+import P21481.CompactContact
+import P21481.RadiusComparison
+import P21481.InteriorUnique

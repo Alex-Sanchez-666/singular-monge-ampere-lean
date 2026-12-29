@@ -239,3 +239,12 @@ The root import and axiom audit passed for 213 modules and 400 public theorems. 
 [GradientTransport](P21481/GradientTransport.lean) derives the measurable selection and almost-everywhere inverse identities for the gradients. [GradientRegions](P21481/GradientRegions.lean) gives the inverse mass formula, the conditional law and the zero probability of the median. [NormalCollapse](P21481/NormalCollapse.lean) identifies the median with the dual zero set for the normalized potential and proves one direction of normal collapse.
 
 The audit covers 220 modules and 417 public theorems. Existence of the moment-free transport potential is not proved here. The full-support homeomorphism and the converse collapse inclusion remain open.
+
+## Prove uniqueness of the rank at every interior target point
+
+Under the convex support hypotheses and gradient law, InteriorUnique proves
+that the dual subdifferential at every point of X is a singleton inside
+the open unit ball. NoForwardSupport excludes unit slopes by comparing
+a forward ball with a spherical cap. CompactContact applies localization
+at a maximum-norm point. This leaves boundary contacts and continuity open.
+The root audit covers 230 modules and 433 public theorems.

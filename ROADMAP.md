@@ -70,3 +70,5 @@
 2026-12-29. Prove the long-axis lemma and the local regularity theorem. See verification/local-regularity-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove both median scale estimates from the gradient transport law. See verification/median-rates-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove uniqueness of the rank at every interior target point. See verification/interior-ranks-axioms.txt and README.md for assumptions and remaining steps.
