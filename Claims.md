@@ -13,7 +13,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | scale.tex 172 | lemma | lem:normal-mass | f0e630c74410d686 | proved in JohnMass.lean in adjoint coordinates with fixed ball volumes retained |
 | compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | proved in Compression.lean for the common SectionBlowup sequence |
 | long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | proved by long_axis_count in LongAxes.lean on the common SectionBlowup sequence |
-| contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | open |
+| contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | global zero-ray dimension proved in ZeroRayDimension, local blow-up transfer open |
 | monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | open |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |
 | height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open |

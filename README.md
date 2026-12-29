@@ -287,3 +287,17 @@ regularity hypothesis used earlier for full support.
 
 The sharp dimension restriction and its realization remain open.
 The root audit covers 254 modules and 469 public theorems.
+
+## Prove the strict dimension bound for the entire zero cone
+
+Theorem dimension_of_zero_rays proves 2j < d − 1 for the span of any
+convex set containing zero whose rays lie in the zero set of an entire
+nonnegative convex potential with the singular radial lower mass bound.
+A relative disk yields a tube of volume at least a constant times R^j.
+Dini convergence of translates on a compact section gives a uniform
+o(1/R) bound on the projected slopes throughout a narrower tube. Stretching
+along the span gives the upper image volume bound and excludes equality.
+
+This proves the global step in contact.tex. Passing from local data to
+an entire limit with the required mass inequality remains open.
+The root audit covers 266 modules and 486 public theorems.

@@ -252,3 +252,15 @@ import P21481.RankFiberCompact
 import P21481.QuantileSingleton
 import P21481.QuantileHomeomorphism
 import P21481.RangeTopology
+import P21481.UniformRayDrop
+import P21481.AxisStretch
+import P21481.ParallelOscillation
+import P21481.TubeSlopeNorm
+import P21481.TubeParallelSlopes
+import P21481.ProjectedVolume
+import P21481.ContactTube
+import P21481.RadialDecay
+import P21481.GlobalTubeLower
+import P21481.GlobalTubeUpper
+import P21481.GlobalContactDimension
+import P21481.ZeroRayDimension
