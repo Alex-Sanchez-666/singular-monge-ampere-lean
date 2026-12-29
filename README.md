@@ -116,4 +116,8 @@ The [source manifest](verification/one-sided.sha256) and [axiom report](verifica
 
 [UniformMass](P21481/UniformMass.lean) proves the bounds of lem:normal-mass for every paired normalization satisfying the inner and outer ball inclusions. The constants are displayed before division by fixed ball volumes. The height cutoff is uniform in the maps. RankWidth uses the strip estimate to fit the test balls inside the comparison region. MassGeometry tests slopes on a half-radius ball by maximizing on the compact rank domain. This gives the reverse inequality without the integrated variation estimate.
 
-SingularPolar proves the radial integration formula and EllipsoidMass computes the angular moment contribution to each test ball. Construction of John coordinates, the general angular pushforward and the quantitative rate remain open. The root audit covers 86 modules and 232 public theorems.
+SingularPolar proves the radial integration formula and EllipsoidMass computes the angular moment contribution to each test ball. Construction of John coordinates and the quantitative rate remain open. The root audit covers 86 modules and 232 public theorems.
+
+## Identify the Cartesian and angular representations on Borel sets
+
+[CartesianComparison](P21481/CartesianComparison.lean) transfers both original measure inequalities on a test image to the normalized slope measure with coefficient t / |det L|². [PolarIdentity](P21481/PolarIdentity.lean) proves eq:polar on arbitrary Borel sets for the given maps. [NormalizedPolar](P21481/NormalizedPolar.lean) gives the angular pushforward against nonnegative measurable functions. It expands the angular law inside the integral and cancels I(D), without constructing a separate probability measure. The new audit covers 91 modules and 237 public theorems.

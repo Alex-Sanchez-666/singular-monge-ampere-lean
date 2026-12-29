@@ -84,3 +84,8 @@ import P21481.MassGeometry
 import P21481.RankWidth
 import P21481.NormalMass
 import P21481.UniformMass
+import P21481.CartesianDensity
+import P21481.RayDilation
+import P21481.NormalizedPolar
+import P21481.CartesianComparison
+import P21481.PolarIdentity

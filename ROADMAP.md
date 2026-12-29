@@ -32,3 +32,5 @@
 2026-12-29. Prove one-sided localization including boundary contact. See verification/one-sided-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove uniform two-sided mass bounds for normalized sections. See verification/normal-mass-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Identify the Cartesian and angular representations on Borel sets. See verification/polar-identity-axioms.txt and README.md for assumptions and remaining steps.
