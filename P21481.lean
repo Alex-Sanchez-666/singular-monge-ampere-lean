@@ -274,3 +274,10 @@ import P21481.TangentLimitMass
 import P21481.ContactDimension
 import P21481.NormalSpan
 import P21481.RangeDimension
+import P21481.ShortRayBound
+import P21481.MovingZeroLimit
+import P21481.NoGlobalZeroRay
+import P21481.SphereLower
+import P21481.InverseSlopeScale
+import P21481.InvertPowers
+import P21481.InverseRankScale

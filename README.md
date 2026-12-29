@@ -318,3 +318,13 @@ two and three, low_dimension_full_range proves interiority of the median
 and the homeomorphism onto the full rank ball. Realization of the
 admissible dimensions remains open. The root audit covers 276 modules
 and 502 public theorems.
+
+## Prove both inverse scale estimates in dimensions two and three
+
+The local estimate inverse_slope_scale applies to every supporting slope
+after subtraction of the central slope. If the lower bound fails, a second
+choice of scale turns the short segments of small slope into a full zero
+ray of the limit, contradicting the strict dimension bound.
+The transport estimate inverse_rank_scale then gives both bounds for
+the norm of F near the median, with the same literature inputs as
+range_dimension. The root audit covers 283 modules and 509 public theorems.

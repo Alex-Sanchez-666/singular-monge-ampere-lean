@@ -34,7 +34,7 @@ Each row tracks a complete statement. Partial results in README.md do not close 
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | open |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | open |
-| inverse-scale.tex 11 | corollary | cor:inverse | 09b043600f6163c3 | open |
+| inverse-scale.tex 11 | corollary | cor:inverse | 09b043600f6163c3 | phase 1 proved by inverse_slope_scale and inverse_rank_scale, with ContactSum only for the distribution function |
 | inverse-scale.tex 36 | proposition | pr:flat | 7842970d5f33b811 | open |
 | tangent.tex 13 | theorem | th:tangent | c1c11c892af8921e | open |
 | tangent.tex 41 | theorem | th:contrast | 8486fbc7aed5270a | open |
