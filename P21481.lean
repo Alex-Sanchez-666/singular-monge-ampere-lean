@@ -382,3 +382,15 @@ import P21481.RadialQuadratic
 import P21481.AngularGradientBound
 import P21481.AngularMajorant
 import P21481.ConeCollar
+import P21481.EdgeJet
+import P21481.EdgeProduct
+import P21481.EdgeCurvature
+import P21481.KernelCollar
+import P21481.ConeGradientCollar
+import P21481.EdgeAmplitude
+import P21481.EdgeGraph
+import P21481.EdgeVelocity
+import P21481.AmplitudeNorm
+import P21481.GraphCurvature
+import P21481.EdgeExpansion
+import P21481.ConeExpansion

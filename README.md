@@ -398,3 +398,7 @@ CompactJet derives all compact-region bounds from smoothness and a uniform lower
 ## Bound the angular integral and its directional gradient by radial integration
 
 RadialJet differentiates the weighted integral twice along lines. AngularMajorant bounds it uniformly using the homogeneous gauge and the integrable edge exponent. AngularGradientBound integrates a quadratic inequality to control the squared directional derivative by the directional Hessian. ConeCollar uses these results to discharge the angular gradient hypothesis of ConePowers. The compact kernel and collar hypotheses remain explicit. The two-sided Hessian asymptotics and density estimates are separate outstanding steps. Root import passed for 384 modules and the axiom audit covered 687 theorems.
+
+## Derive cone collar inequalities from the quantitative gradient expansion
+
+KernelCollar proves the kernel inequality from the power formula and nonnegative gauge Hessian. EdgeExpansion bounds both derivative errors of the smooth amplitude on the graph of the defining function raised to β. ConeExpansion applies this to the squared gradient norm and derives both concavity claims for sufficiently small positive τ. The positive expansion, uniform derivative bounds, collar size and kernel hypotheses remain explicit. Deriving them and proving the density estimates remain open. The guarded root import passed for 396 modules and the axiom audit covered 702 theorems.

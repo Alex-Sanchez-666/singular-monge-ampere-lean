@@ -106,3 +106,5 @@
 2026-12-29. Prove simultaneous small parameter concavity from compact and collar data. See verification/cone-powers-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Bound the angular integral and its directional gradient by radial integration. See verification/angular-gradient-bound-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Derive cone collar inequalities from the quantitative gradient expansion. See verification/edge-expansion-axioms.txt and README.md for assumptions and remaining steps.
