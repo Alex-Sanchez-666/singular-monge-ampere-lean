@@ -130,3 +130,5 @@
 2026-12-29. Transfer quadratic form bounds to the angular Hessian determinant. See verification/angular-hessian-det-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove the full cone Hessian estimate including the mixed term. See verification/cone-hessian-energy-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Compute the full comparison determinant in sheared cone coordinates. See verification/cone-model-det-axioms.txt and README.md for assumptions and remaining steps.

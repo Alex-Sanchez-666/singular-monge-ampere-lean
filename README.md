@@ -446,3 +446,7 @@ DetCompareForms proves a two-sided determinant comparison for symmetric maps by 
 ## Prove the full cone Hessian estimate including the mixed term
 
 ConePotentialSecond computes the second derivative including the acceleration of the section angle. RadialEstimates bounds the radial Hessian ratio below by J/l and controls the logarithmic derivative of the weight. MixedEnergyBounds absorbs the cross term for 4 τ N R ≤ 1/l. ConeHessianEnergy proves the two-sided comparison with H times the sum of J and the angular Hessian for all sufficiently small positive τ, with constants uniform in the cone point and direction. The change of coordinates and full Jacobian comparison remain open. Root and axiom checks passed for 472 modules and 818 theorems.
+
+## Compute the full comparison determinant in sheared cone coordinates
+
+ConeShear removes the angular drift with determinant one. OrthogonalBlocks and AxialBlock split the transformed form into angular and complementary components. ConeModelDet identifies its scaled determinant as (δ+‖∇q‖²)(1+b²/A) S^(l+n). BlockEnergy controls the error from the projected component using boundedness of the section. Transfer to the actual Jacobian remains open. Root and axiom checks passed for 481 modules and 834 theorems.
