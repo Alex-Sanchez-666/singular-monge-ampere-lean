@@ -118,3 +118,11 @@ import P21481.BlowupData
 import P21481.SectionBlowup
 import P21481.BlowupLimits
 import P21481.AxisReduction
+import P21481.RadialCompression
+import P21481.RadialOpen
+import P21481.CompressionFactors
+import P21481.PhysicalCompression
+import P21481.TransportShear
+import P21481.NormalizedCompression
+import P21481.ShearMass
+import P21481.CompressionRegion

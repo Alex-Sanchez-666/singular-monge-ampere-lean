@@ -147,3 +147,9 @@ JohnMax maximizes the absolute determinant over inscribed affine images by compa
 [SectionBlowup](P21481/SectionBlowup.lean) derives a single sequence from failure of the normalized section estimate. Heights decrease strictly to zero. The ratio t / diam(K_t)^(d+1) tends to zero and diam(K_vt) ≤ v^(1/(d+1)) diam(K_t) for every 1 ≤ v ≤ δ/t. The same truncation radius and subsequence give John coordinates, a proper rank split, vanishing short-to-long ratios and uniform divergence of every semiaxis divided by height.
 
 [AxisReduction](P21481/AxisReduction.lean) applies both estimates to that same sequence and obtains LocalRegularity by contradiction. Its small-scale compression and large-scale cap-versus-strip inequalities remain hypotheses. The root audit covers 120 modules and 274 public theorems.
+
+## Derive the compression power inequality from a comparison region
+
+[CompressionRegion](P21481/CompressionRegion.lean) takes an open comparison region and a shear satisfying the domain, boundary, determinant and contraction conditions of compression.tex. It uses the original measure inequalities on two physical images. ShearMass gives one determinant factor by slope comparison. RadialCompression gives the second factor and the density gain. RadialOpen proves positivity and finiteness before cancellation.
+
+For every such region the resulting bound is a λ^(2n) ≤ λ^(d−1), where a = c η^(2d) / (C (2η)^(d−1)) is independent of λ for fixed η. Constructing the regions for all λ with one fixed η remains open. The audit covers 128 modules and 283 public theorems.

@@ -44,3 +44,5 @@
 2026-12-29. Extract a proper limiting rank split from critical diameter blow-up. See verification/axis-split-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Select record heights and reduce local regularity to two estimates on one sequence. See verification/record-heights-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Derive the compression power inequality from a comparison region. See verification/compression-region-axioms.txt and README.md for assumptions and remaining steps.
