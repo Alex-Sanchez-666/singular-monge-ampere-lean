@@ -31,7 +31,7 @@ theorem zero_segment_near_endpoint {D : Set E} {v : E → ℝ} {e z p : E} {R δ
     (hc : ConvexOn ℝ D v) (he : e ∈ D) (hz : z ∈ D)
     (hn : ∀ x ∈ D, 0 ≤ v x) (hve : v e = 0) (hvz : v z = 0)
     (hp : ⟪p,z-e⟫ < 0) (hR : 0 < R) (hδ : 0 < δ) :
-    ∃ a ∈ ball e R, a ∈ D ∧ v a = 0 ∧ -δ < ⟪p,a-e⟫ ∧ ⟪p,a-e⟫ < 0 := by
+    ∃ a ∈ ball e R, a ∈ D ∧ a ∈ openSegment ℝ e z ∧ v a = 0 ∧ -δ < ⟪p,a-e⟫ ∧ ⟪p,a-e⟫ < 0 := by
   let f := fun t : ℝ => (1-t) • e + t • z
   have hcont : Continuous f := by unfold f; fun_prop
   have hlim : Tendsto f (𝓝[>] (0:ℝ)) (𝓝 e) := by
@@ -55,7 +55,7 @@ theorem zero_segment_near_endpoint {D : Set E} {v : E → ℝ} {e z p : E} {R δ
   have heq : f t - e = t • (z-e) := by
     simp only [f,sub_smul,one_smul,smul_sub]
     abel
-  refine ⟨f t,hball,hmem,hzero,?_⟩
+  refine ⟨f t,hball,hmem,⟨1-t,t,sub_pos.mpr ht1,ht,by ring,rfl⟩,hzero,?_⟩
   rw [heq,real_inner_smul_right]
   exact ⟨hlow,mul_neg_of_pos_of_neg ht hp⟩
 end P21481

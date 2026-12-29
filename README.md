@@ -24,7 +24,7 @@ Write F(r) for the integral of u on this ball against the singular measure divid
 - Derivative.lean gives the zero Fréchet derivative under the section estimate and nearby existence of supporting slopes.
 - Contact.lean proves the disk test and transverse estimate, then separately excludes equality in the dimension bound given the two tube volume estimates with vanishing error. Blow-up and construction of the comparison sets are open.
 
-[Statement inventory](Claims.md) lists 39 results in source order. None is yet claimed in full.
+[Statement inventory](Claims.md) lists 39 results in source order. The one-sided localization lemma is proved in OneSided.lean.
 - Support, Graph and ConvexRegions prove the first sentence of lem:regions for a convex potential on the open unit ball, including all radii below one. Support uses strict epigraph separation and Riesz representation.
 - Radial proves eq:source gives mass r on both open and closed rank balls. Comparison derives the required linear bounds on region volume from the full Alexandrov comparison on Borel sets.
 - Normalize transports slope images, volume and diameter under subtraction of a supporting plane.
@@ -72,25 +72,25 @@ The [convex support manifest](verification/convex.sha256) and [axiom report](ver
 
 [LevelTest](P21481/LevelTest.lean) proves the level test before linear rescaling. [PolarInclusion](P21481/PolarInclusion.lean) proves the polar inclusion used in one-sided localization by minimizing a tilted function on the compact section closure.
 
-[ZeroCone](P21481/ZeroCone.lean) proves the uniform sublevel estimate on compact sets of polar directions. [SectionWidth](P21481/SectionWidth.lean) deduces that the shortest semiaxis divided by the height tends to infinity, assuming a ball in the polar cone of the zero set and the enclosing strip from John normalization. Deriving those hypotheses is still open.
+[ZeroCone](P21481/ZeroCone.lean) proves the uniform sublevel estimate on compact sets of polar directions. [SectionWidth](P21481/SectionWidth.lean) deduces that the shortest semiaxis divided by the height tends to infinity, assuming a ball in the polar cone of the zero set and the enclosing strip from John normalization. The radial case is addressed below.
 
 ## Derive extremality at zero and reduce polar interior to localization
 
 [ZeroExtreme](P21481/ZeroExtreme.lean) excludes symmetric zeroes by bounding the mass of the slope region inside a thin strip. [ExtremePoint](P21481/ExtremePoint.lean) deduces extremality at zero. Finite compact convex patches avoiding zero enclose the spherical zeroes. Separation and Krein–Milman then give a polar ball if all nonzero extreme points are on the sphere.
 
-[LocalizedWidth](P21481/LocalizedWidth.lean) combines the argument with the section width bound. The localization statement about nonzero extreme points and the enclosing strip hypothesis remain open. The import root and 184 theorem reports passed for 58 modules.
+[LocalizedWidth](P21481/LocalizedWidth.lean) combines the argument with the section width bound. The radial localization step is proved below. The John enclosure remains open. The import root and 184 theorem reports passed for 58 modules.
 
 ## Connect exposed points to the shortest axis and verify tilt bounds
 
 [ExposedTest](P21481/ExposedTest.lean) uses a positive quadratic perturbation to test linear inequalities on exposed points. [ExposedDensity](P21481/ExposedDensity.lean) shows that any closed set containing the exposed points of a compact convex set contains all its extreme points. Thus [ExposedWidth](P21481/ExposedWidth.lean) requires localization only for exposed points and the enclosing strip bound.
 
-[ExposedTilt](P21481/ExposedTilt.lean) proves sphere positivity, the depth bound and shrinking in the exposing direction. The volume contradiction in one-sided localization remains open. [Coordinates](P21481/Coordinates.lean) proves the transformation of supporting pairs, sublevels and slope images under paired linear equivalences. The two volume factors still need verification.
+[ExposedTilt](P21481/ExposedTilt.lean) proves sphere positivity, the depth bound and shrinking in the exposing direction. [Coordinates](P21481/Coordinates.lean) proves the transformation of supporting pairs, sublevels and slope images under paired linear equivalences. The two volume factors still need verification.
 
 The root and [194 public theorem reports](verification/exposure-axioms.txt) passed with 64 modules.
 
 ## Prove interior localization by packing translated polar patches
 
-[InteriorLocalization](P21481/InteriorLocalization.lean) excludes an exposed zero in a nontrivial zero set if the Alexandrov measure has both local density bounds in a ball about that zero. The one-sided boundary case of lem:exposed remains open.
+[InteriorLocalization](P21481/InteriorLocalization.lean) excludes an exposed zero in a nontrivial zero set if the Alexandrov measure has both local density bounds in a ball about that zero.
 
 The argument avoids ellipsoid normalization in this step. Let e be the proposed exposed point and a another zero in the negative tilted section S. Take the half-size copy of S centered at the midpoint of e and a. Secants to three points put its slope image, scaled by 1/32, in a closed polar patch of width H/2 in the pairing with a−e. Lower comparison gives that patch a fixed fraction of the volume of S. As the exposing width shrinks, arbitrarily many disjoint translates fit in the polar of S scaled by H/2. The polar inclusion and upper comparison bound their combined volume by a fixed multiple of the volume of S.
 
@@ -103,3 +103,11 @@ The argument avoids ellipsoid normalization in this step. Let e be the proposed 
 [radial_section_width](P21481/RadialWidth.lean) now derives the translated ball property for K_t/t directly from normalized convexity and full Alexandrov comparison. For every M > 0, every strip containing the truncated dual section K_t has half-width at least M t for all sufficiently small t. This proves the width step without auxiliary geometric hypotheses. The upper bound on the diameter is still open.
 
 The updated import root and 213 public theorem reports passed for 75 modules.
+
+## Prove one-sided localization including boundary contact
+
+[one_sided_localization](P21481/OneSided.lean) proves lem:exposed of scale.tex. A convex function finite on D represents the extended-valued potential with value +∞ off D. The slope inequalities quantify only over D. The upper density bound is local at e. The lower bound may depend on the compact set inside U. Both comparisons are tested on open subsets. The argument requires no lower bound in an entire neighborhood of e.
+
+Choose a second zero in U and approach e along the segment. The midpoint of e and a fixed nearby zero lies in U even when e belongs to its boundary. [TransferLower](P21481/TransferLower.lean) contracts the inner copy about that midpoint into a compact ball in U. The contraction factor is uniform in the tilt parameter, so the packing contradiction still applies.
+
+The [source manifest](verification/one-sided.sha256) and [axiom report](verification/one-sided-axioms.txt) cover 77 modules plus root and 218 public theorem checks. The diameter upper bound and the remaining main results are open.
