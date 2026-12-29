@@ -46,3 +46,7 @@ import P21481.ShearComparison
 import P21481.Density
 import P21481.ConvexSupport
 import P21481.ConvexMedian
+import P21481.LevelTest
+import P21481.PolarInclusion
+import P21481.ZeroCone
+import P21481.SectionWidth

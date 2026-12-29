@@ -67,3 +67,9 @@ The [median manifest](verification/median.sha256) and [axiom report](verificatio
 [ConvexSupport](P21481/ConvexSupport.lean) transfers almost sure selection to a dense set of ranks. Compactness supplies one supporting slope in the target closure at each rank. Monotonicity along a separating direction then puts every slope in the closure. The boundary is Haar-null, so local density bounds give full Alexandrov comparison on the half-radius ball.
 
 The [convex support manifest](verification/convex.sha256) and [axiom report](verification/convex-axioms.txt) cover 48 modules plus the root and 170 public theorem checks.
+
+## Geometry of small sections
+
+[LevelTest](P21481/LevelTest.lean) proves the level test before linear rescaling. [PolarInclusion](P21481/PolarInclusion.lean) proves the polar inclusion used in one-sided localization by minimizing a tilted function on the compact section closure.
+
+[ZeroCone](P21481/ZeroCone.lean) proves the uniform sublevel estimate on compact sets of polar directions. [SectionWidth](P21481/SectionWidth.lean) deduces that the shortest semiaxis divided by the height tends to infinity, assuming a ball in the polar cone of the zero set and the enclosing strip from John normalization. Deriving those hypotheses is still open.

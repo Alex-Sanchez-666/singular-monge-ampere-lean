@@ -18,3 +18,5 @@
 2026-12-29. Focused imports across the project. Recompiled 46 modules and root under the guard with a 6 GiB soft limit, 7 GiB hard limit and no swap. Six concurrent successful compilations peaked at 1975 MiB. All 165 public theorem reports passed (verification/median-axioms.txt). Median uniqueness proved under local density bounds given the transport selection. The original open convex support hypothesis still requires a separate argument. The quantitative section bound remains open. No independent kernel replay.
 
 2026-12-29. ConvexSupport and ConvexMedian establish full local comparison and median uniqueness in the convex support case given the transport selection. All 48 modules, root and 170 theorem reports passed with focused imports. Next target is the positive-height estimate in the sharp diameter rate. Transport existence and global homeomorphism remain open.
+
+2026-12-29. Level test, polar inclusion, uniform zero-cone estimate and shortest axis growth under polar interior and strip assumptions. Verified 52 modules plus root and 177 theorem reports in verification/width-axioms.txt. Next derive polar interior and obtain normalized measure estimates.
