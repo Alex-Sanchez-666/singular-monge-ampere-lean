@@ -446,3 +446,8 @@ import P21481.AngularHessianBounds
 import P21481.AngularGradientValue
 import P21481.EdgePositiveBounds
 import P21481.AngularSizeBounds
+import P21481.ConeDetAlgebra
+import P21481.ConeDetReduction
+import P21481.ConeRankBounds
+import P21481.ScaleDensity
+import P21481.ScaledNorm

@@ -430,3 +430,7 @@ AngularHessianBounds proves the two-sided anisotropic Hessian comparison on all 
 ## Control the scaled angular size up to the edge
 
 For positive τ, AngularSizeBounds proves that δ^(2β) G² has positive lower and finite upper bounds throughout W using the scaled gradient extension and the collar formula for k. The constants may depend on τ. This proves the angular growth estimate after eq:angular-bounds, leaving the determinant and inverse density comparison open. Root and axiom checks passed for 448 modules and 787 theorems.
+
+## Reduce curved realization to the Jacobian determinant comparison
+
+ConeRankBounds derives positive two-sided bounds for the full gradient norm divided by L δ^(-β) throughout the cone. ConeDetAlgebra proves the exact power identity for the model determinant. ScaleDensity transfers the norm and determinant estimates to inverse density bounds. ConeDetReduction applies this to the transport theorem for small positive τ. The Jacobian determinant comparison remains an explicit unproved premise, not a literature input. Root and axiom checks passed for 453 modules and 793 theorems.
