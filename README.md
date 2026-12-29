@@ -442,3 +442,7 @@ AngularModel realizes the angular comparison form by a rank-one correction. Its 
 ## Transfer quadratic form bounds to the angular Hessian determinant
 
 DetCompareForms proves a two-sided determinant comparison for symmetric maps by decomposing positive differences into rank-one increments. GradientHessian identifies the derivative of the gradient with the symmetric Hessian. AngularHessianDet proves that the absolute determinant of the actual angular Hessian is comparable to 1/(δ (δ^β)^n) throughout the section. The full cone still needs the radial and mixed estimates and the change of coordinates. Root and axiom checks passed for 462 modules and 805 theorems.
+
+## Prove the full cone Hessian estimate including the mixed term
+
+ConePotentialSecond computes the second derivative including the acceleration of the section angle. RadialEstimates bounds the radial Hessian ratio below by J/l and controls the logarithmic derivative of the weight. MixedEnergyBounds absorbs the cross term for 4 τ N R ≤ 1/l. ConeHessianEnergy proves the two-sided comparison with H times the sum of J and the angular Hessian for all sufficiently small positive τ, with constants uniform in the cone point and direction. The change of coordinates and full Jacobian comparison remain open. Root and axiom checks passed for 472 modules and 818 theorems.

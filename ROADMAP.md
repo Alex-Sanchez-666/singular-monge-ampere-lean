@@ -128,3 +128,5 @@
 2026-12-29. Compute the angular model determinant and control its normal coefficient. See verification/angular-model-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Transfer quadratic form bounds to the angular Hessian determinant. See verification/angular-hessian-det-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Prove the full cone Hessian estimate including the mixed term. See verification/cone-hessian-energy-axioms.txt and README.md for assumptions and remaining steps.

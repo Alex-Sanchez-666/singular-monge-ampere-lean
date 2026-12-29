@@ -460,3 +460,13 @@ import P21481.GradientHessian
 import P21481.DetCompareForms
 import P21481.AngularModelPositive
 import P21481.AngularHessianDet
+import P21481.AngleAcceleration
+import P21481.AngularPotentialSecond
+import P21481.ConePotentialSecond
+import P21481.MixedEnergyBounds
+import P21481.RadialEstimates
+import P21481.RadialScalarBounds
+import P21481.RayLogDirection
+import P21481.RayMonoSecond
+import P21481.WeightedSecond
+import P21481.ConeHessianEnergy
