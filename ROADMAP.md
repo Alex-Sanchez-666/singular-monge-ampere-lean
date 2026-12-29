@@ -22,3 +22,5 @@
 2026-12-29. Level test, polar inclusion, uniform zero-cone estimate and shortest axis growth under polar interior and strip assumptions. Verified 52 modules plus root and 177 theorem reports in verification/width-axioms.txt. Next derive polar interior and obtain normalized measure estimates.
 
 2026-12-29. Derive extremality at zero and reduce polar interior to localization. See verification/extreme-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Connect exposed points to the shortest axis and verify tilt bounds. See verification/exposure-axioms.txt and README.md for assumptions and remaining steps.

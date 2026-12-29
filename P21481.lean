@@ -56,3 +56,9 @@ import P21481.CompactJoin
 import P21481.CompactPatches
 import P21481.PolarInterior
 import P21481.LocalizedWidth
+import P21481.Coordinates
+import P21481.ExposedTest
+import P21481.ExposedDensity
+import P21481.ExposedWidth
+import P21481.Tilt
+import P21481.ExposedTilt

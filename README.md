@@ -79,3 +79,11 @@ The [convex support manifest](verification/convex.sha256) and [axiom report](ver
 [ZeroExtreme](P21481/ZeroExtreme.lean) excludes symmetric zeroes by bounding the mass of the slope region inside a thin strip. [ExtremePoint](P21481/ExtremePoint.lean) deduces extremality at zero. Finite compact convex patches avoiding zero enclose the spherical zeroes. Separation and Krein–Milman then give a polar ball if all nonzero extreme points are on the sphere.
 
 [LocalizedWidth](P21481/LocalizedWidth.lean) combines the argument with the section width bound. The localization statement about nonzero extreme points and the enclosing strip hypothesis remain open. The import root and 184 theorem reports passed for 58 modules.
+
+## Connect exposed points to the shortest axis and verify tilt bounds
+
+[ExposedTest](P21481/ExposedTest.lean) uses a positive quadratic perturbation to test linear inequalities on exposed points. [ExposedDensity](P21481/ExposedDensity.lean) shows that any closed set containing the exposed points of a compact convex set contains all its extreme points. Thus [ExposedWidth](P21481/ExposedWidth.lean) requires localization only for exposed points and the enclosing strip bound.
+
+[ExposedTilt](P21481/ExposedTilt.lean) proves sphere positivity, the depth bound and shrinking in the exposing direction. The volume contradiction in one-sided localization remains open. [Coordinates](P21481/Coordinates.lean) proves the transformation of supporting pairs, sublevels and slope images under paired linear equivalences. The two volume factors still need verification.
+
+The root and [194 public theorem reports](verification/exposure-axioms.txt) passed with 64 modules.
