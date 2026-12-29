@@ -432,3 +432,15 @@ import P21481.IntervalSection
 import P21481.ScalarImplicit
 import P21481.UniformHessian
 import P21481.SectionGeometry
+import P21481.EdgePrimitive
+import P21481.EdgeMass
+import P21481.HomogeneousFirst
+import P21481.HomogeneousGradient
+import P21481.AngularForm
+import P21481.AngularFormComparison
+import P21481.EdgeKernelForm
+import P21481.CoreKernelForm
+import P21481.TransferHessian
+import P21481.KernelFormBounds
+import P21481.AngularHessianBounds
+import P21481.AngularGradientValue

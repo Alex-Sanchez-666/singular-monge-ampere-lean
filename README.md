@@ -422,3 +422,7 @@ SmoothPlus integrates a smooth monotone transition. Adding it to the quadratic b
 ## Derive the squared gauge bounds from section geometry including intervals
 
 PositiveBoundaryCurvature uses smooth local defining functions with nonzero outward differential and positive tangent Hessian. Convexity yields radial transversality. In dimension one the proof uses the isolated frontier points directly. ScalarImplicit gives smoothness away from zero. Differentiating the normalized boundary curve twice and using homogeneity gives positive Hessian and uniform two-sided bounds on the squared gauge. CurvedRealization now uses the section geometry directly. Its inverse density bound still needs proof. Root import passed for 434 modules and the axiom audit covered 763 theorems.
+
+## Prove both angular estimates for curved sections and intervals
+
+AngularHessianBounds proves the two-sided anisotropic Hessian comparison on all of W for every positive exponent. EdgeMass integrates the derivative of an explicit radial primitive. AngularGradientValue proves the gradient-square comparison and a uniform bound on the potential for exponents in (0,1). Both results use the section geometry directly, with no additional literature inputs. The determinant and inverse density estimates are still needed for the cone theorem. Root and axiom checks passed for 446 modules and 785 theorems.
