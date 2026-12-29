@@ -340,3 +340,9 @@ density bounds. RankCoverage reduces the coverage condition to avoiding
 a proper linear subspace. The concrete examples still require their own
 geometric and derivative proofs. The audit covers 289 modules and 522
 public theorems.
+
+## Realize the zero-dimensional median normal cone on the centered ball
+
+For dimension d = n + 1, `ball_realization` uses H(y) = ‖y‖^(n+2)/(n+2) and F(y) = ‖y‖^n y. The Jacobian determinant on the punctured ball cancels the singular radial factor. Removing the null singleton gives the constant probability density on the whole open unit ball. The theorem proves the median, full image, smooth positive constant density, strict convexity of the closure and zero normal dimension. No external transport hypothesis is needed for this example.
+
+Guarded root compilation and dependency audit passed for 297 modules and 537 theorems. Positive-dimensional examples and Liouville rigidity remain open.
