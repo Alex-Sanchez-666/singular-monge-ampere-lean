@@ -409,3 +409,12 @@ import P21481.ScaledSmooth
 import P21481.GaugeGradient
 import P21481.AngularExtension
 import P21481.KernelPowers
+import P21481.SmoothPlus
+import P21481.KernelBase
+import P21481.KernelPowerLower
+import P21481.SmoothMaxJet
+import P21481.KernelThreshold
+import P21481.ConeKernel
+import P21481.KernelHessian
+import P21481.ConeKernelData
+import P21481.ConeDensityReduction
