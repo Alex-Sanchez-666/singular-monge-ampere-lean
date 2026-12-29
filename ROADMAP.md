@@ -62,3 +62,5 @@
 2026-12-29. Prove the uniform angular cap lower bound in paired coordinates. See verification/angular-cap-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove volume growth for the dilated sections. See verification/section-volume-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Bound the central short fiber by eight times the dimension. See verification/central-fiber-axioms.txt and README.md for assumptions and remaining steps.

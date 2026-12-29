@@ -198,10 +198,18 @@ The audit covers 174 modules and 347 public theorems. AngularCap below supplies 
 
 [RankCapMass](P21481/RankCapMass.lean) covers the outer part of the ball outside the short-coordinate tail with 4d patches. A rank-one correction to long-axis scaling sends each patch to a narrow tube around the prescribed ray. The determinant is at least half the scale to power k−1 and the physical norm distortion is bounded uniformly. This finite comparison works for k = 1 as well.
 
-The audit covers 186 modules and 366 public theorems. The central fiber estimate and the strip comparison remain open in the long-axis argument.
+The audit covers 186 modules and 366 public theorems. The strip comparison remains open in the long-axis argument.
 
 ## Prove volume growth for the dilated sections
 
 [SectionVolumeGrowth](P21481/SectionVolumeGrowth.lean) proves the volume-v inequality on the common sequence. For a continuous nonnegative potential vanishing at zero with ComparableMA on the truncation, there is c > 0 such that for each v ≥ 1 the normalized section eventually has volume at least c (v^(1/(d+1)))^d.
 
-[RankLower](P21481/RankLower.lean) and [RankUpper](P21481/RankUpper.lean) compare relative rank mass and normalized slope volume on every fixed bounded window. The proof uses concentration to retain half the unit rank mass, dilates by a fixed multiple of v^(d/(d+1)), and applies tube slope inclusion. The audit covers 196 modules and 377 public theorems. The central fiber and strip estimates are still needed.
+[RankLower](P21481/RankLower.lean) and [RankUpper](P21481/RankUpper.lean) compare relative rank mass and normalized slope volume on every fixed bounded window. The proof uses concentration to retain half the unit rank mass, dilates by a fixed multiple of v^(d/(d+1)), and applies tube slope inclusion. The audit covers 196 modules and 377 public theorems. The strip estimate is still needed.
+
+## Bound the central short fiber by eight times the dimension
+
+[CentralFiber](P21481/CentralFiber.lean) proves the fiber-center estimate. For each v ≥ 1, eventually every short vector w with a + w in the normalized section satisfies ‖w‖ ≤ 8d. Here a is the John center at height one.
+
+[FiberInverse](P21481/FiberInverse.lean) takes an exact maximizer on the compact truncation. A violation gives inverse ranks of norm below 5v with pairing against w above one on the entire ball of radius 1/(16v) around a + w/2. [TailNoBall](P21481/TailNoBall.lean) excludes this by concentration and the upper comparison. This proof needs no almost-everywhere gradient selection.
+
+The audit covers 201 modules and 382 public theorems. Constructing a long direction of uniformly bounded support and comparing its cap with the strip remain open.
