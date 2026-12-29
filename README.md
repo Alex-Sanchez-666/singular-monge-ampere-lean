@@ -56,6 +56,14 @@ Run `python3 scripts/audit.py` at the repository root with Python 3.10+ and the 
 
 [Conjugate](P21481/Conjugate.lean) proves that the dual potential is 1-Lipschitz and reverses supporting pairs. [RankUnique](P21481/RankUnique.lean) uses Rademacher’s theorem to recover a unique rank almost everywhere. [Transport](P21481/Transport.lean) derives the inverse mass identity and conditional law. [Median](P21481/Median.lean) transfers the local measure bounds to Alexandrov comparison, then applies central differentiability.
 
-The open convex support case, sharp rate and global homeomorphism are still open. [ShearComparison](P21481/ShearComparison.lean) gives the slope-image comparison for the compression argument.
+The sharp rate and global homeomorphism are still open. [ShearComparison](P21481/ShearComparison.lean) gives the slope-image comparison for the compression argument.
 
 The [median manifest](verification/median.sha256) and [axiom report](verification/median-axioms.txt) cover 46 Lean modules plus the root and 165 public theorem checks. These record compiler verification and axiom dependencies. Independent kernel replay has not been performed.
+
+## Convex support
+
+[median_of_convex_support](P21481/ConvexMedian.lean) proves the other singleton assertion of th:unique for a convex set of full target probability with two-sided density bounds on each bounded piece. The proof works without assuming openness. As above, the measurable transport selection is given.
+
+[ConvexSupport](P21481/ConvexSupport.lean) transfers almost sure selection to a dense set of ranks. Compactness supplies one supporting slope in the target closure at each rank. Monotonicity along a separating direction then puts every slope in the closure. The boundary is Haar-null, so local density bounds give full Alexandrov comparison on the half-radius ball.
+
+The [convex support manifest](verification/convex.sha256) and [axiom report](verification/convex-axioms.txt) cover 48 modules plus the root and 170 public theorem checks.
