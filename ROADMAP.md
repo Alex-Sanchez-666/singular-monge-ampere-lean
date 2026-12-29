@@ -42,3 +42,5 @@
 2026-12-29. Construct principal frames and bound the shortest axis of small sections. See verification/section-spectrum-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Extract a proper limiting rank split from critical diameter blow-up. See verification/axis-split-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Select record heights and reduce local regularity to two estimates on one sequence. See verification/record-heights-axioms.txt and README.md for assumptions and remaining steps.

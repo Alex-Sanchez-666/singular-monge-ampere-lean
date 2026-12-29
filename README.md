@@ -140,4 +140,10 @@ JohnMax maximizes the absolute determinant over inscribed affine images by compa
 
 ## Extract a proper limiting rank split from critical diameter blow-up
 
-[SectionSplit](P21481/SectionSplit.lean) applies the principal frames to any sequence of small positive heights satisfying t / diam(K_t)^(d+1) → 0. It extracts a single subsequence with converging normalized semiaxes, a rank 0 < k < d, and vanishing ratios of every short axis to every long axis. [ProperSplit](P21481/ProperSplit.lean) uses the shortest-axis estimate to force the last normalized length to vanish. Selecting heights with the additional diameter envelope and proving the compression and long-axis inequalities are separate obligations. The audit covers 112 modules and 265 public theorems.
+[SectionSplit](P21481/SectionSplit.lean) applies the principal frames to any sequence of small positive heights satisfying t / diam(K_t)^(d+1) → 0. It extracts a single subsequence with converging normalized semiaxes, a rank 0 < k < d, and vanishing ratios of every short axis to every long axis. [ProperSplit](P21481/ProperSplit.lean) uses the shortest-axis estimate to force the last normalized length to vanish. See CriticalHeights.lean for the additional diameter envelope. The audit covers 112 modules and 265 public theorems.
+
+## Select record heights and reduce local regularity to two estimates on one sequence
+
+[SectionBlowup](P21481/SectionBlowup.lean) derives a single sequence from failure of the normalized section estimate. Heights decrease strictly to zero. The ratio t / diam(K_t)^(d+1) tends to zero and diam(K_vt) ≤ v^(1/(d+1)) diam(K_t) for every 1 ≤ v ≤ δ/t. The same truncation radius and subsequence give John coordinates, a proper rank split, vanishing short-to-long ratios and uniform divergence of every semiaxis divided by height.
+
+[AxisReduction](P21481/AxisReduction.lean) applies both estimates to that same sequence and obtains LocalRegularity by contradiction. Its small-scale compression and large-scale cap-versus-strip inequalities remain hypotheses. The root audit covers 120 modules and 274 public theorems.
