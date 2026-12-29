@@ -136,3 +136,5 @@
 2026-12-29. Prove the prescribed normal cone theorem for all admissible sections. See verification/prescribed-cone-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove all admissible normal dimensions and assemble the range theorem. See verification/distribution-range-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Identify all contour frontiers and their exact boundary intersections. See verification/contour-frontiers-axioms.txt and README.md for assumptions and remaining steps.
