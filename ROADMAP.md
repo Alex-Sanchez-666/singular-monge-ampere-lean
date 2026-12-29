@@ -120,3 +120,5 @@
 2026-12-29. Derive the squared gauge bounds from section geometry including intervals. See verification/curved-section-axioms.txt and README.md for assumptions and remaining steps.
 
 2026-12-29. Prove both angular estimates for curved sections and intervals. See verification/angular-bounds-axioms.txt and README.md for assumptions and remaining steps.
+
+2026-12-29. Control the scaled angular size up to the edge. See verification/angular-size-axioms.txt and README.md for assumptions and remaining steps.

@@ -444,3 +444,5 @@ import P21481.TransferHessian
 import P21481.KernelFormBounds
 import P21481.AngularHessianBounds
 import P21481.AngularGradientValue
+import P21481.EdgePositiveBounds
+import P21481.AngularSizeBounds

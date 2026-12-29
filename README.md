@@ -426,3 +426,7 @@ PositiveBoundaryCurvature uses smooth local defining functions with nonzero outw
 ## Prove both angular estimates for curved sections and intervals
 
 AngularHessianBounds proves the two-sided anisotropic Hessian comparison on all of W for every positive exponent. EdgeMass integrates the derivative of an explicit radial primitive. AngularGradientValue proves the gradient-square comparison and a uniform bound on the potential for exponents in (0,1). Both results use the section geometry directly, with no additional literature inputs. The determinant and inverse density estimates are still needed for the cone theorem. Root and axiom checks passed for 446 modules and 785 theorems.
+
+## Control the scaled angular size up to the edge
+
+For positive τ, AngularSizeBounds proves that δ^(2β) G² has positive lower and finite upper bounds throughout W using the scaled gradient extension and the collar formula for k. The constants may depend on τ. This proves the angular growth estimate after eq:angular-bounds, leaving the determinant and inverse density comparison open. Root and axiom checks passed for 448 modules and 787 theorems.
