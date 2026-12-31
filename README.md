@@ -17,7 +17,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How fast do slopes concentrate? | For Monge–Ampère measure comparable to $\lvert x\rvert^{1-d}dx$, the slope diameter over a centered ball of radius $r$ is comparable to $r^{1/d}$. | [Statement](P21481/Reduction.lean#L20) · [Proof](P21481/LongAxes.lean#L71) |
 | How large can a contact set be? | Its span has dimension $j$ with $2j<d-1$ under the normalized contact hypotheses. | [Contact dimension](P21481/ContactDimension.lean#L17) |
 | Is the median unique? | Yes under the paper's density hypotheses. The proof also gives the two local rates. | [Median estimates](P21481/MedianRates.lean#L26) · [Full support](P21481/FullSupport.lean) |
-| Which ranks are missing? | At a boundary median the missing ranks are $B\cap N_m$, where $N_m$ is the outer normal cone. Every admissible dimension occurs. | [Range](P21481/DistributionRange.lean#L15) · [Examples](P21481/RealizeNormalDimension.lean) · [Cone shapes](P21481/PrescribedCone.lean#L14) |
+| Which ranks are missing? | At a boundary median the missing ranks are $B\cap N_m$, where $N_m$ is the outer normal cone. Every admissible dimension occurs. | [Range](P21481/DistributionRange.lean#L15) · [Examples](P21481/RealizeNormalDimension.lean) · [Ray guide](RAY.md) · [Cone shapes](P21481/PrescribedCone.lean#L14) |
 | What do the contours look like? | In the interior case they become concentric spheres. In the boundary case one homeomorphism turns all contours into spheres tangent at the origin. | [Both cases](P21481/ContourProperties.lean) · [Boundary map](P21481/BoundaryContours.lean#L14) |
 
 ### A short proof tour
