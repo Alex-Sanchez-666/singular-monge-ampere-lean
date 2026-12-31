@@ -1089,3 +1089,8 @@ import P21481.ConvexHessianNonneg
 import P21481.MollifiedPotential
 import P21481.ShiftedInverse
 import P21481.MeasurableShiftedEnergy
+import P21481.VariancePotentialLimit
+import P21481.SmoothCompactVariance
+import P21481.CompactWeightBounds
+import P21481.RegularizedFlatWeight
+import P21481.WeightedVarianceOfSmoothCompact

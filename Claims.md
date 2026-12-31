@@ -140,7 +140,7 @@ any base measure for which its premise holds.
 2. [Extension](P21481/WeightedVarianceOfExtended.lean) replaces both convex potentials and the test by globally Lipschitz functions. They agree with the originals on a neighborhood of the body, preserving derivatives and second-order expansions. The extended test can grow linearly outside the body.
 3. [Quadratic regularization](P21481/WeightedVarianceOfRegularized.lean) adds $δ‖y‖^2/2$ to the potential. Both the exponential weight and the [inverse Hessian energy](P21481/ShiftInverseTrace.lean) decrease, so the same majorant works for every $δ>0$. [Fatou with moving centers](P21481/RemoveQuadraticWeight.lean) removes this perturbation.
 
-[RegularizedVarianceBound](P21481/RegularizedVarianceBound.lean) remains to be proved. The steps above do not yet transfer the smooth Brascamp–Lieb theorem through mollification and localization.
+For Lebesgue measure the [smoothing argument](P21481/WeightedVarianceOfSmoothCompact.lean) now reduces [RegularizedVarianceBound](P21481/RegularizedVarianceBound.lean) to [SmoothCompactVariance](P21481/SmoothCompactVariance.lean). The latter remains open.
 
 ### Passing to the limit at fixed δ
 
@@ -193,3 +193,18 @@ The smoothed Hessian is positive semidefinite, so shifting by $δI$
 gives an [inverse](P21481/ShiftedInverse.lean). Its energy is
 [measurable](P21481/MeasurableShiftedEnergy.lean) even for a merely
 measurable Jacobian field.
+
+### How the two potentials are smoothed
+
+[WeightedVarianceOfSmoothCompact](P21481/WeightedVarianceOfSmoothCompact.lean)
+combines the reductions for additive Haar measure. The proof
+[moves the density into the integrand](P21481/RegularizedFlatWeight.lean)
+before smoothing both $U=-\log w$ and $V$ at scale $1/(n+1)$.
+The [uniform bound for the weights](P21481/CompactWeightBounds.lean)
+and the [variance limit](P21481/VariancePotentialLimit.lean)
+allow both potentials to return to their original values. The Lipschitz
+test stays fixed throughout this step.
+
+The remaining compact estimate still requires a proof from the classical
+Brascamp–Lieb inequality, including the localization to the body and the
+justification for Lipschitz tests. It is not a literature assumption.
