@@ -528,3 +528,13 @@ Suppose the invertible operators $D_i$ converge to a rank one map $Q$ in dimensi
 Choose $v$ with $|Qv|=1$. The [moving unit vectors](P21481/MovingPoleLimit.lean) in the directions of $D_i v$ have bounded inverse images. In contrast, a point with a substantial transverse coordinate must have a [large inverse image](P21481/MovingPoleTailBound.lean). This permits [packing arbitrarily many disjoint bands](P21481/MovingPolePacking.lean) in the unit ball. Each band retains a fixed fraction of the transverse mass. The [change to the limiting line](P21481/PoleLineDistance.lean) costs at most twice the distance between the two unit vectors.
 
 [ProjectedEven](P21481/ProjectedEven.lean) proves exact central symmetry of each reference image. Passing from concentration and symmetry to the normalized two-pole test limit remains open.
+
+### Step 6 · Equal weights in rank one
+
+[RankOneProjectedLimit](P21481/RankOneProjectedLimit.lean) treats a sequence of invertible operators converging to rank one in ambient dimension at least two. Assume the paired coordinate identity, a vanishing relative error in the two-sided mass comparison, and convergence of the normalized masses to $m>0$. For a unit vector $e$ spanning the limiting image, the limit acts on every continuous, compactly supported, nonnegative test $f$ by
+
+$$
+\frac{m}{2}\int_0^\infty \bigl(f(re)+f(-re)\bigr)\,dr.
+$$
+
+The [unit ball normalization](P21481/UnitProjection.lean) makes the radial coordinate have [ordinary length measure](P21481/UnitRadialTest.lean). For even tests, [uniform continuity](P21481/EvenPoleUniform.lean) controls the error near the limiting line and [concentration](P21481/UnitPoleConcentration.lean) controls its complement. [Central symmetry](P21481/UnitEvenIdentity.lean) then gives equal weights. [Dilation](P21481/TwoPoleTestLimit.lean) handles arbitrary support radii and [the two-sided comparison](P21481/UnitLimitTransfer.lean) restores the original mass law.
