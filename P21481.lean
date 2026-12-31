@@ -1139,3 +1139,8 @@ import P21481.RoundHeight
 import P21481.ReferenceAngular
 import P21481.PlateauRadius
 import P21481.ScalarSectionRadius
+import P21481.ScalarCoordinates
+import P21481.ScalarMeasureLimit
+import P21481.ScalarSectionBound
+import P21481.ScalarViewData
+import P21481.ScalarSectionLimits

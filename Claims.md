@@ -288,3 +288,16 @@ identity using the previously proved limiting gradient law. It requires
 convergence of scalar sections and convergence against compactly supported
 tests for their Monge–Ampère measures. The assembly for the original
 sequence is still pending.
+
+### Returning to the original functional
+
+[ScalarSectionLimits](P21481/ScalarSectionLimits.lean) starts with the two
+measure bounds from the manuscript and Hausdorff convergence to round
+scalar sections. [ScalarViewData](P21481/ScalarViewData.lean) transports
+the bounds to the rescaled potentials. The determinant of the slope
+dilation equals the rank dilation, so both the reference measure and
+the functional retain their normalization. [Boundedness at height one](P21481/ScalarSectionBound.lean)
+follows from diameter convergence. The resulting limit of the original
+functional is written as the integrated section volume and strict polar
+mass of the round family. Identification with the radial potential and
+assembly of the original sequence are still pending.
