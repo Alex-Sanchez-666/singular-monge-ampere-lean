@@ -577,5 +577,22 @@ $$
 $$
 
 These bounds concern $V$ itself after the affine term in the hypothesis
-has been subtracted from $U$. The pointwise determinant identity,
-uniform ellipticity and the linear Schauder estimates for $V-W$ remain open.
+has been subtracted from $U$.
+
+### From the Alexandrov measure to uniform ellipticity
+
+The [local density argument](P21481/HessianAbsDetOfDensity.lean)
+starts with a convex twice continuously differentiable function and a
+continuous density positive at the point in question. The gradient
+image has measure at most the integral of the absolute Jacobian.
+Comparing the two densities on shrinking balls forces the absolute
+Jacobian to be positive at the point. The inverse function theorem now
+gives local injectivity, so the same comparison with equality gives
+the pointwise formula.
+
+Convexity gives [nonnegative Hessian](P21481/LocalHessianNonneg.lean).
+If the density is bounded below by $a>0$ and the Hessian norm is at
+most $B$, each eigenvalue is at least $a/B^{d-1}$ by the product
+formula. The [resulting theorem](P21481/EllipticAnnularReplacement.lean)
+gives $\det D^2V=\det D^2W$ and uniform ellipticity on the smaller ball.
+The linearized estimates for $V-W$ remain open.

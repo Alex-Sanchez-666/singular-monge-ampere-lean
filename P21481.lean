@@ -1264,3 +1264,14 @@ import P21481.SandwichDifference
 import P21481.TiltedHessianBounds
 import P21481.SectionHessianBounds
 import P21481.AnnularHessianReplacement
+import P21481.LocalDensityOrder
+import P21481.LocalInjectionOfDet
+import P21481.SmoothSlopeImage
+import P21481.LocalHessianNonneg
+import P21481.HessianAbsDetOfDensity
+import P21481.C2HessianForm
+import P21481.SpectralBounds
+import P21481.SpectralFormLower
+import P21481.EllipticOfDensity
+import P21481.ModelHessianDet
+import P21481.EllipticAnnularReplacement
