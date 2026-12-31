@@ -38,6 +38,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What does the conjugate tell us? | It is finite everywhere with minimum zero. Its slope image contains the projected domain and lies in its closure. The slopes at zero are exactly the points common to all positive projected sections. | [Conjugate theorem](P21481/ProjectedConjugate.lean) · [Weighted measure formula](P21481/WeightedConjugateMass.lean) · [Separation](P21481/ZeroSlopeEpigraph.lean) |
 | Can a nonzero point belong to every projected section? | No. A common nonzero point would force the volume at small heights to decay faster than the lower bound from monotonicity permits. Thus the conjugate has a unique slope at zero. | [Projected equation](P21481/ProjectedEquation.lean) · [Common intersection](P21481/CommonProjectionZero.lean) · [Slab estimate](P21481/ProjectedSlabBound.lean) |
 | What do the original sections look like? | Divide by the diameter at height 1. The limit has unit diameter there and convergence is locally uniform in positive height. If the functional ratios tend to 1 at every integer power of two, the limiting sections satisfy $C(v)=v^β C(1)$. Roundness remains open. | [Diameter normalization](P21481/PhysicalLimit.lean) · [Dyadic argument](P21481/PlateauHomothety.lean) |
+| What is the projected height on a plateau? | On the interior of the union of positive dilates of the unit section $K$, the height is the Minkowski functional of $K$ raised to $1/β$. This allows the origin to lie on the boundary. | [Gauge formula](P21481/DyadicGauge.lean) · [Domain](P21481/PlateauDomain.lean) |
 
 ### A short proof tour
 
@@ -56,6 +57,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/physical-limit-axioms.txt) · [Source checksums](verification/physical-limit.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/dyadic-gauge-axioms.txt) · [Source checksums](verification/dyadic-gauge.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

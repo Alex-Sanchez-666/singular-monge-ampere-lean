@@ -724,3 +724,7 @@ The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and r
 [PhysicalLimit](P21481/PhysicalLimit.lean) uses the nonempty interior of the unit section to prove that the ratio of diameter to longest axis tends to a strictly positive number. Continuity of linear images on compact sets gives local uniformity in height. This argument does not require strict positivity of the limit operator on its range.
 
 [PlateauHomothety](P21481/PlateauHomothety.lean) starts from convergence with a common normalizer and the two conclusions of the height theorem. Each positive height lies between two integer powers of two, so monotonicity forces constancy. Its equality case proves homothety in the original metric. The shape of the unit section is still unknown.
+
+### Recovering the projected height
+
+[DyadicGauge](P21481/DyadicGauge.lean) uses the closed epigraph description and the conjugate at zero from the projected equation. On the open domain, supporting slopes identify the closed sublevels with ordinary sublevels. Positive dilates of the unit section cover this domain and stay inside its closure. Taking interiors recovers the domain. The proof uses the infimum of admissible dilations only there, with a separate argument for height zero.

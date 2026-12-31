@@ -884,3 +884,7 @@ import P21481.PlateauProjection
 import P21481.PhysicalLimit
 import P21481.PhysicalHomothety
 import P21481.PlateauHomothety
+import P21481.GaugeFromSublevels
+import P21481.PlateauDomain
+import P21481.PlateauGauge
+import P21481.DyadicGauge
