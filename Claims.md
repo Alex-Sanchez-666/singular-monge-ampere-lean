@@ -20,7 +20,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | projected-law.tex 17 | proposition | pr:project | 04e5a72ddfe05724 | phase 1 proved by [projected_equation](P21481/ProjectedEquation.lean) for every positive scaling of the selected self-adjoint limit map. Only the lower-rank power concavity implication uses [Brunn–Minkowski](P21481/OpenBrunnMinkowski.lean). See [fiber identities](P21481/FiberPush.lean), [conjugate](P21481/ProjectedConjugate.lean) and [singleton](P21481/CommonProjectionZero.lean). |
 | projection.tex 18 | lemma | lem:plateau | cbcc1f106ab98866 | open |
 | variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | [proved from scalar Brascamp–Lieb](P21481/VectorVarianceLemma.lean) |
-| variance.tex 53 | lemma | lem:ball | ef9a6dae3611b329 | open |
+| variance.tex 53 | lemma | lem:ball | ef9a6dae3611b329 | [proved from Alexandrov and scalar Brascamp–Lieb](P21481/BallLemma.lean) |
 | gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | open |
 | linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | open |
 | linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | open |
@@ -125,8 +125,9 @@ It derives the Hessian change of power and the trace identities.
 [ProjectedBallOfScalar](P21481/ProjectedBallOfScalar.lean)
 proves the implication in the projected setting with gauge and closed
 epigraph identities. It takes the two density alternatives from the projected
-equation after Brunn–Minkowski in lower rank. The manuscript statement
-lem:ball remains open.
+equation after Brunn–Minkowski in lower rank.
+
+[The ball lemma](P21481/BallLemma.lean) treats arbitrary positive log-concave weights. It derives the [convexity of the gauge on its effective domain](P21481/GaugeDomain.lean) and [the closed epigraph identity](P21481/GaugeEpigraph.lean) from the convex body hypotheses. For the reverse inclusion at level $t^{d+1}$, first show membership in $sK$ for every $s>t$, then use closedness as $s$ decreases to $t$. This also works when the origin is on the boundary. [Measurability of the zero extension](P21481/GaugePowerInterior.lean) follows from continuity of the logarithm on the open cone.
 
 The following three reductions are checked for the unnormalized inequality.
 The intended base measure is Lebesgue measure. Each reduction applies to

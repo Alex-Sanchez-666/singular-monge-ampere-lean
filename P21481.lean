@@ -1122,3 +1122,7 @@ import P21481.ProjectionEnergy
 import P21481.AeDiffTest
 import P21481.InverseZeroNonneg
 import P21481.VectorVarianceLemma
+import P21481.GaugeDomain
+import P21481.GaugeEpigraph
+import P21481.GaugePowerInterior
+import P21481.BallLemma
