@@ -35,7 +35,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
 | inverse-scale.tex 11 | corollary | cor:inverse | 09b043600f6163c3 | phase 1 proved by inverse_slope_scale and inverse_rank_scale, with ContactSum only for the distribution function |
-| inverse-scale.tex 36 | proposition | pr:flat | 7842970d5f33b811 | open |
+| inverse-scale.tex 36 | proposition | pr:flat | 7842970d5f33b811 | open. [Projection estimate](P21481/FlatProjection.lean) and [radial contraction](P21481/FlatSegment.lean) checked individually. The mass comparison and sharpness remain open |
 | tangent.tex 13 | theorem | th:tangent | c1c11c892af8921e | open |
 | tangent.tex 41 | theorem | th:contrast | 8486fbc7aed5270a | open |
 | tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | open |

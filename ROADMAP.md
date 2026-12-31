@@ -146,3 +146,4 @@
 2026-12-29. Prove the global homeomorphism for all boundary contours. See verification/boundary-contours-axioms.txt and HISTORY.md for assumptions and remaining steps.
 2026-12-31. See README.md for the mathematical guide and PROOF_PLAN.md for the 12 steps covering all 39 labels. Earlier development notes remain in HISTORY.md.
 2026-12-31. Ray example checked against ray.tex. RAY.md identifies the potential, Jacobian sign, density normalization, regularity, support, median and exact range in the existing verified development.
+2026-12-31. FlatProjection and FlatSegment passed individual Lean checks with empty diagnostics. See verification/flat-geometry.txt. Pending root integration and the remaining mass and exponent arguments for pr:flat.

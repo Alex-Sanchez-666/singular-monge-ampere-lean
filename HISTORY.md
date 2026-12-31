@@ -474,3 +474,7 @@ Given RangeTopology, a boundary median and a CollapseAxis, contourMap_bijOn give
 ## Prove the global homeomorphism for all boundary contours
 
 Theorem boundary_contours completes cor:contours together with quantile_contour_properties. It constructs one homeomorphism on the support with the median adjoined and proves both image formulas for every radius in (0,1). The forward limit uses closedness of the dual slope graph and contact rigidity. For the inverse, quantile_normal_bound tests the slope inequalities in the output direction and works even at unit normal ranks. The transport hypotheses and the cited Rockafellar decomposition ContactSum suffice. Guarded root check and axiom audit passed for 518 modules and 902 theorems. The support flatness proposition is still open.
+
+## Geometry of support flatness
+
+[flat_projection_bound](P21481/FlatProjection.lean) tests the normal inequality in the direction of the projected displacement. A normal disk of radius $a$ and a rank within $s$ of its center give $a\lVert P_E(y-m)\rVert\le s\lVert y-m\rVert$. [flat_segment](P21481/FlatSegment.lean) preserves this bound when the output is contracted to any smaller positive radius, including when the median is on the boundary. Both modules passed individual Lean checks. The preceding root audit covers the development through boundary contours.
