@@ -1017,3 +1017,8 @@ import P21481.SoftPositionDerivative
 import P21481.SoftPositionTrace
 import P21481.SoftPositionEnergy
 import P21481.SoftPositionEnergyAE
+import P21481.ClipCenter
+import P21481.AngularMinimum
+import P21481.PositionCenterComparison
+import P21481.SoftCenterSubsequence
+import P21481.HomogeneousBallOfFreeCenters

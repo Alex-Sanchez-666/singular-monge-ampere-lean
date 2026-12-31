@@ -790,3 +790,9 @@ Use $Z_η(y)=y/(ρ(y)+η)$ for $η>0$. The epigraph description puts each test i
 The [derivative](P21481/SoftPositionDerivative.lean) splits into the old tangential derivative scaled by $ρ/(ρ+η)$ and a rank-one term. In the [weighted energy](P21481/SoftPositionEnergyAE.lean) the mixed terms vanish. The extra scalar coefficient is bounded by $1/(b(b-1)ρ^b)$ and tends to zero pointwise off the origin. The [integrated error vanishes](P21481/JointSoftErrorZero.lean) by dominated convergence. [Fatou’s lemma](P21481/SoftPositionLimit.lean) allows moving centers.
 
 [HomogeneousBallOfSoftPosition](P21481/HomogeneousBallOfSoftPosition.lean) states the remaining conditions explicitly. In particular, the estimates for regularized tests and convergence of their centers to a common limit still need proofs.
+
+### Independent centers in the regularized estimates
+
+Suppose every position test has norm at most $R$. A center of norm greater than $2R$ can be replaced by zero without increasing any squared distance. Thus [a subsequence of centers](P21481/SoftCenterSubsequence.lean) converges in the closed ball of radius $2R$ for each fixed exponent. The limiting points may differ.
+
+[AngularMinimum](P21481/AngularMinimum.lean) applies Fatou’s lemma to prove lower semicontinuity of the weighted angular squared distance as a function of the center. Its minimum on the same ball works simultaneously for every exponent because [the radial integral factors out](P21481/PositionCenterComparison.lean). [HomogeneousBallOfFreeCenters](P21481/HomogeneousBallOfFreeCenters.lean) therefore only needs the existence of a center for each regularized estimate. Those estimates remain open.
