@@ -1134,3 +1134,8 @@ import P21481.FullRankVolumeLimit
 import P21481.FullRankDomination
 import P21481.PlateauScale
 import P21481.ScalarRoundLimit
+import P21481.RoundGradientMass
+import P21481.RoundHeight
+import P21481.ReferenceAngular
+import P21481.PlateauRadius
+import P21481.ScalarSectionRadius

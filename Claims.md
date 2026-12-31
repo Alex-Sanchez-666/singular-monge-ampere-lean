@@ -271,5 +271,20 @@ does the same for $t_i/(ℓ_i V_i)$. Their product determines the
 [scale limit](P21481/PlateauScale.lean) of $ℓ_i/t_i^β$ without further extraction.
 The [change of normalization](P21481/ScalarRoundLimit.lean) preserves local
 uniform convergence in height. The plateau lemma remains open pending
-identification of the radius, potential and functional limits and assembly
+identification of the potential and functional limits and assembly
 for the original sequence.
+
+### The radius coefficient
+
+For round limits with radius $r v^{1/(d+1)}$, the [limiting height](P21481/RoundHeight.lean)
+is $G(y)=(‖y‖/r)^{d+1}$ on the entire space. Its gradient has norm
+$a ‖y‖^d$ with $a=(d+1)/r^{d+1}$. The preimage of the open ball of
+radius $a$ is the open unit ball. The radial reference mass of that
+target ball is $a$, so [the gradient law fixes $a$](P21481/RoundGradientMass.lean)
+as the unit ball volume $ω_d$. Hence $r=((d+1)/ω_d)^{1/(d+1)}$.
+
+[ScalarSectionRadius](P21481/ScalarSectionRadius.lean) derives this
+identity using the previously proved limiting gradient law. It requires
+convergence of scalar sections and convergence against compactly supported
+tests for their Monge–Ampère measures. The assembly for the original
+sequence is still pending.
