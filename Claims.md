@@ -538,4 +538,21 @@ $$
 
 The [normalized replacement equation](P21481/NormalizedReplacementEquation.lean)
 includes both this identity and the uniform density estimates.
-The interior regularity and linearized estimates remain open.
+
+### Interior regularity
+
+The phase-one input [AlexandrovInteriorHalf](P21481/AlexandrovInteriorHalf.lean)
+uses the Hessian part of [De Philippis–Figalli, v1, Theorem 2.19](https://arxiv.org/pdf/1310.6167v1#page=18)
+at exponent $1/2$. Its hypotheses require a normalized convex domain,
+zero boundary values, the Alexandrov equation and a positive density with
+uniform lower, upper and Hölder bounds.
+
+The [application](P21481/NormalizedReplacementRegular.lean) verifies
+these hypotheses. In particular, the diameter is at most three, so the
+Lipschitz bound $M$ gives a Hölder bound $2M$. The
+[regular replacement](P21481/RegularAnnularReplacement.lean) selects
+the constants before the ball and perturbation. The [inner radius](P21481/SectionInnerRadius.lean)
+and [pullback](P21481/SectionPullbackTwice.lean) give twice continuous
+differentiability after restoring the supporting plane.
+Quantitative Hessian estimates in the original coordinates, ellipticity
+and the linear Schauder argument remain open.
