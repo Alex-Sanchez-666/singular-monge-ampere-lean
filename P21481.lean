@@ -1311,3 +1311,7 @@ import P21481.SphereSlopesOfValue
 import P21481.EntireDilation
 import P21481.TangentModel
 import P21481.LinearSlopesOfValue
+import P21481.NormalizeValueFailure
+import P21481.ValueFailureSequence
+import P21481.ExcludeRadialLinearLimit
+import P21481.FailureWithoutLinearLimit

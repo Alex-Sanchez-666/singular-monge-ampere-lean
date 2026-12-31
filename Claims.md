@@ -654,3 +654,23 @@ and [fixes the radial model](P21481/TangentModel.lean).
 
 This proves the implication used in cor:preliminary. The uniform value
 bound on the high branch still needs a proof.
+
+### Normalized errors
+
+If the uniform linear value estimate fails, [qualitative stability](P21481/QualitativeStability.lean)
+still bounds the relative errors by a sequence tending to zero.
+[Take their suprema](P21481/NormalizeValueFailure.lean) $A_i$ and dilate
+about the origin so that a point of error larger than $A_i/2$ in relative
+units lies on the unit sphere. This works even if the supremum is never attained.
+
+The [resulting sequence](P21481/ValueFailureSequence.lean) satisfies
+$A_i>0$, $A_i\to0$, $ε_i/A_i\to0$. The normalized errors
+$F_i=(v_i-W)/A_i$ satisfy $|F_i(x)|\le\|x\|^κ$ everywhere.
+Any locally uniform limit off the origin inherits this growth bound. If it
+solved the linearized equation, the [modes lemma](P21481/ModesLemma.lean)
+would force it to vanish. Uniform convergence on the unit sphere
+[then contradicts the lower bound](P21481/ExcludeRadialLinearLimit.lean).
+
+[The combined argument](P21481/FailureWithoutLinearLimit.lean) leaves two
+tasks for the value estimate. Extract a locally uniformly convergent subsequence
+and prove that its limit satisfies the equation.
