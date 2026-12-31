@@ -1173,3 +1173,9 @@ import P21481.EntirePotential
 import P21481.UniformPolarStep
 import P21481.HeightWindowBounds
 import P21481.FinitePlateauTest
+import P21481.RadialFunctionalPos
+import P21481.MidpointIndex
+import P21481.NarrowWindow
+import P21481.MidpointControl
+import P21481.PropagateWindow
+import P21481.PropagationInHeight

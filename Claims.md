@@ -21,7 +21,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | projection.tex 18 | lemma | lem:plateau | cbcc1f106ab98866 | [proved in phase 1](P21481/PlateauLemma.lean) with Alexandrov, scalar Brascamp–Lieb and Brunn–Minkowski on subspaces |
 | variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | [proved from scalar Brascamp–Lieb](P21481/VectorVarianceLemma.lean) |
 | variance.tex 53 | lemma | lem:ball | ef9a6dae3611b329 | [proved from Alexandrov and scalar Brascamp–Lieb](P21481/BallLemma.lean) |
-| gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | open |
+| gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | [proved in phase 1](P21481/PropagationInHeight.lean) with the three subspace inputs of the plateau lemma |
 | linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | open |
 | linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | open |
 | linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | open |
@@ -346,7 +346,7 @@ constructs the compact sections directly from the potential at every positive
 height. [DyadicFunctionalLimit](P21481/DyadicFunctionalLimit.lean) shows that
 if the dyadic ratios about moving heights tend to one, the values there
 converge to the radial model value. This uses the same three literature
-inputs as the plateau lemma. The uniform propagation inequalities remain open.
+inputs as the plateau lemma.
 
 **Two steps toward propagation.** For any positive tolerance $a$ and
 sufficiently small mass error, [uniform doubling](P21481/UniformPolarStep.lean)
@@ -357,3 +357,20 @@ shows that, given a target accuracy, some finite range $|n|\le m$ suffices
 for testing the ratios $P(2^n t)/P(t)$ near one. Its conclusion is closeness
 of $P(t)$ to the radial value. [Iteration](P21481/HeightWindowBounds.lean)
 bounds intermediate values in terms of the endpoints of a dyadic interval.
+
+### Propagation in height
+
+Fix $0<δ<1/2$ and write $p_*$ for the [positive radial value](P21481/RadialFunctionalPos.lean).
+For the normalized problem on a fixed space with Haar measure, the
+[proof](P21481/PropagationInHeight.lean) chooses $A=2^{2m}$, $0<q<1$
+and a positive error threshold before quantifying over potentials and heights.
+
+* If $P(t)≤(1-δ)p_*$, then $P(At)≤(1-q)P(t)$.
+* If $P(t)≥(1+δ)p_*$, then $P(t/A)≥(1+q)P(t)$.
+
+A failure of either implication would give a dyadic interval on which
+the endpoint values are too close. The [intermediate ratios](P21481/NarrowWindow.lean)
+then pass the finite plateau test at the geometric midpoint. The
+[midpoint estimate](P21481/MidpointControl.lean) excludes both offending
+endpoint values. The [scalar argument](P21481/PropagateWindow.lean)
+handles a zero initial value before taking any ratios.
