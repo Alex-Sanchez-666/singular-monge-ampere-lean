@@ -37,6 +37,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Which law does the projected gradient satisfy? | The gradient of the projected height sends the weighted volume to a positive finite multiple of the radial reference measure. In one dimension this is a constant multiple of length. | [Both volume and pushforward formulas](P21481/FiberPush.lean) · [Rank one](P21481/ProjectedRankOne.lean) · [Higher ranks](P21481/ProjectedHighRank.lean) |
 | What does the conjugate tell us? | It is finite everywhere with minimum zero. Its slope image contains the projected domain and lies in its closure. The slopes at zero are exactly the points common to all positive projected sections. | [Conjugate theorem](P21481/ProjectedConjugate.lean) · [Weighted measure formula](P21481/WeightedConjugateMass.lean) · [Separation](P21481/ZeroSlopeEpigraph.lean) |
 | Can a nonzero point belong to every projected section? | No. A common nonzero point would force the volume at small heights to decay faster than the lower bound from monotonicity permits. Thus the conjugate has a unique slope at zero. | [Projected equation](P21481/ProjectedEquation.lean) · [Common intersection](P21481/CommonProjectionZero.lean) · [Slab estimate](P21481/ProjectedSlabBound.lean) |
+| What do the original sections look like? | Divide by the diameter at height 1. The limit has unit diameter there and convergence is locally uniform in positive height. If the functional ratios tend to 1 at every integer power of two, the limiting sections satisfy $C(v)=v^β C(1)$. Roundness remains open. | [Diameter normalization](P21481/PhysicalLimit.lean) · [Dyadic argument](P21481/PlateauHomothety.lean) |
 
 ### A short proof tour
 
@@ -55,6 +56,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/projected-equation-axioms.txt) · [Source checksums](verification/projected-equation.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/physical-limit-axioms.txt) · [Source checksums](verification/physical-limit.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

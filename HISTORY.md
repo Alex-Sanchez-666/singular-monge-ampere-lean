@@ -718,3 +718,9 @@ Suppose a nonzero point belongs to every positive projected section. For each he
 For small gradients, the [projected slab estimate](P21481/ProjectedSlabBound.lean) gives an upper bound of order $v log(e/v)$, uniform in the choice of lift. [Large gradients](P21481/GradientTailLinear.lean) cost at most a constant times $v$. The [lower bound](P21481/TwoVolumeBounds.lean) has order $v^γ$ with $γ<1$, a contradiction.
 
 The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and radial normalization in both measure identities. In Lean the surviving subspace is called W, the conjugate is F and the positive radial constant is d. The theorem allows any positive rescaling of the limiting map, including the diameter normalization. The preceding unnumbered convergence statement for the diameter normalization requires separate verification.
+
+### Diameter normalization and dyadic plateaus
+
+[PhysicalLimit](P21481/PhysicalLimit.lean) uses the nonempty interior of the unit section to prove that the ratio of diameter to longest axis tends to a strictly positive number. Continuity of linear images on compact sets gives local uniformity in height. This argument does not require strict positivity of the limit operator on its range.
+
+[PlateauHomothety](P21481/PlateauHomothety.lean) starts from convergence with a common normalizer and the two conclusions of the height theorem. Each positive height lies between two integer powers of two, so monotonicity forces constancy. Its equality case proves homothety in the original metric. The shape of the unit section is still unknown.

@@ -873,3 +873,14 @@ import P21481.ShiftedVolumeSlab
 import P21481.CommonProjectionZero
 import P21481.ClosedSublevelIntegral
 import P21481.ProjectedEquation
+import P21481.CompactDiameter
+import P21481.ImageDiameter
+import P21481.JointLocalLimit
+import P21481.BodyImageLimit
+import P21481.ImageDiameterRatio
+import P21481.DyadicPlateau
+import P21481.DyadicLimitValues
+import P21481.PlateauProjection
+import P21481.PhysicalLimit
+import P21481.PhysicalHomothety
+import P21481.PlateauHomothety
