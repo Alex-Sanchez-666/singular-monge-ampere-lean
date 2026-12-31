@@ -20,6 +20,7 @@ theorem joint_view_limit {d : ℕ} [NeZero d] (hd : Module.finrank ℝ E = d) (h
       ν i A ≤ ENNReal.ofReal (1+ε i) * singularRadialMeasure μ A) :
     ∃ (L T D : ℕ → E ≃ₗ[ℝ] E) (p : ∀ i, PrincipalFrame (L i) d),
     let s := fun i => t i / (p i).l 0
+    (∀ i, LinearMap.adjoint (L i).toLinearMap = (L i).toLinearMap) ∧
     (∀ i x y, ⟪L i y,T i x⟫ = t i * ⟪y,x⟫) ∧
     (∀ i x, D i (T i x) = s i • x) ∧
     (∀ i x, D i x = ((p i).l 0)⁻¹ • LinearMap.adjoint (L i).toLinearMap x) ∧
@@ -51,14 +52,14 @@ theorem joint_view_limit {d : ℕ} [NeZero d] (hd : Module.finrank ℝ E = d) (h
       μ (slopeImage univ (f i) A) ≤ ENNReal.ofReal (1+ε i) * singularRadialMeasure μ A := by
     rw [← hν i A hA]
     exact hmass i A hA
-  obtain ⟨L,T,D,p,hpair,hDT,hadj,hnorm,hi,ho,φ,Q,m,A,B,hφ,hQ,hD,hm,hb,hA,hB,hint⟩ :=
+  obtain ⟨L,T,D,p,hL,hpair,hDT,hadj,hnorm,hi,ho,φ,Q,m,A,B,hφ,hQ,hD,hm,hb,hA,hB,hint⟩ :=
     entire_view_subsequence μ hd f t ε ht hε hc hn hu0 hma
   let s := fun i => t i / (p i).l 0
   have hs (i : ℕ) : 0 < s i := div_pos (ht i) ((p i).pos 0)
   have hM : 0 < 2 * (Module.finrank ℝ E : ℝ) := by have hd0 := lt_trans zero_lt_one hd'; rw [hd]; positivity
   have hv (i : ℕ) := view_mass_volume μ (T i) (L i) (D i) (ht i) (hs i) hM (hε i)
     (hpair i) (hDT i) (hc i) (hn i) (hu0 i) (hi i).choose_spec (ho i) (hma i)
-  refine ⟨L,T,D,p,hpair,hDT,hadj,hnorm,hi,ho,(hv 0).1,?_,?_,
+  refine ⟨L,T,D,p,hL,hpair,hDT,hadj,hnorm,hi,ho,(hv 0).1,?_,?_,
     φ,Q,m,A,B,hφ,hQ,hD,hm,hb,hA,hB,hint,?_⟩
   · intro i
     have hh := (hv i).2.2

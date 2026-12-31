@@ -1,3 +1,4 @@
+import P21481.SymmetricNormalization
 import P21481.ViewSubsequence
 import P21481.ViewCoordinates
 import P21481.EntireSectionJohn
@@ -18,6 +19,7 @@ theorem entire_view_subsequence {d : ℕ} [NeZero d] (hd : Module.finrank ℝ E 
       μ (slopeImage univ (f i) A) ≤ ENNReal.ofReal (1+ε i) * singularRadialMeasure μ A) :
     ∃ (L T D : ℕ → E ≃ₗ[ℝ] E) (p : ∀ i, PrincipalFrame (L i) d),
     let s := fun i => t i / (p i).l 0
+    (∀ i, LinearMap.adjoint (L i).toLinearMap = (L i).toLinearMap) ∧
     (∀ i x y, ⟪L i y,T i x⟫ = t i * ⟪y,x⟫) ∧
     (∀ i x, D i (T i x) = s i • x) ∧
     (∀ i x, D i x = ((p i).l 0)⁻¹ • LinearMap.adjoint (L i).toLinearMap x) ∧
@@ -33,12 +35,13 @@ theorem entire_view_subsequence {d : ℕ} [NeZero d] (hd : Module.finrank ℝ E 
       (∀ i v, (A i v : Set E) = L (φ i) ⁻¹' sectionAt univ (f (φ i)) (t (φ i) * v.val)) ∧
       TendstoLocallyUniformly A B atTop ∧
       ∀ v, Convex ℝ (B v : Set E) ∧ (interior (B v : Set E)).Nonempty := by
-  choose L a hi ho using fun i =>
+  choose J a₀ hi₀ ho₀ using fun i =>
     entire_section_john μ (ht i) (hε i) (hc i) (hn i) (fun A hA => (hma i A hA).1)
+  choose L a hL hi ho using fun i => symmetric_normalization (J i) (hi₀ i) (ho₀ i)
   let p := fun i => Classical.choice (principal_frame_exists (L i) hd)
   choose T D hpair hDT hadj hnorm using fun i => view_coordinates (L i) (p i) (ht i)
   have hM : 0 < 2 * (Module.finrank ℝ E : ℝ) := by have hdpos := Nat.pos_of_ne_zero (NeZero.ne d); rw [hd]; positivity
-  exact ⟨L,T,D,p,hpair,hDT,hadj,hnorm,(fun i => ⟨a i,hi i⟩),ho,
+  exact ⟨L,T,D,p,hL,hpair,hDT,hadj,hnorm,(fun i => ⟨a i,hi i⟩),ho,
     view_subsequence μ f t (fun i => t i / (p i).l 0) ε L T D hM ht
       (fun i => div_pos (ht i) ((p i).pos 0)) hε hpair hDT hnorm hc hn hu0
       (fun i => ⟨a i,hi i⟩) ho hma⟩
