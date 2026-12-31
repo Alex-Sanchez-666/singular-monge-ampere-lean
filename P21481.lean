@@ -742,3 +742,10 @@ import P21481.IntegratedVolumeLimit
 import P21481.SectionPolarLimit
 import P21481.IntegratedVolumeBound
 import P21481.NormalizedFunctionalLimit
+import P21481.HeightIntegralDilate
+import P21481.BodyGainCoordChange
+import P21481.HeightValueScale
+import P21481.IntegratedVolumeScale
+import P21481.StrictPolarScale
+import P21481.SectionFunctionalScale
+import P21481.OriginalFunctionalLimit

@@ -624,3 +624,9 @@ For the limiting angular law, each ray meets $H(x)=v$ at most once. Thus [the le
 Fix a positive height $v$. On each compact subset of the strict polar, the approximating support functions are [eventually below the threshold](P21481/CompactGainEventually.lean). The [lower bound](P21481/MovingOpenLower.lean) follows by inner approximation. For the [upper bound](P21481/MovingClosedUpper.lean), first choose a ball large enough to control the mass outside it. Inside the ball a compactly supported test majorizes the moving set for all sufficiently large indices. Nullity of the limiting level makes the two bounds agree.
 
 The [polar mass limit](P21481/SectionPolarLimit.lean) is the angular integral of $v/H$, bounded by the section volume. [Integrated volumes](P21481/IntegratedVolumeLimit.lean) converge by dominated convergence, first in space and then in height. [The real functional](P21481/NormalizedFunctionalLimit.lean) combines these limits after proving finiteness of both terms. The parameters are left arbitrary in this convergence step. The change from original to normalized coordinates and the derivative formula still require proofs.
+
+### Returning to the original heights
+
+For paired linear maps satisfying $\langle Ly,Tx\rangle=t\langle y,x\rangle$, write $V=|\det L|$. The [integrated section volume](P21481/IntegratedVolumeScale.lean) picks up a factor $tV$, while the [strict polar mass](P21481/StrictPolarScale.lean) picks up $V$. Dividing the first integral by the height cancels $t$. The [scaling identity](P21481/SectionFunctionalScale.lean) therefore has factor $V/t^\gamma$.
+
+[Convergence at every positive height](P21481/OriginalFunctionalLimit.lean) follows along the chosen affine views. The theorem takes the section and measure convergence data as inputs. It does not address the derivative or the equality case.
