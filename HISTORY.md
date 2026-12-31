@@ -678,3 +678,9 @@ The angular law is supported on the limiting subspace. The [cutoff identity](P21
 To compare two points on a fiber, translate a nearby differentiability point by their difference. The supporting inequality compares the two heights because the displacement is orthogonal to the gradient. Continuity passes this comparison to the original points. Reversing them gives [equality](P21481/LimitHeightFiber.lean).
 
 For [the sublevel identity](P21481/ProjectedSublevel.lean), interior points give one inclusion by closure. For the converse, a missing projected point remains missing at some strictly larger height by right continuity. Compactness then gives an open neighborhood disjoint from the epigraph below that larger height.
+
+### Slicing the sections
+
+Choose coordinates adapted to the projection. Haar measure becomes a positive finite constant times the product of Haar measures on the two factors. The [weight](P21481/HeightWeight.lean) is that constant times the measure of the open fiber. It is positive on the projected domain. Each fiber fits inside some compact section because height is constant along it, so its measure is finite.
+
+The [slicing identity](P21481/ProjectedWeight.lean) integrates the weight against the indicator of $G ≤ v$. The weight vanishes off the projected domain. The boundary of the original convex section has zero volume, so restricting to the open height domain preserves the volume.

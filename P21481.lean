@@ -818,3 +818,11 @@ import P21481.LimitHeightFiber
 import P21481.ConvexDescend
 import P21481.ProjectedHeight
 import P21481.ProjectedSublevel
+import P21481.FiberHaar
+import P21481.FiberVolumePosFinite
+import P21481.LimitHeightMemIff
+import P21481.HeightWeight
+import P21481.HeightSlicing
+import P21481.ProjectionCoordinates
+import P21481.FiberWeightMeasurable
+import P21481.ProjectedWeight
