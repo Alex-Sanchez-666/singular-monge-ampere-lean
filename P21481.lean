@@ -1167,3 +1167,9 @@ import P21481.CompactRound
 import P21481.PlateauLemma
 import P21481.PolarFunctional
 import P21481.DyadicFunctionalLimit
+import P21481.AffineStepObstruction
+import P21481.PolarStepObstruction
+import P21481.EntirePotential
+import P21481.UniformPolarStep
+import P21481.HeightWindowBounds
+import P21481.FinitePlateauTest

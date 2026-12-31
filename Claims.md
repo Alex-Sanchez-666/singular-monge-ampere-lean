@@ -347,3 +347,13 @@ height. [DyadicFunctionalLimit](P21481/DyadicFunctionalLimit.lean) shows that
 if the dyadic ratios about moving heights tend to one, the values there
 converge to the radial model value. This uses the same three literature
 inputs as the plateau lemma. The uniform propagation inequalities remain open.
+
+**Two steps toward propagation.** For any positive tolerance $a$ and
+sufficiently small mass error, [uniform doubling](P21481/UniformPolarStep.lean)
+gives $P(2t)\le (1+a)P(t)$ simultaneously for every positive height.
+The proof passes to affine limits and uses their monotonicity and strict
+positivity at height one. The [finite plateau test](P21481/FinitePlateauTest.lean)
+shows that, given a target accuracy, some finite range $|n|\le m$ suffices
+for testing the ratios $P(2^n t)/P(t)$ near one. Its conclusion is closeness
+of $P(t)$ to the radial value. [Iteration](P21481/HeightWindowBounds.lean)
+bounds intermediate values in terms of the endpoints of a dyadic interval.

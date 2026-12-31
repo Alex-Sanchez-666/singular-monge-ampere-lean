@@ -224,3 +224,4 @@
 2026-12-31. Step 7. Extracted round scalar limits from the dyadic hypothesis and the original measure bounds. Verified 1164 modules and 1661 declarations. See verification/dyadic-subsequence-axioms.txt and verification/dyadic-subsequence.sha256.
 2026-12-31. Step 7. Plateau lemma proved for the original sequence with only dyadic tests. Checked 1167 modules and 1665 declarations. See verification/plateau-axioms.txt and verification/plateau.sha256. Next prove propagation in height.
 2026-12-31. Canonical sections and dyadic functional convergence verified. Root import passed for 1169 modules, 1668 declarations audited. See verification/polar-functional-axioms.txt and verification/polar-functional.sha256.
+2026-12-31. Uniform doubling and finite plateau criterion verified. Root import passed for 1175 modules, 1675 declarations audited. See verification/finite-plateau-axioms.txt and verification/finite-plateau.sha256. Both propagation implications remain open.
