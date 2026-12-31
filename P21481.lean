@@ -1275,3 +1275,15 @@ import P21481.SpectralFormLower
 import P21481.EllipticOfDensity
 import P21481.ModelHessianDet
 import P21481.EllipticAnnularReplacement
+import P21481.DeterminantSmooth
+import P21481.RankOneDetLine
+import P21481.MeanDifferential
+import P21481.DeterminantRankOneDerivative
+import P21481.DetLowerOfForm
+import P21481.CofactorFormLower
+import P21481.SegmentNormBound
+import P21481.SegmentEllipticity
+import P21481.MeanDifferentialBounds
+import P21481.MeanCofactorLower
+import P21481.DeterminantLinearization
+import P21481.MeanDifferentialLower

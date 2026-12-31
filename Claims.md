@@ -596,3 +596,25 @@ most $B$, each eigenvalue is at least $a/B^{d-1}$ by the product
 formula. The [resulting theorem](P21481/EllipticAnnularReplacement.lean)
 gives $\det D^2V=\det D^2W$ and uniform ellipticity on the smaller ball.
 The linearized estimates for $V-W$ remain open.
+
+### Linearizing the determinant
+
+The [linearization theorem](P21481/DeterminantLinearization.lean)
+takes two symmetric operator fields $A,B$ with equal determinant,
+a common positive lower bound $mI$, norm bound $R$ and scaled
+half-Hölder estimates. It produces a linear functional on operators
+at each point. Suppressing the point, the formula is
+
+$$
+L(H)=\int_0^1 D\det(A+t(B-A))[H]\,dt.
+$$
+
+The [fundamental theorem of calculus](P21481/MeanDifferential.lean)
+gives $L(B-A)=0$. For a segment member $T$ and $v=Ty$,
+the [rank-one determinant formula](P21481/DeterminantRankOneDerivative.lean)
+gives $D\det(T)[v\otimes v]=\det(T)\langle Ty,y\rangle$.
+Thus $L(v\otimes v)\ge m^{d+1}‖v‖^2/R^2$. The
+[operator norm and continuity estimates](P21481/MeanDifferentialBounds.lean)
+use smoothness of the determinant on a compact operator ball.
+The application to the two Hessian fields and the interior Schauder
+estimate for their potential difference remain to be combined.
