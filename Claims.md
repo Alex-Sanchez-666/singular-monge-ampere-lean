@@ -299,8 +299,8 @@ dilation equals the rank dilation, so both the reference measure and
 the functional retain their normalization. [Boundedness at height one](P21481/ScalarSectionBound.lean)
 follows from diameter convergence. The resulting limit of the original
 functional is written as the integrated section volume and strict polar
-mass of the round family. Identification with the radial potential and
-assembly of the original sequence are still pending.
+mass of the round family. For the next step see below. The
+assembly of the original sequence is still pending.
 
 ### Recovering potentials from sections
 
@@ -311,4 +311,15 @@ $[δ,M]$ and the large section cuts off the maximizing heights.
 [One common cutoff](P21481/RoundTailHeight.lean) works on a bounded rank
 set for round limiting sections. Applying the estimate in both directions
 gives [locally uniform convergence](P21481/RoundPotentialLimit.lean).
-It remains to instantiate the limiting potential and assemble the sequence.
+The radial instance follows below.
+
+### Scalar plateau limits
+
+The [radial potential](P21481/ModelRadial.lean) is the explicit power
+in equation (radial) with density constant one. Its [section formula](P21481/ModelRadialSections.lean)
+follows from the support inequality for the dual power and surjectivity
+of the radial gradient. [ScalarPlateauLimits](P21481/ScalarPlateauLimits.lean)
+proves all three scalar conclusions simultaneously given locally uniform
+convergence to round sections of initially unknown radius coefficient.
+The remaining step in lem:plateau is to derive this convergence for
+the original sequence from the dyadic hypothesis.
