@@ -698,3 +698,9 @@ Compare the decreasing functional at height one with its value at a variable hei
 At height $v$ the section lies in a ball of radius $C v^γ$. In almost every unit direction, the product of support and cutoff radius is at least $v$. Thus a sufficiently large height makes the cutoff exceed any prescribed test radius almost everywhere. The two inequalities in [LargeCutIntegral](P21481/LargeCutIntegral.lean) compare the cut integral to the integral over this test ball and to the full integral.
 
 For the upper bound on the pushforward, exhaust the height domain by integer sections. For the reverse inequality, exhaust the target by balls and discard the null boundary of each section used in the comparison. [LimitGradientLaw](P21481/LimitGradientLaw.lean) gives equality of the measures on the ambient space.
+
+### The two fiber formulas
+
+[FiberPush](P21481/FiberPush.lean) starts with the selected views and a positive scaling of the limiting linear map. It produces a convex function and one weight that works in both identities. Only the concavity conclusion takes the classical Brunn–Minkowski input. The [density formula](P21481/FiberDensityMap.lean) shows that projected volume has precisely this weight. It lets us pull almost-everywhere differentiability on the projected domain back to the original domain. The supporting inequalities then give the [adjoint transformation of the gradient](P21481/ProjectedGradientAt.lean).
+
+In rank at least two the change of coordinates cancels the linear distortion in the intrinsic radial law. In rank one, the two half-lines combine to give half the pushforward of length on the whole real line. In either case the result is a positive finite multiple of the [radial reference measure](P21481/Radial.lean), whose density in dimension $k$ is proportional to the norm raised to $1-k$.

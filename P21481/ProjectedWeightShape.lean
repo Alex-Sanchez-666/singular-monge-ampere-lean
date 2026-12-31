@@ -1,3 +1,4 @@
+import P21481.FiberDensityMap
 import P21481.FiberWeightConcave
 import P21481.FiberWeightZeroDim
 import P21481.HeightSlicing
@@ -20,6 +21,7 @@ theorem projected_weight_shape (μ : Measure E) [μ.IsAddHaarMeasure]
     (hcD : Convex ℝ (heightDomain B))
     {G : W → ℝ} (hg : ∀ x ∈ heightDomain B, limitHeight B x = G (T (W.orthogonalProjectionOnto x))) :
     ∃ w : W → ℝ≥0∞, Measurable w ∧
+      (μ.restrict (heightDomain B)).map (T ∘ W.orthogonalProjectionOnto) = ν.withDensity w ∧
       (∀ z ∈ (T ∘ W.orthogonalProjectionOnto) '' heightDomain B, 0 < w z ∧ w z ≠ ∞) ∧
       (∀ z ∉ (T ∘ W.orthogonalProjectionOnto) '' heightDomain B, w z = 0) ∧
       (Module.finrank ℝ W < Module.finrank ℝ E → OpenBrunnMinkowski κ →
@@ -32,14 +34,17 @@ theorem projected_weight_shape (μ : Measure E) [μ.IsAddHaarMeasure]
   obtain ⟨e,he⟩ := projection_coordinates W T
   have hh (z : W) (q : Wᗮ) (hx : e (z,q) ∈ heightDomain B) :
       limitHeight B (e (z,q)) = G z := by rw [hg _ hx,he]
-  obtain ⟨c,hc,hf,hs⟩ := height_slicing μ ν κ e hm hh
+  obtain ⟨c,hc,hf,hslice,hs⟩ := height_slicing_data μ ν κ e hm hh
   let O := (T ∘ W.orthogonalProjectionOnto) '' heightDomain B
   have hn : ∀ z ∈ O, ∃ q, e (z,q) ∈ heightDomain B := by
     rintro _ ⟨x,hx,rfl⟩
     obtain ⟨⟨z,q⟩,rfl⟩ := e.surjective x
     exact ⟨q,by rwa [Function.comp_apply,he]⟩
   have hd := W.finrank_add_finrank_orthogonal
-  refine ⟨_,fiber_weight_measurable κ e (heightDomain_open B).measurableSet c,?_,?_,?_,?_,hs⟩
+  refine ⟨_,fiber_weight_measurable κ e (heightDomain_open B).measurableSet c,
+    fiber_density_map μ ν κ e hslice (T ∘ W.orthogonalProjectionOnto)
+      (T.toLinearMap.continuous_of_finiteDimensional.comp W.orthogonalProjectionOnto.continuous).measurable
+      he (heightDomain_open B).measurableSet,?_,?_,?_,?_,hs⟩
   · exact fun z hz => height_weight_pos_finite κ e hm hh hc hf (hn z hz)
   · intro z hz
     have hem : {q : Wᗮ | e (z,q) ∈ heightDomain B} = ∅ := by

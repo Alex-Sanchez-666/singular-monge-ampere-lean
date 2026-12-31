@@ -34,6 +34,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What shape does the weight have? | When the projection has rank $k<d$, the power $w^{1/(d-k)}$ is concave by Brunn–Minkowski on the fibers. At full rank the weight is constant. | [Combined result](P21481/ProjectedWeightShape.lean) · [Fiber inequality](P21481/FiberWeightConcave.lean) |
 | How large are the sections at extreme heights? | The volume is bounded above by a constant times $v^γ$ for $v≥1$ and below by a positive multiple of $v^γ$ for $0<v≤1$. At large heights the radius also grows at most as $v^γ$. | [Volume](P21481/TwoVolumeBounds.lean) · [Radius](P21481/LargeHeightBall.lean) |
 | What happens when the cutoff is removed? | On the whole open height domain the gradient of the limiting height sends volume to the limiting rank measure. | [Measure identity](P21481/LimitGradientLaw.lean) · [Exhaustion](P21481/HeightExhaustion.lean) |
+| Which law does the projected gradient satisfy? | The gradient of the projected height sends the weighted volume to a positive finite multiple of the radial reference measure. In one dimension this is a constant multiple of length. | [Both volume and pushforward formulas](P21481/FiberPush.lean) · [Rank one](P21481/ProjectedRankOne.lean) · [Higher ranks](P21481/ProjectedHighRank.lean) |
 
 ### A short proof tour
 
@@ -52,6 +53,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/ambient-gradient-axioms.txt) · [Source checksums](verification/ambient-gradient.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/fiber-push-axioms.txt) · [Source checksums](verification/fiber-push.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
