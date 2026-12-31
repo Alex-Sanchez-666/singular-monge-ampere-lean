@@ -640,3 +640,9 @@ On the upper half of the height interval, each section contains a half-scale cop
 Write $P(v)$ for the angular integral of $v/H(v,\theta)$. The [strict polars are nested](P21481/StrictPolarNested.lean) before passage to the limit, so [their limiting mass is nondecreasing](P21481/PolarMassMonoFinite.lean). The support functions are nondecreasing as well, which gives $sP(t)\le tP(s)$ for $0<s\le t$. Together these inequalities give a [Lipschitz constant](P21481/PolarMassAC.lean) of $P(b)/a$ on $[a,b]$ when $a>0$.
 
 The [integrated volume](P21481/IntegratedMassAC.lean) has Lipschitz constant $M(b)$ there by nesting. Multiplication by the smooth height weights gives [absolute continuity of the limiting functional](P21481/LimitFunctionalAC.lean). This argument does not require differentiating under the angular integral.
+
+### The sign of the angular term
+
+The support function $H(v,\theta)$ divided by height is [nonincreasing](P21481/LimitSupportRatio.lean). Taking the right derivative and using the finite mass of the [measurable radius](P21481/SupportRadiusMeasurable.lean) gives [$R>0$ and $HR\ge v$](P21481/CutoffProductAE.lean) almost everywhere for each fixed $v>0$. Hence $z=\beta HR/v\ge\beta>0$.
+
+The angular integrand factors as $R(z-1)^2(z+1)/z^2$. It is bounded above by $Rz+R/\beta^2$. The first term is integrable by the second moment estimate and [boundedness of the support function on the sphere](P21481/WeightedRadiusIntegrable.lean). Thus [the angular integral](P21481/HeightLossIntegral.lean) is finite, nonnegative and zero exactly when $z=1$ almost everywhere. This does not yet prove the derivative identity or the bound for the other term in the dissipation formula.

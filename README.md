@@ -25,6 +25,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How do the two terms of the functional converge? | After normalization, the height average converges by bounded convergence. For the polar term, compact tests suffice because the tails are uniformly small and the limiting boundary has zero mass. | [Original coordinates](P21481/OriginalFunctionalLimit.lean) · [Normalized limit](P21481/NormalizedFunctionalLimit.lean) · [Polar term](P21481/SectionPolarLimit.lean) · [Volume term](P21481/IntegratedVolumeLimit.lean) |
 | How large is the functional? | At every positive height it is comparable to the section volume divided by the height to the power $γ$. The constants are explicit and independent of eccentricity. | [Before taking limits](P21481/SectionFunctionalBounds.lean) · [In the limit](P21481/LimitFunctionalBounds.lean) |
 | Can one recover the functional from its derivative? | Yes on each compact interval of positive heights. The integrated volume and polar mass are both Lipschitz there, so the weighted functional is absolutely continuous. | [Local absolute continuity](P21481/LimitFunctionalAC.lean) · [Polar estimate](P21481/PolarMassAC.lean) |
+| When does the angular term vanish? | At a fixed positive height, precisely when $z=1$ in almost every direction for the angular measure. The derivative identity is still open. | [Integral and equality](P21481/HeightLossIntegral.lean) · [Factorization](P21481/AngularLoss.lean) |
 
 ### A short proof tour
 
@@ -43,6 +44,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/functional-ac-axioms.txt) · [Source checksums](verification/functional-ac.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/height-loss-axioms.txt) · [Source checksums](verification/height-loss.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

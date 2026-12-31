@@ -760,3 +760,13 @@ import P21481.PolarMassMonoFinite
 import P21481.PolarMassRatio
 import P21481.StrictPolarNested
 import P21481.LimitFunctionalAC
+import P21481.AngularLoss
+import P21481.AngularLossUpper
+import P21481.AngularLossIntegral
+import P21481.LimitSupportRatio
+import P21481.SupportRadiusMeasurable
+import P21481.SupportRadiusProduct
+import P21481.CutoffProductAE
+import P21481.WeightedRadiusIntegrable
+import P21481.PositiveAntitone
+import P21481.HeightLossIntegral
