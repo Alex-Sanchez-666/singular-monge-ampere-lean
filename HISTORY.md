@@ -490,3 +490,9 @@ The [normal disk](P21481/FlatNormalDisk.lean) gives a rank tube of width $s$ wit
 [Affine section convergence](P21481/AffineSectionSubsequence.lean) proves the geometric convergence part of the rescaling lemma. Assume nonnegative potentials and linear coordinates in which the height-one section contains a translate of the unit ball and lies inside a fixed ball of radius $R$. For arbitrary positive reference heights, a single subsequence of the normalized sections converges in Hausdorff distance locally uniformly on $(0,\infty)$.
 
 The [height comparison](P21481/SectionHeight.lean) contracts a point at height $w$ by $v/w$ for $0<v\le w$. This gives [equicontinuity](P21481/HeightBody.lean), so [Arzelà–Ascoli](P21481/HeightAscoli.lean) applies in the metric space of nonempty compact sets. At every height $v$, the [limit](P21481/HeightViewLimit.lean) is convex, contains a closed ball of radius $\min(v,1)$ and lies in the centered ball of radius $R\max(1,v)$. The limiting projected mass still needs a separate argument.
+
+### Step 6 · One subsequence for all positive heights
+
+For entire convex potentials with minimum zero at the origin and two-sided radial mass bounds, [EntireSectionJohn](P21481/EntireSectionJohn.lean) gives a normalized dual section containing a translated unit ball and contained in the ball of radius twice the dimension. The lower mass bound rules out empty interior.
+
+[ViewMassVolume](P21481/ViewMassVolume.lean) bounds the normalized mass above and away from zero and proves the volume bound with exponent $d/(d+1)$. [EntireViewSubsequence](P21481/EntireViewSubsequence.lean) chooses paired coordinates and one subsequence for the operator, mass coefficient and sections at all positive heights. The section convergence is locally uniform in Hausdorff distance. The operator is the scaled adjoint in ambient coordinates. Identifying the projected measure in principal coordinates remains open.
