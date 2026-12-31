@@ -140,7 +140,7 @@ any base measure for which its premise holds.
 2. [Extension](P21481/WeightedVarianceOfExtended.lean) replaces both convex potentials and the test by globally Lipschitz functions. They agree with the originals on a neighborhood of the body, preserving derivatives and second-order expansions. The extended test can grow linearly outside the body.
 3. [Quadratic regularization](P21481/WeightedVarianceOfRegularized.lean) adds $δ‖y‖^2/2$ to the potential. Both the exponential weight and the [inverse Hessian energy](P21481/ShiftInverseTrace.lean) decrease, so the same majorant works for every $δ>0$. [Fatou with moving centers](P21481/RemoveQuadraticWeight.lean) removes this perturbation.
 
-For Lebesgue measure the [smoothing argument](P21481/WeightedVarianceOfSmoothCompact.lean) now reduces [RegularizedVarianceBound](P21481/RegularizedVarianceBound.lean) to [SmoothCompactVariance](P21481/SmoothCompactVariance.lean). The latter remains open.
+For Lebesgue measure the [smoothing argument](P21481/WeightedVarianceOfSmoothCompact.lean) now reduces [RegularizedVarianceBound](P21481/RegularizedVarianceBound.lean) to [SmoothCompactVariance](P21481/SmoothCompactVariance.lean). See the localization step below.
 
 ### Passing to the limit at fixed δ
 
@@ -205,6 +205,19 @@ and the [variance limit](P21481/VariancePotentialLimit.lean)
 allow both potentials to return to their original values. The Lipschitz
 test stays fixed throughout this step.
 
-The remaining compact estimate still requires a proof from the classical
-Brascamp–Lieb inequality, including the localization to the body and the
-justification for Lipschitz tests. It is not a literature assumption.
+### Localization by a distance penalty
+
+[The localization theorem](P21481/WeightedVarianceOfSmoothGlobal.lean)
+reduces the compact estimate to [SmoothGlobalVariance](P21481/SmoothGlobalVariance.lean).
+We use distance in place of squared distance so the added potential stays
+globally Lipschitz for each fixed index. With $m=n+1$, the
+[penalty](P21481/DistancePenalty.lean) is $m$ times the distance to the
+body smoothed at scale $m^{-2}$. Its error relative to $m$ times the
+distance is at most $1/m$. Hence the [exponential factor](P21481/DistancePenaltyLimit.lean)
+converges to the indicator even on the boundary.
+
+[Gaussian domination](P21481/CompactWeightIntegrable.lean) controls the
+whole-space energy. [Restricting the loss before clipping the centers](P21481/LocalizeVariance.lean)
+allows the test to grow outside the body. The remaining whole-space
+estimate requires a scalar inequality, control of the inverse Hessian
+when the second convex potential is added, and summation over coordinates.

@@ -1094,3 +1094,13 @@ import P21481.SmoothCompactVariance
 import P21481.CompactWeightBounds
 import P21481.RegularizedFlatWeight
 import P21481.WeightedVarianceOfSmoothCompact
+import P21481.CompactDistanceConvex
+import P21481.DistancePenalty
+import P21481.DistancePenaltyLimit
+import P21481.HaarGaussianIntegrable
+import P21481.CompactWeightIntegrable
+import P21481.GlobalEnergyFinite
+import P21481.GlobalEnergyMeasurable
+import P21481.SmoothGlobalVariance
+import P21481.LocalizeVariance
+import P21481.WeightedVarianceOfSmoothGlobal
