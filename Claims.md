@@ -118,15 +118,11 @@ the radial vector as a kernel vector.
 Alexandrov input to the power potential after proving its convexity.
 It derives the Hessian change of power and the trace identities.
 
-### Open dependency between lem:bl and lem:ball
+### Variance and the projected ball
 
-[WeightedVarianceBound](P21481/WeightedVarianceBound.lean) is a proposition
-that still needs a proof. It asks for an unnormalized estimate with some
-center and permits a pointwise upper bound for the energy almost everywhere.
-The mean in the paper would provide such a center. The proposition belongs
-to the proof of this paper and is excluded from the phase-one literature inputs.
+[WeightedVarianceBound](P21481/WeightedVarianceBound.lean) now follows from [scalar Brascamp–Lieb](P21481/WeightedVarianceOfScalar.lean). This unnormalized estimate allows any center attaining the inequality and any almost everywhere upper bound on the energy.
 
-[ProjectedBallOfWeightedVariance](P21481/ProjectedBallOfWeightedVariance.lean)
+[ProjectedBallOfScalar](P21481/ProjectedBallOfScalar.lean)
 proves the implication in the projected setting with gauge and closed
 epigraph identities. It takes the two density alternatives from the projected
 equation after Brunn–Minkowski in lower rank. The manuscript statements
@@ -218,6 +214,25 @@ converges to the indicator even on the boundary.
 
 [Gaussian domination](P21481/CompactWeightIntegrable.lean) controls the
 whole-space energy. [Restricting the loss before clipping the centers](P21481/LocalizeVariance.lean)
-allows the test to grow outside the body. The remaining whole-space
-estimate requires a scalar inequality, control of the inverse Hessian
-when the second convex potential is added, and summation over coordinates.
+allows the test to grow outside the body.
+
+### Scalar Brascamp-Lieb
+
+The [literature input](P21481/ScalarBrascampLieb.lean) is the scalar
+whole-space inequality for a twice continuously differentiable potential
+with positive definite Hessian. We use [Carlen, Cordero-Erausquin and Lieb,
+Theorem 1.1](https://webusers.imj-prg.fr/~dario.cordero/Docs/articles/Carlen_CE_Lieb_IHP.pdf#page=2)
+at $p=2$ with identical tests. This version explicitly covers locally
+Lipschitz square-integrable tests. The Lean input only needs globally
+Lipschitz tests. The mean supplies the required center. Multiplying both
+sides by the total mass removes probability normalization. In orthonormal
+coordinates the constant scaling of Haar measure cancels as well.
+
+Lean checks [square integrability](P21481/CompactWeightSquare.lean),
+[positivity of the full Hessian and the inverse comparison](P21481/DropHessianTerm.lean),
+and [the scalar estimate in each coordinate](P21481/ScalarCoordinateBound.lean).
+[Summing over an orthonormal basis](P21481/VectorVarianceCoordinates.lean)
+produces the vector inequality and the trace. The
+[projected ball proof](P21481/ProjectedBallOfScalar.lean) now uses only the
+scalar literature input and Alexandrov’s theorem beyond its geometric and
+measure hypotheses.

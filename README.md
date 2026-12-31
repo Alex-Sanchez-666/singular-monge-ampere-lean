@@ -44,8 +44,8 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Why does the rank-one correction disappear? | The derivative of radial projection kills the contact direction. For each $b>1$, the trace factor is $h/(bρ^b)$ and the cutoff cross term vanishes almost everywhere. | [Trace and cutoff identities](P21481/AngularTraceAE.lean) · [Change of power](P21481/GaugePowerHessian.lean) |
 | How large can the integrated trace be? | For every compact body, $\int \mathrm{tr}(D^2h) \le (k-1)\int h$ on the sphere. The proof averages finite rotations and applies Fatou’s lemma. | [Spherical bound](P21481/IntegralSupportTrace.lean) · [Finite differences](P21481/SpinGap.lean) |
 | What forces equality of dimensions? | Given the variance lower bound and integrability, a nonnegative square forces $k=d$. Its vanishing makes the tangential component constant, hence zero. | [Conditional comparison](P21481/RadialContactOfVariance.lean) · [Square identity](P21481/AngularSquareSplit.lean) |
-| What remains to prove for the projected ball? | For homothetic sections with the projected transport, gauge and closed epigraph identities, the open-domain variance estimate would give $k=d$ and a centered ball. The estimate is an open premise. | [Conditional theorem](P21481/ProjectedBallOfWeightedVariance.lean) · [Variance premise](P21481/WeightedVarianceBound.lean) · [Geometric argument](P21481/BallOfRadialContacts.lean) |
-| How far does the nonsmooth variance argument go? | The open-domain estimate follows from a whole-space variance inequality for smooth convex Lipschitz potentials with a positive quadratic perturbation. The remaining step is to derive that inequality from scalar Brascamp–Lieb. | [Reduction](P21481/WeightedVarianceOfSmoothGlobal.lean) · [Remaining estimate](P21481/SmoothGlobalVariance.lean) · [Localization](Claims.md#localization-by-a-distance-penalty) |
+| What follows for the projected ball? | Given homothetic sections with the stated projected transport, gauge and epigraph identities, the rank is full and the body is a centered ball. The geometric hypotheses still need to be assembled. | [Projected ball](P21481/ProjectedBallOfScalar.lean) · [Geometric argument](P21481/BallOfRadialContacts.lean) |
+| How is nonsmooth variance controlled? | Scalar Brascamp–Lieb on the whole space yields the open-domain vector inequality with some center. The proof passes through localization, smoothing, quadratic regularization and exhaustion. | [Proof](P21481/WeightedVarianceOfScalar.lean) · [Literature input](Claims.md#scalar-brascamp-lieb) · [Localization](Claims.md#localization-by-a-distance-penalty) |
 | Where does $1/(d-b)$ come from? | Integrating the radial powers against the exponential weight gives two Gamma values one step apart. Their ratio gives the mean of $1/(bρ^b)$ for $0<b<d$. | [Radial integrals](P21481/GaugeMassIntegral.lean) · [Position variance](P21481/JointPositionVariance.lean) · [Trace energy](P21481/JointTraceEnergy.lean) |
 | How is the position test regularized near the origin? | Divide the position vector by $ρ+η$ for $η>0$. Every test lies in the same compact body. The extra radial energy tends to zero for $1<b<d$. | [Admissibility](P21481/SoftPositionTest.lean) · [Energy identity](P21481/SoftPositionEnergyAE.lean) · [Limit](P21481/SoftPositionLimit.lean) |
 | Must the centers converge to the same point? | No. A compactness argument gives one subsequential center for each exponent. A single angular least-squares minimizer does at least as well for every exponent. | [Reduction with arbitrary centers](P21481/HomogeneousBallOfFreeCenters.lean) · [Minimum](P21481/AngularMinimum.lean) |
@@ -59,7 +59,7 @@ For the boundary case, start with the [median fiber](P21481/MedianFiber.lean). T
 
 ## What is assumed?
 
-Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. The second-order argument takes Alexandrov’s almost everywhere quadratic approximation theorem as input. See [precise inputs and uses](Claims.md#phase-1).
+Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. The second-order argument takes Alexandrov’s almost everywhere quadratic approximation theorem as input. The variance proof uses the scalar whole-space Brascamp–Lieb inequality. See [precise inputs and uses](Claims.md#phase-1).
 
 ## Checking the proofs
 
@@ -70,6 +70,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/variance-localization-axioms.txt) · [Source checksums](verification/variance-localization.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/scalar-bl-axioms.txt) · [Source checksums](verification/scalar-bl.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

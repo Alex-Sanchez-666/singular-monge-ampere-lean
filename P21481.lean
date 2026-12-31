@@ -1104,3 +1104,13 @@ import P21481.GlobalEnergyMeasurable
 import P21481.SmoothGlobalVariance
 import P21481.LocalizeVariance
 import P21481.WeightedVarianceOfSmoothGlobal
+import P21481.ScalarBrascampLieb
+import P21481.CompactWeightSquare
+import P21481.CoordinateEnergy
+import P21481.FullPotential
+import P21481.SumLintegralLe
+import P21481.VectorVarianceCoordinates
+import P21481.DropHessianTerm
+import P21481.ScalarCoordinateBound
+import P21481.WeightedVarianceOfScalar
+import P21481.ProjectedBallOfScalar
