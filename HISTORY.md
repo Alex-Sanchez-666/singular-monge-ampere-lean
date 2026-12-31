@@ -538,3 +538,9 @@ $$
 $$
 
 The [unit ball normalization](P21481/UnitProjection.lean) makes the radial coordinate have [ordinary length measure](P21481/UnitRadialTest.lean). For even tests, [uniform continuity](P21481/EvenPoleUniform.lean) controls the error near the limiting line and [concentration](P21481/UnitPoleConcentration.lean) controls its complement. [Central symmetry](P21481/UnitEvenIdentity.lean) then gives equal weights. [Dilation](P21481/TwoPoleTestLimit.lean) handles arbitrary support radii and [the two-sided comparison](P21481/UnitLimitTransfer.lean) restores the original mass law.
+
+### Step 6 · Simultaneous limits
+
+[JointViewLimit](P21481/JointViewLimit.lean) starts with arbitrary positive heights, entire convex potentials normalized at zero, and measures agreeing on measurable sets with the volumes of the corresponding slope images. The two-sided radial error tends to zero. It constructs paired coordinates, proves uniform mass and volume bounds and the formula for the rescaled slope measure, and extracts one subsequence for the operators, mass coefficients, all positive-height sections and rescaled measures.
+
+[ProjectedViewLaw](P21481/ProjectedViewLaw.lean) states both rank cases in the ambient space. The rank one branch gives the sum of two ray measures with equal coefficients. In higher rank the reference measure is pushed forward from the ambient space. Its intrinsic description on the limiting subspace is still to be formalized.
