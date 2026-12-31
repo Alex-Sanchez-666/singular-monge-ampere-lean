@@ -340,3 +340,10 @@ and functional limits. Its family $K_i(v)$ records the original compact
 sections at heights $t_i v$. The choices of heights are arbitrary.
 The three literature inputs are explicit hypotheses on the subspaces
 that arise from the limit of affine normalizations.
+
+For the passage to propagation, [PolarFunctional](P21481/PolarFunctional.lean)
+constructs the compact sections directly from the potential at every positive
+height. [DyadicFunctionalLimit](P21481/DyadicFunctionalLimit.lean) shows that
+if the dyadic ratios about moving heights tend to one, the values there
+converge to the radial model value. This uses the same three literature
+inputs as the plateau lemma. The uniform propagation inequalities remain open.

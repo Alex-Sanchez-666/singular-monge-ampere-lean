@@ -1165,3 +1165,5 @@ import P21481.LocalLimitSubsequences
 import P21481.PlateauSectionConvergence
 import P21481.CompactRound
 import P21481.PlateauLemma
+import P21481.PolarFunctional
+import P21481.DyadicFunctionalLimit
