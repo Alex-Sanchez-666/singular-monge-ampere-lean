@@ -236,3 +236,12 @@ produces the vector inequality and the trace. The
 [projected ball proof](P21481/ProjectedBallOfScalar.lean) now uses only the
 scalar literature input and Alexandrov’s theorem beyond its geometric and
 measure hypotheses.
+
+### The probability mean
+
+For a test taking values in the ambient space, [variance_lemma](P21481/VarianceLemma.lean)
+uses the inverse of the positive definite Alexandrov Hessian almost everywhere.
+The [normalization argument](P21481/NonsmoothBrascampLieb.lean)
+transfers the inequality to the probability measure supported in the open
+domain. The [mean minimizes the loss](P21481/MeanMinimizesLoss.lean) by the
+squared norm identity. No finiteness of the energy integral is needed.

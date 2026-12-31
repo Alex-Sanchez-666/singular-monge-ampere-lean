@@ -1114,3 +1114,7 @@ import P21481.DropHessianTerm
 import P21481.ScalarCoordinateBound
 import P21481.WeightedVarianceOfScalar
 import P21481.ProjectedBallOfScalar
+import P21481.MeanMinimizesLoss
+import P21481.DensitySupport
+import P21481.NonsmoothBrascampLieb
+import P21481.VarianceLemma
