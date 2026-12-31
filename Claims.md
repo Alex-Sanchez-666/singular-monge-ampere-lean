@@ -784,4 +784,10 @@ Why can we use local information on this potentially unbounded contact set? [Int
 
 Suppose there were a second contact. A tilted section near the exposed point would then accommodate arbitrarily many disjoint translates of a polar patch. Each translate contains an affine copy of the inner section’s slopes, contracted by $1/32$. The translation vector belongs to the closed cone by the polar inclusion. Thus each copy retains a fixed fraction of the original weighted mass. The [integral estimate](P21481/WeightedCopyBound.lean) uses measurable supersets, so it requires no measurability assumption on the slope image.
 
-[Summing the copies](P21481/WeightedPatchPacking.lean) and applying the radial density bounds away from zero gives a [uniform upper bound](P21481/RadialPackingLimit.lean) on their number, a contradiction. This proves [strict directional positivity](P21481/StrictSlopeOfProjectedMass.lean) from the projected equation. The hemisphere estimate and the half-ball comparison in the reflection lemma remain to be proved.
+[Summing the copies](P21481/WeightedPatchPacking.lean) and applying the radial density bounds away from zero gives a [uniform upper bound](P21481/RadialPackingLimit.lean) on their number, a contradiction. This proves [strict directional positivity](P21481/StrictSlopeOfProjectedMass.lean) from the projected equation. The next step passes from individual slopes to a uniform estimate.
+
+### Hemisphere comparison
+
+Let $S$ reflect across the plane normal to $e$. For a unit vector $x$ in the upper hemisphere put $t=\langle e,x\rangle$ and $y=x-(t/2)e$. The point $y$ belongs to the closed upper half of the annulus with radii $1/2$ and $2$. On this compact set the [closed graph of supporting slopes](P21481/UpperAnnulusSlopeGap.lean) gives a uniform positive lower bound $b$ for their pairing with $e$.
+
+The supporting inequality at $y$ gives $F(x)-F(y)\ge bt/2$. The same inequality at $Sx$ gives $F(y)\ge F(Sx)$. This proves the [hemisphere estimate](P21481/HemisphereReflectionGap.lean), including equality at the equator. Extending the comparison into the half-ball remains open.

@@ -1365,3 +1365,5 @@ import P21481.RadialPackingLimit
 import P21481.ExposeZeroGlobal
 import P21481.WeightedLocalization
 import P21481.StrictSlopeOfProjectedMass
+import P21481.UpperAnnulusSlopeGap
+import P21481.HemisphereReflectionGap
