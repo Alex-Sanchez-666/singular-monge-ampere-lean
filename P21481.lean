@@ -770,3 +770,16 @@ import P21481.CutoffProductAE
 import P21481.WeightedRadiusIntegrable
 import P21481.PositiveAntitone
 import P21481.HeightLossIntegral
+import P21481.IntegralRightDerivative
+import P21481.PolarSecantBound
+import P21481.PolarRayIntegral
+import P21481.PolarRayRight
+import P21481.PolarMassRight
+import P21481.AngularLossExpand
+import P21481.HeightLossExpand
+import P21481.BodyMassRight
+import P21481.CumulativeRight
+import P21481.HeightScalarRight
+import P21481.HeightDissipationRight
+import P21481.PositiveAEDerivative
+import P21481.HeightDissipationAE

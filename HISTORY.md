@@ -646,3 +646,9 @@ The [integrated volume](P21481/IntegratedMassAC.lean) has Lipschitz constant $M(
 The support function $H(v,\theta)$ divided by height is [nonincreasing](P21481/LimitSupportRatio.lean). Taking the right derivative and using the finite mass of the [measurable radius](P21481/SupportRadiusMeasurable.lean) gives [$R>0$ and $HR\ge v$](P21481/CutoffProductAE.lean) almost everywhere for each fixed $v>0$. Hence $z=\beta HR/v\ge\beta>0$.
 
 The angular integrand factors as $R(z-1)^2(z+1)/z^2$. It is bounded above by $Rz+R/\beta^2$. The first term is integrable by the second moment estimate and [boundedness of the support function on the sphere](P21481/WeightedRadiusIntegrable.lean). Thus [the angular integral](P21481/HeightLossIntegral.lean) is finite, nonnegative and zero exactly when $z=1$ almost everywhere. This does not yet prove the derivative identity or the bound for the other term in the dissipation formula.
+
+### Differentiating the limiting functional
+
+At height $v>0$ the [right secants](P21481/PolarSecantBound.lean) of $t/H(t,\theta)$ are nonnegative and bounded by $1/H(v,\theta)$ almost everywhere. This bound is integrable by finiteness of the polar mass. [Dominated convergence](P21481/IntegralRightDerivative.lean) gives the [right derivative of the polar integral](P21481/PolarMassRight.lean). The [derivative of the volume primitive](P21481/CumulativeRight.lean) follows by squeezing its right secants between the two endpoint volumes.
+
+The [angular expansion](P21481/HeightLossExpand.lean) and the identities $\gamma=1-\beta$ and $(1+2d)\beta=1+\gamma$ give the [right derivative](P21481/HeightDissipationRight.lean). Lean records the ordinary height derivative, so multiplying it by $v/(1+\gamma)$ gives the logarithmic version in the manuscript. Local absolute continuity identifies the [ordinary derivative almost everywhere](P21481/HeightDissipationAE.lean). The remaining sign question is whether $A(v)\le (1+2d)\int_0^v M(w)\,dw$.
