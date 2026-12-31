@@ -33,6 +33,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Where does the volume go under projection? | Each projected point carries the volume of its fiber, with a fixed normalization for the choice of coordinates. Integrating this weight over a sublevel recovers the original section volume. | [Projected weight](P21481/ProjectedWeight.lean) · [Slicing](P21481/HeightSlicing.lean) |
 | What shape does the weight have? | When the projection has rank $k<d$, the power $w^{1/(d-k)}$ is concave by Brunn–Minkowski on the fibers. At full rank the weight is constant. | [Combined result](P21481/ProjectedWeightShape.lean) · [Fiber inequality](P21481/FiberWeightConcave.lean) |
 | How large are the sections at extreme heights? | The volume is bounded above by a constant times $v^γ$ for $v≥1$ and below by a positive multiple of $v^γ$ for $0<v≤1$. At large heights the radius also grows at most as $v^γ$. | [Volume](P21481/TwoVolumeBounds.lean) · [Radius](P21481/LargeHeightBall.lean) |
+| What happens when the cutoff is removed? | On the whole open height domain the gradient of the limiting height sends volume to the limiting rank measure. | [Measure identity](P21481/LimitGradientLaw.lean) · [Exhaustion](P21481/HeightExhaustion.lean) |
 
 ### A short proof tour
 
@@ -51,6 +52,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/weight-shape-axioms.txt) · [Source checksums](verification/weight-shape.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/limit-gradient-axioms.txt) · [Source checksums](verification/limit-gradient.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

@@ -692,3 +692,9 @@ The fiber over a convex combination contains the corresponding combination of fi
 ### Growth of the sections
 
 Compare the decreasing functional at height one with its value at a variable height. The two-sided comparison with normalized volume gives the two bounds in (two-volumes). For the radius estimate, start with a fixed interior ball and place disjoint balls of half its radius along the first half of the segment from its center to a point of the section. Convexity keeps the balls inside, so their total volume bounds the length of the segment in terms of section volume.
+
+### Removing the cutoff
+
+At height $v$ the section lies in a ball of radius $C v^γ$. In almost every unit direction, the product of support and cutoff radius is at least $v$. Thus a sufficiently large height makes the cutoff exceed any prescribed test radius almost everywhere. The two inequalities in [LargeCutIntegral](P21481/LargeCutIntegral.lean) compare the cut integral to the integral over this test ball and to the full integral.
+
+For the upper bound on the pushforward, exhaust the height domain by integer sections. For the reverse inequality, exhaust the target by balls and discard the null boundary of each section used in the comparison. [LimitGradientLaw](P21481/LimitGradientLaw.lean) gives equality of the measures on the ambient space.
