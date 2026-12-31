@@ -148,3 +148,4 @@
 2026-12-31. Ray example checked against ray.tex. RAY.md identifies the potential, Jacobian sign, density normalization, regularity, support, median and exact range in the existing verified development.
 2026-12-31. FlatProjection and FlatSegment passed individual Lean checks with empty diagnostics. See verification/flat-geometry.txt. Pending root integration and the remaining mass and exponent arguments for pr:flat.
 2026-12-31. Step 5 complete in phase 1. Sharp support flatness and the quadratic separation criterion. Guarded root and axiom checks passed for 535 modules and 923 theorems. See verification/support-flatness-axioms.txt and verification/support-flatness.sha256.
+2026-12-31. Step 6 in progress. Affine section convergence proved. Guarded root check and axiom audit passed for 542 modules and 936 theorems. See verification/affine-sections-axioms.txt and verification/affine-sections.sha256.
