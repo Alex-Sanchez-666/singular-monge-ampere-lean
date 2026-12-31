@@ -580,3 +580,15 @@ import P21481.AlignedTestSubsequence
 import P21481.HigherRankTestLimit
 import P21481.MovingFrameScale
 import P21481.HigherRankProjectedLimit
+import P21481.RankOneGenerator
+import P21481.UnitPoleFrame
+import P21481.PoleInverseBound
+import P21481.MovingPoleError
+import P21481.MovingPoleLimit
+import P21481.PoleDistance
+import P21481.MovingPolePacking
+import P21481.MovingPoleTailBound
+import P21481.PoleLineDistance
+import P21481.MovingPoleTailSmall
+import P21481.RankOneConcentration
+import P21481.ProjectedEven

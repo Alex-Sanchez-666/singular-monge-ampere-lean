@@ -520,3 +520,11 @@ The moving principal frames in the section extraction still need to be aligned. 
 [HigherRankProjectedLimit](P21481/HigherRankProjectedLimit.lean) proves the same projected limit for arbitrary convergent invertible operators whose limit has rank at least two. It allows bounded nonnegative measurable tests vanishing outside a ball and continuous almost everywhere for the limiting image measure.
 
 Why does a moving kernel cause no loss? From any subsequence, extract a further one on which the input frame rotations $R_i$ converge to an isometry $U$. Precompose the operators with $R_i U^{-1}$. This [aligns their input axes](P21481/AlignPrincipalInputs.lean) while preserving the limiting operator. [Rotation invariance](P21481/RotateInput.lean) preserves the projected radial law and the angular moment at each index. The subsequence criterion gives convergence of both the [tests](P21481/HigherRankTestLimit.lean) and the [normalizing factors](P21481/MovingFrameScale.lean) along the original sequence. The original mass measures need only satisfy the two-sided comparison.
+
+### Step 6 · Concentration on a limiting line
+
+Suppose the invertible operators $D_i$ converge to a rank one map $Q$ in dimension at least two. Let $P_i$ be the image of the original radial law under $D_i$. [RankOneConcentration](P21481/RankOneConcentration.lean) proves that for every fixed positive distance from the line $\operatorname{im} Q$, the fraction of the mass of the open unit ball lying farther away than that distance tends to zero.
+
+Choose $v$ with $|Qv|=1$. The [moving unit vectors](P21481/MovingPoleLimit.lean) in the directions of $D_i v$ have bounded inverse images. In contrast, a point with a substantial transverse coordinate must have a [large inverse image](P21481/MovingPoleTailBound.lean). This permits [packing arbitrarily many disjoint bands](P21481/MovingPolePacking.lean) in the unit ball. Each band retains a fixed fraction of the transverse mass. The [change to the limiting line](P21481/PoleLineDistance.lean) costs at most twice the distance between the two unit vectors.
+
+[ProjectedEven](P21481/ProjectedEven.lean) proves exact central symmetry of each reference image. Passing from concentration and symmetry to the normalized two-pole test limit remains open.
