@@ -1358,3 +1358,10 @@ import P21481.ConjugateInteriorGrowth
 import P21481.ExposedInsideContactCap
 import P21481.StrictSlopeOfLocalization
 import P21481.ConeWeightContraction
+import P21481.WeightedCopyBound
+import P21481.PatchStepBounds
+import P21481.WeightedPatchPacking
+import P21481.RadialPackingLimit
+import P21481.ExposeZeroGlobal
+import P21481.WeightedLocalization
+import P21481.StrictSlopeOfProjectedMass
