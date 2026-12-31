@@ -323,3 +323,13 @@ proves all three scalar conclusions simultaneously given locally uniform
 convergence to round sections of initially unknown radius coefficient.
 The remaining step in lem:plateau is to derive this convergence for
 the original sequence from the dyadic hypothesis.
+
+### From dyadic ratios to a round subsequence
+
+[DyadicRoundSubsequence](P21481/DyadicRoundSubsequence.lean) extracts
+a locally uniformly convergent family of round scalar limits from the
+original pinching bounds and dyadic ratios. [AffinePlateauRound](P21481/AffinePlateauRound.lean)
+transfers the original functional before applying the projected equation
+and the equality case. [RoundViewScale](P21481/RoundViewScale.lean)
+returns to scalar coordinates. It remains to identify the limit on every
+subsequence and pass to the original sequence.
