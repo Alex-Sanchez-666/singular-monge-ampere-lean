@@ -482,3 +482,28 @@ $m(|x||y|-⟨x,y⟩)$. The squared distance has a matching decomposition.
 [SecondOrderRemainder](P21481/SecondOrderRemainder.lean) and the
 [power derivatives](P21481/RadialPowerDerivatives.lean) control the first
 term even when the line segment between the points leaves the annulus.
+
+### Normalizing the replacement section
+
+[NormalizedAnnularReplacement](P21481/NormalizedAnnularReplacement.lean)
+constructs a zero boundary solution and a normalizing map for its own
+domain. Here $U$ already includes the affine correction. The map sends
+$y$ to $L(y-x)$, where $x$ is the center of the original ball. The
+transformed domain contains the open unit ball and lies inside the open
+ball of radius $3/2$. The bounds on $rL$ are uniform in $x,r,U$.
+
+1. The [axial map](P21481/AxialSquareRoot.lean) contracts the radial
+   direction by $1/\sqrt d$ and fixes the tangent space.
+2. The [quadratic approximation](P21481/RadialQuadraticApprox.lean)
+   controls the remainder uniformly. Its proof compares the change of
+   radius with the [radial projection](P21481/RadialIncrementSquare.lean).
+3. The [sublevel inclusions](P21481/QuadraticSublevelSandwich.lean) use the
+   quadratic levels $3h/4$ and $3h/2$ for $h=Ar^2$. Their ratio allows
+   [one linear map](P21481/NormalizeQuadraticSection.lean) to give both
+   inclusions.
+4. The [annular normalization](P21481/AnnularNormalization.lean) chooses
+   $A$ before the ball and the perturbation. The comparison proof then
+   bounds the zero boundary replacement error by $4Aεr^2$.
+
+The interior regularity estimate on this domain and the subsequent
+linearized estimates remain open.
