@@ -464,5 +464,21 @@ plane, the replacement has the same Alexandrov measure as $W$ and
 differs from $U-ℓ$ by at most $aεr^2/2$ for $0≤ε≤1/2$.
 
 This proves the value estimate under the stated quadratic hypotheses.
-The radial specialization, interior regularity, ellipticity and derivative
+The interior regularity, ellipticity and derivative
 bounds of lem:replacement still require proof.
+
+### The radial model on the annulus
+
+[AnnularReplacementValue](P21481/AnnularReplacementValue.lean) specializes the
+comparison to the paper’s $W$ on any ball in $1/2<|x|<2$. The constants
+are fixed before the ball, the affine correction and the perturbed potential.
+The result includes equality of Alexandrov measures on the smaller ball.
+
+[RadialAnnulusQuadratic](P21481/RadialAnnulusQuadratic.lean) derives both
+quadratic estimates on the closed annulus. For a radial profile $f$ and
+$m=f'(|x|)/|x|$, the [tangent plane error](P21481/RadialPlaneSplit.lean)
+splits into the one-dimensional Taylor remainder and
+$m(|x||y|-⟨x,y⟩)$. The squared distance has a matching decomposition.
+[SecondOrderRemainder](P21481/SecondOrderRemainder.lean) and the
+[power derivatives](P21481/RadialPowerDerivatives.lean) control the first
+term even when the line segment between the points leaves the annulus.
