@@ -4,7 +4,7 @@
 
 This Lean 4 project studies what a singular Monge–Ampère density tells us about the slopes of a convex function. Near the origin the slopes shrink to a single point. In center-outward transport that point is the median. When the median lies on the boundary, a whole cone of ranks can map to it.
 
-**Partial formalization.** The local regularity theorem is proved. The median and range results are proved relative to the literature inputs below. The global classification and planar logarithmic law remain open in Lean.
+**Phase 1 covers 26 of 39 numbered statements.** The local regularity theorem is proved. The median and range results are proved relative to the literature inputs below. The global classification and planar logarithmic law remain open in Lean.
 
 [12-step proof plan](PROOF_PLAN.md) · [All 39 statements](Claims.md) · [Development history](HISTORY.md)
 
@@ -40,6 +40,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What does a plateau force? | If the functional ratios tend to one at all integer powers of two, the scalar sections converge to centered balls of radius $q_d v^β$, the scaled potentials converge locally uniformly to the radial solution and the functional tends to its radial value. This holds along the full sequence. | [Plateau lemma](P21481/PlateauLemma.lean) · [Subsequence argument](P21481/PlateauSectionConvergence.lean) |
 | What happens away from the radial value? | For small mass error, a value below the radial threshold decreases by a fixed fraction at height $At$. A value above the upper threshold increases by a fixed fraction at $t/A$. The same constants work at every positive height. | [Propagation in height](P21481/PropagationInHeight.lean) · [Midpoint argument](P21481/MidpointControl.lean) |
 | When does the potential approach the radial model globally? | If the height functional has a positive lower bound, small mass error forces small relative error at every nonzero point. The lower bound may depend on the potential. | [Qualitative stability](P21481/QualitativeStability.lean) · [Height control](P21481/UniformHeightControl.lean) |
+| What does small density error imply? | For every $D>0$, either the radial estimate holds for the potential and all supporting slopes, or the conjugate sections lose a fixed power of volume growth. At zero error, critical growth forces the radial model. | [Preliminary rigidity](P21481/PreliminaryRigidity.lean) · [Proof guide](Claims.md#preliminary-rigidity) |
 | How far apart are the two growth regimes? | For the exact normalized equation, either the potential is radial or its maximum on every sufficiently large sphere exceeds $cR^a$ for a fixed $a>1+1/d$. A qualitative version also holds for small mass error. | [Exact alternative](P21481/ExactRadialOrGrowth.lean) · [Growth gap](P21481/QualitativeGrowthGap.lean) |
 | Can a linearized solution grow at the radial rate at both ends? | Only the zero solution satisfies the bound on the punctured space. The critical exponent is excluded for every spherical harmonic degree. | [Modes lemma](P21481/ModesLemma.lean) · [Euler equation](P21481/HarmonicModeVanish.lean) |
 | How close is the local replacement? | On a smaller ball the error after removing an affine term is at most $Cεr^2$. The scaled sum of the first three sup norms of $V-W$ is bounded by $C(E+εr^2)$. | [Full lemma](P21481/ReplacementSupremum.lean) · [Pointwise version](P21481/ReplacementLemma.lean) · [Proof guide](Claims.md#derivative-estimates) |
@@ -89,6 +90,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/high-branch-axioms.txt) · [Source checksums](verification/high-branch.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/preliminary-axioms.txt) · [Source checksums](verification/preliminary.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

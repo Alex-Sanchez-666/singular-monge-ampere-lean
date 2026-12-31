@@ -24,7 +24,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | [proved in phase 1](P21481/PropagationInHeight.lean) with the three subspace inputs of the plateau lemma |
 | linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | [proved in phase 1](P21481/ReplacementSupremum.lean) with [four literature inputs](#derivative-estimates) |
 | linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | [proved in phase 1](P21481/ModesLemma.lean) for classical polar solutions using spherical harmonic separation |
-| linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | open |
+| linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | [proved in phase 1](P21481/PreliminaryRigidity.lean) by preliminary_rigidity and exact_critical_rigidity. See [inputs and normalization](#preliminary-rigidity) |
 | cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | open |
 | spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | open |
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | open |
@@ -394,7 +394,7 @@ In [the Lean theorem](P21481/QualitativeStability.lean) the mass tolerance
 is chosen before the potential and its positive lower bound. The
 [unit sphere reduction](P21481/RadialUnitScale.lean) uses height
 $\|x\|^{1+1/d}$. This result covers the qualitative estimate in gap.tex.
-The quantitative rate and classification of fast profiles remain open.
+The [linear rate](#preliminary-rigidity) is now proved in phase 1. Classification of fast profiles remains open.
 
 ### From one low height to growth on every large sphere
 
@@ -744,3 +744,30 @@ equicontinuity of the Hessians.
    derivative terms acquire the same factor.
 4. [Conclude](P21481/HighBranchLinear.lean) by the modes lemma and the
    slope estimate. For $D=1$ it suffices that $\inf_{s>0} P(s)>0$.
+
+### Preliminary rigidity
+
+The [corollary](P21481/PreliminaryRigidity.lean) applies to finite convex
+potentials with minimum zero at the origin. For a fixed ambient Euclidean
+space and Haar measure, the exponent loss, error threshold and linear
+constant are chosen **before** $D>0$, the error and the solution.
+No growth assumption enters the alternative.
+
+* [Normalize the density](P21481/NormalizeDensity.lean) by dividing the
+  potential by $b=D^{1/d}$. The Alexandrov measure is divided by $D$.
+* [Combine the branches](P21481/NormalizedPreliminary.lean). A positive
+  lower bound for the height functional gives the linear estimate.
+  Otherwise the fixed one-third deficit occurs at some height and the
+  [volume loss and faster growth](P21481/LowHeightGrowthGap.lean) follow.
+* [Restore the original units](P21481/RestoreDensityBounds.lean).
+  The model is $U_D=bW$, the linear error is at most $C b ε$ and
+  $K_s(bv)=bK_{s/b}(v)$. The power loss is unchanged.
+* For the exact measure, an eventual bound $U(x)\le M R^{1+1/d}$ on
+  every sphere of radius $R$ [excludes faster growth](P21481/CriticalGrowthExcludesGap.lean).
+  The first alternative at zero error gives $U=U_D$ everywhere.
+
+The proof uses the subspace inputs of the plateau argument (Alexandrov,
+scalar Brascamp–Lieb and open-set Brunn–Minkowski), [spherical harmonic
+separation](#spherical-harmonics), the [replacement inputs](#derivative-estimates)
+and the [Hölder part of interior Schauder](#second-derivative-compactness).
+These are hypotheses in the Lean statements.
