@@ -19,7 +19,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | proved by [cutoff_lemma](P21481/CutoffLemma.lean). See [gradient convergence](P21481/LimitHeightGradientAE.lean) and the [uniform variation bound](P21481/GradientVariation.lean) |
 | projected-law.tex 17 | proposition | pr:project | 04e5a72ddfe05724 | phase 1 proved by [projected_equation](P21481/ProjectedEquation.lean) for every positive scaling of the selected self-adjoint limit map. Only the lower-rank power concavity implication uses [Brunn–Minkowski](P21481/OpenBrunnMinkowski.lean). See [fiber identities](P21481/FiberPush.lean), [conjugate](P21481/ProjectedConjugate.lean) and [singleton](P21481/CommonProjectionZero.lean). |
 | projection.tex 18 | lemma | lem:plateau | cbcc1f106ab98866 | open |
-| variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | open |
+| variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | [proved from scalar Brascamp–Lieb](P21481/VectorVarianceLemma.lean) |
 | variance.tex 53 | lemma | lem:ball | ef9a6dae3611b329 | open |
 | gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | open |
 | linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | open |
@@ -125,8 +125,8 @@ It derives the Hessian change of power and the trace identities.
 [ProjectedBallOfScalar](P21481/ProjectedBallOfScalar.lean)
 proves the implication in the projected setting with gauge and closed
 epigraph identities. It takes the two density alternatives from the projected
-equation after Brunn–Minkowski in lower rank. The manuscript statements
-lem:bl and lem:ball remain open.
+equation after Brunn–Minkowski in lower rank. The manuscript statement
+lem:ball remains open.
 
 The following three reductions are checked for the unnormalized inequality.
 The intended base measure is Lebesgue measure. Each reduction applies to
@@ -245,3 +245,11 @@ The [normalization argument](P21481/NonsmoothBrascampLieb.lean)
 transfers the inequality to the probability measure supported in the open
 domain. The [mean minimizes the loss](P21481/MeanMinimizesLoss.lean) by the
 squared norm identity. No finiteness of the energy integral is needed.
+
+[The full vector statement](P21481/VectorVarianceLemma.lean) allows different
+dimensions for domain and target. For a unit vector $e$ in the domain, apply
+the previous estimate to $y\mapsto \langle a,Z(y)\rangle e$ for each target
+basis vector $a$. [Rademacher’s theorem on the open domain](P21481/AeDiffTest.lean)
+justifies the chain rule almost everywhere. The [rank-one trace identity](P21481/ProjectionEnergy.lean)
+then recovers the energy of the rectangular Jacobian by summation.
+The zero-dimensional domain is handled separately.

@@ -1118,3 +1118,7 @@ import P21481.MeanMinimizesLoss
 import P21481.DensitySupport
 import P21481.NonsmoothBrascampLieb
 import P21481.VarianceLemma
+import P21481.ProjectionEnergy
+import P21481.AeDiffTest
+import P21481.InverseZeroNonneg
+import P21481.VectorVarianceLemma
