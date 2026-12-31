@@ -749,3 +749,7 @@ import P21481.IntegratedVolumeScale
 import P21481.StrictPolarScale
 import P21481.SectionFunctionalScale
 import P21481.OriginalFunctionalLimit
+import P21481.IntegratedVolumeLower
+import P21481.HeightValueBounds
+import P21481.SectionFunctionalBounds
+import P21481.LimitFunctionalBounds

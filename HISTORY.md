@@ -630,3 +630,7 @@ The [polar mass limit](P21481/SectionPolarLimit.lean) is the angular integral of
 For paired linear maps satisfying $\langle Ly,Tx\rangle=t\langle y,x\rangle$, write $V=|\det L|$. The [integrated section volume](P21481/IntegratedVolumeScale.lean) picks up a factor $tV$, while the [strict polar mass](P21481/StrictPolarScale.lean) picks up $V$. Dividing the first integral by the height cancels $t$. The [scaling identity](P21481/SectionFunctionalScale.lean) therefore has factor $V/t^\gamma$.
 
 [Convergence at every positive height](P21481/OriginalFunctionalLimit.lean) follows along the chosen affine views. The theorem takes the section and measure convergence data as inputs. It does not address the derivative or the equality case.
+
+### Explicit volume comparison
+
+On the upper half of the height interval, each section contains a half-scale copy of the final section. This gives a [lower bound](P21481/IntegratedVolumeLower.lean) of $2^{-(d+1)}$ times the final volume for the mean volume. Nesting gives the upper bound, and the polar mass is at most the final volume. Thus the coefficients of $v^{-\gamma}M(v)$ in the [two-sided estimate](P21481/LimitFunctionalBounds.lean) are $(1+\gamma)2^{-(d+1)}$ and $(1+\gamma)(1+\beta^{-2})$.
