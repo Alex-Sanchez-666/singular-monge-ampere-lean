@@ -522,5 +522,20 @@ subset avoiding zero.
 The normalized domain contains the unit ball. Testing the inverse map
 at opposite points of radius $1/2$ gives $‖L^{-1}‖≤4$. Thus the
 [composed density](P21481/NormalizedDensityBounds.lean) admits bounds
-independent of the section. Applying the change of coordinates to the
-replacement itself and obtaining its interior regularity remain open.
+independent of the section.
+
+### Why the volume factors cancel
+
+Let $T=L^{-1}$, $F(z)=x+Tz$ and $t=(|\det T|^2)^{1/d}$.
+For the replacement $v$, put $V(z)=v(F(z))/t$. The map sending slopes
+of $V$ back to slopes of $v$ has absolute determinant $t^d/|\det T|$,
+which equals $|\det T|$. The [measure transformation](P21481/BalancedMass.lean)
+therefore gives, for every measurable subset $A$ of the normalized domain,
+
+$$
+\mathrm{MA}_V(A)=\int_A \rho(F(z))\,dz.
+$$
+
+The [normalized replacement equation](P21481/NormalizedReplacementEquation.lean)
+includes both this identity and the uniform density estimates.
+The interior regularity and linearized estimates remain open.

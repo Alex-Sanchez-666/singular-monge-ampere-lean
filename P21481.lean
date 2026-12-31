@@ -1243,3 +1243,8 @@ import P21481.ModelRadialMass
 import P21481.DensityPullbackBounds
 import P21481.AnnularInverseBound
 import P21481.NormalizedDensityBounds
+import P21481.BalancedCoordinates
+import P21481.AffineDensityIntegral
+import P21481.SlopeImageTranslate
+import P21481.BalancedMass
+import P21481.NormalizedReplacementEquation
