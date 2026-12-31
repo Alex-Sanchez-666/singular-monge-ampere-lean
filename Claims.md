@@ -18,7 +18,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | proved for the selected views. [Convergence in original coordinates](P21481/OriginalFunctionalLimit.lean) proved for the chosen views via [affine scaling](P21481/SectionFunctionalScale.lean) and [normalized convergence](P21481/NormalizedFunctionalLimit.lean). [Two-sided comparison](P21481/LimitFunctionalBounds.lean) proved. [Local absolute continuity](P21481/LimitFunctionalAC.lean) proved. [Angular dissipation sign and equality](P21481/HeightLossIntegral.lean) proved. [Derivative identity](P21481/HeightDissipationAE.lean) proved. [Monotonicity and projection rigidity](P21481/HeightLimit.lean) follow from the [moment bound](P21481/HeightMomentBound.lean). The proofs use the subsequence reindexed by natural numbers and evaluate the bodies only at positive heights. |
 | height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | proved by [cutoff_lemma](P21481/CutoffLemma.lean). See [gradient convergence](P21481/LimitHeightGradientAE.lean) and the [uniform variation bound](P21481/GradientVariation.lean) |
 | projected-law.tex 17 | proposition | pr:project | 04e5a72ddfe05724 | phase 1 proved by [projected_equation](P21481/ProjectedEquation.lean) for every positive scaling of the selected self-adjoint limit map. Only the lower-rank power concavity implication uses [Brunn–Minkowski](P21481/OpenBrunnMinkowski.lean). See [fiber identities](P21481/FiberPush.lean), [conjugate](P21481/ProjectedConjugate.lean) and [singleton](P21481/CommonProjectionZero.lean). |
-| projection.tex 18 | lemma | lem:plateau | cbcc1f106ab98866 | open |
+| projection.tex 18 | lemma | lem:plateau | cbcc1f106ab98866 | [proved in phase 1](P21481/PlateauLemma.lean) with Alexandrov, scalar Brascamp–Lieb and Brunn–Minkowski on subspaces |
 | variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | [proved from scalar Brascamp–Lieb](P21481/VectorVarianceLemma.lean) |
 | variance.tex 53 | lemma | lem:ball | ef9a6dae3611b329 | [proved from Alexandrov and scalar Brascamp–Lieb](P21481/BallLemma.lean) |
 | gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | open |
@@ -270,9 +270,7 @@ gives a positive limit for $V_i/ℓ_i^d$. The [higher-rank estimate](P21481/High
 does the same for $t_i/(ℓ_i V_i)$. Their product determines the
 [scale limit](P21481/PlateauScale.lean) of $ℓ_i/t_i^β$ without further extraction.
 The [change of normalization](P21481/ScalarRoundLimit.lean) preserves local
-uniform convergence in height. The plateau lemma remains open pending
-identification of the potential and functional limits and assembly
-for the original sequence.
+uniform convergence in height.
 
 ### The radius coefficient
 
@@ -286,8 +284,7 @@ as the unit ball volume $ω_d$. Hence $r=((d+1)/ω_d)^{1/(d+1)}$.
 [ScalarSectionRadius](P21481/ScalarSectionRadius.lean) derives this
 identity using the previously proved limiting gradient law. It requires
 convergence of scalar sections and convergence against compactly supported
-tests for their Monge–Ampère measures. The assembly for the original
-sequence is still pending.
+tests for their Monge–Ampère measures.
 
 ### Returning to the original functional
 
@@ -299,8 +296,7 @@ dilation equals the rank dilation, so both the reference measure and
 the functional retain their normalization. [Boundedness at height one](P21481/ScalarSectionBound.lean)
 follows from diameter convergence. The resulting limit of the original
 functional is written as the integrated section volume and strict polar
-mass of the round family. For the next step see below. The
-assembly of the original sequence is still pending.
+mass of the round family.
 
 ### Recovering potentials from sections
 
@@ -321,8 +317,6 @@ follows from the support inequality for the dual power and surjectivity
 of the radial gradient. [ScalarPlateauLimits](P21481/ScalarPlateauLimits.lean)
 proves all three scalar conclusions simultaneously given locally uniform
 convergence to round sections of initially unknown radius coefficient.
-The remaining step in lem:plateau is to derive this convergence for
-the original sequence from the dyadic hypothesis.
 
 ### From dyadic ratios to a round subsequence
 
@@ -331,5 +325,18 @@ a locally uniformly convergent family of round scalar limits from the
 original pinching bounds and dyadic ratios. [AffinePlateauRound](P21481/AffinePlateauRound.lean)
 transfers the original functional before applying the projected equation
 and the equality case. [RoundViewScale](P21481/RoundViewScale.lean)
-returns to scalar coordinates. It remains to identify the limit on every
-subsequence and pass to the original sequence.
+returns to scalar coordinates.
+
+### The plateau lemma for the original sequence
+
+[PlateauSectionConvergence](P21481/PlateauSectionConvergence.lean) applies the
+extraction argument to every subsequence after discarding an initial segment
+so the error is at most one half. Each has a further subsequence with the
+same limiting radius. The [compact interval criterion](P21481/LocalLimitSubsequences.lean)
+then gives local uniform convergence in Hausdorff distance on all positive heights.
+
+[PlateauLemma](P21481/PlateauLemma.lean) combines this with the potential
+and functional limits. Its family $K_i(v)$ records the original compact
+sections at heights $t_i v$. The choices of heights are arbitrary.
+The three literature inputs are explicit hypotheses on the subspaces
+that arise from the limit of affine normalizations.

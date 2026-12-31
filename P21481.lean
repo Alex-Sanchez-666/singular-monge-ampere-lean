@@ -1162,3 +1162,6 @@ import P21481.RoundViewScale
 import P21481.AffinePlateauRound
 import P21481.DyadicRoundSubsequence
 import P21481.LocalLimitSubsequences
+import P21481.PlateauSectionConvergence
+import P21481.CompactRound
+import P21481.PlateauLemma
