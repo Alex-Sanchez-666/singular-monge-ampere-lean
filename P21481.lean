@@ -565,3 +565,7 @@ import P21481.DyadicMass
 import P21481.DyadicShellFactor
 import P21481.ProjectedCylinder
 import P21481.PrincipalDomination
+import P21481.HigherRankScale
+import P21481.ProjectedScaleTransfer
+import P21481.PrincipalProjectedLimit
+import P21481.ProjectedOpenMass

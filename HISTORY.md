@@ -508,3 +508,9 @@ For $D_i$ converging to $Q$, suppose $|Qx|\le C|D_i x|$ eventually for all $x$ a
 [Finite cylinder mass](P21481/ProjectedCylinder.lean) holds for every linear map of rank at least two. Write $k$ for the dimension of its kernel. On the shell $R\le |x|\le 2R$, the inverse image of a fixed ball has [volume](P21481/CylinderGrowth.lean) at most a constant times $R^k$, since its [transverse coordinates](P21481/CylinderTransverse.lean) are bounded. The [radial density](P21481/RadialShellUpper.lean) contributes $R^{1-d}$. The product is at most a constant times $1/R$ for $R\ge1$, so [dyadic summation](P21481/DyadicMass.lean) applies.
 
 [Principal domination](P21481/PrincipalDomination.lean) proves $|Qx|\le2|D_i x|$ eventually, uniformly in $x$, when the input principal frame is fixed. The output frames may vary. The coordinate choice matters when the limit has a kernel.
+
+### Step 6 · The projected limit in principal coordinates
+
+Suppose the input principal frame is fixed, the limiting map $Q$ has rank at least two, and the normalized masses tend to $m>0$. Write $P$ for the image of the original radial law under $Q$. [HigherRankScale](P21481/HigherRankScale.lean) proves that the scalar multiplying the projected law tends to $m/P(B_1)$. [PrincipalProjectedLimit](P21481/PrincipalProjectedLimit.lean) then gives convergence to that multiple of $P$ against bounded continuous nonnegative tests vanishing outside a ball, including the vanishing relative error in the original mass law. [ProjectedOpenMass](P21481/ProjectedOpenMass.lean) shows that an open set has positive limiting mass exactly when it meets the range of $Q$.
+
+The moving principal frames in the section extraction still need to be aligned. Identifying the intrinsic radial law on the image and treating rank one also remain open.
