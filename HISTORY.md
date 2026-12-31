@@ -618,3 +618,9 @@ Translation invariance gives a uniform integral bound on the positive difference
 For a positive height $v$, write $H$ for the support function of the section. [All slopes](P21481/StrictPolarSlopes.lean) at ranks with $H(x)<v$ belong to the section. The [inverse mass formula](P21481/SectionInverseMass.lean) and Markov's inequality therefore bound the [mass beyond radius $N$](P21481/StrictPolarTail.lean) by the gradient bound divided by $N$.
 
 For the limiting angular law, each ray meets $H(x)=v$ at most once. Thus [the level has zero mass](P21481/PolarLevelNull.lean). The [mass of the strict polar](P21481/StrictPolarMass.lean) is the integral of $v/H(\theta)$, with infinite ray length when $H(\theta)\le 0$. These estimates leave the convergence of the moving polar masses to be proved.
+
+### The limit in normalized coordinates
+
+Fix a positive height $v$. On each compact subset of the strict polar, the approximating support functions are [eventually below the threshold](P21481/CompactGainEventually.lean). The [lower bound](P21481/MovingOpenLower.lean) follows by inner approximation. For the [upper bound](P21481/MovingClosedUpper.lean), first choose a ball large enough to control the mass outside it. Inside the ball a compactly supported test majorizes the moving set for all sufficiently large indices. Nullity of the limiting level makes the two bounds agree.
+
+The [polar mass limit](P21481/SectionPolarLimit.lean) is the angular integral of $v/H$, bounded by the section volume. [Integrated volumes](P21481/IntegratedVolumeLimit.lean) converge by dominated convergence, first in space and then in height. [The real functional](P21481/NormalizedFunctionalLimit.lean) combines these limits after proving finiteness of both terms. The parameters are left arbitrary in this convergence step. The change from original to normalized coordinates and the derivative formula still require proofs.

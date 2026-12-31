@@ -731,3 +731,14 @@ import P21481.SectionRankTail
 import P21481.StrictPolarTail
 import P21481.PolarLevelNull
 import P21481.StrictPolarMass
+import P21481.CompactGainEventually
+import P21481.FiniteTailSlack
+import P21481.MovingOpenLower
+import P21481.MovingClosedUpper
+import P21481.MovingPolarLimit
+import P21481.MovingBodyMass
+import P21481.StrictPolarBound
+import P21481.IntegratedVolumeLimit
+import P21481.SectionPolarLimit
+import P21481.IntegratedVolumeBound
+import P21481.NormalizedFunctionalLimit
