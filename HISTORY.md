@@ -596,3 +596,7 @@ This identity allows infinite values. The application still needs the regional b
 ### Realizing each truncated measure by an inverse gradient
 
 [Interior points of the section](P21481/SectionInteriorRank.lean) admit maximizing ranks because the pairing decays outside a sufficiently large ball. At a differentiability point of the [conjugate](P21481/EntireDual.lean) the maximizing rank is unique. [Almost everywhere differentiability](P21481/AeDiffConvexInterior.lean) and the null boundary then give the [mass formula](P21481/SectionInverseMass.lean) for every Borel set, without assuming its slope image is Borel. [The cutoff reduction](P21481/CutoffInverseLimits.lean) uses these concrete pushforwards.
+
+### Integrals over moving sections
+
+[Separation of convex sets](P21481/InnerBallTransfer.lean) controls membership under Hausdorff convergence. Every interior point keeps a fixed ball inside the approximating bodies, and exterior points eventually stay outside. The boundary of the limit is null. With almost everywhere convergence of the maps on the interior, [dominated convergence](P21481/MovingSectionTestLimit.lean) applies to compact tests and [Fatou](P21481/MovingSectionMoment.lean) to their norms. [The reduction](P21481/CutoffAeGradient.lean) still asks for almost everywhere convergence of the conjugate gradients and a first moment estimate on each approximating section.

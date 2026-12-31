@@ -698,3 +698,10 @@ import P21481.EntireDualRank
 import P21481.AeDiffConvexInterior
 import P21481.SectionInverseMass
 import P21481.CutoffInverseLimits
+import P21481.InnerBallTransfer
+import P21481.EventualBodyMembership
+import P21481.CompactTestBound
+import P21481.MovingSectionAE
+import P21481.MovingSectionTestLimit
+import P21481.MovingSectionMoment
+import P21481.CutoffAeGradient
