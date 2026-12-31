@@ -682,3 +682,14 @@ for $F_i$ independent of $i$. The growth estimate handles the origin.
 [The combined argument](P21481/NonlinearLimitOfValueFailure.lean) produces
 a limit that cannot solve the linearized equation if the value estimate
 fails. It remains to prove that every such limit solves that equation.
+
+### Passing to the linearized equation
+
+Fix a point where the replacements and the model have equal Hessian
+determinants. If $D^2((V_i-W)/A_i)$ tends to $D^2Z$ there, then
+$D\det(D^2W)[D^2 Z]=0$. The [operator lemma](P21481/DeterminantLimitKernel.lean)
+uses the Fréchet derivative on varying directions. The
+[application to replacements](P21481/ReplacementLimitEquation.lean)
+commutes the Hessian with subtraction and scalar multiplication.
+This implication still requires convergence of the second derivatives.
+The compactness result above provides convergence of the functions.

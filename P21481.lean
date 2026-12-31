@@ -1321,3 +1321,6 @@ import P21481.CompactOfTailLipschitz
 import P21481.ErrorLipschitz
 import P21481.NormalizedErrorCompact
 import P21481.NonlinearLimitOfValueFailure
+import P21481.DeterminantLimitKernel
+import P21481.HessianSmulOn
+import P21481.ReplacementLimitEquation
