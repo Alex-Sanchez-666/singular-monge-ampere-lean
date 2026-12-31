@@ -600,3 +600,9 @@ This identity allows infinite values. The application still needs the regional b
 ### Integrals over moving sections
 
 [Separation of convex sets](P21481/InnerBallTransfer.lean) controls membership under Hausdorff convergence. Every interior point keeps a fixed ball inside the approximating bodies, and exterior points eventually stay outside. The boundary of the limit is null. With almost everywhere convergence of the maps on the interior, [dominated convergence](P21481/MovingSectionTestLimit.lean) applies to compact tests and [Fatou](P21481/MovingSectionMoment.lean) to their norms. [The reduction](P21481/CutoffAeGradient.lean) still asks for almost everywhere convergence of the conjugate gradients and a first moment estimate on each approximating section.
+
+### Identifying the limiting gradient
+
+[The limiting height](P21481/LimitHeight.lean) is the infimum of the positive heights whose sections contain the point. On the union of their interiors, [bounded maximizing ranks](P21481/EventualSectionRanks.lean) give the upper estimate for [pointwise convergence](P21481/LimitHeightTendsto.lean). The lower estimate uses exclusion from smaller sections. The limit is convex. At a differentiability point every cluster point of the maximizing ranks is the same gradient. This gives [almost everywhere convergence](P21481/LimitHeightGradientAE.lean) for each positive height.
+
+[The cutoff integral](P21481/CutoffIntegral.lean) now holds for all nonnegative Borel tests under the section and measure convergence hypotheses of affine views. It includes the mass formula and the exact second moment identity. The latter still allows infinity.

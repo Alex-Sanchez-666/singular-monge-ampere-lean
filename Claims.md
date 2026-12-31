@@ -16,7 +16,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | proved by contact_dimension in ContactDimension, including the tangent mass limit |
 | monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | proved by [affine_views](P21481/Views.lean). See the [principal image formula](P21481/PrincipalViewLaw.lean) and [angular support](P21481/AngularRepresentation.lean) |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |
-| height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open. [Secant comparison](P21481/SlopeHeightCutoff.lean) and [open regions](P21481/OpenHeightCutoff.lean) proved, including [stability](P21481/StableHeightCutoff.lean) and [the radius comparison](P21481/LimitRadiusCutoff.lean). The [regional bounds](P21481/SlopeRegionBounds.lean) and [integral and moment identities](P21481/CutoffTestLimits.lean) follow from compact test limits. The [finite inverse formula](P21481/SectionInverseMass.lean) is proved. [Moving section convergence](P21481/MovingSectionTestLimit.lean) gives the [cutoff reduction](P21481/CutoffAeGradient.lean). Almost everywhere gradient convergence and a uniform first moment bound remain open |
+| height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open. [Gradient convergence](P21481/LimitHeightGradientAE.lean), [cutoff integral and mass identities](P21481/CutoffIntegral.lean) proved. The uniform second moment estimate remains open |
 | projected-law.tex 17 | proposition | pr:project | 04e5a72ddfe05724 | open |
 | projection.tex 18 | lemma | lem:plateau | cbcc1f106ab98866 | open |
 | variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | open |

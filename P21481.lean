@@ -705,3 +705,12 @@ import P21481.MovingSectionAE
 import P21481.MovingSectionTestLimit
 import P21481.MovingSectionMoment
 import P21481.CutoffAeGradient
+import P21481.LimitHeight
+import P21481.SectionRankBound
+import P21481.EventualSectionRanks
+import P21481.HeightDomainConvex
+import P21481.LimitHeightTendsto
+import P21481.LimitHeightConvex
+import P21481.LimitHeightGradient
+import P21481.LimitHeightGradientAE
+import P21481.CutoffIntegral
