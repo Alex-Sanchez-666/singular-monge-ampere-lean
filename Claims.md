@@ -301,3 +301,14 @@ follows from diameter convergence. The resulting limit of the original
 functional is written as the integrated section volume and strict polar
 mass of the round family. Identification with the radial potential and
 assembly of the original sequence are still pending.
+
+### Recovering potentials from sections
+
+For normalized convex potentials with the stated section families,
+[the comparison estimate](P21481/PotentialComparison.lean) bounds the error
+at $x$ by $δ + η ‖x‖$ when the Hausdorff error is at most $η$ over
+$[δ,M]$ and the large section cuts off the maximizing heights.
+[One common cutoff](P21481/RoundTailHeight.lean) works on a bounded rank
+set for round limiting sections. Applying the estimate in both directions
+gives [locally uniform convergence](P21481/RoundPotentialLimit.lean).
+It remains to instantiate the limiting potential and assemble the sequence.

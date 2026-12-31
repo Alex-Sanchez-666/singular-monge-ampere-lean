@@ -1144,3 +1144,8 @@ import P21481.ScalarMeasureLimit
 import P21481.ScalarSectionBound
 import P21481.ScalarViewData
 import P21481.ScalarSectionLimits
+import P21481.SlopeHeightBounded
+import P21481.GainBallBound
+import P21481.PotentialComparison
+import P21481.RoundTailHeight
+import P21481.RoundPotentialLimit
