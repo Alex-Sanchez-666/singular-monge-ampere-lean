@@ -544,3 +544,9 @@ The [unit ball normalization](P21481/UnitProjection.lean) makes the radial coord
 [JointViewLimit](P21481/JointViewLimit.lean) starts with arbitrary positive heights, entire convex potentials normalized at zero, and measures agreeing on measurable sets with the volumes of the corresponding slope images. The two-sided radial error tends to zero. It constructs paired coordinates, proves uniform mass and volume bounds and the formula for the rescaled slope measure, and extracts one subsequence for the operators, mass coefficients, all positive-height sections and rescaled measures.
 
 [ProjectedViewLaw](P21481/ProjectedViewLaw.lean) states both rank cases in the ambient space. The rank one branch gives the sum of two ray measures with equal coefficients. In higher rank the reference measure is pushed forward from the ambient space. Its intrinsic description on the limiting subspace is still to be formalized.
+
+### Step 6 · The radial law on the image space
+
+[IntrinsicViewLaw](P21481/IntrinsicViewLaw.lean) identifies the higher rank limit as a finite positive multiple of a linear image of the radial law on $W=\operatorname{im}Q$. In the self-adjoint case, including the principal coordinates of the paper, the linear map is the restriction of $Q$ to $W$. For a general operator, [IntrinsicRadialMap](P21481/IntrinsicRadialMap.lean) first identifies $W$ isometrically with the orthogonal complement of the kernel.
+
+The proof uses [orthogonal product integration](P21481/OrthogonalHaarIntegral.lean). At a nonzero projected point of length $r$, scaling the fiber variables by $r$ contributes $r^{d-k}$ to the volume element. The density contributes $r^{1-d}$. Their [product](P21481/OrthogonalFiberIntegral.lean) gives $r^{1-k}$, the correct density for the $k$-dimensional image. The [cylinder estimate](P21481/OrthogonalCylinderMass.lean) shows that the [proportionality factor](P21481/OrthogonalRadialMap.lean) is finite and positive for $k\ge 2$.

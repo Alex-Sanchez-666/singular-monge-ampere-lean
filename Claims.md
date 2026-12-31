@@ -14,7 +14,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | proved in Compression.lean for the common SectionBlowup sequence |
 | long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | proved by long_axis_count in LongAxes.lean on the common SectionBlowup sequence |
 | contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | proved by contact_dimension in ContactDimension, including the tangent mass limit |
-| monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | open. [Joint theorem](P21481/JointViewLimit.lean) proves the uniform bounds, common subsequence and [projected law](P21481/ProjectedViewLaw.lean). [Rank one](P21481/RankOneProjectedLimit.lean) gives equal weights. The [higher rank limit](P21481/HigherRankProjectedLimit.lean) is expressed in ambient coordinates. Intrinsic angular identification remains open |
+| monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | open. [Joint theorem](P21481/JointViewLimit.lean) proves the uniform bounds, common subsequence and [projected law](P21481/ProjectedViewLaw.lean). [Rank one](P21481/RankOneProjectedLimit.lean) gives equal weights. The [higher rank law](P21481/IntrinsicViewLaw.lean) is a linear image of the intrinsic radial law. Explicit polar representation and angular support remain open |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |
 | height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open |
 | projected-law.tex 17 | proposition | pr:project | 04e5a72ddfe05724 | open |
