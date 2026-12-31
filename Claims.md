@@ -671,6 +671,14 @@ solved the linearized equation, the [modes lemma](P21481/ModesLemma.lean)
 would force it to vanish. Uniform convergence on the unit sphere
 [then contradicts the lower bound](P21481/ExcludeRadialLinearLimit.lean).
 
-[The combined argument](P21481/FailureWithoutLinearLimit.lean) leaves two
-tasks for the value estimate. Extract a locally uniformly convergent subsequence
-and prove that its limit satisfies the equation.
+[Compactness](P21481/NormalizedErrorCompact.lean) now gives a convergent
+subsequence. Eventually $ε_i\le A_i$, so the slope estimate applies with
+pinching parameter $A_i$ and value constant one. Along a segment, a supporting
+plane bounds the upper right slope of $W-v_i$. [Integration along the segment](P21481/SlopeErrorAlongSegment.lean)
+in both directions yields a [local Lipschitz bound](P21481/ErrorLipschitz.lean)
+for $F_i$ independent of $i$. The growth estimate handles the origin.
+[Arzelà–Ascoli](P21481/ErrorAscoli.lean) then applies.
+
+[The combined argument](P21481/NonlinearLimitOfValueFailure.lean) produces
+a limit that cannot solve the linearized equation if the value estimate
+fails. It remains to prove that every such limit solves that equation.

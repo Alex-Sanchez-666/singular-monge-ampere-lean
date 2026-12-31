@@ -1315,3 +1315,9 @@ import P21481.NormalizeValueFailure
 import P21481.ValueFailureSequence
 import P21481.ExcludeRadialLinearLimit
 import P21481.FailureWithoutLinearLimit
+import P21481.ErrorAscoli
+import P21481.SlopeErrorAlongSegment
+import P21481.CompactOfTailLipschitz
+import P21481.ErrorLipschitz
+import P21481.NormalizedErrorCompact
+import P21481.NonlinearLimitOfValueFailure
