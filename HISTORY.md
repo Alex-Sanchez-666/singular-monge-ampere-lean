@@ -572,3 +572,7 @@ The [radial test](P21481/RadialSecantCutoff.lean) uses only the right derivative
 ### The right derivative and the cutoff radius
 
 For each direction, the support of the limiting section is [nondecreasing](P21481/LimitSupportMono.lean) and [concave](P21481/LimitSupportConcave.lean) in positive height. Its right derivative exists at every positive height. [The radius comparison](P21481/LimitRadiusCutoff.lean) uses the reciprocal of this derivative in the extended nonnegative reals, so a zero derivative gives infinite radius. The two strict comparisons leave at most one undecided positive radius per ray. The limiting measure identity and the second moment bound remain open.
+
+### Comparing the rank measures
+
+[The integral reduction](P21481/CutoffFromRegions.lean) treats nonnegative Borel tests. The upper estimate excludes the open region where every slope eventually misses the section. For the lower estimate, take heights decreasing to the target. Every rank strictly below its cutoff belongs to the full slope region at all sufficiently late heights. [The measure comparison](P21481/EventualRegion.lean) only requires convergence on measurable sets. [The radial calculation](P21481/CutMass.lean) includes infinite radii. This reduction still requires verification of the bounds and continuity for the actual measures.

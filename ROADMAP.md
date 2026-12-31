@@ -162,3 +162,4 @@
 2026-12-31. Step 6. Secant comparison and open regions for the cutoff lemma. Guarded root and axiom checks passed for 657 modules and 1060 theorems. See verification/height-secants-axioms.txt and verification/height-secants.sha256.
 2026-12-31. Step 6. Strict comparisons survive on fixed neighborhoods. Guarded root and axiom checks passed for 665 modules and 1069 theorems. See verification/stable-secants-axioms.txt and verification/stable-secants.sha256.
 2026-12-31. Step 6. Support monotonicity, concavity and radius comparison including infinite radius. Guarded root and axiom checks passed for 671 modules and 1075 theorems. See verification/limit-radius-axioms.txt and verification/limit-radius.sha256.
+2026-12-31. Step 6. Polar integral reduction and mass formula conditional on regional bounds and setwise continuity. Guarded root and axiom checks passed for 680 modules and 1086 theorems. See verification/cut-regions-axioms.txt and verification/cut-regions.sha256.

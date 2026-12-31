@@ -669,3 +669,12 @@ import P21481.ConcaveRightDerivative
 import P21481.RightSupportCutoff
 import P21481.RadiusCompare
 import P21481.LimitRadiusCutoff
+import P21481.CutIntegral
+import P21481.LowerCutoffFatou
+import P21481.CutIntegralUpper
+import P21481.CutIntegralLower
+import P21481.EventualRegion
+import P21481.CutIntegralRegions
+import P21481.CutMass
+import P21481.StableSlopeRegions
+import P21481.CutoffFromRegions
