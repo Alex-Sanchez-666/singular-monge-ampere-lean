@@ -141,3 +141,22 @@ any base measure for which its premise holds.
 3. [Quadratic regularization](P21481/WeightedVarianceOfRegularized.lean) adds $δ‖y‖^2/2$ to the potential. Both the exponential weight and the [inverse Hessian energy](P21481/ShiftInverseTrace.lean) decrease, so the same majorant works for every $δ>0$. [Fatou with moving centers](P21481/RemoveQuadraticWeight.lean) removes this perturbation.
 
 [RegularizedVarianceBound](P21481/RegularizedVarianceBound.lean) remains to be proved. The steps above do not yet transfer the smooth Brascamp–Lieb theorem through mollification and localization.
+
+### Passing to the limit at fixed δ
+
+[BoundedVarianceLimit](P21481/BoundedVarianceLimit.lean) gives a sufficient
+criterion for the last approximation step on a compact body. It allows
+the weights, test maps, Jacobians and Hessians to vary together. It requires
+the variance estimates for the approximants, their almost everywhere
+convergences, uniform test and derivative bounds, and an integrable
+majorant for the weighted energy bound.
+
+For a nonnegative Hessian $C$, the inverse of $C+δI$ has norm at most
+$1/δ$. Applying this estimate to the residual at the limiting solution gives
+[convergence of the inverse applied to moving vectors](P21481/ShiftedInverseLimit.lean).
+If the Jacobians have norm at most $K$ in dimension $k$, the
+[trace is bounded by $k K^2/δ$](P21481/ShiftedTraceBound.lean).
+The [integral argument](P21481/ApproximateVariance.lean) uses the lower
+limit of the approximating energies, avoiding any measurable choice of
+pointwise Hessian witnesses. The concrete mollifiers and their convergence
+at points of quadratic expansion still need to be supplied.

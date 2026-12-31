@@ -1058,3 +1058,13 @@ import P21481.ShiftInverseTrace
 import P21481.RegularizedVarianceBound
 import P21481.RemoveQuadraticWeight
 import P21481.WeightedVarianceOfRegularized
+import P21481.ShiftedCoercivity
+import P21481.ShiftedInverseLimit
+import P21481.InverseTraceLimit
+import P21481.AdjointPointwiseLimit
+import P21481.ShiftedTraceBound
+import P21481.MovingLossLimit
+import P21481.ApproximateVariance
+import P21481.JacobianEnergyLimit
+import P21481.VarianceOfApproximateEnergies
+import P21481.BoundedVarianceLimit
