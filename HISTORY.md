@@ -658,3 +658,9 @@ The [angular expansion](P21481/HeightLossExpand.lean) and the identities $\gamma
 The missing estimate is $A(v)\le (1+2d)\int_0^v M(w)\,dw$ for every positive height. The Lean predicate [HeightMomentBound](P21481/HeightAntitoneOfMoment.lean) records this open obligation from the paper. Under that condition the dissipation identity gives monotonicity by absolute continuity. On a constant interval the right derivative vanishes, so [the angular ratio is one](P21481/HeightRatioOfStationary.lean) almost everywhere at each height short of the right endpoint.
 
 The exceptional directions may depend on height. Fix two heights first. Concavity [bounds the secant](P21481/HeightSecantBracket.lean) between the two right derivatives. After substitution of the ratio identity both bounds depend continuously on direction. Full angular support extends them to all unit directions in the limiting subspace. Squeezing the right derivative and [integrating the resulting power law](P21481/PowerRatioConstant.lean) gives equality of normalized support functions. [Separation in the subspace](P21481/ScaledProjectionSubset.lean) gives equality of the projections.
+
+### Bounding the support gap by height partitions
+
+Let $p=\nabla\Psi(y)$, and let $X(t)$ be the integral on $B(t)$ of the positive part of $h_{B(t)}(p)-y\cdot p$. On $B(s)$ with $0<s<t$, concavity and the cutoff integral bound the [increase of the support function](P21481/OldSectionIncrement.lean) by $(t-s)M(s)/2$ after integration. On the [new layer](P21481/SupportGapLayer.lean), a supporting plane gives a pointwise bound of $t-s$.
+
+Summing over a uniform partition leaves a total layer error at most the mesh size times $M(v)$. Sending the mesh size to zero gives [the support gap estimate](P21481/GapMassBound.lean), $X(v)\le\frac12\int_0^v M(w)\,dw$. The radial inner product still requires a separate estimate.
