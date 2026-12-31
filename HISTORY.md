@@ -736,3 +736,9 @@ The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and r
 ### Exceptional sets in radial coordinates
 
 [HomogeneousPairAE](P21481/HomogeneousPairAE.lean) discharges the pointwise regularity hypotheses for almost every source point. Both marginals are absolutely continuous. The support function is differentiable almost everywhere in the target space, and its homogeneity transfers differentiability to the unit direction. The gauge is a differentiable power of the height away from its zero set.
+
+### Joint radial law
+
+[JointRadialLaw](P21481/JointRadialLaw.lean) tests the law against every nonnegative measurable function of gauge radius and target direction. The factor sphereFactor converts the Haar sphere measure to probability area. The substitution $r=(d+1)ρ^d/h(θ)$ contributes the factor $d(d+1)ρ^{d-1}/h(θ)$.
+
+[ReciprocalSupportFinite](P21481/ReciprocalSupportFinite.lean) uses the finite mass of the unit section available from the projected volume identity. The target region $r<1/h(θ)$ pulls back inside that section almost everywhere. Polar integration therefore bounds the integral of $1/h$. The proof allows the support function to vanish on an exceptional set.

@@ -900,3 +900,13 @@ import P21481.SupportDiffDirection
 import P21481.GaugeDiffPower
 import P21481.TransportPairRegular
 import P21481.HomogeneousPairAE
+import P21481.RadialPowerSubstitution
+import P21481.JointTest
+import P21481.JointRay
+import P21481.JointPush
+import P21481.JointRadialLaw
+import P21481.DirectionCutoffIntegral
+import P21481.DirectionPositiveAE
+import P21481.GaugeCutoffMem
+import P21481.ReciprocalSupportFinite
+import P21481.SupportPositiveSphereAE

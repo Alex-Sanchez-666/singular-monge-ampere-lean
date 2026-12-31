@@ -40,6 +40,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What do the original sections look like? | Divide by the diameter at height 1. The limit has unit diameter there and convergence is locally uniform in positive height. If the functional ratios tend to 1 at every integer power of two, the limiting sections satisfy $C(v)=v^β C(1)$. Roundness remains open. | [Diameter normalization](P21481/PhysicalLimit.lean) · [Dyadic argument](P21481/PlateauHomothety.lean) |
 | What is the projected height on a plateau? | On the interior of the union of positive dilates of the unit section $K$, the height is the Minkowski functional of $K$ raised to $1/β$. This allows the origin to lie on the boundary. | [Gauge formula](P21481/DyadicGauge.lean) · [Domain](P21481/PlateauDomain.lean) |
 | How does a transported pair determine the contact point? | For almost every transported pair, the radial projection of the source point is the gradient of the support function. The support value is positive and determines both the target radius and the gauge gradient. | [Almost everywhere](P21481/HomogeneousPairAE.lean) · [Pointwise](P21481/HomogeneousPair.lean) · [Euler identity](P21481/GaugePowerEuler.lean) |
+| Which dimension determines the radial density? | In gauge radius and target direction, the density is proportional to $ρ^{d-1}/h(θ)$, even if only $k$ directions survive. The support value is positive almost everywhere on the sphere. Finite mass of the unit section gives a finite integral of its reciprocal. | [Joint law](P21481/JointRadialLaw.lean) · [Positivity](P21481/SupportPositiveSphereAE.lean) · [Finiteness](P21481/ReciprocalSupportFinite.lean) |
 
 ### A short proof tour
 
@@ -58,6 +59,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/homogeneous-ae-axioms.txt) · [Source checksums](verification/homogeneous-ae.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/joint-radial-axioms.txt) · [Source checksums](verification/joint-radial.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
