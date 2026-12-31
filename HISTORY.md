@@ -758,3 +758,7 @@ The unit sphere itself has zero ambient volume. [AERayWitness](P21481/AERayWitne
 ### Angular inverse Hessian
 
 For positive support, [HomogeneousDualContact](P21481/HomogeneousDualContact.lean) identifies a supporting slope of the conjugate by maximizing over radii. The closed epigraph permits a contact on the boundary of the projected domain. [DualSelectionChain](P21481/DualSelectionChain.lean) differentiates the product of the optimizing radius and a contact point. The uniform slope estimates work for any selection. [AngularInverseAE](P21481/AngularInverseAE.lean) transfers the support expansion to unit radius and identifies the inverse on the same full-measure set as the transport identities.
+
+### Trace and cutoff formulas for the power potential
+
+[PowerSlopeFromHeight](P21481/PowerSlopeFromHeight.lean) proves convexity of the power potential on the open domain for exponents at least one. At positive gauge radius a rescaling of any supporting slope of the original height gives a supporting slope of the new potential. [PowerHessianChain](P21481/PowerHessianChain.lean) differentiates this selection at points of quadratic approximation. [AngularTraceAE](P21481/AngularTraceAE.lean) combines this with the angular inverse and the derivative of radial projection. For each fixed exponent greater than one it proves strict positivity of the new Hessian, the tangential trace identity, radial cutoff energy and cancellation of the cross term. The integrated variance inequality remains open.

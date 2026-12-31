@@ -943,3 +943,16 @@ import P21481.HomogeneousDualHessian
 import P21481.SupportRayExpansion
 import P21481.HomogeneousConjugateValue
 import P21481.AngularInverseAE
+import P21481.RadialPositionDerivative
+import P21481.PowerTangentReal
+import P21481.GaugeSlopeFromHeight
+import P21481.ConvexOnOfSlopes
+import P21481.LocalSlopeSelectionDerivative
+import P21481.PowerHessianChain
+import P21481.GaugePowerFactor
+import P21481.PowerSlopeFromHeight
+import P21481.GaugePowerHessian
+import P21481.RadialHessianAction
+import P21481.PositiveGaugeUpdateInverse
+import P21481.AngularTraceEnergy
+import P21481.AngularTraceAE

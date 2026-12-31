@@ -113,3 +113,7 @@ same Alexandrov input to the support function in the ambient space.
 Polar integration and homogeneity transfer the conclusion to sphere
 measure. The proof also identifies the gradient as a contact point and
 the radial vector as a kernel vector.
+
+[AngularTraceAE](P21481/AngularTraceAE.lean) also applies the same
+Alexandrov input to the power potential after proving its convexity.
+It derives the Hessian change of power and the trace identities.
