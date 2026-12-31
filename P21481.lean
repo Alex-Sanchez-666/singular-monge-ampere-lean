@@ -865,3 +865,11 @@ import P21481.ZeroSlopeEpigraph
 import P21481.EpigraphZeroSlope
 import P21481.ZeroSlopesSublevels
 import P21481.ProjectedConjugate
+import P21481.ShiftedInterior
+import P21481.SmallVolumeContradiction
+import P21481.GradientTailLinear
+import P21481.ProjectedSlabBound
+import P21481.ShiftedVolumeSlab
+import P21481.CommonProjectionZero
+import P21481.ClosedSublevelIntegral
+import P21481.ProjectedEquation

@@ -710,3 +710,11 @@ In rank at least two the change of coordinates cancels the linear distortion in 
 [ProjectedConjugate](P21481/ProjectedConjugate.lean) uses sublinear growth of the radii to bound the supremum defining the conjugate at every point. The closed epigraph contains the origin, even when the projected domain does not. This gives the minimum value zero. Separating a point from the closed epigraph identifies the slopes at zero with the intersection of all positive projected sections.
 
 On the open projected domain the two subgradient relations are inverse to one another. Outside a null set the projected function has a unique slope. Its weighted pushforward therefore computes the weighted mass of the conjugate slope image intersected with the open domain. The proof works for every Borel test set.
+
+### The unique slope at zero
+
+Suppose a nonzero point belongs to every positive projected section. For each height, choose any lift in the original section. A translated copy of half the interior has a fixed fraction of the volume. At its points there is room to move in both directions by a quarter of the lift, so the corresponding component of the gradient is at most four times the height in absolute value.
+
+For small gradients, the [projected slab estimate](P21481/ProjectedSlabBound.lean) gives an upper bound of order $v log(e/v)$, uniform in the choice of lift. [Large gradients](P21481/GradientTailLinear.lean) cost at most a constant times $v$. The [lower bound](P21481/TwoVolumeBounds.lean) has order $v^γ$ with $γ<1$, a contradiction.
+
+The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and radial normalization in both measure identities. In Lean the surviving subspace is called W, the conjugate is F and the positive radial constant is d. The theorem allows any positive rescaling of the limiting map, including the diameter normalization. The preceding unnumbered convergence statement for the diameter normalization requires separate verification.
