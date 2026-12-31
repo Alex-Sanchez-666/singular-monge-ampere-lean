@@ -254,3 +254,14 @@ basis vector $a$. [Rademacher’s theorem on the open domain](P21481/AeDiffTest.
 justifies the chain rule almost everywhere. The [rank-one trace identity](P21481/ProjectionEnergy.lean)
 then recovers the energy of the rectangular Jacobian by summation.
 The zero-dimensional domain is handled separately.
+
+### Roundness in the original metric
+
+[Dyadic projected rigidity](P21481/DyadicProjectedBall.lean) uses the
+equality case for the limiting functional and the projected transport law.
+It yields full rank and a centered ball. [Returning to the ambient space](P21481/PhysicalRoundUnit.lean)
+fixes the radius at one half for unit diameter. [Every positive level](P21481/DyadicRoundSections.lean)
+is then the corresponding power dilation of that ball.
+The plateau lemma still requires the passage from affine views to the
+scalar normalization, identification of the radial constant and convergence
+of the potentials and functional.

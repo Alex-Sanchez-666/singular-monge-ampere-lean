@@ -1126,3 +1126,6 @@ import P21481.GaugeDomain
 import P21481.GaugeEpigraph
 import P21481.GaugePowerInterior
 import P21481.BallLemma
+import P21481.DyadicProjectedBall
+import P21481.PhysicalRoundUnit
+import P21481.DyadicRoundSections
