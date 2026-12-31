@@ -782,3 +782,11 @@ The [geometric implication](P21481/BallOfRadialContacts.lean) uses no variance e
 [JointAngularTest](P21481/JointAngularTest.lean) separates a radial density from any measurable angular observable. Write $M=Γ(d/b)/b$. For $0<b<d$, [the two radial integrals](P21481/GaugeMassIntegral.lean) against $ρ^{d-1}e^{-ρ^b}$ give $M$ for the constant function and $M/(d-b)$ for $1/(bρ^b)$. This uses the Gamma recurrence and works before the projected dimension is known.
 
 [JointPositionVariance](P21481/JointPositionVariance.lean) evaluates the integral for any fixed center. In [JointTraceEnergy](P21481/JointTraceEnergy.lean) the support factor cancels the reciprocal support in the directional law. With positive finite transport constant, [HomogeneousBallOfPosition](P21481/HomogeneousBallOfPosition.lean) cancels the remaining factors and takes the limit as $b$ decreases to one. Its hypothesis still requires the weighted position inequality for the same center for every $1<b<d$. The nonsmooth variance theorem and the limiting position test remain open.
+
+### Regularizing the position test
+
+Use $Z_η(y)=y/(ρ(y)+η)$ for $η>0$. The epigraph description puts each test in the compact body. A difference estimate using the local Lipschitz bound for the gauge proves [admissibility](P21481/SoftPositionTest.lean), including at the origin when it belongs to the domain.
+
+The [derivative](P21481/SoftPositionDerivative.lean) splits into the old tangential derivative scaled by $ρ/(ρ+η)$ and a rank-one term. In the [weighted energy](P21481/SoftPositionEnergyAE.lean) the mixed terms vanish. The extra scalar coefficient is bounded by $1/(b(b-1)ρ^b)$ and tends to zero pointwise off the origin. The [integrated error vanishes](P21481/JointSoftErrorZero.lean) by dominated convergence. [Fatou’s lemma](P21481/SoftPositionLimit.lean) allows moving centers.
+
+[HomogeneousBallOfSoftPosition](P21481/HomogeneousBallOfSoftPosition.lean) states the remaining conditions explicitly. In particular, the estimates for regularized tests and convergence of their centers to a common limit still need proofs.
