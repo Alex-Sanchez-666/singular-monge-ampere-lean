@@ -394,4 +394,27 @@ In [the Lean theorem](P21481/QualitativeStability.lean) the mass tolerance
 is chosen before the potential and its positive lower bound. The
 [unit sphere reduction](P21481/RadialUnitScale.lean) uses height
 $\|x\|^{1+1/d}$. This result covers the qualitative estimate in gap.tex.
-A quantitative rate and the separate fast growth case remain open.
+The quantitative rate and classification of fast profiles remain open.
+
+### From one low height to growth on every large sphere
+
+For the normalized equation, [LowHeightGrowthGap](P21481/LowHeightGrowthGap.lean)
+starts with a single height $t$ at which $P(t)≤2p_*/3$. With the propagation
+constants $A,q$ at $δ=1/3$, put
+$$ ξ=\min\{γ/2,-\log(1-q)/\log A\}. $$
+The [volume estimate](P21481/SectionVolumeLoss.lean) holds for every $s≥t$.
+To pass between consecutive geometric heights we use monotonicity of the
+sections and the estimate at the larger endpoint.
+
+If $u≤M$ on the ball of radius $R$, the supporting plane at $x$ evaluated
+at $2x$ puts [all slopes over the half-ball](P21481/HalfBallSlopes.lean)
+in $K_M$. Thus $R/4≤|K_M|$. The [growth bound](P21481/GrowthOfVolumeLoss.lean)
+follows with exponent $a=1/(γ-ξ)>1+1/d$.
+
+[QualitativeGrowthGap](P21481/QualitativeGrowthGap.lean) chooses $a$ before
+the desired accuracy and the potential. For sufficiently small mass error,
+either the maximum on every sufficiently large sphere exceeds $c(u)R^a$,
+or the global relative error is below the requested accuracy. For zero mass
+error this gives [radial equality or faster growth](P21481/ExactRadialOrGrowth.lean).
+The proof uses the three literature inputs of the plateau lemma. It does
+not identify the fast exponent or the limiting subspace in the classification theorem.

@@ -1186,3 +1186,14 @@ import P21481.MovingHeightLimit
 import P21481.RadialUnitScale
 import P21481.MovingPotentialLimit
 import P21481.QualitativeStability
+import P21481.LossExponent
+import P21481.GeometricInterpolation
+import P21481.HalfBallSlopes
+import P21481.HalfBallMassLower
+import P21481.SectionVolumeFromHeight
+import P21481.SectionVolumeLoss
+import P21481.RadialBallBound
+import P21481.GrowthOfVolumeLoss
+import P21481.LowHeightGrowthGap
+import P21481.QualitativeGrowthGap
+import P21481.ExactRadialOrGrowth
