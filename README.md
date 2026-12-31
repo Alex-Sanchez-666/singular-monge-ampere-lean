@@ -31,6 +31,8 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What happens on an interval of constancy? | The support function on the limiting subspace follows a power law. After rescaling by $v^{-β}$, all projected sections on the interval coincide. | [Monotonicity and rigidity](P21481/HeightLimit.lean) · [Support values](P21481/AngularPowerRatio.lean) |
 | Does the limiting height depend on all coordinates? | It is constant on each fiber of the projection onto the surviving directions. The projected bodies are the positive sublevel sets of the resulting convex function after epigraph closure. | [Fiber constancy](P21481/LimitHeightFiber.lean) · [Convex function](P21481/ProjectedHeight.lean) · [Closed sublevels](P21481/ProjectedSublevel.lean) |
 | Where does the volume go under projection? | Each projected point carries the volume of its fiber, with a fixed normalization for the choice of coordinates. Integrating this weight over a sublevel recovers the original section volume. | [Projected weight](P21481/ProjectedWeight.lean) · [Slicing](P21481/HeightSlicing.lean) |
+| What shape does the weight have? | When the projection has rank $k<d$, the power $w^{1/(d-k)}$ is concave by Brunn–Minkowski on the fibers. At full rank the weight is constant. | [Combined result](P21481/ProjectedWeightShape.lean) · [Fiber inequality](P21481/FiberWeightConcave.lean) |
+| How large are the sections at extreme heights? | The volume is bounded above by a constant times $v^γ$ for $v≥1$ and below by a positive multiple of $v^γ$ for $0<v≤1$. At large heights the radius also grows at most as $v^γ$. | [Volume](P21481/TwoVolumeBounds.lean) · [Radius](P21481/LargeHeightBall.lean) |
 
 ### A short proof tour
 
@@ -38,7 +40,7 @@ For the boundary case, start with the [median fiber](P21481/MedianFiber.lean). T
 
 ## What is assumed?
 
-Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. See [precise inputs and uses](Claims.md#phase-1).
+Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. See [precise inputs and uses](Claims.md#phase-1).
 
 ## Checking the proofs
 
@@ -49,6 +51,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/projected-weight-axioms.txt) · [Source checksums](verification/projected-weight.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/weight-shape-axioms.txt) · [Source checksums](verification/weight-shape.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

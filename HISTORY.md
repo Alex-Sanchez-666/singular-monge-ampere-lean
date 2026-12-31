@@ -684,3 +684,11 @@ For [the sublevel identity](P21481/ProjectedSublevel.lean), interior points give
 Choose coordinates adapted to the projection. Haar measure becomes a positive finite constant times the product of Haar measures on the two factors. The [weight](P21481/HeightWeight.lean) is that constant times the measure of the open fiber. It is positive on the projected domain. Each fiber fits inside some compact section because height is constant along it, so its measure is finite.
 
 The [slicing identity](P21481/ProjectedWeight.lean) integrates the weight against the indicator of $G ≤ v$. The weight vanishes off the projected domain. The boundary of the original convex section has zero volume, so restricting to the open height domain preserves the volume.
+
+### Concavity of the fiber weight
+
+The fiber over a convex combination contains the corresponding combination of fibers. Applying Brunn–Minkowski in the orthogonal complement and multiplying by the normalization constant proves the power concavity of the slicing weight. When that complement has dimension zero, each nonempty fiber is the entire one-point space, so the same weight is constant.
+
+### Growth of the sections
+
+Compare the decreasing functional at height one with its value at a variable height. The two-sided comparison with normalized volume gives the two bounds in (two-volumes). For the radius estimate, start with a fixed interior ball and place disjoint balls of half its radius along the first half of the segment from its center to a point of the section. Convexity keeps the balls inside, so their total volume bounds the length of the segment in terms of section volume.
