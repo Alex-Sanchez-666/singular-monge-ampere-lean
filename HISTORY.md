@@ -732,3 +732,7 @@ The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and r
 ### Transport in radial coordinates
 
 [HomogeneousPair](P21481/HomogeneousPair.lean) gives the three pointwise identities in the ball lemma. Differentiating the supporting inequality along a ray gives the Euler identity. Passing the same inequality to the closed epigraph identifies the contact point. A supporting plane for the gauge then gives its gradient. [Positivity on a ray](P21481/GaugePosOnRay.lean) needs no interior ball centered at zero. The almost everywhere statement and the joint measure formula require further work.
+
+### Exceptional sets in radial coordinates
+
+[HomogeneousPairAE](P21481/HomogeneousPairAE.lean) discharges the pointwise regularity hypotheses for almost every source point. Both marginals are absolutely continuous. The support function is differentiable almost everywhere in the target space, and its homogeneity transfers differentiability to the unit direction. The gauge is a differentiable power of the height away from its zero set.

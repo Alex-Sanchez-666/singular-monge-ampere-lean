@@ -896,3 +896,7 @@ import P21481.GaugeRadialScalar
 import P21481.HomogeneousPair
 import P21481.GaugePosOnRay
 import P21481.GaugePowerLevels
+import P21481.SupportDiffDirection
+import P21481.GaugeDiffPower
+import P21481.TransportPairRegular
+import P21481.HomogeneousPairAE
