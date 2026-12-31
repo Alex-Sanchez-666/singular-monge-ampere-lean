@@ -1298,3 +1298,16 @@ import P21481.UnitBallHessian
 import P21481.ScaledSupSum
 import P21481.UnitBallHessianBounds
 import P21481.ReplacementSupremum
+import P21481.HessianTangentError
+import P21481.FlatnessDecay
+import P21481.FlatnessStopping
+import P21481.AffineSlopeTest
+import P21481.ImproveAffineFit
+import P21481.LocalPinchedModel
+import P21481.FlatnessParameters
+import P21481.AffineFitDecay
+import P21481.LastScaleSlope
+import P21481.SphereSlopesOfValue
+import P21481.EntireDilation
+import P21481.TangentModel
+import P21481.LinearSlopesOfValue

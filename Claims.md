@@ -635,3 +635,22 @@ give the derivative estimates for their difference. The
 bound for the initial error. Taking [separate suprema](P21481/ScaledSupSum.lean)
 costs at most a factor of three. In [unit ball coordinates](P21481/UnitBallHessianBounds.lean)
 the Hessian of $z↦V(x+rz)/r^2$ has uniform ellipticity and Hölder bounds.
+
+### From values to slopes
+
+Write $d=\dim E$, $κ=1+1/d$. Suppose $|u(x)-W(x)|\le Kε\|x\|^κ$
+for all nonzero $x$. The [slope estimate](P21481/LinearSlopesOfValue.lean)
+bounds $\|p-\nabla W(x)\|$ by $Cε\|x\|^{1/d}$ for **every** supporting
+slope $p$. The constant and the smallness threshold are uniform in $u,x,p$
+once $K$ is fixed.
+
+At a unit vector, [improve the affine approximation](P21481/ImproveAffineFit.lean)
+on balls of radius $s^2$. The residual is at most $Mεs^3$ and
+[the accumulated tilt](P21481/AffineFitDecay.lean) stays of order $ε$.
+At the [last scale](P21481/LastScaleSlope.lean), test the supporting
+plane in the direction of the slope error. For general $x$, the
+[dilation](P21481/EntireDilation.lean) preserves the measure inequalities
+and [fixes the radial model](P21481/TangentModel.lean).
+
+This proves the implication used in cor:preliminary. The uniform value
+bound on the high branch still needs a proof.
