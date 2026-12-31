@@ -1072,3 +1072,14 @@ import P21481.UniformScaledJet
 import P21481.IntegralScaledJet
 import P21481.ExpansionKernelLimit
 import P21481.HessianKernelLimit
+import P21481.KernelDirectionalDerivative
+import P21481.UnitMollifier
+import P21481.KernelPolynomialDerivative
+import P21481.SecondKernelIBP
+import P21481.SecondKernelMoments
+import P21481.SmoothAverage
+import P21481.SmoothAverageDerivative
+import P21481.SmoothAverageSmooth
+import P21481.SmoothAverageTwice
+import P21481.HessianKernelDerivative
+import P21481.MollifiedHessian

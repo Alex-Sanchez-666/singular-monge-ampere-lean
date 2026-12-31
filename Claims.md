@@ -158,8 +158,7 @@ If the Jacobians have norm at most $K$ in dimension $k$, the
 [trace is bounded by $k K^2/δ$](P21481/ShiftedTraceBound.lean).
 The [integral argument](P21481/ApproximateVariance.lean) uses the lower
 limit of the approximating energies, avoiding any measurable choice of
-pointwise Hessian witnesses. The concrete mollifiers and their convergence
-at points of quadratic expansion still need to be supplied.
+pointwise Hessian witnesses.
 
 ### What a second derivative kernel must reproduce
 
@@ -170,5 +169,19 @@ to the quadratic form divided by two. [Integration against a signed kernel](P214
 removes the affine terms when its zeroth and first moments vanish.
 If the kernels also reproduce the Hessian on quadratic functions, the
 [vector limit](P21481/HessianKernelLimit.lean) follows in every direction.
-The convolution formula and moment identities for an actual mollifier
-remain to be established.
+
+[SecondExpansion.mollified_hessian](P21481/MollifiedHessian.lean) verifies
+this limit for an explicit [normalized bump](P21481/UnitMollifier.lean).
+For a continuous potential $V$ on a finite-dimensional real inner product
+space, write
+
+$$
+V_t(x) = \int \rho(u) V(x+tu)\,du.
+$$
+
+At any point $x$ of second-order expansion with matrix $C$, the classical
+Hessians satisfy $D^2V_t(x)v \to Cv$ for every $v$ as $t$ decreases to zero.
+The [two differentiations](P21481/SmoothAverageTwice.lean) move onto the
+kernel, contributing a factor $t^{-2}$. Two [integrations by parts](P21481/SecondKernelIBP.lean)
+give all three [moment identities](P21481/SecondKernelMoments.lean).
+No differentiability of $V$ away from $x$ is needed.
