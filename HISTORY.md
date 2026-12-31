@@ -606,3 +606,9 @@ This identity allows infinite values. The application still needs the regional b
 [The limiting height](P21481/LimitHeight.lean) is the infimum of the positive heights whose sections contain the point. On the union of their interiors, [bounded maximizing ranks](P21481/EventualSectionRanks.lean) give the upper estimate for [pointwise convergence](P21481/LimitHeightTendsto.lean). The lower estimate uses exclusion from smaller sections. The limit is convex. At a differentiability point every cluster point of the maximizing ranks is the same gradient. This gives [almost everywhere convergence](P21481/LimitHeightGradientAE.lean) for each positive height.
 
 [The cutoff integral](P21481/CutoffIntegral.lean) now holds for all nonnegative Borel tests under the section and measure convergence hypotheses of affine views. It includes the mass formula and the exact second moment identity. The latter still allows infinity.
+
+### The finite second moment in the cutoff lemma
+
+[The cutoff lemma](P21481/CutoffLemma.lean) combines the test identity with a finite bound. Here is a discrete proof of the estimate. Extend the depth $v-\Psi_i$ by zero outside the section interior. Its superlevel sets are convex, so the values at equally spaced points on any chord first increase and then decrease. [The sum of the drops](P21481/DepthDropSum.lean) is at most $v$. For $n$ steps of length $1/n$, the starting point must lie in the ball enlarged by one for any drop to occur.
+
+Translation invariance gives a uniform integral bound on the positive difference quotients. [Fatou's lemma](P21481/DirectionalIntegral.lean) passes this bound to each positive directional derivative. Summing over both signs of an orthonormal basis bounds the gradient integral by twice the dimension times $v$ times the enlarged ball volume. The radius before enlargement is $2d\max(1,v)$ for normalized views. The cutoff second moment is twice the gradient integral in the limit.

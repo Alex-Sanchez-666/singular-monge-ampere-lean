@@ -21,6 +21,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What do the contours look like? | In the interior case they become concentric spheres. In the boundary case one homeomorphism turns all contours into spheres tangent at the origin. | [Both cases](P21481/ContourProperties.lean) · [Boundary map](P21481/BoundaryContours.lean#L14) |
 | How flat must the support be at a boundary median? | For every small radius $r$, some point at that distance has projection onto the normal span of size at most $C r^{2(d-j)/(d-2j)}$. This exponent is sharp. | [Estimate](P21481/SupportFlatness.lean#L15) · [Examples](P21481/FlatOptimal.lean) · [Quadratic separation](P21481/QuadraticSeparation.lean#L11) |
 | What survives affine rescaling? | Along one subsequence, every positive-height dual section converges locally uniformly in height and the rescaled measures converge against continuous compactly supported nonnegative tests. The angular measure has full support on the unit sphere of the limiting image. In rank one the limit gives equal weight to opposite rays. | [Joint theorem](P21481/Views.lean) · [Rank one](P21481/RankOneProjectedLimit.lean) · [Higher rank](P21481/PrincipalViewLaw.lean) |
+| How far along each ray does the limiting gradient measure extend? | At every positive height $v$, the measure along a ray is Lebesgue measure up to the reciprocal right derivative of the support function. The angular average of this radius equals the section volume, and its second moment is uniformly bounded at fixed height. | [Cutoff lemma](P21481/CutoffLemma.lean) · [Moment identity](P21481/CutoffIntegral.lean) · [Bound](P21481/GradientVariation.lean) |
 
 ### A short proof tour
 
@@ -39,6 +40,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/limit-gradient-axioms.txt) · [Source checksums](verification/limit-gradient.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/cutoff-axioms.txt) · [Source checksums](verification/cutoff.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

@@ -714,3 +714,15 @@ import P21481.LimitHeightConvex
 import P21481.LimitHeightGradient
 import P21481.LimitHeightGradientAE
 import P21481.CutoffIntegral
+import P21481.ChordDropSum
+import P21481.SectionDepth
+import P21481.ChordMin
+import P21481.TranslatedSumIntegral
+import P21481.DepthDropSum
+import P21481.DepthDropIntegral
+import P21481.DirectionalDrop
+import P21481.NormDirectionSum
+import P21481.DirectionalIntegral
+import P21481.GradientVariation
+import P21481.EntireSectionVariation
+import P21481.CutoffLemma

@@ -16,7 +16,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | proved by contact_dimension in ContactDimension, including the tangent mass limit |
 | monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | proved by [affine_views](P21481/Views.lean). See the [principal image formula](P21481/PrincipalViewLaw.lean) and [angular support](P21481/AngularRepresentation.lean) |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |
-| height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open. [Gradient convergence](P21481/LimitHeightGradientAE.lean), [cutoff integral and mass identities](P21481/CutoffIntegral.lean) proved. The uniform second moment estimate remains open |
+| height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | proved by [cutoff_lemma](P21481/CutoffLemma.lean). See [gradient convergence](P21481/LimitHeightGradientAE.lean) and the [uniform variation bound](P21481/GradientVariation.lean) |
 | projected-law.tex 17 | proposition | pr:project | 04e5a72ddfe05724 | open |
 | projection.tex 18 | lemma | lem:plateau | cbcc1f106ab98866 | open |
 | variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | open |
