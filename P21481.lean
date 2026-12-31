@@ -692,3 +692,9 @@ import P21481.CompactTestLimit
 import P21481.AngularLocallyFinite
 import P21481.SlopeRegionBounds
 import P21481.CutoffTestLimits
+import P21481.EntireDual
+import P21481.SectionInteriorRank
+import P21481.EntireDualRank
+import P21481.AeDiffConvexInterior
+import P21481.SectionInverseMass
+import P21481.CutoffInverseLimits

@@ -592,3 +592,7 @@ This identity allows infinite values. The application still needs the regional b
 [Local agreement](P21481/CompactEventualAgreement.lean) holds uniformly on each compact subset after a sufficiently large index. [Continuous tests](P21481/RestrictLocalTests.lean) transfer the comparison to the limiting measures by regularity. The [regional bounds](P21481/SlopeRegionBounds.lean) follow for the measures of slope images and their intersections with a section.
 
 [The combined reduction](P21481/CutoffTestLimits.lean) now asks for convergence against compactly supported continuous tests on these two sequences. The first limit is in the affine views lemma. Identifying the second limit with the inverse gradient and bounding its first moment remain necessary.
+
+### Realizing each truncated measure by an inverse gradient
+
+[Interior points of the section](P21481/SectionInteriorRank.lean) admit maximizing ranks because the pairing decays outside a sufficiently large ball. At a differentiability point of the [conjugate](P21481/EntireDual.lean) the maximizing rank is unique. [Almost everywhere differentiability](P21481/AeDiffConvexInterior.lean) and the null boundary then give the [mass formula](P21481/SectionInverseMass.lean) for every Borel set, without assuming its slope image is Borel. [The cutoff reduction](P21481/CutoffInverseLimits.lean) uses these concrete pushforwards.
