@@ -754,3 +754,7 @@ The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and r
 ### Support Hessians in almost every direction
 
 The unit sphere itself has zero ambient volume. [AERayWitness](P21481/AERayWitness.lean) shows that almost every ray contains a point of the full-measure set. Homogeneity then transports the expansion to unit radius. The same contact point supports every positive multiple of the direction, so the uniform slope estimate forces the radial derivative of the gradient to vanish.
+
+### Angular inverse Hessian
+
+For positive support, [HomogeneousDualContact](P21481/HomogeneousDualContact.lean) identifies a supporting slope of the conjugate by maximizing over radii. The closed epigraph permits a contact on the boundary of the projected domain. [DualSelectionChain](P21481/DualSelectionChain.lean) differentiates the product of the optimizing radius and a contact point. The uniform slope estimates work for any selection. [AngularInverseAE](P21481/AngularInverseAE.lean) transfers the support expansion to unit radius and identifies the inverse on the same full-measure set as the transport identities.

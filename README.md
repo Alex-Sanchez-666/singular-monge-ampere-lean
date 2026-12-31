@@ -44,6 +44,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Why does the rank-one correction disappear? | The derivative of radial projection kills the contact direction. Under the Hessian identities this gives the trace factor $h/(bρ^b)$ and makes the cutoff cross term vanish. The second-order hypotheses still need proof almost everywhere. | [Trace formula](P21481/RadialTrace.lean) · [Positivity and cutoff](P21481/GaugeUpdateEnergy.lean) |
 | Why are the two Hessians inverses? | The quadratic remainder controls every nearby supporting slope. Applying these estimates to a convex function and its conjugate proves that both Hessians are positive definite and mutually inverse at almost every transported pair. | [Proof](P21481/InverseHessiansAE.lean) · [Slope estimate](P21481/SecondExpansionSlopes.lean) · [Literature input](P21481/AlexandrovExpansion.lean) |
 | Does the support Hessian exist on the sphere? | In almost every direction the Euclidean Hessian exists, is positive semidefinite and annihilates the radial vector. The gradient is a contact point of the body. | [Sphere theorem](P21481/SupportHessianSphere.lean) · [Transfer along rays](P21481/SecondExpansionOnRay.lean) |
+| How does the support Hessian determine the inverse? | At almost every transported pair the inverse is the support Hessian plus the rank-one term $Y ⊗ Y/(dh)$, both scaled by $ρ/r$. The proof differentiates a choice of contact points. | [Angular inverse](P21481/AngularInverseAE.lean) · [Dual formula for positive support](P21481/HomogeneousConjugateValue.lean) |
 
 ### A short proof tour
 
@@ -62,6 +63,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/support-hessian-axioms.txt) · [Source checksums](verification/support-hessian.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/angular-inverse-axioms.txt) · [Source checksums](verification/angular-inverse.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

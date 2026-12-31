@@ -932,3 +932,14 @@ import P21481.SecondExpansionOnRay
 import P21481.RadialKernelOfContact
 import P21481.SupportContactRay
 import P21481.SupportHessianSphere
+import P21481.SlopeSelectionDerivative
+import P21481.ClosedEpigraphDualBound
+import P21481.PowerDualMax
+import P21481.DualRadius
+import P21481.HomogeneousDualContact
+import P21481.DualSelectionChain
+import P21481.AngularNormalization
+import P21481.HomogeneousDualHessian
+import P21481.SupportRayExpansion
+import P21481.HomogeneousConjugateValue
+import P21481.AngularInverseAE
