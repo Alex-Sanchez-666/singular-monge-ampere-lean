@@ -989,3 +989,16 @@ import P21481.BallOfAngularVariance
 import P21481.AngularVarianceIntegrable
 import P21481.BallOfVarianceLowerBound
 import P21481.HomogeneousBallOfVariance
+import P21481.GaugeMass
+import P21481.LintegralRpowExpNeg
+import P21481.GaugeEnergyPower
+import P21481.GaugeRaySplit
+import P21481.GaugeMassIntegral
+import P21481.JointGaugeSplit
+import P21481.JointAngularTest
+import P21481.GaugeEnergyScalar
+import P21481.JointPositionVariance
+import P21481.JointTraceEnergy
+import P21481.GaugeCancel
+import P21481.GaugeVarianceLimit
+import P21481.HomogeneousBallOfPosition
