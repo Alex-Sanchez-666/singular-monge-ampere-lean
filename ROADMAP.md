@@ -21,126 +21,127 @@
 
 2026-12-29. Level test, polar inclusion, uniform zero-cone estimate and shortest axis growth under polar interior and strip assumptions. Verified 52 modules plus root and 177 theorem reports in verification/width-axioms.txt. Next derive polar interior and obtain normalized measure estimates.
 
-2026-12-29. Derive extremality at zero and reduce polar interior to localization. See verification/extreme-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Derive extremality at zero and reduce polar interior to localization. See verification/extreme-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Connect exposed points to the shortest axis and verify tilt bounds. See verification/exposure-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Connect exposed points to the shortest axis and verify tilt bounds. See verification/exposure-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove interior localization by packing translated polar patches. See verification/packing-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove interior localization by packing translated polar patches. See verification/packing-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove uniform section width from the singular measure comparison. See verification/radial-width-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove uniform section width from the singular measure comparison. See verification/radial-width-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove one-sided localization including boundary contact. See verification/one-sided-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove one-sided localization including boundary contact. See verification/one-sided-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove uniform two-sided mass bounds for normalized sections. See verification/normal-mass-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove uniform two-sided mass bounds for normalized sections. See verification/normal-mass-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Identify the Cartesian and angular representations on Borel sets. See verification/polar-identity-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Identify the Cartesian and angular representations on Borel sets. See verification/polar-identity-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the sharp John ellipsoid inclusions in finite dimensions. See verification/john-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the sharp John ellipsoid inclusions in finite dimensions. See verification/john-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Construct paired section coordinates and prove the uniform shortest-axis and mass bounds. See verification/john-mass-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Construct paired section coordinates and prove the uniform shortest-axis and mass bounds. See verification/john-mass-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Construct principal frames and bound the shortest axis of small sections. See verification/section-spectrum-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Construct principal frames and bound the shortest axis of small sections. See verification/section-spectrum-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Extract a proper limiting rank split from critical diameter blow-up. See verification/axis-split-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Extract a proper limiting rank split from critical diameter blow-up. See verification/axis-split-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Select record heights and reduce local regularity to two estimates on one sequence. See verification/record-heights-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Select record heights and reduce local regularity to two estimates on one sequence. See verification/record-heights-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Derive the compression power inequality from a comparison region. See verification/compression-region-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Derive the compression power inequality from a comparison region. See verification/compression-region-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Construct the stopping height and open cone comparison region. See verification/stopping-cone-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Construct the stopping height and open cone comparison region. See verification/stopping-cone-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Control the stopping height relative to every short axis. See verification/stopping-limit-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Control the stopping height relative to every short axis. See verification/stopping-limit-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Construct the shear and prove determinant, contraction and potential estimates. See verification/shear-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Construct the shear and prove determinant, contraction and potential estimates. See verification/shear-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the compression lemma on the common blow-up sequence. See verification/compression-lemma-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the compression lemma on the common blow-up sequence. See verification/compression-lemma-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Bound long coordinates and localize slopes in dilated sections. See verification/tube-slopes-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Bound long coordinates and localize slopes in dilated sections. See verification/tube-slopes-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove concentration on the long subspace by packing disjoint bands. See verification/angular-concentration-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove concentration on the long subspace by packing disjoint bands. See verification/angular-concentration-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the uniform angular cap lower bound in paired coordinates. See verification/angular-cap-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the uniform angular cap lower bound in paired coordinates. See verification/angular-cap-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove volume growth for the dilated sections. See verification/section-volume-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove volume growth for the dilated sections. See verification/section-volume-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Bound the central short fiber by eight times the dimension. See verification/central-fiber-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Bound the central short fiber by eight times the dimension. See verification/central-fiber-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Construct a bounded support direction and prove the strip volume bound. See verification/bounded-direction-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Construct a bounded support direction and prove the strip volume bound. See verification/bounded-direction-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the long-axis lemma and the local regularity theorem. See verification/local-regularity-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the long-axis lemma and the local regularity theorem. See verification/local-regularity-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove both median scale estimates from the gradient transport law. See verification/median-rates-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove both median scale estimates from the gradient transport law. See verification/median-rates-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove uniqueness of the rank at every interior target point. See verification/interior-ranks-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove uniqueness of the rank at every interior target point. See verification/interior-ranks-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Extend the quantile homeomorphism through rank zero. See verification/full-support-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Extend the quantile homeomorphism through rank zero. See verification/full-support-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the contact lemma and identify the exact image of the rank map. See verification/rank-image-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the contact lemma and identify the exact image of the rank map. See verification/rank-image-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Construct the two homeomorphisms for general convex supports. See verification/range-topology-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Construct the two homeomorphisms for general convex supports. See verification/range-topology-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the strict dimension bound for the entire zero cone. See verification/global-dimension-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the strict dimension bound for the entire zero cone. See verification/global-dimension-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the local contact dimension theorem and normal cone bound. See verification/contact-dimension-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the local contact dimension theorem and normal cone bound. See verification/contact-dimension-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove both inverse scale estimates in dimensions two and three. See verification/inverse-scale-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove both inverse scale estimates in dimensions two and three. See verification/inverse-scale-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Derive the probability and transport law from an inverse potential. See verification/inverse-construction-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Derive the probability and transport law from an inverse potential. See verification/inverse-construction-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Realize the zero-dimensional median normal cone on the centered ball. See verification/ball-realization-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Realize the zero-dimensional median normal cone on the centered ball. See verification/ball-realization-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the exact Hessian determinant and smooth density bounds for the missing radius. See verification/ray-density-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the exact Hessian determinant and smooth density bounds for the missing radius. See verification/ray-density-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove strict convexity and boundedness of the missing radius domain. See verification/ray-shape-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove strict convexity and boundedness of the missing radius domain. See verification/ray-shape-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Realize a missing radius and a one-dimensional median normal cone in every dimension at least four. See verification/ray-realization-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Realize a missing radius and a one-dimensional median normal cone in every dimension at least four. See verification/ray-realization-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the section polar formula and transport reduction for higher-dimensional normal cones. See verification/section-transport-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the section polar formula and transport reduction for higher-dimensional normal cones. See verification/section-transport-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Differentiate the angular integral and prove the cone gradient and sublevel estimates. See verification/cone-calculus-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Differentiate the angular integral and prove the cone gradient and sublevel estimates. See verification/cone-calculus-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Derive strict cone geometry and smooth density from the angular estimates. See verification/cone-shape-reduction-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Derive strict cone geometry and smooth density from the angular estimates. See verification/cone-shape-reduction-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Derive both cone power concavity claims from directional estimates. See verification/power-lines-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Derive both cone power concavity claims from directional estimates. See verification/power-lines-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove simultaneous small parameter concavity from compact and collar data. See verification/cone-powers-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove simultaneous small parameter concavity from compact and collar data. See verification/cone-powers-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Bound the angular integral and its directional gradient by radial integration. See verification/angular-gradient-bound-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Bound the angular integral and its directional gradient by radial integration. See verification/angular-gradient-bound-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Derive cone collar inequalities from the quantitative gradient expansion. See verification/edge-expansion-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Derive cone collar inequalities from the quantitative gradient expansion. See verification/edge-expansion-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Select a uniform collar from the smooth scaled gradient extension. See verification/cone-extension-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Select a uniform collar from the smooth scaled gradient extension. See verification/cone-extension-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Resolve the radial edge integral by a smooth tail primitive. See verification/angular-tail-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Resolve the radial edge integral by a smooth tail primitive. See verification/angular-tail-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Construct the scaled gradient extension and prove both cone power inequalities. See verification/kernel-powers-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Construct the scaled gradient extension and prove both cone power inequalities. See verification/kernel-powers-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Construct the smooth cone kernel and reduce realization to density estimates. See verification/cone-kernel-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Construct the smooth cone kernel and reduce realization to density estimates. See verification/cone-kernel-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Derive the squared gauge bounds from section geometry including intervals. See verification/curved-section-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Derive the squared gauge bounds from section geometry including intervals. See verification/curved-section-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove both angular estimates for curved sections and intervals. See verification/angular-bounds-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove both angular estimates for curved sections and intervals. See verification/angular-bounds-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Control the scaled angular size up to the edge. See verification/angular-size-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Control the scaled angular size up to the edge. See verification/angular-size-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Reduce curved realization to the Jacobian determinant comparison. See verification/cone-rank-scale-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Reduce curved realization to the Jacobian determinant comparison. See verification/cone-rank-scale-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Compute the angular model determinant and control its normal coefficient. See verification/angular-model-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Compute the angular model determinant and control its normal coefficient. See verification/angular-model-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Transfer quadratic form bounds to the angular Hessian determinant. See verification/angular-hessian-det-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Transfer quadratic form bounds to the angular Hessian determinant. See verification/angular-hessian-det-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the full cone Hessian estimate including the mixed term. See verification/cone-hessian-energy-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the full cone Hessian estimate including the mixed term. See verification/cone-hessian-energy-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Compute the full comparison determinant in sheared cone coordinates. See verification/cone-model-det-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Compute the full comparison determinant in sheared cone coordinates. See verification/cone-model-det-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the prescribed normal cone theorem for all admissible sections. See verification/prescribed-cone-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the prescribed normal cone theorem for all admissible sections. See verification/prescribed-cone-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove all admissible normal dimensions and assemble the range theorem. See verification/distribution-range-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove all admissible normal dimensions and assemble the range theorem. See verification/distribution-range-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Identify all contour frontiers and their exact boundary intersections. See verification/contour-frontiers-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Identify all contour frontiers and their exact boundary intersections. See verification/contour-frontiers-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Collapse the normal directions by a continuous sphere surjection. See verification/sphere-collapse-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Collapse the normal directions by a continuous sphere surjection. See verification/sphere-collapse-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the boundary closed ball conclusion and simultaneous contour images. See verification/tangent-contour-images-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the boundary closed ball conclusion and simultaneous contour images. See verification/tangent-contour-images-axioms.txt and HISTORY.md for assumptions and remaining steps.
 
-2026-12-29. Prove the global homeomorphism for all boundary contours. See verification/boundary-contours-axioms.txt and README.md for assumptions and remaining steps.
+2026-12-29. Prove the global homeomorphism for all boundary contours. See verification/boundary-contours-axioms.txt and HISTORY.md for assumptions and remaining steps.
+2026-12-31. See README.md for the mathematical guide and PROOF_PLAN.md for the 12 steps covering all 39 labels. Earlier development notes remain in HISTORY.md.

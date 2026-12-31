@@ -1,6 +1,6 @@
 # Zenodo v4 proof obligations
 
-Each row tracks a complete statement. Partial results in README.md do not close a row. Unnumbered arguments and external inputs also require review.
+Each row tracks a complete statement. Partial results in HISTORY.md do not close a row. Unnumbered arguments and external inputs also require review.
 
 | Source | Kind | Label | Statement SHA-256 prefix | Status |
 |---|---|---|---|---|
