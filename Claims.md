@@ -16,7 +16,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | proved by contact_dimension in ContactDimension, including the tangent mass limit |
 | monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | proved by [affine_views](P21481/Views.lean). See the [principal image formula](P21481/PrincipalViewLaw.lean) and [angular support](P21481/AngularRepresentation.lean) |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |
-| height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open. [Secant comparison](P21481/SlopeHeightCutoff.lean) and [open regions](P21481/OpenHeightCutoff.lean) proved, including [stability](P21481/StableHeightCutoff.lean) and [the radius comparison](P21481/LimitRadiusCutoff.lean). The [polar identity](P21481/CutoffFromRegions.lean) follows from regional measure bounds and right continuity. Their realization for the inverse gradient and the moment estimate remain open |
+| height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open. [Secant comparison](P21481/SlopeHeightCutoff.lean) and [open regions](P21481/OpenHeightCutoff.lean) proved, including [stability](P21481/StableHeightCutoff.lean) and [the radius comparison](P21481/LimitRadiusCutoff.lean). The [section integral](P21481/CutoffSectionPush.lean) and [second moment formula](P21481/CutoffSecondMoment.lean) follow under regional bounds. Verification for the inverse gradient and the uniform estimate remain open |
 | projected-law.tex 17 | proposition | pr:project | 04e5a72ddfe05724 | open |
 | projection.tex 18 | lemma | lem:plateau | cbcc1f106ab98866 | open |
 | variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | open |

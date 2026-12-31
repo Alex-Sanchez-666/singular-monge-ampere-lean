@@ -576,3 +576,13 @@ For each direction, the support of the limiting section is [nondecreasing](P2148
 ### Comparing the rank measures
 
 [The integral reduction](P21481/CutoffFromRegions.lean) treats nonnegative Borel tests. The upper estimate excludes the open region where every slope eventually misses the section. For the lower estimate, take heights decreasing to the target. Every rank strictly below its cutoff belongs to the full slope region at all sufficiently late heights. [The measure comparison](P21481/EventualRegion.lean) only requires convergence on measurable sets. [The radial calculation](P21481/CutMass.lean) includes infinite radii. This reduction still requires verification of the bounds and continuity for the actual measures.
+
+### Right continuity and the second moment
+
+The [nested limiting sections](P21481/NestedLimitSections.lean) satisfy $B(v)=\bigcap_{w>v}B(w)$ at heights of right continuity in Hausdorff distance. For a fixed measurable map $G$, the [pushforward of volume restricted to these sections](P21481/SectionPushRight.lean) therefore converges on every measurable set as $w$ decreases to $v$.
+
+Under the two regional measure inequalities in [the section formula](P21481/CutoffSectionPush.lean), testing by the norm gives the [exact identity](P21481/CutoffSecondMoment.lean)
+
+$$\int R(v,\theta)^2\,d\alpha(\theta)=2\int_{B(v)}\|G(y)\|\,dy.$$
+
+This identity allows infinite values. The application still needs the regional bounds for the inverse gradient and an upper bound on its integral.
