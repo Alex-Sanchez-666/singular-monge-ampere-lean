@@ -664,3 +664,9 @@ The exceptional directions may depend on height. Fix two heights first. Concavit
 Let $p=\nabla\Psi(y)$, and let $X(t)$ be the integral on $B(t)$ of the positive part of $h_{B(t)}(p)-y\cdot p$. On $B(s)$ with $0<s<t$, concavity and the cutoff integral bound the [increase of the support function](P21481/OldSectionIncrement.lean) by $(t-s)M(s)/2$ after integration. On the [new layer](P21481/SupportGapLayer.lean), a supporting plane gives a pointwise bound of $t-s$.
 
 Summing over a uniform partition leaves a total layer error at most the mesh size times $M(v)$. Sending the mesh size to zero gives [the support gap estimate](P21481/GapMassBound.lean), $X(v)\le\frac12\int_0^v M(w)\,dw$. The radial inner product still requires a separate estimate.
+
+### Monotonicity in the limit
+
+Write $J(v)=∫_0^v |B(w)| dw$. The [cutoff integral](P21481/HeightMomentCut.lean) identifies half the angular moment with the integral of the support function evaluated at the gradient. The [support gap](P21481/GapMassBound.lean) contributes at most $J(v)/2$. For the radial part, extend the depth by zero outside the interior and compare it with its value at $(1+1/n)x$. The [change of variables](P21481/DilationIntegral.lean) and [Fatou estimate](P21481/RadialIntegral.lean) bound the integral of the positive part of the radial derivative by $d J(v)$. This proves the inequality in (height-A) directly. The intermediate equality in that display is not needed for this proof.
+
+[HeightLimit](P21481/HeightLimit.lean) now derives monotonicity and rigidity without a separate moment hypothesis. See the [inventory](Claims.md) for convergence, comparison, absolute continuity and the derivative formula.

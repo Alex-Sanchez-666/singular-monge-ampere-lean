@@ -25,9 +25,10 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How do the two terms of the functional converge? | After normalization, the height average converges by bounded convergence. For the polar term, compact tests suffice because the tails are uniformly small and the limiting boundary has zero mass. | [Original coordinates](P21481/OriginalFunctionalLimit.lean) · [Normalized limit](P21481/NormalizedFunctionalLimit.lean) · [Polar term](P21481/SectionPolarLimit.lean) · [Volume term](P21481/IntegratedVolumeLimit.lean) |
 | How large is the functional? | At every positive height it is comparable to the section volume divided by the height to the power $γ$. The constants are explicit and independent of eccentricity. | [Before taking limits](P21481/SectionFunctionalBounds.lean) · [In the limit](P21481/LimitFunctionalBounds.lean) |
 | Can one recover the functional from its derivative? | Yes on each compact interval of positive heights. The integrated volume and polar mass are both Lipschitz there, so the weighted functional is absolutely continuous. | [Local absolute continuity](P21481/LimitFunctionalAC.lean) · [Polar estimate](P21481/PolarMassAC.lean) |
-| When does the angular term vanish? | At a fixed positive height, precisely when $z=1$ in almost every direction for the angular measure. The sign of the other term remains open. | [Integral and equality](P21481/HeightLossIntegral.lean) · [Factorization](P21481/AngularLoss.lean) |
+| When does the angular term vanish? | At a fixed positive height, precisely when $z=1$ in almost every direction for the angular measure. | [Integral and equality](P21481/HeightLossIntegral.lean) · [Factorization](P21481/AngularLoss.lean) |
 | What is the derivative of the limiting functional? | The dissipation formula holds as a right derivative at every positive height and as an ordinary derivative almost everywhere. | [Right derivative](P21481/HeightDissipationRight.lean) · [Almost everywhere](P21481/HeightDissipationAE.lean) · [Polar integral](P21481/PolarMassRight.lean) |
-| Why should constant values force the projections to agree? | Assuming the remaining moment inequality, constancy forces a power law for the support function on the limiting subspace. These support values determine the projected bodies. | [Conditional rigidity](P21481/ProjectionRigidityOfMoment.lean) · [Support values](P21481/AngularPowerRatio.lean) |
+| Why is the limit nonincreasing? | The angular term has the required sign. The remaining estimate follows by splitting the support integral into a support gap and a radial derivative. | [Moment bound](P21481/HeightMomentBound.lean) · [Support gap](P21481/GapMassBound.lean) · [Radial estimate](P21481/RadialMassBound.lean) |
+| What happens on an interval of constancy? | The support function on the limiting subspace follows a power law. After rescaling by $v^{-β}$, all projected sections on the interval coincide. | [Monotonicity and rigidity](P21481/HeightLimit.lean) · [Support values](P21481/AngularPowerRatio.lean) |
 
 ### A short proof tour
 
@@ -46,6 +47,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/support-gap-axioms.txt) · [Source checksums](verification/support-gap.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/height-limit-axioms.txt) · [Source checksums](verification/height-limit.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
