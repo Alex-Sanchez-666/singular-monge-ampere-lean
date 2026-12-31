@@ -971,3 +971,10 @@ import P21481.SpinGapLimit
 import P21481.SphereTraceBound
 import P21481.SphereTraceEq
 import P21481.SupportSphericalTrace
+import P21481.IntegralSupportTrace
+import P21481.AngularSquareSplit
+import P21481.IntegralSphereLinear
+import P21481.TangentConstZero
+import P21481.IntegralSpherePositive
+import P21481.AngularVarianceComparison
+import P21481.RadialContactOfVariance
