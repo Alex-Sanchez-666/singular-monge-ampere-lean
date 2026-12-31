@@ -562,3 +562,9 @@ In rank one, [two equal atoms](P21481/TwoPoleAngularLaw.lean) determine the angu
 For a fixed rank $x$, [heightGain](P21481/HeightGain.lean) is the support function of the dual section at $x$ minus the height. It is [concave in height](P21481/HeightGainConcave.lean) and [continuous in rank](P21481/HeightGainContinuous.lean). Each slope at $x$ gives a [maximizing height](P21481/HeightGainMax.lean).
 
 Compare heights $v<w$. If the gain increases, all slopes lie outside the section at $v$. If it decreases, all slopes lie inside the section at $w$. [Both comparisons hold on open sets](P21481/OpenHeightCutoff.lean), even when the maximizing height is not unique. This proves the finite comparison in the cutoff argument. Passing to the limiting rank measure is still open.
+
+### Passing strict comparisons to the limit
+
+At a fixed rank $x$, changing a compact section by Hausdorff distance $δ$ changes its support by at most $δ\|x\|$. Together with continuity in rank, this gives a [single open neighborhood](P21481/BodyGainStrict.lean) on which the strict comparison holds for every sufficiently large index.
+
+The [radial test](P21481/RadialSecantCutoff.lean) uses only the right derivative of the limiting support at height $v$. If $rH'_+(v)>1$, the slope image misses the section at $v$. If $rH'_+(v)<1$, the slope image lies in the section at $w$ for every sufficiently close $w>v$. In this case the neighborhood and starting index can depend on $w$. The measure argument must still pass down to $v$.

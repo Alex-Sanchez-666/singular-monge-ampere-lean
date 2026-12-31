@@ -655,3 +655,11 @@ import P21481.HeightSecantCutoff
 import P21481.SlopeHeightCutoff
 import P21481.HeightGainContinuous
 import P21481.OpenHeightCutoff
+import P21481.BodyGain
+import P21481.BodyGainRank
+import P21481.BodyGainLimit
+import P21481.BodyGainRadial
+import P21481.BodyGainStrict
+import P21481.RightGainSign
+import P21481.StableHeightCutoff
+import P21481.RadialSecantCutoff
