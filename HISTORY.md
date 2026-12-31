@@ -750,3 +750,7 @@ The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and r
 ### Inverse Hessians at transported pairs
 
 [SecondExpansionSlopes](P21481/SecondExpansionSlopes.lean) tests a single secant along the slope residual. Its length uses a scale just above the displacement norm, allowing the estimate to include zero displacement. [InverseSlopeExpansions](P21481/InverseSlopeExpansions.lean) composes the two estimates using an arbitrary supporting slope at each nearby point. The resulting linear error is little-o of the displacement, so it vanishes. [InverseHessiansAE](P21481/InverseHessiansAE.lean) transfers the two exceptional sets by absolute continuity.
+
+### Support Hessians in almost every direction
+
+The unit sphere itself has zero ambient volume. [AERayWitness](P21481/AERayWitness.lean) shows that almost every ray contains a point of the full-measure set. Homogeneity then transports the expansion to unit radius. The same contact point supports every positive multiple of the direction, so the uniform slope estimate forces the radial derivative of the gradient to vanish.

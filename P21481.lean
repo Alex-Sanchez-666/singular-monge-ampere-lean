@@ -927,3 +927,8 @@ import P21481.AlexandrovExpansion
 import P21481.SecondExpansionNonneg
 import P21481.PositiveSymmetricInverse
 import P21481.InverseHessiansAE
+import P21481.AERayWitness
+import P21481.SecondExpansionOnRay
+import P21481.RadialKernelOfContact
+import P21481.SupportContactRay
+import P21481.SupportHessianSphere

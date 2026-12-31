@@ -107,3 +107,9 @@ almost everywhere. [InverseHessiansAE](P21481/InverseHessiansAE.lean)
 applies it separately to the projected height and its finite conjugate.
 The identification of the linear terms, uniform slope estimates, inverse
 identity and strict positivity of the Hessians are proved in Lean.
+
+[SupportHessianSphere](P21481/SupportHessianSphere.lean) applies the
+same Alexandrov input to the support function in the ambient space.
+Polar integration and homogeneity transfer the conclusion to sphere
+measure. The proof also identifies the gradient as a contact point and
+the radial vector as a kernel vector.

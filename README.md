@@ -43,6 +43,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Which dimension determines the radial density? | In gauge radius and target direction, the density is proportional to $ρ^{d-1}/h(θ)$, even if only $k$ directions survive. The support value is positive almost everywhere on the sphere. Finite mass of the unit section gives a finite integral of its reciprocal. | [Joint law](P21481/JointRadialLaw.lean) · [Positivity](P21481/SupportPositiveSphereAE.lean) · [Finiteness](P21481/ReciprocalSupportFinite.lean) |
 | Why does the rank-one correction disappear? | The derivative of radial projection kills the contact direction. Under the Hessian identities this gives the trace factor $h/(bρ^b)$ and makes the cutoff cross term vanish. The second-order hypotheses still need proof almost everywhere. | [Trace formula](P21481/RadialTrace.lean) · [Positivity and cutoff](P21481/GaugeUpdateEnergy.lean) |
 | Why are the two Hessians inverses? | The quadratic remainder controls every nearby supporting slope. Applying these estimates to a convex function and its conjugate proves that both Hessians are positive definite and mutually inverse at almost every transported pair. | [Proof](P21481/InverseHessiansAE.lean) · [Slope estimate](P21481/SecondExpansionSlopes.lean) · [Literature input](P21481/AlexandrovExpansion.lean) |
+| Does the support Hessian exist on the sphere? | In almost every direction the Euclidean Hessian exists, is positive semidefinite and annihilates the radial vector. The gradient is a contact point of the body. | [Sphere theorem](P21481/SupportHessianSphere.lean) · [Transfer along rays](P21481/SecondExpansionOnRay.lean) |
 
 ### A short proof tour
 
@@ -61,6 +62,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/inverse-hessians-axioms.txt) · [Source checksums](verification/inverse-hessians.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/support-hessian-axioms.txt) · [Source checksums](verification/support-hessian.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
