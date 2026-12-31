@@ -558,3 +558,10 @@ import P21481.ProjectedTestSqueeze
 import P21481.ProjectedLIntegral
 import P21481.ProjectedShell
 import P21481.ProjectedMomentLimit
+import P21481.CylinderTransverse
+import P21481.CylinderGrowth
+import P21481.RadialShellUpper
+import P21481.DyadicMass
+import P21481.DyadicShellFactor
+import P21481.ProjectedCylinder
+import P21481.PrincipalDomination

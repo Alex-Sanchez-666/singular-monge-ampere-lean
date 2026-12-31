@@ -14,7 +14,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | compression.tex 3 | lemma | lem:compression | 06a0339f2565dcf0 | proved in Compression.lean for the common SectionBlowup sequence |
 | long-axes.tex 3 | lemma | lem:long | 49239a9def5d07cd | proved by long_axis_count in LongAxes.lean on the common SectionBlowup sequence |
 | contact.tex 15 | theorem | th:dimension | 6c6d7a2f4fe72b17 | proved by contact_dimension in ContactDimension, including the tangent mass limit |
-| monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | open. [Mass and volume bounds](P21481/ViewMassVolume.lean) and [joint extraction](P21481/EntireViewSubsequence.lean) proved. See [projection estimates](P21481/ProjectedSandwich.lean) and the [conditional moment limit](P21481/ProjectedMomentLimit.lean). Rank-dependent convergence and identification remain open |
+| monotonicity.tex 59 | lemma | lem:views | ef4b855a6a582022 | open. [Mass and volume bounds](P21481/ViewMassVolume.lean) and [joint extraction](P21481/EntireViewSubsequence.lean) proved. See [projection estimates](P21481/ProjectedSandwich.lean) and the [conditional moment limit](P21481/ProjectedMomentLimit.lean). [Finite cylinders](P21481/ProjectedCylinder.lean) in rank at least two and [fixed input axis domination](P21481/PrincipalDomination.lean) proved. Limit identification and rank one remain open |
 | monotonicity.tex 109 | proposition | pr:height-limit | 341b31f01af245ea | open |
 | height-limit.tex 34 | lemma | lem:cutoff | 4f309623a1a269e8 | open |
 | projected-law.tex 17 | proposition | pr:project | 04e5a72ddfe05724 | open |
