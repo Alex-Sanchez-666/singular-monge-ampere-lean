@@ -1036,3 +1036,13 @@ import P21481.LogConcaveOfRoot
 import P21481.LogWeightSectionFinite
 import P21481.ProjectedWeightLogConcave
 import P21481.ProjectedBallOfWeightedVariance
+import P21481.InnerCore
+import P21481.EventuallyInnerCore
+import P21481.VaryingCenterFatou
+import P21481.VarianceExhaustion
+import P21481.CompactVarianceBound
+import P21481.VarianceLossMeasurable
+import P21481.WeightedVarianceOfCompact
+import P21481.DistanceExtension
+import P21481.DistanceExtensionLipschitz
+import P21481.DistanceExtensionConvex

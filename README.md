@@ -69,6 +69,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/weighted-variance-axioms.txt) · [Source checksums](verification/weighted-variance.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/variance-exhaustion-axioms.txt) · [Source checksums](verification/variance-exhaustion.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

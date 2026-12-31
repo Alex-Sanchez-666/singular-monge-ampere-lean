@@ -802,3 +802,7 @@ Suppose every position test has norm at most $R$. A center of norm greater than 
 The two projected density alternatives imply [log concavity](P21481/ProjectedWeightLogConcave.lean). A supporting plane for the negative logarithm bounds the weight above on the bounded section, proving [finite mass](P21481/LogWeightSectionFinite.lean). The [finite conjugate](P21481/GaugeFiniteConjugate.lean) follows from the compact section and superlinear growth.
 
 [TransportDirectionAE](P21481/TransportDirectionAE.lean) transfers null sets from the sphere to transported directions. [Trace uniqueness](P21481/SecondExpansionTraceEq.lean) identifies the chosen spherical trace density at these points. The [conditional proof](P21481/HomogeneousBallOfWeightedVariance.lean) applies the general variance proposition to every regularized position test, bounds the weighted energy by the main term plus an integrable error, and uses the independent-center reduction.
+
+### From open domains to convex bodies
+
+[WeightedVarianceOfCompact](P21481/WeightedVarianceOfCompact.lean) reduces the open-domain variance estimate to [CompactVarianceBound](P21481/CompactVarianceBound.lean). Inner parallel sets cut off by closed balls exhaust the domain. Clipping and subsequence extraction allow the minimizing constants to vary before Fatou passes to the limit. For later smoothing, the infimum of the potential plus a distance penalty gives a [convex](P21481/DistanceExtensionConvex.lean) [Lipschitz extension](P21481/DistanceExtensionLipschitz.lean). The estimate on compact bodies remains open.
