@@ -568,3 +568,7 @@ Compare heights $v<w$. If the gain increases, all slopes lie outside the section
 At a fixed rank $x$, changing a compact section by Hausdorff distance $δ$ changes its support by at most $δ\|x\|$. Together with continuity in rank, this gives a [single open neighborhood](P21481/BodyGainStrict.lean) on which the strict comparison holds for every sufficiently large index.
 
 The [radial test](P21481/RadialSecantCutoff.lean) uses only the right derivative of the limiting support at height $v$. If $rH'_+(v)>1$, the slope image misses the section at $v$. If $rH'_+(v)<1$, the slope image lies in the section at $w$ for every sufficiently close $w>v$. In this case the neighborhood and starting index can depend on $w$. The measure argument must still pass down to $v$.
+
+### The right derivative and the cutoff radius
+
+For each direction, the support of the limiting section is [nondecreasing](P21481/LimitSupportMono.lean) and [concave](P21481/LimitSupportConcave.lean) in positive height. Its right derivative exists at every positive height. [The radius comparison](P21481/LimitRadiusCutoff.lean) uses the reciprocal of this derivative in the extended nonnegative reals, so a zero derivative gives infinite radius. The two strict comparisons leave at most one undecided positive radius per ray. The limiting measure identity and the second moment bound remain open.
