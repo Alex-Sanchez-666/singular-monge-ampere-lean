@@ -1287,3 +1287,14 @@ import P21481.MeanDifferentialBounds
 import P21481.MeanCofactorLower
 import P21481.DeterminantLinearization
 import P21481.MeanDifferentialLower
+import P21481.ModelHessianSmooth
+import P21481.ModelHessianBounds
+import P21481.HessianSubOn
+import P21481.InteriorSchauderHalf
+import P21481.SchauderEqualDet
+import P21481.RadialAnnularEllipticity
+import P21481.ReplacementLemma
+import P21481.UnitBallHessian
+import P21481.ScaledSupSum
+import P21481.UnitBallHessianBounds
+import P21481.ReplacementSupremum

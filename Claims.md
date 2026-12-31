@@ -22,7 +22,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | variance.tex 13 | lemma | lem:bl | d1e452fe3d3589e9 | [proved from scalar Brascamp–Lieb](P21481/VectorVarianceLemma.lean) |
 | variance.tex 53 | lemma | lem:ball | ef9a6dae3611b329 | [proved from Alexandrov and scalar Brascamp–Lieb](P21481/BallLemma.lean) |
 | gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | [proved in phase 1](P21481/PropagationInHeight.lean) with the three subspace inputs of the plateau lemma |
-| linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | open |
+| linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | [proved in phase 1](P21481/ReplacementSupremum.lean) with [four literature inputs](#derivative-estimates) |
 | linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | [proved in phase 1](P21481/ModesLemma.lean) for classical polar solutions using spherical harmonic separation |
 | linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | open |
 | cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | open |
@@ -464,8 +464,6 @@ plane, the replacement has the same Alexandrov measure as $W$ and
 differs from $U-ℓ$ by at most $aεr^2/2$ for $0≤ε≤1/2$.
 
 This proves the value estimate under the stated quadratic hypotheses.
-The interior regularity, ellipticity and derivative
-bounds of lem:replacement still require proof.
 
 ### The radial model on the annulus
 
@@ -505,8 +503,6 @@ ball of radius $3/2$. The bounds on $rL$ are uniform in $x,r,U$.
    $A$ before the ball and the perturbation. The comparison proof then
    bounds the zero boundary replacement error by $4Aεr^2$.
 
-The interior regularity estimate on this domain and the subsequent
-linearized estimates remain open.
 
 ### The density in the replacement argument
 
@@ -595,7 +591,6 @@ If the density is bounded below by $a>0$ and the Hessian norm is at
 most $B$, each eigenvalue is at least $a/B^{d-1}$ by the product
 formula. The [resulting theorem](P21481/EllipticAnnularReplacement.lean)
 gives $\det D^2V=\det D^2W$ and uniform ellipticity on the smaller ball.
-The linearized estimates for $V-W$ remain open.
 
 ### Linearizing the determinant
 
@@ -616,5 +611,27 @@ gives $D\det(T)[v\otimes v]=\det(T)\langle Ty,y\rangle$.
 Thus $L(v\otimes v)\ge m^{d+1}‖v‖^2/R^2$. The
 [operator norm and continuity estimates](P21481/MeanDifferentialBounds.lean)
 use smoothness of the determinant on a compact operator ball.
-The application to the two Hessian fields and the interior Schauder
-estimate for their potential difference remain to be combined.
+
+### Derivative estimates
+
+[Replacement with sup norms](P21481/ReplacementSupremum.lean) gives
+the statement in the manuscript for $d≥2$. The affine function is
+$k+⟨g,y⟩$. The assumption that the absolute errors are bounded above
+makes their real supremum $E$ finite. All constants are chosen before
+the ball, the perturbation, the affine function and the density error.
+
+The four explicit phase-one inputs are [zero-boundary comparison and
+Dirichlet existence](#local-replacement), [interior regularity](#interior-regularity)
+and the [homogeneous interior Schauder estimate](P21481/InteriorSchauderHalf.lean)
+from [Gilbarg and Trudinger, Chapter 6](https://doi.org/10.1007/978-3-642-61798-0).
+The last input concerns a linear equation on a ball with bounded,
+uniformly elliptic coefficients of Hölder exponent $1/2$.
+
+The [radial Hessian bounds](P21481/RadialAnnularEllipticity.lean)
+and the [replacement estimates](P21481/EllipticAnnularReplacement.lean)
+provide common bounds on the smaller ball. [Linearization and rescaling](P21481/SchauderEqualDet.lean)
+give the derivative estimates for their difference. The
+[pointwise theorem](P21481/ReplacementLemma.lean) accepts any upper
+bound for the initial error. Taking [separate suprema](P21481/ScaledSupSum.lean)
+costs at most a factor of three. In [unit ball coordinates](P21481/UnitBallHessianBounds.lean)
+the Hessian of $z↦V(x+rz)/r^2$ has uniform ellipticity and Hölder bounds.
