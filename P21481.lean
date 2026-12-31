@@ -978,3 +978,14 @@ import P21481.TangentConstZero
 import P21481.IntegralSpherePositive
 import P21481.AngularVarianceComparison
 import P21481.RadialContactOfVariance
+import P21481.ContinuousSlopeHasFDerivAt
+import P21481.RadialContactAll
+import P21481.RadialSupportDeriv
+import P21481.RadialQuotientDeriv
+import P21481.BallOfConstantRadial
+import P21481.SupportConstantOfRadial
+import P21481.BallOfRadialContacts
+import P21481.BallOfAngularVariance
+import P21481.AngularVarianceIntegrable
+import P21481.BallOfVarianceLowerBound
+import P21481.HomogeneousBallOfVariance

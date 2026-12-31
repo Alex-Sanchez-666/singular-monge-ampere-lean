@@ -770,3 +770,9 @@ For each ordered pair of coordinate axes, rotate by twice the arctangent of the 
 ### Comparing dimensions
 
 [IntegralSupportTrace](P21481/IntegralSupportTrace.lean) gives the real integral bound. Nonnegativity of its right side follows from the finite rotation identity at step one. [AngularVarianceComparison](P21481/AngularVarianceComparison.lean) works with a general center. Subtracting a linear function of zero spherical mean leaves a nonnegative square. The two dimension bounds force this square to vanish almost everywhere. A constant tangent vector is [necessarily zero](P21481/TangentConstZero.lean) by full support of spherical measure. [RadialContactOfVariance](P21481/RadialContactOfVariance.lean) displays the remaining lower bound and integrability hypotheses explicitly.
+
+### From radial contacts to a ball
+
+[HomogeneousBallOfVariance](P21481/HomogeneousBallOfVariance.lean) isolates the missing lower bound in (angular). Under the stated transport and finiteness hypotheses the weighted square is [integrable](P21481/AngularVarianceIntegrable.lean) for every center. The gradient lies in the compact body almost everywhere, so the integrand is dominated by a constant times the reciprocal support.
+
+The [geometric implication](P21481/BallOfRadialContacts.lean) uses no variance estimate. Almost everywhere radial contact extends to every direction by continuity and closedness. This gives a continuous choice of subgradient off the origin and therefore a derivative. The quotient of the support function by the norm has [zero derivative](P21481/RadialQuotientDeriv.lean). In dimension at least two the punctured space is connected, so the support is constant on the unit sphere. The body contains the entire sphere of that radius, hence its convex hull. The reverse inclusion follows from the support bound.

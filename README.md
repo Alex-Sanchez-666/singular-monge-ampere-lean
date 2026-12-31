@@ -44,6 +44,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Why does the rank-one correction disappear? | The derivative of radial projection kills the contact direction. For each $b>1$, the trace factor is $h/(bρ^b)$ and the cutoff cross term vanishes almost everywhere. | [Trace and cutoff identities](P21481/AngularTraceAE.lean) · [Change of power](P21481/GaugePowerHessian.lean) |
 | How large can the integrated trace be? | For every compact body, $\int \mathrm{tr}(D^2h) \le (k-1)\int h$ on the sphere. The proof averages finite rotations and applies Fatou’s lemma. | [Spherical bound](P21481/IntegralSupportTrace.lean) · [Finite differences](P21481/SpinGap.lean) |
 | What forces equality of dimensions? | Given the variance lower bound and integrability, a nonnegative square forces $k=d$. Its vanishing makes the tangential component constant, hence zero. | [Conditional comparison](P21481/RadialContactOfVariance.lean) · [Square identity](P21481/AngularSquareSplit.lean) |
+| Why must the body be a centered ball? | Under the homogeneous transport hypotheses, the variance lower bound would force radial contact almost everywhere. Radial contact alone, with positive support almost everywhere and dimension at least two, then determines the convex body. | [Conditional reduction](P21481/HomogeneousBallOfVariance.lean) · [Geometric argument](P21481/BallOfRadialContacts.lean) |
 | Why are the two Hessians inverses? | The quadratic remainder controls every nearby supporting slope. Applying these estimates to a convex function and its conjugate proves that both Hessians are positive definite and mutually inverse at almost every transported pair. | [Proof](P21481/InverseHessiansAE.lean) · [Slope estimate](P21481/SecondExpansionSlopes.lean) · [Literature input](P21481/AlexandrovExpansion.lean) |
 | Does the support Hessian exist on the sphere? | In almost every direction the Euclidean Hessian exists, is positive semidefinite and annihilates the radial vector. The gradient is a contact point of the body. | [Sphere theorem](P21481/SupportHessianSphere.lean) · [Transfer along rays](P21481/SecondExpansionOnRay.lean) |
 | How does the support Hessian determine the inverse? | At almost every transported pair the inverse is the support Hessian plus the rank-one term $Y ⊗ Y/(dh)$, both scaled by $ρ/r$. The proof differentiates a choice of contact points. | [Angular inverse](P21481/AngularInverseAE.lean) · [Dual formula for positive support](P21481/HomogeneousConjugateValue.lean) |
@@ -65,6 +66,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/angular-comparison-axioms.txt) · [Source checksums](verification/angular-comparison.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/radial-contacts-axioms.txt) · [Source checksums](verification/radial-contacts.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
