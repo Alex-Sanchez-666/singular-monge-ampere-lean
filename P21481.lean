@@ -1328,3 +1328,12 @@ import P21481.MixedRankDerivative
 import P21481.ModelHessianInverse
 import P21481.ModelLinearizedTrace
 import P21481.ReplacementLimitTrace
+import P21481.NormLineJet
+import P21481.CurveJetTwo
+import P21481.DirectionAcceleration
+import P21481.AngularSecond
+import P21481.AngularTraceSum
+import P21481.PolarLaplacian
+import P21481.RadialDerivativeFamilies
+import P21481.RadialSolutionOfTrace
+import P21481.RadialSolutionOfLocalReplacements

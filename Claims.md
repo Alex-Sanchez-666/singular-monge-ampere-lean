@@ -706,3 +706,22 @@ $$\Delta Z(x)+(d-1)D^2 Z(x)[θ,θ]=0.$$
 
 [The limit theorem](P21481/ReplacementLimitTrace.lean) gives this equation
 at any point of second derivative convergence for the normalized replacements.
+
+### The polar equation
+
+For each radius $r>0$, extend the spherical trace $θ\mapsto Z(rθ)$
+to the punctured space by making it constant on each ray. Differentiate
+the [normalization map](P21481/DirectionAcceleration.lean) twice, then
+[sum over an orthonormal basis](P21481/AngularTraceSum.lean).
+The [polar Laplacian formula](P21481/PolarLaplacian.lean) converts the
+Cartesian equation above to
+
+$$d r^2 Z_{rr}+(d-1)r Z_r+\Delta_{\mathbb S} Z=0.$$
+
+The [radial derivatives](P21481/RadialDerivativeFamilies.lean) vary
+continuously in the uniform norm on the sphere. This gives exactly the
+[solution notion](P21481/RadialSolutionOfTrace.lean) used by the modes lemma.
+The [application to local replacements](P21481/RadialSolutionOfLocalReplacements.lean)
+allows a different neighborhood and sequence at each nonzero point.
+It still needs local second derivative convergence and twice continuous
+differentiability of the limit.

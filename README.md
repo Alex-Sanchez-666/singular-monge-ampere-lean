@@ -46,6 +46,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How does a linear value bound control all slopes? | On the unit sphere, iteratively subtract affine functions until the radius is at most $ε$. Homogeneity transfers the bound to each nonzero point. The value bound is still needed. | [All slopes](P21481/LinearSlopesOfValue.lean) · [Sphere estimate](P21481/SphereSlopesOfValue.lean) |
 | What would failure of the value estimate imply? | The normalized errors stay above $1/2$ somewhere on the unit sphere. No locally uniform subsequential limit can solve the linearized equation. | [Contradiction argument](Claims.md#normalized-errors) · [Lean theorem](P21481/FailureWithoutLinearLimit.lean) |
 | Can we extract such a limit? | Yes. Supporting slopes give equicontinuity away from zero. The growth estimate controls the origin. Identifying the limit equation remains open. | [Compactness](P21481/NormalizedErrorCompact.lean) · [Application](P21481/NonlinearLimitOfValueFailure.lean) |
+| Which equation must the limit satisfy? | At each point, local convergence of replacement Hessians would give the polar equation used by the modes lemma. The required second derivative convergence is still open. | [Polar equation](Claims.md#the-polar-equation) · [Lean theorem](P21481/RadialSolutionOfLocalReplacements.lean) |
 | Which section is used for interior regularity? | A single affine change of coordinates puts the zero boundary domain between the unit ball and the ball of radius $3/2$. Both the map and its inverse have uniform bounds after scaling by the radius. | [Normalized replacement](P21481/NormalizedAnnularReplacement.lean) · [Ellipsoid model](P21481/AnnularEllipsoidModel.lean) |
 | What is the density on that section? | Away from zero, the model has density $ρ(y)=‖y‖^{1-d}/(dω)$, where $ω$ is the unit ball volume. The functions $ρ(x+L^{-1}z)$ have common positive lower bounds, upper bounds and Lipschitz constants. | [Model measure](P21481/ModelRadialMass.lean) · [Normalized equation](P21481/NormalizedReplacementEquation.lean) |
 | How large is the regular region? | A ball of radius $cr$ maps into the normalized half-ball, where the Hessian is uniformly bounded and Hölder continuous with exponent $1/2$. | [Regular replacement](P21481/RegularAnnularReplacement.lean) · [Return to original coordinates](P21481/SectionPullbackTwice.lean) |
@@ -87,6 +88,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/model-trace-axioms.txt) · [Source checksums](verification/model-trace.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/polar-equation-axioms.txt) · [Source checksums](verification/polar-equation.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
