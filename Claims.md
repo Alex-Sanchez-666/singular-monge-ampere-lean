@@ -131,3 +131,13 @@ proves the implication in the projected setting with gauge and closed
 epigraph identities. It takes the two density alternatives from the projected
 equation after Brunn–Minkowski in lower rank. The manuscript statements
 lem:bl and lem:ball remain open.
+
+The following three reductions are checked for the unnormalized inequality.
+The intended base measure is Lebesgue measure. Each reduction applies to
+any base measure for which its premise holds.
+
+1. [Exhaustion](P21481/WeightedVarianceOfCompact.lean) cuts the open domain into compact convex bodies. For bounded tests one can clip the centers, take a convergent subsequence and use Fatou.
+2. [Extension](P21481/WeightedVarianceOfExtended.lean) replaces both convex potentials and the test by globally Lipschitz functions. They agree with the originals on a neighborhood of the body, preserving derivatives and second-order expansions. The extended test can grow linearly outside the body.
+3. [Quadratic regularization](P21481/WeightedVarianceOfRegularized.lean) adds $δ‖y‖^2/2$ to the potential. Both the exponential weight and the [inverse Hessian energy](P21481/ShiftInverseTrace.lean) decrease, so the same majorant works for every $δ>0$. [Fatou with moving centers](P21481/RemoveQuadraticWeight.lean) removes this perturbation.
+
+[RegularizedVarianceBound](P21481/RegularizedVarianceBound.lean) remains to be proved. The steps above do not yet transfer the smooth Brascamp–Lieb theorem through mollification and localization.

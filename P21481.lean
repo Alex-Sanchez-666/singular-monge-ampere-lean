@@ -1046,3 +1046,15 @@ import P21481.WeightedVarianceOfCompact
 import P21481.DistanceExtension
 import P21481.DistanceExtensionLipschitz
 import P21481.DistanceExtensionConvex
+import P21481.ConvexCollar
+import P21481.ConvexLocalExtension
+import P21481.VectorLocalExtension
+import P21481.SecondExpansionLocal
+import P21481.ExtendedVarianceBound
+import P21481.WeightedVarianceOfExtended
+import P21481.InverseFormAntitone
+import P21481.PositiveFormInverse
+import P21481.ShiftInverseTrace
+import P21481.RegularizedVarianceBound
+import P21481.RemoveQuadraticWeight
+import P21481.WeightedVarianceOfRegularized
