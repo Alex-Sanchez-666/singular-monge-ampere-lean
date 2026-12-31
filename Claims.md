@@ -507,3 +507,20 @@ ball of radius $3/2$. The bounds on $rL$ are uniform in $x,r,U$.
 
 The interior regularity estimate on this domain and the subsequent
 linearized estimates remain open.
+
+### The density in the replacement argument
+
+Write $ω$ for unit ball volume and $p=1/d$. At $y≠0$ the
+[gradient](P21481/ModelGradient.lean) is $ω^{-p}‖y‖^{p-1}y$.
+Its [derivative](P21481/RadialFieldDerivative.lean) multiplies the radial
+direction by an extra factor $p$ compared with tangent directions.
+[Injectivity](P21481/RadialFieldInj.lean) and the
+[determinant](P21481/ModelDet.lean) give the
+[Alexandrov measure](P21481/ModelRadialMass.lean) on every measurable
+subset avoiding zero.
+
+The normalized domain contains the unit ball. Testing the inverse map
+at opposite points of radius $1/2$ gives $‖L^{-1}‖≤4$. Thus the
+[composed density](P21481/NormalizedDensityBounds.lean) admits bounds
+independent of the section. Applying the change of coordinates to the
+replacement itself and obtaining its interior regularity remain open.
