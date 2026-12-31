@@ -586,3 +586,9 @@ Under the two regional measure inequalities in [the section formula](P21481/Cuto
 $$\int R(v,\theta)^2\,d\alpha(\theta)=2\int_{B(v)}\|G(y)\|\,dy.$$
 
 This identity allows infinite values. The application still needs the regional bounds for the inverse gradient and an upper bound on its integral.
+
+### Passing regional comparisons through compact tests
+
+[Local agreement](P21481/CompactEventualAgreement.lean) holds uniformly on each compact subset after a sufficiently large index. [Continuous tests](P21481/RestrictLocalTests.lean) transfer the comparison to the limiting measures by regularity. The [regional bounds](P21481/SlopeRegionBounds.lean) follow for the measures of slope images and their intersections with a section.
+
+[The combined reduction](P21481/CutoffTestLimits.lean) now asks for convergence against compactly supported continuous tests on these two sequences. The first limit is in the affine views lemma. Identifying the second limit with the inverse gradient and bounding its first moment remain necessary.

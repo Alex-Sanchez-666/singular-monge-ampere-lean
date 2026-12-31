@@ -685,3 +685,10 @@ import P21481.AngularUnitAE
 import P21481.RayCutMoment
 import P21481.CutIntegralNorm
 import P21481.CutoffSecondMoment
+import P21481.CompactEventualAgreement
+import P21481.CompactTestBetween
+import P21481.RestrictLocalTests
+import P21481.CompactTestLimit
+import P21481.AngularLocallyFinite
+import P21481.SlopeRegionBounds
+import P21481.CutoffTestLimits
