@@ -551,3 +551,10 @@ import P21481.ViewSubsequence
 import P21481.ViewCoordinates
 import P21481.EntireSectionJohn
 import P21481.EntireViewSubsequence
+import P21481.ProjectedMass
+import P21481.ProjectedIntegralLimit
+import P21481.ProjectedSandwich
+import P21481.ProjectedTestSqueeze
+import P21481.ProjectedLIntegral
+import P21481.ProjectedShell
+import P21481.ProjectedMomentLimit
