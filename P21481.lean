@@ -648,3 +648,10 @@ import P21481.Views
 import P21481.SymmetricNormalization
 import P21481.SymmetricViewLimit
 import P21481.PrincipalViewLaw
+import P21481.HeightGain
+import P21481.HeightGainMax
+import P21481.HeightGainConcave
+import P21481.HeightSecantCutoff
+import P21481.SlopeHeightCutoff
+import P21481.HeightGainContinuous
+import P21481.OpenHeightCutoff

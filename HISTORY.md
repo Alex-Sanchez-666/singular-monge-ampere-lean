@@ -556,3 +556,9 @@ The proof uses [orthogonal product integration](P21481/OrthogonalHaarIntegral.le
 [Affine views](P21481/Views.lean) uses a single subsequence for the operators, sections, mass factors and measures. [Aligning the two principal frames](P21481/SymmetricNormalization.lean) preserves both ball inclusions and makes the normalizing map self-adjoint. [This property passes to the limit](P21481/SymmetricViewLimit.lean), so the [intrinsic map](P21481/PrincipalViewLaw.lean) is the restriction of the limiting operator to its image.
 
 In rank one, [two equal atoms](P21481/TwoPoleAngularLaw.lean) determine the angular measure. In higher rank, write $T$ for the restriction. [The construction](P21481/IntrinsicAngularLaw.lean) sends each unit vector $u$ to $Tu/\|Tu\|$ with weight $1/\|Tu\|$, up to a positive constant. [AngularRepresentation](P21481/AngularRepresentation.lean) tests support on every open set and gives polar integration for all nonnegative measurable functions. Convergence itself is tested on nonnegative continuous functions with compact support.
+
+### Locating slopes by comparing heights
+
+For a fixed rank $x$, [heightGain](P21481/HeightGain.lean) is the support function of the dual section at $x$ minus the height. It is [concave in height](P21481/HeightGainConcave.lean) and [continuous in rank](P21481/HeightGainContinuous.lean). Each slope at $x$ gives a [maximizing height](P21481/HeightGainMax.lean).
+
+Compare heights $v<w$. If the gain increases, all slopes lie outside the section at $v$. If it decreases, all slopes lie inside the section at $w$. [Both comparisons hold on open sets](P21481/OpenHeightCutoff.lean), even when the maximizing height is not unique. This proves the finite comparison in the cutoff argument. Passing to the limiting rank measure is still open.
