@@ -4,7 +4,7 @@
 
 This Lean 4 project studies what a singular Monge–Ampère density tells us about the slopes of a convex function. Near the origin the slopes shrink to a single point. In center-outward transport that point is the median. When the median lies on the boundary, a whole cone of ranks can map to it.
 
-**Phase 1 covers 26 of 39 numbered statements.** The local regularity theorem is proved. The median and range results are proved relative to the literature inputs below. The global classification and planar logarithmic law remain open in Lean.
+**Phase 1 covers 27 of 39 numbered statements.** The local regularity theorem is proved. The median and range results are proved relative to the literature inputs below. The global classification and planar logarithmic law remain open in Lean.
 
 [12-step proof plan](PROOF_PLAN.md) · [All 39 statements](Claims.md) · [Development history](HISTORY.md)
 
@@ -44,6 +44,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How far apart are the two growth regimes? | For the exact normalized equation, either the potential is radial or its maximum on every sufficiently large sphere exceeds $cR^a$ for a fixed $a>1+1/d$. A qualitative version also holds for small mass error. | [Exact alternative](P21481/ExactRadialOrGrowth.lean) · [Growth gap](P21481/QualitativeGrowthGap.lean) |
 | How is the reflection direction chosen? | Project onto the closed cone to find an interior dual direction. Every supporting slope pairs strictly positively with this direction at every nonzero point of the closed upper half-space. | [Dual direction](P21481/ConeDualUnit.lean) · [Weighted localization](P21481/WeightedLocalization.lean) · [Strict positivity](P21481/StrictSlopeOfProjectedMass.lean) |
 | What happens on the unit hemisphere? | The potential exceeds its reflected value by at least a fixed positive constant times the distance to the equator’s plane. | [Uniform slope bound](P21481/UpperAnnulusSlopeGap.lean) · [Hemisphere comparison](P21481/HemisphereReflectionGap.lean) |
+| Can the projected domain be a proper cone? | No. For positive codimension, if its closure is a cone, the projected domain fills the long space. | [Reflection lemma](P21481/ConeReflection.lean) · [Half-ball argument](Claims.md#cone-reflection) |
 | Can a linearized solution grow at the radial rate at both ends? | Only the zero solution satisfies the bound on the punctured space. The critical exponent is excluded for every spherical harmonic degree. | [Modes lemma](P21481/ModesLemma.lean) · [Euler equation](P21481/HarmonicModeVanish.lean) |
 | How close is the local replacement? | On a smaller ball the error after removing an affine term is at most $Cεr^2$. The scaled sum of the first three sup norms of $V-W$ is bounded by $C(E+εr^2)$. | [Full lemma](P21481/ReplacementSupremum.lean) · [Pointwise version](P21481/ReplacementLemma.lean) · [Proof guide](Claims.md#derivative-estimates) |
 | How does a linear value bound control all slopes? | On the unit sphere, iteratively subtract affine functions until the radius is at most $ε$. Homogeneity transfers the bound to each nonzero point. | [All slopes](P21481/LinearSlopesOfValue.lean) · [Sphere estimate](P21481/SphereSlopesOfValue.lean) |
@@ -92,6 +93,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/hemisphere-axioms.txt) · [Source checksums](verification/hemisphere.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/cone-reflection-axioms.txt) · [Source checksums](verification/cone-reflection.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

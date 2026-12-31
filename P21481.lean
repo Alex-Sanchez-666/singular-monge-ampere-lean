@@ -1367,3 +1367,12 @@ import P21481.WeightedLocalization
 import P21481.StrictSlopeOfProjectedMass
 import P21481.UpperAnnulusSlopeGap
 import P21481.HemisphereReflectionGap
+import P21481.NormalReflection
+import P21481.ReflectionIncrementLower
+import P21481.HalfBallSlopeComparison
+import P21481.ExpandingWeightBound
+import P21481.ReflectionMargin
+import P21481.NoExpandingReflection
+import P21481.SlopeAtZeroFromComparison
+import P21481.ReflectedHalfBall
+import P21481.ConeReflection

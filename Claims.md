@@ -25,7 +25,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | [proved in phase 1](P21481/ReplacementSupremum.lean) with [four literature inputs](#derivative-estimates) |
 | linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | [proved in phase 1](P21481/ModesLemma.lean) for classical polar solutions using spherical harmonic separation |
 | linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | [proved in phase 1](P21481/PreliminaryRigidity.lean) by preliminary_rigidity and exact_critical_rigidity. See [inputs and normalization](#preliminary-rigidity) |
-| cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | open |
+| cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | [proved in phase 1](P21481/ConeReflection.lean) by cone_reflection |
 | spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | open |
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | open |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | open |
@@ -790,4 +790,16 @@ Suppose there were a second contact. A tilted section near the exposed point wou
 
 Let $S$ reflect across the plane normal to $e$. For a unit vector $x$ in the upper hemisphere put $t=\langle e,x\rangle$ and $y=x-(t/2)e$. The point $y$ belongs to the closed upper half of the annulus with radii $1/2$ and $2$. On this compact set the [closed graph of supporting slopes](P21481/UpperAnnulusSlopeGap.lean) gives a uniform positive lower bound $b$ for their pairing with $e$.
 
-The supporting inequality at $y$ gives $F(x)-F(y)\ge bt/2$. The same inequality at $Sx$ gives $F(y)\ge F(Sx)$. This proves the [hemisphere estimate](P21481/HemisphereReflectionGap.lean), including equality at the equator. Extending the comparison into the half-ball remains open.
+The supporting inequality at $y$ gives $F(x)-F(y)\ge bt/2$. The same inequality at $Sx$ gives $F(y)\ge F(Sx)$. This proves the [hemisphere estimate](P21481/HemisphereReflectionGap.lean), including equality at the equator.
+
+### Cone reflection
+
+[The reflection lemma](P21481/ConeReflection.lean) applies to the data of the [projected equation](P21481/ProjectedEquation.lean). In positive codimension take the exponent of the weight to be $1/(d-k)$. The proof works for any positive exponent for which the resulting power is concave.
+
+Suppose the open projected domain is proper and its closure is a cone. Use the direction and the hemisphere estimate above. Compare $F$ with
+
+$$V(x)=(1+\delta)F(Sx)+c\langle e,x\rangle-\delta M.$$
+
+* [Choose a single margin](P21481/ReflectionMargin.lean) for all positive $\delta$. On the open subset $H$ of the upper half-ball where $V>F$, the map $p\mapsto (1+\delta)Sp+ce$ adds a vector in the closed cone to each slope at $Sx$. Its weight cannot decrease.
+* [Compare supporting slopes](P21481/HalfBallSlopeComparison.lean) on $H$. The transformed slopes belong to the slope image of $F$ on $H$. Their [weighted mass](P21481/ExpandingWeightBound.lean) grows by at least the volume factor $(1+\delta)^k$. But $H$ and $SH$ have equal radial mass. [This forces](P21481/NoExpandingReflection.lean) $H$ to be empty.
+* [Let the perturbation tend to zero](P21481/SlopeAtZeroFromComparison.lean). Since $F$ is nonnegative and vanishes at zero, the resulting inequality makes $ce$ a supporting slope there. This contradicts the singleton zero subdifferential.
