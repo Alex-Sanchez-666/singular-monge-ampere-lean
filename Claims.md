@@ -374,3 +374,24 @@ then pass the finite plateau test at the geometric midpoint. The
 [midpoint estimate](P21481/MidpointControl.lean) excludes both offending
 endpoint values. The [scalar argument](P21481/PropagateWindow.lean)
 handles a zero initial value before taking any ratios.
+
+### Qualitative stability in the growth gap argument
+
+The [uniform height bound](P21481/UniformHeightBound.lean) follows from
+John coordinates and the volume estimate. By [iteration](P21481/HeightIteration.lean),
+a value at or above the upper threshold would contradict that bound. If
+$P$ has a positive lower bound, a value at or below the lower threshold
+would contradict it by iteration in the opposite direction.
+
+Consequently [height control](P21481/UniformHeightControl.lean) applies
+even at [moving heights](P21481/MovingHeightLimit.lean). The plateau lemma
+gives [local uniform convergence](P21481/MovingPotentialLimit.lean) after
+rescaling. For any $η>0$, sufficiently small mass error now implies
+
+$$ |u(x)-U_{\rm rad}(x)| < η \|x\|^{1+1/d} \qquad (x\ne 0). $$
+
+In [the Lean theorem](P21481/QualitativeStability.lean) the mass tolerance
+is chosen before the potential and its positive lower bound. The
+[unit sphere reduction](P21481/RadialUnitScale.lean) uses height
+$\|x\|^{1+1/d}$. This result covers the qualitative estimate in gap.tex.
+A quantitative rate and the separate fast growth case remain open.
