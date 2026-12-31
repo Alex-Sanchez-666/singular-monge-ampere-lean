@@ -27,6 +27,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Can one recover the functional from its derivative? | Yes on each compact interval of positive heights. The integrated volume and polar mass are both Lipschitz there, so the weighted functional is absolutely continuous. | [Local absolute continuity](P21481/LimitFunctionalAC.lean) · [Polar estimate](P21481/PolarMassAC.lean) |
 | When does the angular term vanish? | At a fixed positive height, precisely when $z=1$ in almost every direction for the angular measure. The sign of the other term remains open. | [Integral and equality](P21481/HeightLossIntegral.lean) · [Factorization](P21481/AngularLoss.lean) |
 | What is the derivative of the limiting functional? | The dissipation formula holds as a right derivative at every positive height and as an ordinary derivative almost everywhere. | [Right derivative](P21481/HeightDissipationRight.lean) · [Almost everywhere](P21481/HeightDissipationAE.lean) · [Polar integral](P21481/PolarMassRight.lean) |
+| Why should constant values force the projections to agree? | Assuming the remaining moment inequality, constancy forces a power law for the support function on the limiting subspace. These support values determine the projected bodies. | [Conditional rigidity](P21481/ProjectionRigidityOfMoment.lean) · [Support values](P21481/AngularPowerRatio.lean) |
 
 ### A short proof tour
 
@@ -45,6 +46,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/dissipation-axioms.txt) · [Source checksums](verification/dissipation.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/rigidity-reduction-axioms.txt) · [Source checksums](verification/rigidity-reduction.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

@@ -783,3 +783,11 @@ import P21481.HeightScalarRight
 import P21481.HeightDissipationRight
 import P21481.PositiveAEDerivative
 import P21481.HeightDissipationAE
+import P21481.HeightAntitoneOfMoment
+import P21481.HeightRatioOfStationary
+import P21481.AngularLeOfAE
+import P21481.HeightSecantBracket
+import P21481.PowerRatioConstant
+import P21481.ScaledProjectionSubset
+import P21481.AngularPowerRatio
+import P21481.ProjectionRigidityOfMoment
