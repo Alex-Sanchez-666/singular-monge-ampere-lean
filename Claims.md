@@ -693,3 +693,16 @@ uses the Fréchet derivative on varying directions. The
 commutes the Hessian with subtraction and scalar multiplication.
 This implication still requires convergence of the second derivatives.
 The compactness result above provides convergence of the functions.
+
+### The radial coefficient
+
+At $x=rθ$ with $r>0$ and $\|θ\|=1$, the inverse of the model Hessian
+is a positive multiple of $I+(d-1)θ\otimes θ$.
+[Compute this inverse](P21481/ModelHessianInverse.lean), then
+[decompose the variation into rank-one operators](P21481/MixedRankDerivative.lean).
+The [kernel condition](P21481/ModelLinearizedTrace.lean) becomes
+
+$$\Delta Z(x)+(d-1)D^2 Z(x)[θ,θ]=0.$$
+
+[The limit theorem](P21481/ReplacementLimitTrace.lean) gives this equation
+at any point of second derivative convergence for the normalized replacements.

@@ -1324,3 +1324,7 @@ import P21481.NonlinearLimitOfValueFailure
 import P21481.DeterminantLimitKernel
 import P21481.HessianSmulOn
 import P21481.ReplacementLimitEquation
+import P21481.MixedRankDerivative
+import P21481.ModelHessianInverse
+import P21481.ModelLinearizedTrace
+import P21481.ReplacementLimitTrace
