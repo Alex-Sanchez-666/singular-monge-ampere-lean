@@ -1255,3 +1255,12 @@ import P21481.SectionInnerRadius
 import P21481.NormalizedReplacementRegular
 import P21481.RegularAnnularReplacement
 import P21481.SectionPullbackTwice
+import P21481.TiltedGradient
+import P21481.SandwichNorm
+import P21481.SectionMapBounds
+import P21481.SectionHeightBound
+import P21481.TiltedHessian
+import P21481.SandwichDifference
+import P21481.TiltedHessianBounds
+import P21481.SectionHessianBounds
+import P21481.AnnularHessianReplacement

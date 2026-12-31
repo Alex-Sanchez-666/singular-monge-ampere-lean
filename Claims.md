@@ -554,5 +554,28 @@ Lipschitz bound $M$ gives a Hölder bound $2M$. The
 the constants before the ball and perturbation. The [inner radius](P21481/SectionInnerRadius.lean)
 and [pullback](P21481/SectionPullbackTwice.lean) give twice continuous
 differentiability after restoring the supporting plane.
-Quantitative Hessian estimates in the original coordinates, ellipticity
-and the linear Schauder argument remain open.
+
+### Hessian estimates on the original ball
+
+For the [annular replacement](P21481/AnnularHessianReplacement.lean),
+write $u$ for the normalized potential. After restoring the plane,
+the [chain rule](P21481/TiltedHessian.lean) gives
+
+$$
+D^2V(y)=t L^* D^2u(L(y-x)) L.
+$$
+
+The [map estimates](P21481/SectionMapBounds.lean) give $‖L‖≤P/r$
+and $‖L^{-1}‖≤Qr$. Comparing the volume of the image of the unit
+ball with that of the radius $Qr$ ball gives the
+[height bound](P21481/SectionHeightBound.lean) $t≤(Qr)^2$.
+Thus $t‖L‖^2≤Q^2P^2$, uniformly in the radius. The normalized
+Hölder estimate then gives
+
+$$
+‖D^2V(y)-D^2V(z)‖≤M\sqrt{‖y-z‖/r}.
+$$
+
+These bounds concern $V$ itself after the affine term in the hypothesis
+has been subtracted from $U$. The pointwise determinant identity,
+uniform ellipticity and the linear Schauder estimates for $V-W$ remain open.
