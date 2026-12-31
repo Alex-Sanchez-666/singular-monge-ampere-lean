@@ -888,3 +888,11 @@ import P21481.GaugeFromSublevels
 import P21481.PlateauDomain
 import P21481.PlateauGauge
 import P21481.DyadicGauge
+import P21481.GaugePowerEuler
+import P21481.GaugeLevelContact
+import P21481.BodyGainContact
+import P21481.GaugeSupportBound
+import P21481.GaugeRadialScalar
+import P21481.HomogeneousPair
+import P21481.GaugePosOnRay
+import P21481.GaugePowerLevels

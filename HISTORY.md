@@ -728,3 +728,7 @@ The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and r
 ### Recovering the projected height
 
 [DyadicGauge](P21481/DyadicGauge.lean) uses the closed epigraph description and the conjugate at zero from the projected equation. On the open domain, supporting slopes identify the closed sublevels with ordinary sublevels. Positive dilates of the unit section cover this domain and stay inside its closure. Taking interiors recovers the domain. The proof uses the infimum of admissible dilations only there, with a separate argument for height zero.
+
+### Transport in radial coordinates
+
+[HomogeneousPair](P21481/HomogeneousPair.lean) gives the three pointwise identities in the ball lemma. Differentiating the supporting inequality along a ray gives the Euler identity. Passing the same inequality to the closed epigraph identifies the contact point. A supporting plane for the gauge then gives its gradient. [Positivity on a ray](P21481/GaugePosOnRay.lean) needs no interior ball centered at zero. The almost everywhere statement and the joint measure formula require further work.
