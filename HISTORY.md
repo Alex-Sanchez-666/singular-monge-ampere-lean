@@ -634,3 +634,9 @@ For paired linear maps satisfying $\langle Ly,Tx\rangle=t\langle y,x\rangle$, wr
 ### Explicit volume comparison
 
 On the upper half of the height interval, each section contains a half-scale copy of the final section. This gives a [lower bound](P21481/IntegratedVolumeLower.lean) of $2^{-(d+1)}$ times the final volume for the mean volume. Nesting gives the upper bound, and the polar mass is at most the final volume. Thus the coefficients of $v^{-\gamma}M(v)$ in the [two-sided estimate](P21481/LimitFunctionalBounds.lean) are $(1+\gamma)2^{-(d+1)}$ and $(1+\gamma)(1+\beta^{-2})$.
+
+### Local absolute continuity before differentiation
+
+Write $P(v)$ for the angular integral of $v/H(v,\theta)$. The [strict polars are nested](P21481/StrictPolarNested.lean) before passage to the limit, so [their limiting mass is nondecreasing](P21481/PolarMassMonoFinite.lean). The support functions are nondecreasing as well, which gives $sP(t)\le tP(s)$ for $0<s\le t$. Together these inequalities give a [Lipschitz constant](P21481/PolarMassAC.lean) of $P(b)/a$ on $[a,b]$ when $a>0$.
+
+The [integrated volume](P21481/IntegratedMassAC.lean) has Lipschitz constant $M(b)$ there by nesting. Multiplication by the smooth height weights gives [absolute continuity of the limiting functional](P21481/LimitFunctionalAC.lean). This argument does not require differentiating under the angular integral.

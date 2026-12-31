@@ -753,3 +753,10 @@ import P21481.IntegratedVolumeLower
 import P21481.HeightValueBounds
 import P21481.SectionFunctionalBounds
 import P21481.LimitFunctionalBounds
+import P21481.ACOrderedBound
+import P21481.IntegratedMassAC
+import P21481.PolarMassAC
+import P21481.PolarMassMonoFinite
+import P21481.PolarMassRatio
+import P21481.StrictPolarNested
+import P21481.LimitFunctionalAC

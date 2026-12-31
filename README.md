@@ -24,6 +24,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How far along each ray does the limiting gradient measure extend? | At every positive height $v$, the measure along a ray is Lebesgue measure up to the reciprocal right derivative of the support function. The angular average of this radius equals the section volume, and its second moment is uniformly bounded at fixed height. | [Cutoff lemma](P21481/CutoffLemma.lean) · [Moment identity](P21481/CutoffIntegral.lean) · [Bound](P21481/GradientVariation.lean) |
 | How do the two terms of the functional converge? | After normalization, the height average converges by bounded convergence. For the polar term, compact tests suffice because the tails are uniformly small and the limiting boundary has zero mass. | [Original coordinates](P21481/OriginalFunctionalLimit.lean) · [Normalized limit](P21481/NormalizedFunctionalLimit.lean) · [Polar term](P21481/SectionPolarLimit.lean) · [Volume term](P21481/IntegratedVolumeLimit.lean) |
 | How large is the functional? | At every positive height it is comparable to the section volume divided by the height to the power $γ$. The constants are explicit and independent of eccentricity. | [Before taking limits](P21481/SectionFunctionalBounds.lean) · [In the limit](P21481/LimitFunctionalBounds.lean) |
+| Can one recover the functional from its derivative? | Yes on each compact interval of positive heights. The integrated volume and polar mass are both Lipschitz there, so the weighted functional is absolutely continuous. | [Local absolute continuity](P21481/LimitFunctionalAC.lean) · [Polar estimate](P21481/PolarMassAC.lean) |
 
 ### A short proof tour
 
@@ -42,6 +43,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/functional-comparison-axioms.txt) · [Source checksums](verification/functional-comparison.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/functional-ac-axioms.txt) · [Source checksums](verification/functional-ac.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
