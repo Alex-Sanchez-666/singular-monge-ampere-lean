@@ -796,3 +796,9 @@ The [derivative](P21481/SoftPositionDerivative.lean) splits into the old tangent
 Suppose every position test has norm at most $R$. A center of norm greater than $2R$ can be replaced by zero without increasing any squared distance. Thus [a subsequence of centers](P21481/SoftCenterSubsequence.lean) converges in the closed ball of radius $2R$ for each fixed exponent. The limiting points may differ.
 
 [AngularMinimum](P21481/AngularMinimum.lean) applies Fatou’s lemma to prove lower semicontinuity of the weighted angular squared distance as a function of the center. Its minimum on the same ball works simultaneously for every exponent because [the radial integral factors out](P21481/PositionCenterComparison.lean). [HomogeneousBallOfFreeCenters](P21481/HomogeneousBallOfFreeCenters.lean) therefore only needs the existence of a center for each regularized estimate. Those estimates remain open.
+
+### From a weighted variance estimate to the projected ball
+
+The two projected density alternatives imply [log concavity](P21481/ProjectedWeightLogConcave.lean). A supporting plane for the negative logarithm bounds the weight above on the bounded section, proving [finite mass](P21481/LogWeightSectionFinite.lean). The [finite conjugate](P21481/GaugeFiniteConjugate.lean) follows from the compact section and superlinear growth.
+
+[TransportDirectionAE](P21481/TransportDirectionAE.lean) transfers null sets from the sphere to transported directions. [Trace uniqueness](P21481/SecondExpansionTraceEq.lean) identifies the chosen spherical trace density at these points. The [conditional proof](P21481/HomogeneousBallOfWeightedVariance.lean) applies the general variance proposition to every regularized position test, bounds the weighted energy by the main term plus an integrable error, and uses the independent-center reduction.

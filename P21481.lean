@@ -1022,3 +1022,17 @@ import P21481.AngularMinimum
 import P21481.PositionCenterComparison
 import P21481.SoftCenterSubsequence
 import P21481.HomogeneousBallOfFreeCenters
+import P21481.TransportDirectionAE
+import P21481.SecondExpansionTraceEq
+import P21481.JointWeightFinite
+import P21481.RegularizedEnergyLe
+import P21481.WeightedVarianceBound
+import P21481.WeightedEnergyLe
+import P21481.SoftErrorMeasurable
+import P21481.PositiveGaugePositionMem
+import P21481.HomogeneousBallOfWeightedVariance
+import P21481.GaugeFiniteConjugate
+import P21481.LogConcaveOfRoot
+import P21481.LogWeightSectionFinite
+import P21481.ProjectedWeightLogConcave
+import P21481.ProjectedBallOfWeightedVariance

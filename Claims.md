@@ -117,3 +117,17 @@ the radial vector as a kernel vector.
 [AngularTraceAE](P21481/AngularTraceAE.lean) also applies the same
 Alexandrov input to the power potential after proving its convexity.
 It derives the Hessian change of power and the trace identities.
+
+### Open dependency between lem:bl and lem:ball
+
+[WeightedVarianceBound](P21481/WeightedVarianceBound.lean) is a proposition
+that still needs a proof. It asks for an unnormalized estimate with some
+center and permits a pointwise upper bound for the energy almost everywhere.
+The mean in the paper would provide such a center. The proposition belongs
+to the proof of this paper and is excluded from the phase-one literature inputs.
+
+[ProjectedBallOfWeightedVariance](P21481/ProjectedBallOfWeightedVariance.lean)
+proves the implication in the projected setting with gauge and closed
+epigraph identities. It takes the two density alternatives from the projected
+equation after Brunn–Minkowski in lower rank. The manuscript statements
+lem:bl and lem:ball remain open.
