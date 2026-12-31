@@ -70,6 +70,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/mollified-hessian-axioms.txt) · [Source checksums](verification/mollified-hessian.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/mollified-potential-axioms.txt) · [Source checksums](verification/mollified-potential.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

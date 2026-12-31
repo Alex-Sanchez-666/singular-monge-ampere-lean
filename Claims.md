@@ -185,3 +185,11 @@ The [two differentiations](P21481/SmoothAverageTwice.lean) move onto the
 kernel, contributing a factor $t^{-2}$. Two [integrations by parts](P21481/SecondKernelIBP.lean)
 give all three [moment identities](P21481/SecondKernelMoments.lean).
 No differentiability of $V$ away from $x$ is needed.
+
+The same smoothing [preserves convexity](P21481/SmoothAverageConvex.lean).
+For $K$-Lipschitz data it preserves the Lipschitz bound and has
+[uniform error at most $K|t|$](P21481/MollifiedPotential.lean).
+The smoothed Hessian is positive semidefinite, so shifting by $δI$
+gives an [inverse](P21481/ShiftedInverse.lean). Its energy is
+[measurable](P21481/MeasurableShiftedEnergy.lean) even for a merely
+measurable Jacobian field.

@@ -1083,3 +1083,9 @@ import P21481.SmoothAverageSmooth
 import P21481.SmoothAverageTwice
 import P21481.HessianKernelDerivative
 import P21481.MollifiedHessian
+import P21481.SmoothAverageConvex
+import P21481.SmoothAverageDistance
+import P21481.ConvexHessianNonneg
+import P21481.MollifiedPotential
+import P21481.ShiftedInverse
+import P21481.MeasurableShiftedEnergy
