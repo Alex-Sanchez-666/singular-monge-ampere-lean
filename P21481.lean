@@ -1207,3 +1207,14 @@ import P21481.ProjectedModeVanish
 import P21481.RadialTraceDerivative
 import P21481.RadialLinearSolution
 import P21481.ModesLemma
+import P21481.ZeroBoundaryConvex
+import P21481.SlopeImageHeightMul
+import P21481.ReplacementError
+import P21481.RemovePlane
+import P21481.ReplacementDomain
+import P21481.DirichletReplacementBound
+import P21481.ReplaceOnSection
+import P21481.QuadraticSectionGeometry
+import P21481.TiltedSection
+import P21481.LocalDirichletReplacement
+import P21481.ReplacementValueEstimate

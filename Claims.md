@@ -443,3 +443,26 @@ recover the two powers. Comparing radii $r$ and $2r$ isolates
 [each coefficient](P21481/TwoPowerCoefficient.lean). The growth bound on
 all positive radii forces both to vanish. Separation then gives zero on
 every sphere. No value at the origin is required.
+
+### Local replacement
+
+[The value estimate](P21481/ReplacementValueEstimate.lean) applies when $W$
+lies between $a|x-x_0|^2$ and $b|x-x_0|^2$ after subtracting its supporting
+plane, and the error after removing an affine function from $U$ is at most
+$δ≤ar^2/16$. At height $ar^2/8$ the [tilted section](P21481/TiltedSection.lean)
+contains a ball of radius $cr$ and its closure lies in the closed half-ball.
+The constant $c$ is chosen from $a,b$ before the radius and potentials.
+
+[Two explicit inputs](P21481/ZeroBoundaryConvex.lean) specialize
+[De Philippis and Figalli, v1](https://arxiv.org/pdf/1310.6167v1),
+Lemma 2.7 and Theorem 2.9, to zero boundary data. The prescribed measure
+is the Alexandrov measure of a convex function on a neighborhood of the
+closed section. [Comparison](P21481/DirichletReplacementBound.lean) with
+the zero-boundary solution multiplied by $1±ε$ suffices because the slope
+measure scales by the corresponding $d$-th powers. After restoring the
+plane, the replacement has the same Alexandrov measure as $W$ and
+differs from $U-ℓ$ by at most $aεr^2/2$ for $0≤ε≤1/2$.
+
+This proves the value estimate under the stated quadratic hypotheses.
+The radial specialization, interior regularity, ellipticity and derivative
+bounds of lem:replacement still require proof.
