@@ -23,7 +23,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | variance.tex 53 | lemma | lem:ball | ef9a6dae3611b329 | [proved from Alexandrov and scalar Brascamp–Lieb](P21481/BallLemma.lean) |
 | gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | [proved in phase 1](P21481/PropagationInHeight.lean) with the three subspace inputs of the plateau lemma |
 | linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | open |
-| linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | open |
+| linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | [proved in phase 1](P21481/ModesLemma.lean) for classical polar solutions using spherical harmonic separation |
 | linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | open |
 | cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | open |
 | spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | open |
@@ -418,3 +418,28 @@ or the global relative error is below the requested accuracy. For zero mass
 error this gives [radial equality or faster growth](P21481/ExactRadialOrGrowth.lean).
 The proof uses the three literature inputs of the plateau lemma. It does
 not identify the fast exponent or the limiting subspace in the classification theorem.
+
+### Spherical harmonics
+
+The [modes lemma](P21481/ModesLemma.lean) concerns classical solutions on
+the punctured space. [RadialLinearSolution](P21481/RadialLinearSolution.lean)
+records the equation multiplied by $dr^2$, with two radial derivatives
+continuous in the uniform norm on the compact sphere. The angular Laplacian
+is the Hessian trace of the radially constant extension at radius one.
+
+**Literature input.** [SphericalHarmonicSeparation](P21481/AngularLaplacianPair.lean)
+uses a standard consequence of [Dai and Xu, *Spherical Harmonics*](https://arxiv.org/pdf/1304.2585),
+Theorems 1.3 and 4.5 and Corollary 8.5. Polynomial density and harmonic
+decomposition give a nonzero harmonic pairing for each nonzero continuous
+trace. Integration against this harmonic defines a bounded linear functional.
+Self-adjointness gives the eigenvalue $-j(j+d-2)$ when applied to the
+angular Laplacian of any twice continuously differentiable trace.
+
+**Lean proof.** The [radial derivative estimate](P21481/RadialTraceDerivative.lean)
+lets us [project the equation](P21481/ProjectedModeVanish.lean). The
+[indicial equation](P21481/EulerRoots.lean) has distinct real roots and
+neither equals $1+1/d$. Two [first integrals](P21481/EulerFirstIntegral.lean)
+recover the two powers. Comparing radii $r$ and $2r$ isolates
+[each coefficient](P21481/TwoPowerCoefficient.lean). The growth bound on
+all positive radii forces both to vanish. Separation then gives zero on
+every sphere. No value at the origin is required.

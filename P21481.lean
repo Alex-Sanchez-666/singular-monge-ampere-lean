@@ -1197,3 +1197,13 @@ import P21481.GrowthOfVolumeLoss
 import P21481.LowHeightGrowthGap
 import P21481.QualitativeGrowthGap
 import P21481.ExactRadialOrGrowth
+import P21481.EulerRoots
+import P21481.EulerFirstIntegral
+import P21481.TwoPowerCoefficient
+import P21481.EulerVanish
+import P21481.HarmonicModeVanish
+import P21481.AngularLaplacianPair
+import P21481.ProjectedModeVanish
+import P21481.RadialTraceDerivative
+import P21481.RadialLinearSolution
+import P21481.ModesLemma
