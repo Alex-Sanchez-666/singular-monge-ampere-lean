@@ -1337,3 +1337,13 @@ import P21481.PolarLaplacian
 import P21481.RadialDerivativeFamilies
 import P21481.RadialSolutionOfTrace
 import P21481.RadialSolutionOfLocalReplacements
+import P21481.CompactModulusSubsequence
+import P21481.IdentifyHessianLimit
+import P21481.LocalHessianCompact
+import P21481.NormalizedSchauder
+import P21481.NormalizedReplacementAtUnit
+import P21481.NormalizedApproximationLimit
+import P21481.UnitLimitTrace
+import P21481.UndoDilationSecond
+import P21481.ScaledLimitTrace
+import P21481.HighBranchLinear

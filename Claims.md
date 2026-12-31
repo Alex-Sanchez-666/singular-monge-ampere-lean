@@ -652,8 +652,7 @@ plane in the direction of the slope error. For general $x$, the
 [dilation](P21481/EntireDilation.lean) preserves the measure inequalities
 and [fixes the radial model](P21481/TangentModel.lean).
 
-This proves the implication used in cor:preliminary. The uniform value
-bound on the high branch still needs a proof.
+This implication combines with the [high branch value estimate](P21481/HighBranchLinear.lean).
 
 ### Normalized errors
 
@@ -681,7 +680,7 @@ for $F_i$ independent of $i$. The growth estimate handles the origin.
 
 [The combined argument](P21481/NonlinearLimitOfValueFailure.lean) produces
 a limit that cannot solve the linearized equation if the value estimate
-fails. It remains to prove that every such limit solves that equation.
+fails. The second derivative argument below rules out such a limit.
 
 ### Passing to the linearized equation
 
@@ -723,5 +722,25 @@ continuously in the uniform norm on the sphere. This gives exactly the
 [solution notion](P21481/RadialSolutionOfTrace.lean) used by the modes lemma.
 The [application to local replacements](P21481/RadialSolutionOfLocalReplacements.lean)
 allows a different neighborhood and sequence at each nonzero point.
-It still needs local second derivative convergence and twice continuous
-differentiability of the limit.
+The next argument verifies these local hypotheses after dilation.
+
+### Second derivative compactness
+
+The [fixed-radius Schauder input](P21481/NormalizedSchauder.lean) uses the
+Hölder seminorm part of the classical interior estimate in Gilbarg and
+Trudinger, Chapter 6. It concerns a homogeneous linear equation on a ball.
+The earlier bound on the sizes of the derivatives alone would not give
+equicontinuity of the Hessians.
+
+1. [Linearize the replacement equation](P21481/NormalizedReplacementAtUnit.lean)
+   on a ball about a unit vector. The normalized differences have bounded
+   gradients and Hessians with a common Hölder modulus for their Hessians.
+2. [Extract subsequences](P21481/LocalHessianCompact.lean) on a smaller
+   closed ball. [Pass twice to the derivative](P21481/IdentifyHessianLimit.lean)
+   to identify both limits. The normalized replacement error tends to zero
+   because $ε_i/A_i\to0$.
+3. [Obtain the trace equation](P21481/UnitLimitTrace.lean) at a unit vector,
+   then [undo the dilation](P21481/ScaledLimitTrace.lean). Both second
+   derivative terms acquire the same factor.
+4. [Conclude](P21481/HighBranchLinear.lean) by the modes lemma and the
+   slope estimate. For $D=1$ it suffices that $\inf_{s>0} P(s)>0$.
