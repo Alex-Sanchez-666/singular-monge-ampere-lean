@@ -670,3 +670,11 @@ Summing over a uniform partition leaves a total layer error at most the mesh siz
 Write $J(v)=∫_0^v |B(w)| dw$. The [cutoff integral](P21481/HeightMomentCut.lean) identifies half the angular moment with the integral of the support function evaluated at the gradient. The [support gap](P21481/GapMassBound.lean) contributes at most $J(v)/2$. For the radial part, extend the depth by zero outside the interior and compare it with its value at $(1+1/n)x$. The [change of variables](P21481/DilationIntegral.lean) and [Fatou estimate](P21481/RadialIntegral.lean) bound the integral of the positive part of the radial derivative by $d J(v)$. This proves the inequality in (height-A) directly. The intermediate equality in that display is not needed for this proof.
 
 [HeightLimit](P21481/HeightLimit.lean) now derives monotonicity and rigidity without a separate moment hypothesis. See the [inventory](Claims.md) for convergence, comparison, absolute continuity and the derivative formula.
+
+### The projected height
+
+The angular law is supported on the limiting subspace. The [cutoff identity](P21481/CutMemAE.lean) therefore puts the gradient in that subspace almost everywhere on each section. Integer heights exhaust the open domain.
+
+To compare two points on a fiber, translate a nearby differentiability point by their difference. The supporting inequality compares the two heights because the displacement is orthogonal to the gradient. Continuity passes this comparison to the original points. Reversing them gives [equality](P21481/LimitHeightFiber.lean).
+
+For [the sublevel identity](P21481/ProjectedSublevel.lean), interior points give one inclusion by closure. For the converse, a missing projected point remains missing at some strictly larger height by right continuity. Compactness then gives an open neighborhood disjoint from the epigraph below that larger height.

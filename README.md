@@ -29,6 +29,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What is the derivative of the limiting functional? | The dissipation formula holds as a right derivative at every positive height and as an ordinary derivative almost everywhere. | [Right derivative](P21481/HeightDissipationRight.lean) · [Almost everywhere](P21481/HeightDissipationAE.lean) · [Polar integral](P21481/PolarMassRight.lean) |
 | Why is the limit nonincreasing? | The angular term has the required sign. The remaining estimate follows by splitting the support integral into a support gap and a radial derivative. | [Moment bound](P21481/HeightMomentBound.lean) · [Support gap](P21481/GapMassBound.lean) · [Radial estimate](P21481/RadialMassBound.lean) |
 | What happens on an interval of constancy? | The support function on the limiting subspace follows a power law. After rescaling by $v^{-β}$, all projected sections on the interval coincide. | [Monotonicity and rigidity](P21481/HeightLimit.lean) · [Support values](P21481/AngularPowerRatio.lean) |
+| Does the limiting height depend on all coordinates? | It is constant on each fiber of the projection onto the surviving directions. The projected bodies are the positive sublevel sets of the resulting convex function after epigraph closure. | [Fiber constancy](P21481/LimitHeightFiber.lean) · [Convex function](P21481/ProjectedHeight.lean) · [Closed sublevels](P21481/ProjectedSublevel.lean) |
 
 ### A short proof tour
 
@@ -47,6 +48,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/height-limit-axioms.txt) · [Source checksums](verification/height-limit.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/projected-height-axioms.txt) · [Source checksums](verification/projected-height.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
