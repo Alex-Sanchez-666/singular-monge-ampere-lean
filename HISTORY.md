@@ -742,3 +742,7 @@ The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and r
 [JointRadialLaw](P21481/JointRadialLaw.lean) tests the law against every nonnegative measurable function of gauge radius and target direction. The factor sphereFactor converts the Haar sphere measure to probability area. The substitution $r=(d+1)ρ^d/h(θ)$ contributes the factor $d(d+1)ρ^{d-1}/h(θ)$.
 
 [ReciprocalSupportFinite](P21481/ReciprocalSupportFinite.lean) uses the finite mass of the unit section available from the projected volume identity. The target region $r<1/h(θ)$ pulls back inside that section almost everywhere. Polar integration therefore bounds the integral of $1/h$. The proof allows the support function to vanish on an exceptional set.
+
+### The tangential trace calculation
+
+[RadialTrace](P21481/RadialTrace.lean) evaluates the trace directly on the image of the adjoint of the derivative of radial projection. The rank-one term of the inverse Hessian drops out there. [GaugeUpdateEnergy](P21481/GaugeUpdateEnergy.lean) verifies positivity by testing the old quadratic form on a vector with its radial component removed. Applying the inverse to the radial direction gives the cutoff energy and cancellation of the cross term. Both statements use explicit linear identities. Existence of the Alexandrov Hessians and the derivation of those identities almost everywhere are separate steps.
