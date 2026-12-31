@@ -612,3 +612,9 @@ This identity allows infinite values. The application still needs the regional b
 [The cutoff lemma](P21481/CutoffLemma.lean) combines the test identity with a finite bound. Here is a discrete proof of the estimate. Extend the depth $v-\Psi_i$ by zero outside the section interior. Its superlevel sets are convex, so the values at equally spaced points on any chord first increase and then decrease. [The sum of the drops](P21481/DepthDropSum.lean) is at most $v$. For $n$ steps of length $1/n$, the starting point must lie in the ball enlarged by one for any drop to occur.
 
 Translation invariance gives a uniform integral bound on the positive difference quotients. [Fatou's lemma](P21481/DirectionalIntegral.lean) passes this bound to each positive directional derivative. Summing over both signs of an orthonormal basis bounds the gradient integral by twice the dimension times $v$ times the enlarged ball volume. The radius before enlargement is $2d\max(1,v)$ for normalized views. The cutoff second moment is twice the gradient integral in the limit.
+
+### The polar term in the height limit
+
+For a positive height $v$, write $H$ for the support function of the section. [All slopes](P21481/StrictPolarSlopes.lean) at ranks with $H(x)<v$ belong to the section. The [inverse mass formula](P21481/SectionInverseMass.lean) and Markov's inequality therefore bound the [mass beyond radius $N$](P21481/StrictPolarTail.lean) by the gradient bound divided by $N$.
+
+For the limiting angular law, each ray meets $H(x)=v$ at most once. Thus [the level has zero mass](P21481/PolarLevelNull.lean). The [mass of the strict polar](P21481/StrictPolarMass.lean) is the integral of $v/H(\theta)$, with infinite ray length when $H(\theta)\le 0$. These estimates leave the convergence of the moving polar masses to be proved.

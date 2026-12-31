@@ -726,3 +726,8 @@ import P21481.DirectionalIntegral
 import P21481.GradientVariation
 import P21481.EntireSectionVariation
 import P21481.CutoffLemma
+import P21481.StrictPolarSlopes
+import P21481.SectionRankTail
+import P21481.StrictPolarTail
+import P21481.PolarLevelNull
+import P21481.StrictPolarMass
