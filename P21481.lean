@@ -1352,3 +1352,9 @@ import P21481.NormalizeDensity
 import P21481.CriticalGrowthExcludesGap
 import P21481.RestoreDensityBounds
 import P21481.PreliminaryRigidity
+import P21481.ConeDualUnit
+import P21481.WeightNondecreasingRay
+import P21481.ConjugateInteriorGrowth
+import P21481.ExposedInsideContactCap
+import P21481.StrictSlopeOfLocalization
+import P21481.ConeWeightContraction

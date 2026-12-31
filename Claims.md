@@ -771,3 +771,9 @@ scalar Brascamp–Lieb and open-set Brunn–Minkowski), [spherical harmonic
 separation](#spherical-harmonics), the [replacement inputs](#derivative-estimates)
 and the [Hölder part of interior Schauder](#second-derivative-compactness).
 These are hypotheses in the Lean statements.
+
+### Reflection direction
+
+For the proper open cone, project $-x$ onto its closure and normalize the sum of $x$ and the projection. This gives a unit vector $e$ in the cone with nonnegative pairing against the entire cone. A supporting slope $p$ with zero pairing at a nonzero upper half-space point would also support at its translate by $-e$.
+
+Why can we use local information on this potentially unbounded contact set? [Interior growth](P21481/ConjugateInteriorGrowth.lean) bounds the linear functional given by $e-p$ from above by a constant minus a positive multiple of the norm. Adding a small quadratic term on a large closed ball then gives a [nonzero exposed contact](P21481/ExposedInsideContactCap.lean) away from the boundary. [Strict slope positivity](P21481/StrictSlopeOfLocalization.lean) is conditional on local exposed contacts forcing singleton contact sets. This weighted localization step remains open. The [weight estimate](P21481/ConeWeightContraction.lean) controls contraction and translation of slopes for the packing argument.
