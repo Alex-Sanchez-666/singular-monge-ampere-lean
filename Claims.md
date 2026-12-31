@@ -160,3 +160,15 @@ The [integral argument](P21481/ApproximateVariance.lean) uses the lower
 limit of the approximating energies, avoiding any measurable choice of
 pointwise Hessian witnesses. The concrete mollifiers and their convergence
 at points of quadratic expansion still need to be supplied.
+
+### What a second derivative kernel must reproduce
+
+At an Alexandrov point, subtract the affine part of the potential at $x$
+and divide the remainder at $x+tu$ by $t^2$. The resulting functions
+[converge uniformly on the unit ball](P21481/UniformScaledJet.lean)
+to the quadratic form divided by two. [Integration against a signed kernel](P21481/ExpansionKernelLimit.lean)
+removes the affine terms when its zeroth and first moments vanish.
+If the kernels also reproduce the Hessian on quadratic functions, the
+[vector limit](P21481/HessianKernelLimit.lean) follows in every direction.
+The convolution formula and moment identities for an actual mollifier
+remain to be established.

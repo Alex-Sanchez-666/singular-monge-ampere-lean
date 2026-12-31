@@ -1068,3 +1068,7 @@ import P21481.ApproximateVariance
 import P21481.JacobianEnergyLimit
 import P21481.VarianceOfApproximateEnergies
 import P21481.BoundedVarianceLimit
+import P21481.UniformScaledJet
+import P21481.IntegralScaledJet
+import P21481.ExpansionKernelLimit
+import P21481.HessianKernelLimit
