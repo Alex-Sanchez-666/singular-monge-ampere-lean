@@ -92,3 +92,18 @@ inclusion from convexity of the original domain. [ProjectedWeightShape](P21481/P
 verifies finiteness and identifies the exponent for the same weight as
 in the volume formula. Only the lower-rank implication takes the
 Brunn–Minkowski hypothesis.
+
+### lem:ball
+
+[AlexandrovExpansion](P21481/AlexandrovExpansion.lean) records Alexandrov’s
+classical theorem in finite-dimensional Euclidean coordinates. See
+[J. H. G. Fu, introduction, equation (1)](https://arxiv.org/pdf/0908.0278#page=1)
+for the formulation. We use the locally convex case on open convex sets.
+The reference measure is additive Haar measure, which differs from Lebesgue
+measure in orthonormal coordinates by a positive constant.
+
+The input supplies a quadratic approximation with little-o remainder
+almost everywhere. [InverseHessiansAE](P21481/InverseHessiansAE.lean)
+applies it separately to the projected height and its finite conjugate.
+The identification of the linear terms, uniform slope estimates, inverse
+identity and strict positivity of the Hessians are proved in Lean.

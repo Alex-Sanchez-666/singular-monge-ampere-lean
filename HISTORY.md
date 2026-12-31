@@ -746,3 +746,7 @@ The [combined theorem](P21481/ProjectedEquation.lean) uses the same weight and r
 ### The tangential trace calculation
 
 [RadialTrace](P21481/RadialTrace.lean) evaluates the trace directly on the image of the adjoint of the derivative of radial projection. The rank-one term of the inverse Hessian drops out there. [GaugeUpdateEnergy](P21481/GaugeUpdateEnergy.lean) verifies positivity by testing the old quadratic form on a vector with its radial component removed. Applying the inverse to the radial direction gives the cutoff energy and cancellation of the cross term. Both statements use explicit linear identities. Existence of the Alexandrov Hessians and the derivation of those identities almost everywhere are separate steps.
+
+### Inverse Hessians at transported pairs
+
+[SecondExpansionSlopes](P21481/SecondExpansionSlopes.lean) tests a single secant along the slope residual. Its length uses a scale just above the displacement norm, allowing the estimate to include zero displacement. [InverseSlopeExpansions](P21481/InverseSlopeExpansions.lean) composes the two estimates using an arbitrary supporting slope at each nearby point. The resulting linear error is little-o of the displacement, so it vanishes. [InverseHessiansAE](P21481/InverseHessiansAE.lean) transfers the two exceptional sets by absolute continuity.

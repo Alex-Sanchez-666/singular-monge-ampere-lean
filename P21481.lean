@@ -917,3 +917,13 @@ import P21481.RadialUpdatePositive
 import P21481.RadialCutoffEnergy
 import P21481.RadialTrace
 import P21481.GaugeUpdateEnergy
+import P21481.SecondSecantBound
+import P21481.ResidualStep
+import P21481.LinearErrorZero
+import P21481.SecantErrorScale
+import P21481.InverseSlopeExpansions
+import P21481.SecondExpansionSlopes
+import P21481.AlexandrovExpansion
+import P21481.SecondExpansionNonneg
+import P21481.PositiveSymmetricInverse
+import P21481.InverseHessiansAE

@@ -42,6 +42,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How does a transported pair determine the contact point? | For almost every transported pair, the radial projection of the source point is the gradient of the support function. The support value is positive and determines both the target radius and the gauge gradient. | [Almost everywhere](P21481/HomogeneousPairAE.lean) · [Pointwise](P21481/HomogeneousPair.lean) · [Euler identity](P21481/GaugePowerEuler.lean) |
 | Which dimension determines the radial density? | In gauge radius and target direction, the density is proportional to $ρ^{d-1}/h(θ)$, even if only $k$ directions survive. The support value is positive almost everywhere on the sphere. Finite mass of the unit section gives a finite integral of its reciprocal. | [Joint law](P21481/JointRadialLaw.lean) · [Positivity](P21481/SupportPositiveSphereAE.lean) · [Finiteness](P21481/ReciprocalSupportFinite.lean) |
 | Why does the rank-one correction disappear? | The derivative of radial projection kills the contact direction. Under the Hessian identities this gives the trace factor $h/(bρ^b)$ and makes the cutoff cross term vanish. The second-order hypotheses still need proof almost everywhere. | [Trace formula](P21481/RadialTrace.lean) · [Positivity and cutoff](P21481/GaugeUpdateEnergy.lean) |
+| Why are the two Hessians inverses? | The quadratic remainder controls every nearby supporting slope. Applying these estimates to a convex function and its conjugate proves that both Hessians are positive definite and mutually inverse at almost every transported pair. | [Proof](P21481/InverseHessiansAE.lean) · [Slope estimate](P21481/SecondExpansionSlopes.lean) · [Literature input](P21481/AlexandrovExpansion.lean) |
 
 ### A short proof tour
 
@@ -49,7 +50,7 @@ For the boundary case, start with the [median fiber](P21481/MedianFiber.lean). T
 
 ## What is assumed?
 
-Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. See [precise inputs and uses](Claims.md#phase-1).
+Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. The second-order argument takes Alexandrov’s almost everywhere quadratic approximation theorem as input. See [precise inputs and uses](Claims.md#phase-1).
 
 ## Checking the proofs
 
@@ -60,6 +61,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/radial-trace-axioms.txt) · [Source checksums](verification/radial-trace.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/inverse-hessians-axioms.txt) · [Source checksums](verification/inverse-hessians.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
