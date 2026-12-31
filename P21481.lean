@@ -569,3 +569,14 @@ import P21481.HigherRankScale
 import P21481.ProjectedScaleTransfer
 import P21481.PrincipalProjectedLimit
 import P21481.ProjectedOpenMass
+import P21481.IsometryHaar
+import P21481.RadialRotation
+import P21481.IsometrySubsequence
+import P21481.ProjectedUnitMass
+import P21481.AlignedOperator
+import P21481.AlignPrincipalInputs
+import P21481.RotateInput
+import P21481.AlignedTestSubsequence
+import P21481.HigherRankTestLimit
+import P21481.MovingFrameScale
+import P21481.HigherRankProjectedLimit
