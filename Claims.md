@@ -262,6 +262,14 @@ equality case for the limiting functional and the projected transport law.
 It yields full rank and a centered ball. [Returning to the ambient space](P21481/PhysicalRoundUnit.lean)
 fixes the radius at one half for unit diameter. [Every positive level](P21481/DyadicRoundSections.lean)
 is then the corresponding power dilation of that ball.
-The plateau lemma still requires the passage from affine views to the
-scalar normalization, identification of the radial constant and convergence
-of the potentials and functional.
+
+### From diameters to scalar normalization
+
+Along a full-rank sequence, the [determinant limit](P21481/FullRankVolumeLimit.lean)
+gives a positive limit for $V_i/ℓ_i^d$. The [higher-rank estimate](P21481/HigherRankScale.lean)
+does the same for $t_i/(ℓ_i V_i)$. Their product determines the
+[scale limit](P21481/PlateauScale.lean) of $ℓ_i/t_i^β$ without further extraction.
+The [change of normalization](P21481/ScalarRoundLimit.lean) preserves local
+uniform convergence in height. The plateau lemma remains open pending
+identification of the radius, potential and functional limits and assembly
+for the original sequence.

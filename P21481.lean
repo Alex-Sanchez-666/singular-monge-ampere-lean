@@ -1129,3 +1129,8 @@ import P21481.BallLemma
 import P21481.DyadicProjectedBall
 import P21481.PhysicalRoundUnit
 import P21481.DyadicRoundSections
+import P21481.FullRankScale
+import P21481.FullRankVolumeLimit
+import P21481.FullRankDomination
+import P21481.PlateauScale
+import P21481.ScalarRoundLimit
