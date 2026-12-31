@@ -854,3 +854,14 @@ import P21481.ProjectedRankOne
 import P21481.ProjectedGradientLaw
 import P21481.ScaledProjectionChart
 import P21481.FiberPush
+import P21481.OpenConjugate
+import P21481.SublinearPowerBound
+import P21481.OpenConjugateRange
+import P21481.SublinearConjugateFinite
+import P21481.OpenConjugateOrigin
+import P21481.WeightedConjugateMass
+import P21481.ProjectedConjugateFinite
+import P21481.ZeroSlopeEpigraph
+import P21481.EpigraphZeroSlope
+import P21481.ZeroSlopesSublevels
+import P21481.ProjectedConjugate

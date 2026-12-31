@@ -704,3 +704,9 @@ For the upper bound on the pushforward, exhaust the height domain by integer sec
 [FiberPush](P21481/FiberPush.lean) starts with the selected views and a positive scaling of the limiting linear map. It produces a convex function and one weight that works in both identities. Only the concavity conclusion takes the classical Brunn–Minkowski input. The [density formula](P21481/FiberDensityMap.lean) shows that projected volume has precisely this weight. It lets us pull almost-everywhere differentiability on the projected domain back to the original domain. The supporting inequalities then give the [adjoint transformation of the gradient](P21481/ProjectedGradientAt.lean).
 
 In rank at least two the change of coordinates cancels the linear distortion in the intrinsic radial law. In rank one, the two half-lines combine to give half the pushforward of length on the whole real line. In either case the result is a positive finite multiple of the [radial reference measure](P21481/Radial.lean), whose density in dimension $k$ is proportional to the norm raised to $1-k$.
+
+### The conjugate on the projected space
+
+[ProjectedConjugate](P21481/ProjectedConjugate.lean) uses sublinear growth of the radii to bound the supremum defining the conjugate at every point. The closed epigraph contains the origin, even when the projected domain does not. This gives the minimum value zero. Separating a point from the closed epigraph identifies the slopes at zero with the intersection of all positive projected sections.
+
+On the open projected domain the two subgradient relations are inverse to one another. Outside a null set the projected function has a unique slope. Its weighted pushforward therefore computes the weighted mass of the conjugate slope image intersected with the open domain. The proof works for every Borel test set.
