@@ -19,6 +19,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Is the median unique? | Yes under the paper's density hypotheses. The proof also gives the two local rates. | [Median estimates](P21481/MedianRates.lean#L26) · [Full support](P21481/FullSupport.lean) |
 | Which ranks are missing? | At a boundary median the missing ranks are $B\cap N_m$, where $N_m$ is the outer normal cone. Every admissible dimension occurs. | [Range](P21481/DistributionRange.lean#L15) · [Examples](P21481/RealizeNormalDimension.lean) · [Ray guide](RAY.md) · [Cone shapes](P21481/PrescribedCone.lean#L14) |
 | What do the contours look like? | In the interior case they become concentric spheres. In the boundary case one homeomorphism turns all contours into spheres tangent at the origin. | [Both cases](P21481/ContourProperties.lean) · [Boundary map](P21481/BoundaryContours.lean#L14) |
+| How flat must the support be at a boundary median? | For every small radius $r$, some point at that distance has projection onto the normal span of size at most $C r^{2(d-j)/(d-2j)}$. This exponent is sharp. | [Estimate](P21481/SupportFlatness.lean#L15) · [Examples](P21481/FlatOptimal.lean) · [Quadratic separation](P21481/QuadraticSeparation.lean#L11) |
 
 ### A short proof tour
 
@@ -37,6 +38,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/boundary-contours-axioms.txt) · [Source checksums](verification/boundary-contours.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/support-flatness-axioms.txt) · [Source checksums](verification/support-flatness.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

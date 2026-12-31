@@ -10,7 +10,7 @@ Phase 1 covers the paper's new proofs. Theorems from earlier literature may appe
 | 2 | Bound the contact dimension and identify restricted dual contact sets. | th:dimension lem:contact | Proved in phase 1 |
 | 3 | Identify quantile regions, prove median uniqueness and characterize the range. Include all admissible normal dimensions and cone shapes. | lem:regions th:unique th:range th:cone-shape | Proved in phase 1 |
 | 4 | Control the inverse scale and construct a single homeomorphism for all contours. | cor:inverse cor:contours | Proved in phase 1 |
-| 5 | [Ray example checked](RAY.md). Prove the tube mass bounds, optimize the flatness exponent, prove sharpness and the quadratic separation criterion. | pr:ray pr:flat | In progress |
+| 5 | [Ray example checked](RAY.md). Prove the tube mass bounds, optimize the flatness exponent, prove sharpness and the quadratic separation criterion. | pr:ray pr:flat | Proved in phase 1 |
 | 6 | Compare the two descriptions of dual sections. Prove the cutoff estimate and pass to the height limit. | lem:views lem:cutoff pr:height-limit | Open |
 | 7 | Derive the projected law, identify plateaus, establish the variance and ball estimates and propagate the gap. | pr:project lem:plateau lem:bl lem:ball lem:propagation | Open |
 | 8 | Prove replacement and mode estimates, preliminary stability, cone reflection, the spectral bound and splitting. | lem:replacement lem:modes cor:preliminary lem:reflection lem:least pr:split | Open |

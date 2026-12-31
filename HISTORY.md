@@ -478,3 +478,9 @@ Theorem boundary_contours completes cor:contours together with quantile_contour_
 ## Geometry of support flatness
 
 [flat_projection_bound](P21481/FlatProjection.lean) tests the normal inequality in the direction of the projected displacement. A normal disk of radius $a$ and a rank within $s$ of its center give $a\lVert P_E(y-m)\rVert\le s\lVert y-m\rVert$. [flat_segment](P21481/FlatSegment.lean) preserves this bound when the output is contracted to any smaller positive radius, including when the median is on the boundary. Both modules passed individual Lean checks. The preceding root audit covers the development through boundary contours.
+
+## Sharp support flatness
+
+The [normal disk](P21481/FlatNormalDisk.lean) gives a rank tube of width $s$ with [volume bounded below](P21481/FlatTubeVolume.lean) by a constant times $s^{d-j}$. If all slopes stay within distance $r$ of the median, their [volume](P21481/FlatOutputVolume.lean) is at most a constant times $s^j r^d$. The [choice of width](P21481/FlatBalance.lean) makes these incompatible by the [mass comparison](P21481/FlatSlopeMass.lean). The resulting [escape](P21481/FlatEscape.lean) and contraction give [the asserted order](P21481/SupportFlatness.lean) for every sufficiently small radius.
+
+[Ray](P21481/FlatSharp.lean) and [higher-dimensional cone](P21481/ConeFlatLower.lean) examples yield a matching lower bound for every admissible positive dimension. [No larger exponent works](P21481/FlatStrict.lean). A [quadratically separated supporting plane](P21481/QuadraticSeparation.lean) at every boundary point forces an interior median. The transport argument uses the same given potential and ContactSum as the range theorem. The examples construct their own transports.
