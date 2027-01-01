@@ -1697,3 +1697,8 @@ import P21481.MovingMaxLimit
 import P21481.SphereProfileOfRoundCharts
 import P21481.ExactSplitSphereProfile
 import P21481.RealizeFast
+import P21481.SphereUpperOfPowerDiameter
+import P21481.CylinderSectionVolume
+import P21481.LogGrowthOfBounds
+import P21481.SphereLowerOfCylinder
+import P21481.PinchedSplitGrowth

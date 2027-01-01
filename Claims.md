@@ -1416,3 +1416,9 @@ The [profile theorem for a split exact solution](P21481/ExactSplitSphereProfile.
 3. Take a subsequence of [maximizing directions](P21481/ScaledSphereMaximizer.lean) converging on the unit sphere. The projected norm is at most one and equals one at a fixed unit vector in the long plane. These bounds [determine the limiting maximum](P21481/MovingMaxLimit.lean). Dividing cancels the unknown positive coefficient. The [joint limit](P21481/SphereProfileOfRoundCharts.lean) gives local uniform convergence.
 
 [Realization](P21481/RealizeFast.lean) takes any nonzero proper subspace, in particular the coordinate block of the proposition. Both the profile and the additional two-sided bound for ranks at least two refer to the same solution. The literature inputs are those for exhaustion, splitting and the higher-rank cylinder argument. The proof does not assume the Liouville dichotomy.
+
+## Growth with measure error
+
+Suppose the normalized Monge–Ampère measure lies between half and three halves of the reference measure. Given axis splitting with $k\ge 2$, [pinched_split_growth](P21481/PinchedSplitGrowth.lean) proves the cylinder description of the closed slope image, two-sided growth of the spherical maximum with exponent $1+1/k$, and the corresponding logarithmic limit.
+
+The [upper estimate](P21481/SphereUpperOfPowerDiameter.lean) chooses a height at which the radius times the dual diameter is at most the height. In the other direction, a bounded transverse projection gives [a volume bound](P21481/CylinderSectionVolume.lean) by a constant times the diameter to power $k$. Combining this with the diameter estimate and the half-ball mass bound gives the [lower estimate](P21481/SphereLowerOfCylinder.lean). The [logarithmic limit](P21481/LogGrowthOfBounds.lean) follows by squeezing. This proof uses no exact profile. The full dichotomy must also select the branch and handle rank one.
