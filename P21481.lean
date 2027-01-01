@@ -1966,3 +1966,14 @@ import P21481.PlaneFixedBalance
 import P21481.PlaneMomentBalance
 import P21481.PlaneFluxRemainder
 import P21481.PlaneFluxSliceRemainder
+import P21481.PlaneRayUpperPower
+import P21481.PlaneAxisVerticalCost
+import P21481.PlaneInverseComparison
+import P21481.PlaneHighGrowth
+import P21481.PlaneHighWeight
+import P21481.PlaneHighScale
+import P21481.PlaneHighCost
+import P21481.PlaneHighBudget
+import P21481.PlaneHighSlice
+import P21481.PlaneHighIntegral
+import P21481.PlaneHighProfile

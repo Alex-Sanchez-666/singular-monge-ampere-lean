@@ -1836,4 +1836,21 @@ $$
 |T(p,\pm y)/y|^3\le M^2(1+|p|/L)^4,\qquad M\ge0.
 $$
 
-Then the [horizontal integral](P21481/PlaneFluxSliceRemainder.lean) of the absolute error is bounded by $19488M/L$. This is a conditional estimate at one height. To use it in the Green identity we still need bounds on $M$ from the profile that give an integrable function of height.
+Then the [horizontal integral](P21481/PlaneFluxSliceRemainder.lean) of the absolute error is bounded by $19488M/L$.
+
+### Integrating the nonlinear error
+
+Let $L=\max(P,\sqrt{4cy})$. The [inverse slope estimate](P21481/PlaneHighGrowth.lean) follows by testing the supporting planes at two opposite axial slopes. The [ray exponent](P21481/PlaneRayUpperPower.lean) controls their contact points, and the [sixteenth power bound](P21481/PlaneAxisVerticalCost.lean) on transverse slopes controls the cost of moving away from the axis. Together they give
+
+$$
+|T(p,\pm y)|\le K(L+|p|)^{9/8}.
+$$
+
+For $y\ge P\sqrt P$ and $P\ge 1$ we have $L\le (1+2\sqrt c)y^{2/3}$. Thus the [horizontal integral estimate](P21481/PlaneHighSlice.lean) and [exponent calculation](P21481/PlaneHighCost.lean) give
+
+$$
+\int_{\mathbb R} |\partial_p\Phi_P(p,y)|\,|F(y,p)-T(p,0)/y|\,dp
+\lesssim L^{11/16}y^{-3/2}\lesssim y^{-25/24}.
+$$
+
+The [product integral](P21481/PlaneHighIntegral.lean) converges absolutely. The [profile theorem](P21481/PlaneHighProfile.lean) bounds it by a single constant for every $P\ge 1$ under the planar growth and coordinate hypotheses. It therefore covers both nonlinear errors above their respective splitting heights. Pairing the resulting terms in the Green identity remains open.

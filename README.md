@@ -93,7 +93,11 @@ $$
 A(P)\log\frac{P}{A(P)}-2\int_1^P A(s)\,\frac{ds}{s}+O(1+A(P)).
 $$
 
-**Remaining step for the balance.** Integrate the [nonlinear remainder](Claims.md#linearizing-the-flux) over large heights and account for the reference flux below height one. The Green identity can then be applied to the original nonlinear expression.
+### Does the nonlinear error accumulate?
+
+No. Above the splitting height, the [absolute error at height $y$](Claims.md#integrating-the-nonlinear-error) is at most a constant times $y^{-25/24}$. Its integral stays bounded uniformly for $P\ge 1$, including the reference parameter.
+
+**Remaining step for the balance.** Account for the reference flux below height one and put the estimates together in the Green identity.
 
 ## Checking the proofs
 
@@ -104,7 +108,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/flux-remainder-axioms.txt) · [Source checksums](verification/flux-remainder.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/high-integral-axioms.txt) · [Source checksums](verification/high-integral.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
