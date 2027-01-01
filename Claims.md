@@ -1691,4 +1691,10 @@ The bound has no extra logarithmic factor. Three steps explain why.
 2. [Bound this expression](P21481/PlaneLogEnvelope.lean) by a constant times $Bt^2$. The [fourth-power decay of the kernel derivative](P21481/PlaneKernelEnvelope.lean) makes the result integrable with a bound proportional to $B/P$.
 3. [Exchange the integrals](P21481/PlaneHeightFubini.lean). At fixed $p$ the sign of the integrand is constant in $y>0$, so the absolute height integral is the absolute value of the signed one.
 
-For the application one still needs the normalized growth bound for $q=h'$, control of the changes from the nonlinear flux and the convolved kernel, and the large-height estimates.
+For the application one still needs the normalized growth bound for $q=h'$, control of the change from the nonlinear flux, and the large-height estimates.
+
+## Restoring the convolved kernel
+
+In the low-height model, replace $\mathsf P_P'$ by $\partial_p\Phi_P$. Assume in addition that $c>0$ and $2\sqrt{cY}\le P$. The [convolved estimate](P21481/PlaneLowConvolved.lean) retains absolute integrability and the same leading term $A(P)\log(Y/(P A(P)))$. The [change in the integral](P21481/PlaneLowKernel.lean) has absolute value at most $38784 C A(P)$.
+
+The [pointwise error](P21481/PlaneLowPoint.lean) is bounded by a product of $y^{-1/2}$ and $(P+|p|)\mathsf P_P(p)$, times $9696 C A(P)\sqrt{4c}/P^2$. The [two factors integrate](P21481/PlaneProductError.lean) to $2\sqrt Y$ and $2P$. This argument uses only the normalized slope bound and the restriction on $Y$. The nonlinear flux still needs a separate estimate.
