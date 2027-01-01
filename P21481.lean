@@ -1737,3 +1737,14 @@ import P21481.PlaneKernelBound
 import P21481.PlaneKernelConvolution
 import P21481.PlaneKernelTail
 import P21481.PlaneKernelApproximation
+import P21481.PlaneKernelDecay
+import P21481.PlaneKernelNear
+import P21481.PlaneKernelIntegrate
+import P21481.PlaneKernelFar
+import P21481.PlaneKernelSecondBound
+import P21481.PlaneKernelWeighted
+import P21481.PlaneKernelHeight
+import P21481.PlaneKernelUniform
+import P21481.PlanePhi
+import P21481.PlanePhiUpper
+import P21481.PlanePhiLower

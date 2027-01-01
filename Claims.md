@@ -1457,4 +1457,19 @@ The Green identity in the planar argument compares two smoothing scales. The Lea
 | A solution of the homogeneous equation | [Horizontal](P21481/PlaneKernelHorizontal.lean) and [vertical](P21481/PlaneKernelVertical.lean) derivatives give [the equation and height derivative bound](P21481/PlaneKernelPDE.lean) |
 | Control of smoothing at width $r$ | The [mean value estimate](P21481/PlaneKernelConvolution.lean) and [derivative bound](P21481/PlaneKernelBound.lean) give [uniform error](P21481/PlaneKernelApproximation.lean) at most $3r/(2L^2)$ for a kernel of width $L$ |
 
-The last bound gives the required order on $|p|\le 2L$. The spatial decay at larger distances, derivative estimates for the convolution and passage to the two boundary limits in the Green identity remain open.
+## Bounds at the two edges of the Green strip
+
+The [weighted convolution estimate](P21481/PlaneKernelWeighted.lean) gives the spatial decay missing from the uniform bound. For widths $0<r\le L$, the error is at most
+
+$$
+808\,\frac{Lr}{(L+|p|)^3}.
+$$
+
+The proof splits translations at $(L+|p|)/2$. [Small translations](P21481/PlaneKernelNear.lean) use a local derivative bound. For [large translations](P21481/PlaneKernelFar.lean) one kernel is small while the other has mass one. [Integration](P21481/PlaneKernelIntegrate.lean) then uses the first absolute moment. The same argument works for the [logarithmic width derivative](P21481/PlaneKernelHeight.lean).
+
+With $L=2\sqrt{cy}$, write $K=\Phi_P-\Phi_1$. The [differentiation under the integral](P21481/PlanePhi.lean) is justified using a [local majorant](P21481/PlaneKernelUniform.lean).
+
+* At the [upper edge](P21481/PlanePhiUpper.lean), $L\ge P>1$. The common leading kernel cancels, giving $\lvert K\rvert+y\lvert K_y\rvert\le 2424 LP/(L+|p|)^3$.
+* At the [lower edge](P21481/PlanePhiLower.lean), $L\le r$. Exchanging the two widths bounds $\lvert\Phi_r\rvert+y\lvert\partial_y\Phi_r\rvert$ by $1624r^2/(r+|p|)^3$.
+
+These are kernel estimates. The spatial derivative of the convolution needs a further order of decay. The integration by parts and limits against the solution data in the Green identity remain open.
