@@ -1716,4 +1716,20 @@ Here $c,P,A>0$, $C\ge1$, $PA\le H$, $\sqrt H\le P$ and $2\sqrt{cH}\le P$. In add
 
 To see why the constants are independent of the splitting height, first [bound the difference of the fluxes on an interval](P21481/PlaneNearL1.lean). Its integral in absolute value grows at most quadratically in the interval scale. On the [dyadic bands](P21481/PlaneWindowCover.lean), the kernel derivative decays as the fourth power. [Summing these bounds](P21481/PlaneWindowWeighted.lean) gives an [integrable error at each height](P21481/PlaneLowFluxSlice.lean). Finally [integrate the inverse square root of height](P21481/PlaneLowFluxError.lean).
 
-This proves the low-height calculation conditional on the two slope estimates and the scale inequalities. Deriving them for the entire solution with $H=P^{3/2}$ is still required.
+This proves the low-height calculation conditional on the two slope estimates and the scale inequalities. The next step fixes the splitting height and eliminates the separate transverse assumption.
+
+## Eliminating the transverse slope hypothesis
+
+Fix $H=P\sqrt P$. [The reduction to axial data](P21481/PlaneNearFromAxis.lean) proves the low-height conclusion for all sufficiently large $P$ from the limiting profile, the partial Legendre coordinates and three properties of $A=A(P)$ and $q(p)=T(p,0)$.
+
+* $A$ is eventually positive.
+* $\log A/\log P\to 0$.
+* $|q(p)|\le C PA(1+|p|/P)^{3/2}$ uniformly in $p$ for all sufficiently large $P$.
+
+The first two give [the required scales](P21481/PlaneSplitHeight.lean), including $A^8P\ge1$ and $PA\le H$. The transverse bound uses the following argument.
+
+1. [Control the inverse slope](P21481/PlaneChartInverseBound.lean) by $K(1+|p|+|v|)^2$ using the axial profile and the eighth power of the transverse derivative.
+2. [Take the 32nd power](P21481/PlaneChartPowers.lean) of the transverse derivative at $(T(p,v),v)$. For $t\ge1$, $|p|\le 2tP$ and $|v|\le H$, its absolute value to this power is at most a constant times $t^2P^4$.
+3. Since $(AP/\sqrt H)^8\ge P$, [taking roots](P21481/PlaneVerticalWindow.lean) yields the required [uniform bound](P21481/PlaneChartWindow.lean) by a constant times $t AP/\sqrt H$.
+
+This argument needs no sharp logarithmic asymptotic for $A$.

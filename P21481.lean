@@ -1916,3 +1916,12 @@ import P21481.PlaneLowFluxSlice
 import P21481.PlaneLowFluxError
 import P21481.PlaneLowSlopeWindow
 import P21481.PlaneNearFluxBalance
+import P21481.PlaneLowScale
+import P21481.PlaneChartPowers
+import P21481.PlaneInverseBound
+import P21481.PlaneWindowPower
+import P21481.PlaneVerticalWindow
+import P21481.PlaneChartInverseBound
+import P21481.PlaneChartWindow
+import P21481.PlaneSplitHeight
+import P21481.PlaneNearFromAxis
