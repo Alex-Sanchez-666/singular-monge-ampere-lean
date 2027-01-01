@@ -887,4 +887,18 @@ Write $\rho(s)=\ell_{k+1}(s)/\ell_1(s)$, with axes in decreasing order. In Lean 
 2. Assume $q\ell_i(s)\le B\ell_i(Hs)$ for the first $k$ axes and that the product of all lengths grows by at most $Cq^k$. [Cancelling the first k factors](P21481/NextAxisBound.lean) bounds the growth of the next length by $CB^{d-1}$. Hence $q\ge 2CB^d$ gives [contraction by one half](P21481/NestedAxisContraction.lean).
 3. For $s\le r\le Hs$, the inclusions $K_s\subseteq K_r\subseteq HK_s$ give [the bound](P21481/SectionAxisBetween.lean) $\rho(r)\le HB^2\rho(s)$. [Iteration](P21481/SectionAxisDecay.lean) gives power decay at all subsequent heights if the estimates in step 2 hold whenever the ratio is below a threshold and the initial ratio meets that threshold.
 
-The splitting proposition still requires establishing those hypotheses from the minimum-rank limits, the centered projection bound and convergence of the planes.
+The splitting proposition still requires establishing those hypotheses from the minimum-rank limits, the centered projection bound and the uniform lower bound on the relative long lengths.
+
+### Convergence of the long planes
+
+Suppose the first $k$ lengths at height $s$ are at least $c$ times the longest one. Let $P_s$ project onto their span. For every $s\le r\le Hs$, [the rotation estimate](P21481/SectionPlaneRotation.lean) gives
+
+$$
+\|P_s-P_r\|\le \frac{2HB^2}{c}\,\rho(s).
+$$
+
+The proof [bounds each projection on the other plane’s orthogonal complement](P21481/PlaneCrossEstimate.lean) using the two section inclusions and [combines the bounds](P21481/ProjectionGapBound.lean). It does not require continuous choices of individual axes.
+
+If the ratio halves at each step, the bounds are summable. [Geometric interpolation](P21481/GeometricWindowLimit.lean) covers every intermediate height. The limit [is an orthogonal projection](P21481/ProjectionLimitRange.lean). When two projections differ by less than one in operator norm, each restricts to an injection on the other range, so [the rank stays equal to k](P21481/LongPlaneRank.lean).
+
+[The combined theorem](P21481/SectionPlaneLimit.lean) assumes the initial small ratio, the long-axis bounds and the determinant estimate. Obtaining these from the least-dimension lemma and establishing the centered projection bound remain part of the open splitting proposition.

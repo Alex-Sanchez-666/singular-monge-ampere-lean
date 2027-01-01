@@ -1438,3 +1438,12 @@ import P21481.NestedAxisContraction
 import P21481.AxisRatioDecay
 import P21481.SectionAxisBetween
 import P21481.SectionAxisDecay
+import P21481.ProjectionGapBound
+import P21481.LongProjectionBound
+import P21481.GeometricWindowLimit
+import P21481.ProjectionLimitRange
+import P21481.LongPlaneRank
+import P21481.PlaneCrossEstimate
+import P21481.SectionPlaneRotation
+import P21481.PlaneLimitOfRotation
+import P21481.SectionPlaneLimit
