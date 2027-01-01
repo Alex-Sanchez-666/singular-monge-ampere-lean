@@ -30,7 +30,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
-| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [contraction](#uniform-section-contraction) · [section product](#the-section-volume-product) · [axial order](#axial-order-on-ellipsoids) · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
+| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [uniform bounds](#uniform-bounds-at-level-one) · [contraction](#uniform-section-contraction) · [section product](#the-section-volume-product) · [axial order](#axial-order-on-ellipsoids) · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
@@ -1259,7 +1259,7 @@ Thus the limit is nonradial. [Block symmetry and axial order](P21481/AxialCrossi
 
 **How does this yield global bounds?** For $k\ge 2$, [the estimate](P21481/OrderedFastGrowth.lean) uses the growth, profile and slope cylinder of the classification branch for the exact equation with $D=1$. The [power estimate on the first block](P21481/LongPowerComparison.lean) and [bounded transverse slopes](P21481/ShortLipschitz.lean) give the upper bound. For the lower bound, [evenness and an interior ball in the dual domain](P21481/EvenLinearLower.lean) control the linear term, and the transverse slope bound then controls $U(x,0)$ by $1+U(x,z)$. The [combined estimate](P21481/FastBoxEstimate.lean) holds on the whole space.
 
-The existence proposition remains open. The remaining construction must tune the axial ratio and verify the uniform bounds needed for exhaustion for the ellipsoidal family.
+The existence proposition remains open. The remaining construction must obtain the chosen axial ratio at arbitrarily large boundary heights for the ellipsoidal family.
 
 ## Compactness on expanding domains
 
@@ -1352,3 +1352,17 @@ $$
 The [interior tilt argument](P21481/DepthTiltSlopes.lean) puts the slopes with $\langle p,z-e\rangle\le A/2$ for all $z\in S$ inside the slope image of $S$. Within this set, the [packing lemma](P21481/PatchPacking.lean) fits $N$ disjoint translates of a smaller set of slopes.
 
 **Where does symmetry enter?** Take the second point of the [inner copy](P21481/InnerCopy.lean) to be $-e$. The inner copy is then exactly $\tfrac12 S$. Its slope image scaled by $1/32$ fits in each translated set after the same translation. Since $\mathcal U(\tfrac12 S)=\mathcal U(S)/2$, [comparing volumes](P21481/SymmetricDepthPacking.lean) gives $N/32^d\le 2$, a contradiction. The [application to sublevels](P21481/FastSectionExpansion.lean) uses only the interior equation, including when $h=H$.
+
+## Uniform bounds at level one
+
+For a [normalized domain](P21481/FastDomain.lean) of boundary height greater than one, each unit ray has a [unique crossing](P21481/UnitCrossing.lean) of level one. Existence follows by continuity after extending by the boundary value. For uniqueness, if the value at radius $t$ is at most one, convexity from the origin bounds the value at $0\le s<t$ by $s/t<1$.
+
+Let $r$ and $s$ be the crossings on the first and second blocks respectively. On a sphere, the first block maximizes the projection length and the second minimizes it. The [geometric bounds](P21481/CrossingBallBounds.lean) therefore give
+
+$$
+\overline B_r\subseteq K_1\subseteq\overline B_s .
+$$
+
+Since $\mathcal U(B_t)=t$, comparing the [volume product](#the-section-volume-product) with the two balls gives [constants](P21481/RadialProductBallBounds.lean) $a,B>0$ independent of the domain with $a\le s$ and $r\le B$. Already $s\le 2r$ gives $a/2\le r$, hence a [common inner ball](P21481/UniformCrossingBounds.lean).
+
+**Remaining finite-domain target.** For any prescribed height threshold, find a solution above that threshold with $s=2r$. [The exhaustion theorem](P21481/EntireOfTunedSections.lean) then gives a nonradial entire solution of the exact equation with that same ratio and block order. It derives the uniform bounds and contraction internally and uses the fixed-ball stability input for the measure passage.
