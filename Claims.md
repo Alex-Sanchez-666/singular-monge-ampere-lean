@@ -854,4 +854,14 @@ $$
 |B(v)|=c\,\nu(K(v)),\qquad c\,\nu(\partial F(S))=d_0\,\mu_{\mathrm{rad}}(S)
 $$
 
-for every positive height and measurable $S$, with finite positive $c,d_0$. The growth estimate, radial classification and the two power laws of `lem:least` remain to be proved.
+for every positive height and measurable $S$, with finite positive $c,d_0$. The next argument uses this equation directly.
+
+### Descent in the long space
+
+For $k≥2$, [both conclusions of the least-dimension lemma](P21481/LeastHigherDimension.lean) follow by a second application of the volume-loss dichotomy.
+
+* [Normalize the exact equation](P21481/NormalizedProjectedPotential.lean) on $W$. By [duality](P21481/FullEpigraphSection.lean), its sections represent the given bodies after scaling. Each diameter-normalized chart [embeds as a change of base height](P21481/EmbeddedChartRebase.lean) of the original limit.
+* If this solution had strict power loss, it would have a limit of rank less than $k$. [Compactness and the span bound](P21481/EmbeddedLimitRank.lean) give an ambient limit of at most that rank, [contradicting minimality](P21481/MinimalExcludesLoss.lean).
+* [Qualitative stability](P21481/RadialOfNoLoss.lean) at arbitrarily small error now forces the radial model. Unit diameter [fixes the radius](P21481/ScaledRadialUnitSections.lean) at $v^{1/(k+1)}/2$. The constant density [cancels from the volume ratio](P21481/RoundWeightedVolume.lean), giving $v^{k/(k+1)}$.
+
+This route avoids an independent growth estimate. The case $k=1$ remains open.

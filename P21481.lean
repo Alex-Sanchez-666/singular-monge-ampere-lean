@@ -1414,3 +1414,13 @@ import P21481.FullProjectedMember
 import P21481.ChartProjectedMember
 import P21481.LateProjectedMember
 import P21481.LeastProjectedEquation
+import P21481.FullEpigraphSection
+import P21481.EmbeddedChartRebase
+import P21481.EmbeddedLimitRank
+import P21481.MinimalExcludesLoss
+import P21481.NormalizedProjectedPotential
+import P21481.RadialOfNoLoss
+import P21481.ScaledRadialUnitSections
+import P21481.RoundWeightedVolume
+import P21481.LeastPowerLaws
+import P21481.LeastHigherDimension
