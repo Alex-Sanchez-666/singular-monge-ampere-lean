@@ -942,4 +942,15 @@ $$
 2. The [diameter ratio](P21481/ChartDiameterLimit.lean) converges to the diameter of the limiting section at $H$. Its radius is $q/2$, so the [uniform diameter estimate](P21481/UniformDiameterGrowth.lean) follows.
 3. [Nesting](P21481/SectionAxisBetween.lean) controls the next-axis ratio at $Ht$ by $HB^2$ times its initial value. Taking a smaller initial threshold lets us apply the centered projection estimate there. [Comparison with the diameter](P21481/LongAxisGrowth.lean) yields the [simultaneous bounds](P21481/UniformLongGrowth.lean) in any admissible frames.
 
-The determinant estimate and the iteration on a single solution remain open.
+## Volume and determinant growth
+
+The physical limit may lie in a proper subspace and have zero ambient volume. To recover the volume ratio, use the same affine normalization for both sections. The [Jacobian](P21481/RealPreimageVolume.lean) cancels, and the limiting normalized section at height one has nonempty interior. [Continuity of volume](P21481/MovingRealVolume.lean) now gives [convergence of the ratio](P21481/AffineSectionRatio.lean) along the [subsequence producing the projected member](P21481/ChartProjectedVolume.lean).
+
+Under the least-dimension profile, for each fixed $H>1$ write $q=H^{1/(k+1)}$. For sufficiently late thin sections the [uniform estimate](P21481/UniformVolumeGrowth.lean) and [frame comparison](P21481/FrameVolumeBounds.lean) give
+
+$$
+\frac{|K_{Ht}|}{|K_t|}\le 2q^k,\qquad
+\frac{|\det L_{Ht}|}{|\det L_t|}\le 2B^d q^k.
+$$
+
+The [determinant theorem](P21481/UniformDeterminantGrowth.lean) writes the last bound as $(2B^d8^k)(q/8)^k$ to match the long-axis estimate. Only the thresholds depend on $H$. Combining the estimates and iterating on one solution remain open.

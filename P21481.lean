@@ -1473,3 +1473,10 @@ import P21481.ChartDiameterLimit
 import P21481.UniformDiameterGrowth
 import P21481.LongAxisGrowth
 import P21481.UniformLongGrowth
+import P21481.RealPreimageVolume
+import P21481.MovingRealVolume
+import P21481.AffineSectionRatio
+import P21481.FrameVolumeBounds
+import P21481.ChartProjectedVolume
+import P21481.UniformVolumeGrowth
+import P21481.UniformDeterminantGrowth
