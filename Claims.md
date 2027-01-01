@@ -1485,4 +1485,19 @@ The proof estimates the two summands of $(L+|p|)|E(p)|$ separately.
 1. For [the width term](P21481/PlaneKernelWidthError.lean), apply the weighted estimate to $Lf'/2$. The [second derivative bound](P21481/PlaneKernelWidthSecond.lean) controls its derivative.
 2. For the other term, write $p=(p-q)+q$ inside the integral. The first part uses [the estimate for $xf'(x)/2$](P21481/PlaneKernelLinearError.lean). For the second, [integrate by parts on the real line](P21481/PlaneKernelWeightedIBP.lean) with factors $f(p)-f(p-q)$ and $q\mathsf P_r(q)$. Its derivative in the second factor is the negative logarithmic width derivative, so [the translated difference](P21481/PlaneKernelDeltaWidth.lean) supplies the small factor $r$.
 
-The [paired derivative](P21481/PlanePhiUpperDP.lean) therefore decays to fourth order at the upper edge. Differentiation under the integral in space ([once](P21481/PlaneKernelConvDP.lean), [twice](P21481/PlaneKernelConvDPP.lean)) and [in height](P21481/PlanePhiEquation.lean) also proves the homogeneous equation for the smoothed kernel. The Green identity still requires the pairing with the solution, integration by parts on the strip and passage to the boundary limits.
+The [paired derivative](P21481/PlanePhiUpperDP.lean) therefore decays to fourth order at the upper edge. Differentiation under the integral in space ([once](P21481/PlaneKernelConvDP.lean), [twice](P21481/PlaneKernelConvDPP.lean)) and [in height](P21481/PlanePhiEquation.lean) also proves the homogeneous equation for the smoothed kernel. The next step is to pair this kernel with the averaged potential.
+
+## Vanishing of the boundary terms
+
+Let $H$ be the partial Legendre transform in the horizontal variable. With $B(p,y)=(H(p,y)+H(p,-y))/2-H(p,0)$ and $K=\Phi_P-\Phi_1$, define
+
+$$
+G(y)=\int_{\mathbb R}(K B_y-K_y B)(p,y)\,dp .
+$$
+
+[Both limits of $G$ are zero](P21481/PlaneFluxLimits.lean). This step takes vertical differentiability, continuity of $H_y$ at zero, measurability of the horizontal slices and the [growth estimate](P21481/PlaneAverageBound.lean) for $H_y$ as hypotheses. It uses exponent $1/2$ in the growth estimate, with the height scaled by $2\sqrt c$.
+
+* **At zero**, [averaging](P21481/PlaneAverage.lean) forces $B(p,0)=B_y(p,0)=0$ without a symmetry assumption. Consequently $B/y$ and $B_y$ tend to zero. [Dominated convergence](P21481/PlaneFluxZero.lean) uses the [integrable weight](P21481/PlaneWeight.lean) $(1+|p|)\mathsf P_1(p)$.
+* **At infinity**, the upper-edge cancellation and the first moment give [an integral bound](P21481/PlaneFluxUpper.lean) proportional to $P/\sqrt L$ with $L=2\sqrt{cy}$. [This tends to zero](P21481/PlaneFluxInfty.lean).
+
+[The fundamental theorem of calculus](P21481/PlaneFluxFTC.lean) then gives the desired cancellation once the derivative of $G$ has been identified and its integrability proved. Establishing these facts and deriving the input estimates from the original solution remain part of the planar argument.
