@@ -130,6 +130,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Why is the potential larger along the shorter axis? | At a fixed distance from zero the value increases with the length of the projection onto the first block. | [Comparison proof](Claims.md#axial-order-on-ellipsoids) · [Lean](P21481/EllipsoidDirichletOrder.lean) |
 | How large is a section? | The product of its volume and singular mass is comparable to the height raised to dimension $d$, up to the outer level. | [Argument](Claims.md#the-section-volume-product) · [Lean](P21481/FastSectionProduct.lean) |
 | Can a half-height section approach the outer boundary? | A single dilation factor greater than one sends each half-height section strictly inside its full-height section. | [Packing proof](Claims.md#uniform-section-contraction) · [Lean](P21481/UniformFastContraction.lean) |
+| Can the ratio cross two? | It starts at one on a ball and exceeds two on a sufficiently long ellipsoid. Continuity remains to be shown. | [Argument](Claims.md#bracketing-the-axial-ratio) · [Lean](P21481/TuneByCrossingContinuity.lean) |
 | Why is the ratio two useful? | At level one it supplies both a common inner ball and a uniform bound on the first crossing. | [Argument](Claims.md#uniform-bounds-at-level-one) · [Lean](P21481/EntireOfTunedSections.lean) |
 | Why does exhaustion produce a limit? | Contraction expands an inner ball at each doubling of the height. This gives local compactness. | [Argument](Claims.md#compactness-on-expanding-domains) · [Lean](P21481/OrderedExhaustionLimit.lean) |
 | Does the limit satisfy the equation? | Test the equation inside a fixed ball, then increase the radius. No boundary mass is needed. | [Argument](Claims.md#passing-the-equation-to-the-limit) · [Lean](P21481/EntireOfOrderedDomains.lean) |
@@ -196,7 +197,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/tuned-exhaustion-axioms.txt) · [Source checksums](verification/tuned-exhaustion.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/axial-endpoints-axioms.txt) · [Source checksums](verification/axial-endpoints.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

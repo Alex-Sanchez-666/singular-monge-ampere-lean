@@ -30,7 +30,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
-| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [uniform bounds](#uniform-bounds-at-level-one) · [contraction](#uniform-section-contraction) · [section product](#the-section-volume-product) · [axial order](#axial-order-on-ellipsoids) · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
+| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [endpoint estimates](#bracketing-the-axial-ratio) · [uniform bounds](#uniform-bounds-at-level-one) · [contraction](#uniform-section-contraction) · [section product](#the-section-volume-product) · [axial order](#axial-order-on-ellipsoids) · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
@@ -1366,3 +1366,13 @@ $$
 Since $\mathcal U(B_t)=t$, comparing the [volume product](#the-section-volume-product) with the two balls gives [constants](P21481/RadialProductBallBounds.lean) $a,B>0$ independent of the domain with $a\le s$ and $r\le B$. Already $s\le 2r$ gives $a/2\le r$, hence a [common inner ball](P21481/UniformCrossingBounds.lean).
 
 **Remaining finite-domain target.** For any prescribed height threshold, find a solution above that threshold with $s=2r$. [The exhaustion theorem](P21481/EntireOfTunedSections.lean) then gives a nonradial entire solution of the exact equation with that same ratio and block order. It derives the uniform bounds and contraction internally and uses the fixed-ball stability input for the measure passage.
+
+## Bracketing the axial ratio
+
+Write $R\le L$ for the two radii of the domain and $r,s$ for the level-one crossings. We take $R\ge 1$.
+
+**Making the height large.** The ellipsoid contains the unit ball, whose singular mass is one. A [bound on the boundary height](P21481/FastHeightBound.lean) would therefore bound the volume by the section product estimate. But when $L\ge 2N$, convexity puts [at least $N$ disjoint balls of radius one half](P21481/EllipsoidLongPacking.lean) along the second axis. Thus [the height grows without bound](P21481/LongEllipsoidHeight.lean), uniformly for $1\le R\le L$. Choosing $R$ large first keeps the height above a prescribed threshold throughout the family.
+
+**The two endpoints.** At $L=R$, comparison on the ball gives [equal crossings](P21481/RoundCrossingsEqual.lean). For fixed $R$ and large $L$, suppose $s\le 2r$. The uniform bounds give $r\ge a/2$. [Iterating expansion](P21481/IteratedLevelExpansion.lean) gives $b^jr<R$ whenever $2^j\le H$. Choose $j$ with $b^ja/2>R$ and then $L$ large enough. This contradiction proves [the strict reverse inequality](P21481/LongEllipsoidRatio.lean) $s>2r$.
+
+**The remaining continuity step.** [The intermediate value argument](P21481/TuneByCrossingContinuity.lean) uses the difference $s-2r$. Its continuity currently depends on an explicit, still unproved hypothesis about the crossings as functions of $L$.
