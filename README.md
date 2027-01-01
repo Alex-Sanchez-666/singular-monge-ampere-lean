@@ -56,13 +56,18 @@ $$
 
 For **every** $D>0$, the [radial model](P21481/ExactDensity.lean) realizes $k=d$ with $V=\mathbb R^d$. For $k<d$, [one can prescribe the plane](P21481/RealizeFastDensity.lean). In particular, $k=1$ gives a quadratic profile along a chosen line. [Read the proof in four steps](GUIDE.md#growth-and-rigidity)
 
-## How does the planar argument begin?
+## Why is the planar case special?
 
-Fix the height $y$ and replace $x$ by the slope $p=U_x(x,y)$. The key point is that this change of variables works even on the singular axis. The determinant equation then becomes an equation for a single second derivative away from that axis.
+For a nonradial solution in dimension two, the limiting subspace is a line. Choose $x$ along that line and $y$ perpendicular to it. The partial Legendre transform replaces $x$ by the slope $p=U_x(x,y)$ while keeping $y$ fixed.
 
-[Construct the inverse](P21481/PlaneCoordinatesExist.lean) → [Differentiate the transform](Claims.md#the-partial-legendre-transform) → [Integrate on strips](Claims.md#the-green-identity-on-a-strip)
+| Question | Proof |
+|---|---|
+| Why choose this line? | [Axis rotation](Claims.md#growth-perpendicular-to-the-limiting-line) controls every transverse slope, even far from the origin. |
+| Where does the classical equation come from? | [Interior regularity and the density formula](Claims.md#the-equation-away-from-zero) determine the absolute Hessian determinant for $z\ne 0$. |
+| Can we recover $x$ from $p$? | [Invert the slope](P21481/PlaneCoordinatesExist.lean) even at $y=0$, then [differentiate the transform](Claims.md#the-partial-legendre-transform) away from that axis. |
+| How do the boundary terms disappear? | [Integrate on strips](Claims.md#the-green-identity-on-a-strip), [approach the axis](Claims.md#approaching-the-singular-axis) and [control the tails](Claims.md#absolute-convergence-on-the-half-plane). |
 
-[Local integrability](Claims.md#local-integrability-of-the-fluxes) follows from classical regularity away from the axis. The [paired integrand is absolutely integrable down to zero height](Claims.md#approaching-the-singular-axis) on bounded horizontal intervals. The [tail estimate](Claims.md#absolute-convergence-on-the-half-plane) gives absolute convergence on the entire half-plane. The [passage from the original equation](Claims.md#from-the-entire-solution-to-the-green-identity) now includes strict convexity and the choice of axes. The [transverse slope estimate](Claims.md#growth-perpendicular-to-the-limiting-line) follows from a quantitative bound on the rotation of the axes. The classical equation off the origin remains to be connected.
+**Next step.** Express the Hessian in these coordinates and prove that $U_{xx}>0$ away from zero. This will connect the [original equation](P21481/PlaneInteriorDet.lean) to the [Green identity](P21481/PlaneGreenReduction.lean).
 
 ## Checking the proofs
 
@@ -73,7 +78,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/transverse-growth-axioms.txt) · [Source checksums](verification/transverse-growth.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/plane-interior-axioms.txt) · [Source checksums](verification/plane-interior.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

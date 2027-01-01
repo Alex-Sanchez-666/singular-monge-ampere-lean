@@ -1617,3 +1617,15 @@ The estimate holds for every supporting slope. To see why the direction matters,
 4. [Use a secant at twice the point](P21481/PlaneSlopeHeight.lean). The logarithmic growth exponent gives a coarse cubic bound on the necessary height. Choosing $\delta=1/(9n)$ proves the [slope estimate](P21481/PlaneTransverseSlope.lean).
 
 [The normalized theorem](P21481/PlaneNormalizedGrowth.lean) uses the same line for the profile and the transverse estimate. [Rescaling](P21481/PlaneGrowthData.lean) restores arbitrary positive density. Taking $n=8$ supplies the growth input in the [Green reduction](P21481/PlaneGreenReduction.lean). The remaining inputs are differentiability away from zero and the [classical coordinate equation and regularity](P21481/PlaneChartSlope.lean).
+
+## The equation away from zero
+
+Write $B$ for the unit ball and $\mu$ for Haar measure. For the exact planar equation with density multiplier $D>0$, the [local mass formula](P21481/PlaneLocalMass.lean) identifies the density on every open ball. At any $z\ne 0$, a sufficiently small ball has a smooth density bounded above and below by positive constants.
+
+For a strictly convex solution, [interior regularity](P21481/StrictInteriorTwo.lean) supplies $C^2$ regularity on that ball. This is the explicit literature input. The [Jacobian argument](P21481/HessianAbsDetOfDensity.lean) then gives the [pointwise formula](P21481/PlaneInteriorDet.lean)
+
+$$
+\left|\det D^2 U(z)\right|=\frac{D}{2\mu(B)\,\|z\|}.
+$$
+
+The absolute value matters. The remaining coordinate argument must use convexity to recover the sign and strict positivity in the longitudinal direction.

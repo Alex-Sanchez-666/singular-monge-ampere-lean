@@ -1877,3 +1877,6 @@ import P21481.PlaneNormalizedGrowth
 import P21481.PlaneChartSlope
 import P21481.PlaneEntireGrowth
 import P21481.PlaneGreenReduction
+import P21481.PlaneLocalMass
+import P21481.StrictInteriorTwo
+import P21481.PlaneInteriorDet
