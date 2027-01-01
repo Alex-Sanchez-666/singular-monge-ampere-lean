@@ -46,6 +46,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What happens on the unit hemisphere? | The potential exceeds its reflected value by at least a fixed positive constant times the distance to the equator’s plane. | [Uniform slope bound](P21481/UpperAnnulusSlopeGap.lean) · [Hemisphere comparison](P21481/HemisphereReflectionGap.lean) |
 | Can the projected domain be a proper cone? | No. For positive codimension, if its closure is a cone, the projected domain fills the long space. | [Reflection lemma](P21481/ConeReflection.lean) · [Half-ball argument](Claims.md#cone-reflection) |
 | Why should a projected domain fill its long space? | In a compact family of fixed long dimension closed under changes of base height, an inclusion-minimal domain is a cone. The reflection lemma then forces fullness. | [Compact family theorem](P21481/CompactFamilyFillsLongSpace.lean) · [Hypotheses and proof](Claims.md#minimal-domains) |
+| Which section limits are allowed? | Both the solution index and the ratio of height to threshold must diverge. The resulting family is compact and stable under any change of base height with positive limiting diameter. | [Definition and sequences](P21481/LateFamily.lean) · [Proof guide](Claims.md#late-section-limits) |
 | Can a linearized solution grow at the radial rate at both ends? | Only the zero solution satisfies the bound on the punctured space. The critical exponent is excluded for every spherical harmonic degree. | [Modes lemma](P21481/ModesLemma.lean) · [Euler equation](P21481/HarmonicModeVanish.lean) |
 | How close is the local replacement? | On a smaller ball the error after removing an affine term is at most $Cεr^2$. The scaled sum of the first three sup norms of $V-W$ is bounded by $C(E+εr^2)$. | [Full lemma](P21481/ReplacementSupremum.lean) · [Pointwise version](P21481/ReplacementLemma.lean) · [Proof guide](Claims.md#derivative-estimates) |
 | How does a linear value bound control all slopes? | On the unit sphere, iteratively subtract affine functions until the radius is at most $ε$. Homogeneity transfers the bound to each nonzero point. | [All slopes](P21481/LinearSlopesOfValue.lean) · [Sphere estimate](P21481/SphereSlopesOfValue.lean) |
@@ -94,6 +95,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/minimal-domain-axioms.txt) · [Source checksums](verification/minimal-domain.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/late-family-axioms.txt) · [Source checksums](verification/late-family.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

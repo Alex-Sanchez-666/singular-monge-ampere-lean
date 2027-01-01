@@ -1386,3 +1386,12 @@ import P21481.SectionDomainProjection
 import P21481.CompactFamilyHasCone
 import P21481.LongDomain
 import P21481.CompactFamilyFillsLongSpace
+import P21481.TailDiagonal
+import P21481.PhysicalChart
+import P21481.PhysicalChartSubseq
+import P21481.LateFamily
+import P21481.PhysicalChartRebase
+import P21481.LateFamilyCompact
+import P21481.LateFamilyUnitDiameter
+import P21481.LateFamilyRebase
+import P21481.LeastDimensionFillsSpace

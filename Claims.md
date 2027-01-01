@@ -814,4 +814,14 @@ Here is an alternative to minimizing the volume of a recession cone. Work in a c
 2. A [change of base height](P21481/SectionDomainRebase.lean) divides the domain by the diameter at that height. Diameters are arbitrarily large. Convexity and the presence of zero imply that every such contraction with divisor at least one lands inside the original domain. Minimality forces equality. This makes the [minimal domain a cone](P21481/CompactFamilyHasCone.lean).
 3. [Reflection](P21481/LongDomain.lean) now fills the minimal long space. It lies inside the original long space, so equality of dimensions forces equality of spaces. The original projected domain is open, convex and dense there, hence [fills that space](P21481/CompactFamilyFillsLongSpace.lean). Its [weight is constant](P21481/FullSpaceWeightConstant.lean) by monotonicity along rays.
 
-The application to the paper still needs the compact family of least-dimensional limits, its stability under changes of height and the growth and rigidity arguments identifying the sections and volume ratios.
+The next argument constructs the limit family and allows the long dimension to vary across it.
+
+### Late section limits
+
+For each index $i$, let $U_i$ specify the admissible potentials, so rotated representatives can be included. For a potential $f$ and a positive height $t$, write $K_t$ for its conjugate section. The [physical chart](P21481/PhysicalChart.lean) sends $v$ to $K_{tv}/\operatorname{diam} K_t$. In Lean the parameter $v$ ranges over the positive reals.
+
+The [limit family](P21481/LateFamily.lean) is the intersection over $n$ of the closures of the charts with $i\ge n$ and $t/s_i\ge n$. A [diagonal selection](P21481/TailDiagonal.lean) gives the equivalent description by sequences with both quantities diverging. Normalizing the potential reduces the [subsequence argument](P21481/PhysicalChartSubseq.lean) to the existing compactness theorem for height sections. Thus the family is [compact](P21481/LateFamilyCompact.lean), each section contains zero and [the diameter at height one is one](P21481/LateFamilyUnitDiameter.lean).
+
+For any fixed $h>0$ with positive limiting diameter, replace $t$ by $th$ in the original sequence. The height ratio still diverges. The [finite formula](P21481/PhysicalChartRebase.lean) passes to the limit, so $v\mapsto C(hv)/\operatorname{diam} C(h)$ [belongs to the same family](P21481/LateFamilyRebase.lean).
+
+[The dimension argument](P21481/LeastDimensionFillsSpace.lean) permits other family members to have more long axes. The minimal closed domain lies inside the chosen one. Once reflection identifies it with its long space, inclusion and the lower bound on dimension force equality. The projected data for every member still have to be obtained from the original solutions.
