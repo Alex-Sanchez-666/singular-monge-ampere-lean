@@ -107,7 +107,7 @@ $$
 \le C(1+A(P)).
 $$
 
-The [proof of the balance](Claims.md#the-logarithmic-balance) uses the phase 1 literature hypotheses. To obtain the planar asymptotic, the next task is to prove that $A(P)/\log P$ has a finite, strictly positive limit.
+The [proof of the balance](Claims.md#the-logarithmic-balance) uses the phase 1 literature hypotheses. The [differential inequality](Claims.md#from-the-balance-to-a-limit) gives a finite, strictly positive limit for $A(P)/\log P$ under an axial lower bound. Deriving that bound from the section geometry is the next step.
 
 ## Checking the proofs
 
@@ -118,7 +118,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/log-balance-axioms.txt) · [Source checksums](verification/log-balance.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/moment-ode-axioms.txt) · [Source checksums](verification/moment-ode.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

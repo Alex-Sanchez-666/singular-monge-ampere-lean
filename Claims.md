@@ -1881,3 +1881,21 @@ A(P)\log\frac{P}{A(P)}=2\int_1^P A(s)\frac{ds}{s}+O(1+A(P)).
 $$
 
 This is an intermediate equation in the proof of the planar theorem. The limiting constant and the transfer back to the original potential remain open.
+
+### From the balance to a limit
+
+Put $q(P)=T(P,0)$ and suppose $P\le Bq(P)\log P$ for all sufficiently large $P$. The [moment lower bound](P21481/PlaneMomentFloor.lean) gives $A(P)\log P\ge c>0$. By [continuity of the moment](P21481/PlaneMomentContinuous.lean), the [primitive](P21481/PlaneLogPrimitive.lean)
+
+$$
+J(t)=\int_1^{e^t} A(s)\,\frac{ds}{s}
+$$
+
+has derivative $a(t)=A(e^t)$ for $t>0$. The lower bound gives [divergence of the primitive](P21481/PlaneOdeDivergence.lean) by comparison with $c\log t$.
+
+The [first estimate](P21481/PlaneOdeCoarse.lean) gives $3J/2\le ta\le 3J$ eventually. Comparing $\log J$ with multiples of $\log t$ yields [bounds on the derivative](P21481/PlaneOdeLogBounds.lean), namely $1\le a(t)\le t^3$ for large $t$. Substitution into the balance gives the [sharper inequality](P21481/PlaneOdeSharp.lean)
+
+$$
+\left|\frac{a(t)}{J(t)}-\frac2t\right|\le K\frac{\log t}{t^2}.
+$$
+
+Adding and subtracting $K(1+\log t)/t$ makes $\log J(t)-2\log t$ [monotone in opposite directions](P21481/PlaneOdeBarrier.lean). Both corrections tend to zero, giving a finite limit. Thus [the differential inequality](P21481/PlaneOdeAsymptotic.lean) implies $J(t)/t^2\to b>0$ and $a(t)/t\to2b$. The [moment theorem](P21481/PlaneRayMomentLimit.lean) returns to $P$ and records the axial lower bound explicitly.
