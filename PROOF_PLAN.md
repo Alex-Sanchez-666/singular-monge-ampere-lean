@@ -16,7 +16,7 @@ Phase 1 covers the paper's new proofs. Theorems from earlier literature may appe
 | 8 | Prove replacement and mode estimates, preliminary stability, cone reflection, the spectral bound and splitting. | lem:replacement lem:modes cor:preliminary lem:reflection lem:least pr:split | Proved in phase 1 · [Proof links](#step-8) |
 | 9 | Control short planes and cylindrical profiles. Include fast growth, uniqueness of the limiting subspace, radial rigidity and realization of every exponent. | lem:short-plane cor:cylinder pr:fast th:liouville | Proved in phase 1 · [Proof links](#step-9) |
 | 10 | Prove the planar Green estimate and logarithmic balance, then deduce the transverse and full planar asymptotics. | lem:plane-green cor:planar-transverse th:planar | Proved in phase 1 · [Proof links](#step-10) |
-| 11 | Prove the tangent and contrast statements and deduce oscillation with the original quantifiers. | th:tangent th:contrast cor:oscillation | [Geometric consequences](Claims.md#geometry-of-a-radial-tangent) proved assuming the radial quantile limit. |
+| 11 | Prove the tangent and contrast statements and deduce oscillation with the original quantifiers. | th:tangent th:contrast cor:oscillation | [Geometric consequences](Claims.md#geometry-of-a-radial-tangent) and [weak-star density conclusion](Claims.md#testing-the-density-against-integrable-functions) proved assuming the radial quantile limit. |
 | 12 | Compare Lean types against the manuscript, including unnumbered deductions, constants, examples and endpoint cases. Verify literature inputs, rebuild from pinned sources, inspect dependencies and publish the final report. | All statements | Pending |
 
 ## Order of work

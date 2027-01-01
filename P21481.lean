@@ -2072,3 +2072,10 @@ import P21481.MedianDilatedTest
 import P21481.MedianTestVolume
 import P21481.MedianLocalRankTest
 import P21481.MedianVagueLimit
+import P21481.MedianDensityChange
+import P21481.MedianLocalBound
+import P21481.MedianPairError
+import P21481.MedianWeakTests
+import P21481.MedianRootScale
+import P21481.MedianDensityTests
+import P21481.MedianTangentConverse

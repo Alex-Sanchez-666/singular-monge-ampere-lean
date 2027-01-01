@@ -38,7 +38,7 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
 | 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
 | 10 | Proved in phase 1 | [Planar logarithmic asymptotic](P21481/PlaneLogAsymptotic.lean) and [transverse sections](P21481/PlaneTransverseCorollary.lean) |
-| 11 | In progress | [Geometry of a radial tangent](Claims.md#geometry-of-a-radial-tangent) and [conditional law](Claims.md#the-limiting-conditional-law) under the radial limit. Density contrast and oscillation remain open. |
+| 11 | In progress | [Tangent theorem](#what-does-the-quantile-limit-say-about-density) partly proved. Density contrast and oscillation remain open. |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
 ## Which growth rates are possible?
@@ -153,6 +153,20 @@ $$
 
 One logarithm comes from [summing the radial mass of disjoint balls](Claims.md#the-logarithmic-contribution-to-planar-section-volume). The other comes from [dividing by the squared diameter](Claims.md#the-transverse-length).
 
+## What does the quantile limit say about density?
+
+Let $m=Q(0)$, $s=a^{1/d}$, and let $\omega_d$ denote the volume of the unit ball. Suppose that as $a$ tends to zero along a sequence, the maps
+
+$$
+x\longmapsto \frac{Q(ax)-m}{s}
+$$
+
+converge locally uniformly to $(b\omega_d)^{-1/d}\|x\|^{1/d-1}x$ for some $b>0$, with value zero at the origin.
+
+The [converse direction](Claims.md#testing-the-density-against-integrable-functions) of the tangent theorem then gives $m\in X$ and local weak-star convergence of the rescaled density to $b$. We also obtain [Hausdorff convergence of the central regions](Claims.md#geometry-of-a-radial-tangent) and [weak convergence of their conditional laws](Claims.md#the-limiting-conditional-law) to the corresponding ball and its uniform distribution.
+
+The implication from density convergence to the radial quantile limit remains open.
+
 ## Checking the proofs
 
 The project pins [Lean 4.34.1](lean-toolchain) and [Mathlib](lakefile.toml). With Lean installed, run the following in the repository root.
@@ -162,7 +176,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/median-vague-axioms.txt) · [Source checksums](verification/median-vague.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/tangent-converse-axioms.txt) · [Source checksums](verification/tangent-converse.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

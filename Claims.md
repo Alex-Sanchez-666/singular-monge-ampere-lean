@@ -1964,7 +1964,7 @@ Suppose the [rescaled quantile maps](P21481/MedianZoom.lean) converge locally un
 * A boundary median has an [outward normal ray](P21481/MedianEscape.lean) on which the quantile map is constant. Even [one sphere](P21481/MedianZoomInterior.lean) with error strictly less than $R$ rules this out. The median lies in the open support and the rank map covers the open unit ball.
 * The [rescaled central region](P21481/MedianZoomRegion.lean) is the image of the closed unit ball under the rescaled quantile map. Uniform convergence on this ball gives [Hausdorff convergence of the images](P21481/MedianImageLimit.lean). The [limiting image](P21481/MedianProfileBall.lean) is exactly the closed ball of radius $R$.
 
-The equivalence with density convergence remains open.
+The implication from density convergence to the quantile limit remains open.
 
 ### The limiting conditional law
 
@@ -1984,3 +1984,14 @@ $$
 $$
 
 Choose $s$ so that the support of $g$ lies strictly inside the ball of radius $Rs$. The radial component of the quantile is [monotone along each ray](P21481/MedianRayMonotone.lean). Testing on the sphere of radius $as^d$ therefore [localizes all contributing ranks](P21481/MedianPullback.lean) inside that sphere. [Rescaling the rank integral](P21481/MedianLocalRankTest.lean) reduces the limit to [integration on a fixed ball](P21481/MedianDilatedTest.lean). Its volume cancels the auxiliary scale $s$.
+
+### Testing the density against integrable functions
+
+The [converse direction of the tangent theorem](P21481/MedianTangentConverse.lean) starts with the radial quantile limit of coefficient $R=(b\omega_d)^{-1/d}$. It gives $m\in X$ and, for every compactly supported $f\in L^1(\mu)$,
+
+$$
+\int \left(p(m+sx)-b\,\mathbf{1}_X(m+sx)\right) f(x)\,d\mu(x)\longrightarrow 0,
+\qquad s=a^{1/d}.
+$$
+
+The [change of variables](P21481/MedianDensityChange.lean) converts the observation measure limit to the density pairing for continuous tests. The [local density bound](P21481/MedianLocalBound.lean) supplies a single constant on a fixed neighborhood of the median. For each compact support the rescaled points eventually enter this neighborhood. This order of quantifiers makes the [approximation error](P21481/MedianPairError.lean) uniform even as the support of the continuous approximant changes. The [extension to integrable tests](P21481/MedianWeakTests.lean) and [support indicator](P21481/MedianDensityTests.lean) give the stated limit.
