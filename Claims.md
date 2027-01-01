@@ -1651,3 +1651,19 @@ $$
 $$
 
 The [Green reduction](P21481/PlaneGreenReduction.lean) uses the same limiting line for the growth bounds and the integration argument.
+
+## Where the logarithm enters
+
+In the low part of the Green integral one wants to replace the nonlinear flux by $\operatorname{arsinh}(q/y)$ with $q=h'(p)$. For every real $q$ and $Y>0$, [the height integral](P21481/PlaneArsinhIntegral.lean) is absolutely convergent and equals
+
+$$
+\int_0^Y\operatorname{arsinh}(q/y)\,dy
+=Y\operatorname{arsinh}(q/Y)+q\operatorname{arsinh}(Y/|q|).
+$$
+
+At $q=0$ the value is zero. The [primitive](P21481/PlaneHeightPrimitive.lean) extends [continuously to height zero](P21481/PlaneHeightEndpoint.lean). Subtracting $q\log(Y/|q|)$ leaves an error bounded in absolute value by
+
+* [$(1+\log 3)|q|$](P21481/PlaneHeightEstimate.lean) when $0<|q|\le Y$,
+* [$(2+\log(|q|/Y))|q|$](P21481/PlaneHeightLarge.lean) when $|q|\ge Y$.
+
+These pointwise estimates leave the flux replacement and the integration against the kernel derivative at growing scale to be justified.

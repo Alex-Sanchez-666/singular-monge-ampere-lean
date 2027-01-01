@@ -1888,3 +1888,9 @@ import P21481.PlaneGradientJet
 import P21481.PlaneFormSign
 import P21481.PlaneClassicalOfMass
 import P21481.PlaneGreen
+import P21481.PlaneHeightPrimitive
+import P21481.PlaneHeightLog
+import P21481.PlaneHeightEndpoint
+import P21481.PlaneHeightEstimate
+import P21481.PlaneArsinhIntegral
+import P21481.PlaneHeightLarge
