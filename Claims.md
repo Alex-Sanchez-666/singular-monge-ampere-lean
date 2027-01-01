@@ -1187,3 +1187,20 @@ for all sufficiently large $t$, with $b,A>0$ independent of height.
 For a slope $y$ at $z$, put $r=\lVert z\rVert\lVert y\rVert$. Then $u(z)\le r$ and $0,y\in K_r$. For large $r$ we obtain $r^k\le C\lVert z\rVert^{k+1}$. At $z=t^{k/(k+1)}x$ this [bounds the quotient](P21481/PowerDiameterBound.lean) by a constant depending on $x$. Bounded $r$ is immediate as $t\to\infty$.
 
 Thus [every sequence of heights tending to infinity has a locally uniformly convergent two-scale subsequence](P21481/SplitCylinderCompactness.lean). This argument needs no power profile assumption. Identifying the limit on the long plane for the exact equation remains open.
+
+## Round sections at infinity
+
+For the exact normalized equation, take a split solution with $k\ge 2$ and limiting long plane $V$. Write $a(t)=\operatorname{diam} K_t$. The [section limit theorem](P21481/SplitChartLimit.lean) proves the first displayed limit in the paper’s subsection *The limiting profile*.
+
+$$
+a(t)^{-1} K_{tv}\longrightarrow
+\left\{y\in V:\lVert y\rVert\le \tfrac12 v^{1/(k+1)}\right\}.
+$$
+
+The statement covers every sequence of positive heights tending to infinity. Convergence is in the Hausdorff metric, locally uniform for $v>0$.
+
+1. **Why exactly $k$ dimensions?** Allow a different rotation at each height. A [lower-dimensional limit](P21481/SplitLateRankLower.lean) would force one of the first $k$ axes to become arbitrarily small relative to the longest. In the other direction, the ratio of the next axis to the longest tends to zero, so [every limit lies in a plane of dimension at most $k$](P21481/SplitLateRankUpper.lean).
+2. **Why a ball?** Every member of this family now has minimal dimension. [Apply the projected equation and the least-dimension power laws](P21481/SplitLateRound.lean). The literature inputs are explicit parameters for Alexandrov expansion, the scalar Brascamp–Lieb inequality and open-set Brunn–Minkowski.
+3. **Why the same plane?** In the original coordinates, [convergence of the orthogonal projections](P21481/SplitChartPlane.lean) identifies the span with $V$. The radius at $v=1$ is fixed by the unit diameter. Compactness and uniqueness then give convergence of the whole sequence.
+
+The remaining conjugacy step concerns the values of the potential on $V$.

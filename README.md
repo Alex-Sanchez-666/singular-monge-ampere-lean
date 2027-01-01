@@ -19,7 +19,7 @@ How can a probability distribution have a unique median on the boundary of its s
 **Phase 1 covers 30 of 39 numbered statements.** Earlier results enter as [explicit hypotheses](#what-is-assumed). The count tracks statements of different difficulty.
 
 - **Proved** · Steps 1–8 of the [12-step plan](PROOF_PLAN.md), including local regularity, the median, limiting sections and [splitting](Claims.md#splitting-on-one-solution).
-- **In progress** · Step 9. The [short-plane lemma](Claims.md#uniformly-bounded-projections) and [dual cylinder](Claims.md#the-dual-cylinder) are proved. The [two-scale limit](Claims.md#compactness-from-the-long-plane) now reduces to a pointwise power law on the long plane. Proving that law remains open.
+- **In progress** · Step 9. The [short-plane lemma](Claims.md#uniformly-bounded-projections) and [dual cylinder](Claims.md#the-dual-cylinder) are proved. The [two-scale limit](Claims.md#compactness-from-the-long-plane) now reduces to a pointwise power law on the long plane. The [normalized sections](Claims.md#round-sections-at-infinity) converge to balls. Passing from these balls to the power law for the potential remains open.
 - **Still open** · The global classification and the planar logarithmic law are among the remaining results.
 
 ### A short proof tour
@@ -123,6 +123,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What fixes the leading coefficient? | Compute the slope mass over the punctured unit ball in the long plane in two ways. The answer depends on the volume of the short base. | [Coefficient](P21481/CylinderCoefficient.lean) · [Conditional convergence](P21481/CylinderLimitOfProfiles.lean) · [Proof guide](Claims.md#the-two-scale-coefficient) |
 | Why is pointwise control enough? | Compactness of the short base controls transverse increments. Convexity then gives local uniform convergence along a further subsequence. | [Compactness](P21481/CylinderSubsequence.lean) · [Reduction](P21481/CylinderLongProfiles.lean) |
 | Do two-scale limits exist along subsequences? | Yes, for a split solution with at least two long axes. The section diameter satisfies $a(t)^{k+1}\le Ct$ at large heights. | [Diameter](P21481/SplitDiameterPowerUpper.lean) · [Compactness](P21481/SplitCylinderCompactness.lean) · [Argument](Claims.md#compactness-for-split-solutions) |
+| What does a large section look like? | After division by the diameter at height $t$, the section at height $tv$ approaches a ball in the fixed long plane. Its radius is $v^{1/(k+1)}/2$. | [Limit theorem](P21481/SplitChartLimit.lean) · [Argument](Claims.md#round-sections-at-infinity) |
 
 </details>
 
@@ -185,7 +186,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/split-compactness-axioms.txt) · [Source checksums](verification/split-compactness.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/split-chart-limit-axioms.txt) · [Source checksums](verification/split-chart-limit.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

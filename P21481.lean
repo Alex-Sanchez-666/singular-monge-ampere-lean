@@ -1582,3 +1582,8 @@ import P21481.SplitVolumeLower
 import P21481.SplitDiameterPowerUpper
 import P21481.PowerDiameterBound
 import P21481.SplitCylinderCompactness
+import P21481.SplitLateRankLower
+import P21481.SplitLateRankUpper
+import P21481.SplitLateRound
+import P21481.SplitChartPlane
+import P21481.SplitChartLimit
