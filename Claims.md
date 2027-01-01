@@ -27,7 +27,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | [proved in phase 1](P21481/PreliminaryRigidity.lean) by preliminary_rigidity and exact_critical_rigidity. See [inputs and normalization](#preliminary-rigidity) |
 | cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | [proved in phase 1](P21481/ConeReflection.lean) by cone_reflection |
 | spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | [proved in phase 1](P21481/LeastDimension.lean) by least_dimension. See [the proof and inputs](#least-dimension) |
-| spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | open |
+| spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | open |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | open |
 | fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open |
@@ -953,4 +953,14 @@ $$
 \frac{|\det L_{Ht}|}{|\det L_t|}\le 2B^d q^k.
 $$
 
-The [determinant theorem](P21481/UniformDeterminantGrowth.lean) writes the last bound as $(2B^d8^k)(q/8)^k$ to match the long-axis estimate. Only the thresholds depend on $H$. Combining the estimates and iterating on one solution remain open.
+The [determinant theorem](P21481/UniformDeterminantGrowth.lean) writes the last bound as $(2B^d8^k)(q/8)^k$ to match the long-axis estimate. Only the thresholds depend on $H$.
+
+## Splitting on one solution
+
+[The proposition](P21481/AxisSplitting.lean) concerns the normalized equation in dimension $d>1$. Fix the positive exponent $\xi$ from the loss estimate $|K_t|\le C(u)t^{1-1/(d+1)-\xi}$ for large $t$. The density error threshold is chosen before the solution, its loss constant and its frames. The proof uses the [least-dimension inputs](#least-dimension) and open-set Brunn–Minkowski in subspaces.
+
+The [conclusion](P21481/SectionFrames.lean) chooses $1\le k<d$ before the family of frames. It supplies admissible frames and applies to every family satisfying the two ball inclusions. In Lean the first $k$ axes have indices $j<k$, and index $k$ denotes the next axis.
+
+1. [Choose the height multiplier](P21481/SplitHeight.lean) so the relative axis contracts by at least a factor of two. Take common thresholds for the three estimates above.
+2. [Undo the rotation](P21481/OriginalAxisEntry.lean) at the first small ratio. The [sequence argument](P21481/SequenceAxisSplit.lean) selects one original solution on which all the estimates apply.
+3. [Iterate](P21481/IterateSplitting.lean) to get power decay at every sufficiently large height and convergence of orthogonal projections in operator norm. Once the power bound falls below the threshold, the centered projection and long-axis estimates apply directly at every such height.

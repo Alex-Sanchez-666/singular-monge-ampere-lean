@@ -1480,3 +1480,11 @@ import P21481.FrameVolumeBounds
 import P21481.ChartProjectedVolume
 import P21481.UniformVolumeGrowth
 import P21481.UniformDeterminantGrowth
+import P21481.RotatePrincipalLengths
+import P21481.SplitHeight
+import P21481.RotatingPreimage
+import P21481.IterateSplitting
+import P21481.OriginalAxisEntry
+import P21481.SectionFrames
+import P21481.SequenceAxisSplit
+import P21481.AxisSplitting
