@@ -2049,3 +2049,10 @@ import P21481.PlaneNormalizedSlice
 import P21481.PlaneSliceRescale
 import P21481.PlaneEntireSlice
 import P21481.PlaneTransverseCorollary
+import P21481.MedianZoom
+import P21481.MedianEscape
+import P21481.MedianImageLimit
+import P21481.MedianProfileBall
+import P21481.MedianZoomRegion
+import P21481.MedianZoomInterior
+import P21481.MedianTangentGeometry

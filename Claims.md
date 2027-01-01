@@ -1956,3 +1956,12 @@ To get the lower bound, [pack disjoint balls](P21481/PlanePackedAxis.lean) of ra
 The [combined theorem](P21481/PlaneTransverseCorollary.lean) uses one unit vector $e$ and one coefficient $c_U$ for the planar limit and the diameter. It measures the section on the orthogonal complement of the span of $e$. Any Haar length on this line works, with comparison constants allowed to depend on its normalization.
 
 Write $S_t$ for that length. The [short-plane estimate](P21481/ShortPlane.lean) compares $S_t$ with $V_t/d_t$. Multiplying by $d_t^2$ gives the [product estimate](P21481/PlaneSliceProduct.lean) $S_t d_t^2\asymp t\log t$. The [rescaling argument](P21481/PlaneSliceRescale.lean) restores the original density. The [uniqueness of the limiting line](P21481/PlaneGrowthUnique.lean) identifies this slice with the one in the planar theorem. Since $d_t^2\sim 32c_U t/\log t$, the [two bounds](P21481/PlaneLengthArithmetic.lean) give $S_t\asymp(\log t)^2$.
+
+### Geometry of a radial tangent
+
+Suppose the [rescaled quantile maps](P21481/MedianZoom.lean) converge locally uniformly to $R\|x\|^{1/d-1}x$ with $R>0$. The [geometric conclusions](P21481/MedianTangentGeometry.lean) hold both along sequences and as the scale decreases to zero.
+
+* A boundary median has an [outward normal ray](P21481/MedianEscape.lean) on which the quantile map is constant. Even [one sphere](P21481/MedianZoomInterior.lean) with error strictly less than $R$ rules this out. The median lies in the open support and the rank map covers the open unit ball.
+* The [rescaled central region](P21481/MedianZoomRegion.lean) is the image of the closed unit ball under the rescaled quantile map. Uniform convergence on this ball gives [Hausdorff convergence of the images](P21481/MedianImageLimit.lean). The [limiting image](P21481/MedianProfileBall.lean) is exactly the closed ball of radius $R$.
+
+The equivalence with density convergence and the conditional distribution require further arguments.
