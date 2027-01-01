@@ -1973,3 +1973,14 @@ The [conditional limit theorem](P21481/MedianConditionalLimit.lean) assumes the 
 Conditioning the rank law on the closed ball of radius $a$ is exactly [dilation by $a$](P21481/MedianRankCondition.lean) of the original rank law. The [region identity](P21481/GradientRegions.lean) thus identifies the rescaled conditional observations with the image of that fixed probability under the rescaled quantile map. [Dominated convergence](P21481/MedianTestLimit.lean) passes to the radial limit.
 
 For radius one the limit map inverts $y\mapsto\|y\|^{d-1}y$. The [unit law](P21481/MedianUnitLaw.lean) follows from the ball transport calculation. [Scaling the law](P21481/MedianProfileLaw.lean) gives normalized volume on the closed ball of radius $R$. Spheres are null for both measures.
+
+### From the quantile limit to the observation measure
+
+Write $m=Q(0)$ and let $R$ be the coefficient of the radial quantile limit. For every continuous compactly supported test $g$, the [rescaled target measure](P21481/MedianVagueLimit.lean) satisfies
+
+$$
+\frac{1}{a}\int g\left(\frac{y-m}{a^{1/d}}\right)\,dP(y)
+\longrightarrow \frac{1}{R^d\omega_d}\int g\,d\mu .
+$$
+
+Choose $s$ so that the support of $g$ lies strictly inside the ball of radius $Rs$. The radial component of the quantile is [monotone along each ray](P21481/MedianRayMonotone.lean). Testing on the sphere of radius $as^d$ therefore [localizes all contributing ranks](P21481/MedianPullback.lean) inside that sphere. [Rescaling the rank integral](P21481/MedianLocalRankTest.lean) reduces the limit to [integration on a fixed ball](P21481/MedianDilatedTest.lean). Its volume cancels the auxiliary scale $s$.
