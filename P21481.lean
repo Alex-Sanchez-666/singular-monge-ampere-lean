@@ -1639,3 +1639,12 @@ import P21481.RadialDirichlet
 import P21481.RadialDirichletSymmetry
 import P21481.ZeroDirichletNonpos
 import P21481.CenteredRadialDirichlet
+import P21481.StrictGapRegion
+import P21481.RadialNoExpandedSlopes
+import P21481.RadialDomainComparison
+import P21481.ReflectInBlock
+import P21481.RadialOrderOnSpheres
+import P21481.BlockProjectionOrder
+import P21481.BlockEllipsoid
+import P21481.OrderedBlockDirichlet
+import P21481.EllipsoidDirichletOrder

@@ -127,6 +127,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How do the two scales interact? | The limit is the sum of a power on the long plane and the support function of the transverse body. Its coefficient is fixed by the projected mass. | [Theorem](P21481/CylinderCorollary.lean) · [Proof guide](Claims.md#two-scales-from-round-sections) |
 | Does the choice of axes affect the limiting plane? | A cylinder with compact nonempty base determines its own long plane. The sphere maximum has a positive leading coefficient given by the same cylinder. | [Uniqueness](P21481/CylinderPlaneUnique.lean) · [Growth](P21481/GrowthProfileOfCylinder.lean) |
 | Where do the finite-domain solutions come from? | The radial model supplies the measure, including at zero. Uniqueness transfers every orthogonal symmetry of the domain to the solution. | [Argument](Claims.md#solving-on-a-centered-domain) · [Lean](P21481/CenteredRadialDirichlet.lean) |
+| Why is the potential larger along the shorter axis? | At a fixed distance from zero the value increases with the length of the projection onto the first block. | [Comparison proof](Claims.md#axial-order-on-ellipsoids) · [Lean](P21481/EllipsoidDirichletOrder.lean) |
 | Why does exhaustion produce a limit? | Contraction expands an inner ball at each doubling of the height. This gives local compactness. | [Argument](Claims.md#compactness-on-expanding-domains) · [Lean](P21481/OrderedExhaustionLimit.lean) |
 | Does the limit satisfy the equation? | Test the equation inside a fixed ball, then increase the radius. No boundary mass is needed. | [Argument](Claims.md#passing-the-equation-to-the-limit) · [Lean](P21481/EntireOfOrderedDomains.lean) |
 | Which block grows faster? | Symmetry and axial order select the first block once a proper nonzero profile is known. | [Proof guide](Claims.md#selecting-the-fast-block) · [Two-sided bounds](P21481/OrderedFastGrowth.lean) |
@@ -192,7 +193,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/centered-dirichlet-axioms.txt) · [Source checksums](verification/centered-dirichlet.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/ellipsoid-order-axioms.txt) · [Source checksums](verification/ellipsoid-order.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

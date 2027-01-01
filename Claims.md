@@ -30,7 +30,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
-| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
+| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [axial order](#axial-order-on-ellipsoids) · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
@@ -1259,7 +1259,7 @@ Thus the limit is nonradial. [Block symmetry and axial order](P21481/AxialCrossi
 
 **How does this yield global bounds?** For $k\ge 2$, [the estimate](P21481/OrderedFastGrowth.lean) uses the growth, profile and slope cylinder of the classification branch for the exact equation with $D=1$. The [power estimate on the first block](P21481/LongPowerComparison.lean) and [bounded transverse slopes](P21481/ShortLipschitz.lean) give the upper bound. For the lower bound, [evenness and an interior ball in the dual domain](P21481/EvenLinearLower.lean) control the linear term, and the transverse slope bound then controls $U(x,0)$ by $1+U(x,z)$. The [combined estimate](P21481/FastBoxEstimate.lean) holds on the whole space.
 
-The existence proposition remains open. The remaining construction must establish axial order, section estimates and the chosen ratio for the ellipsoidal family.
+The existence proposition remains open. The remaining construction must establish section estimates and the chosen ratio for the ellipsoidal family.
 
 ## Compactness on expanding domains
 
@@ -1299,4 +1299,22 @@ Letting $t$ decrease to zero [forces $p=0$](P21481/RadialModelOrigin.lean). The 
 
 **How is the solution normalized?** For any orthogonal symmetry $R$ of $S$, the [change of coordinates](P21481/RotatedRadialEquation.lean) preserves the equation. Zero-boundary comparison in both directions gives [equality of the solutions](P21481/RadialDirichletSymmetry.lean). In particular the solution $v$ is even, so convexity gives $v(0)\le v(x)$. [Comparison with zero](P21481/ZeroDirichletNonpos.lean) gives $v(x)\le 0$. Subtracting $v(0)$ preserves all supporting slopes and gives $H=-v(0)$.
 
-For unequal ellipsoid radii, exchanging one axis from each block generally changes the domain. The sector comparison needed for axial order remains a separate step.
+For unequal ellipsoid radii, exchanging one axis from each block generally changes the domain. The [comparison below](#axial-order-on-ellipsoids) handles this change of domain.
+
+## Axial order on ellipsoids
+
+Let $V$ be the first block and $P$ its orthogonal projection. For $0<R\le L$ the [ellipsoid](P21481/BlockEllipsoid.lean) has equation
+
+$$
+\lVert y\rVert^2 + ((L/R)^2-1)\lVert Py\rVert^2 < L^2.
+$$
+
+[The axial inequality](P21481/EllipsoidDirichletOrder.lean) holds for the normalized solution. For unit vectors $e\in V$ and $f\in V^\perp$,
+
+$$
+u(rf)\le u(re)\qquad (0\le r\le R).
+$$
+
+**Comparison on a common open region.** Suppose two solutions agree in measure there and $W\le V_0$ on its boundary. If $W>V_0$ somewhere inside, [steepen and shift](P21481/StrictGapRegion.lean) $W$ to $cW+b$ with $c>1$ so the strict inequality persists somewhere but its region has closure inside the domain. [Slope inclusion](P21481/ShearComparison.lean) bounds the new slope volume by that of $V_0$. Yet the volume has [increased by a factor](P21481/RadialNoExpandedSlopes.lean) $c^d$ from a finite positive value. This proves [comparison](P21481/RadialDomainComparison.lean) even when the original domains differ.
+
+**A stronger order on spheres.** Write $q(y)=\lVert Py\rVert$. For an orthogonal reflection $T$ compare $u(Ty)$ with $u(y)$ on the part of the ellipsoid where $q(Ty)<q(y)$. The defining inequality puts $Ty$ inside the ellipsoid. On the outer boundary the constant boundary height bounds $u(Ty)$. Where the projected lengths agree, [reflections within the blocks](P21481/ReflectInBlock.lean) and symmetry give equality. [Apply comparison](P21481/RadialOrderOnSpheres.lean) and choose a reflection carrying either point of a sphere to the other. This proves [monotonicity in projected length](P21481/BlockProjectionOrder.lean) at fixed radius. The axial endpoints follow by continuity from inside.
