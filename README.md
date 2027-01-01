@@ -16,10 +16,10 @@ How can a probability distribution have a unique median on the boundary of its s
 
 ## How far is the Lean formalization?
 
-**Phase 1 covers 30 of 39 numbered statements.** Earlier results enter as [explicit hypotheses](#what-is-assumed). The count tracks statements of different difficulty.
+**Phase 1 covers 31 of 39 numbered statements, including the two-scale corollary as an implication from the Liouville branch.** Earlier results enter as [explicit hypotheses](#what-is-assumed). The count tracks statements of different difficulty.
 
 - **Proved** · Steps 1–8 of the [12-step plan](PROOF_PLAN.md), including local regularity, the median, limiting sections and [splitting](Claims.md#splitting-on-one-solution).
-- **In progress** · Step 9. The [short-plane lemma](Claims.md#uniformly-bounded-projections) and [two-scale formula in the split branch](Claims.md#two-scales-from-round-sections) are proved. The full classification must still identify this branch for the original solutions.
+- **In progress** · Step 9. The [two-scale corollary](Claims.md#the-liouville-branch-and-the-cylinder) is proved for the plane and dimension in the classification statement. An independent argument gives the [exact growth and profile](P21481/ExactSplitGrowthProfile.lean) from splitting for $k\ge 2$. The Liouville theorem as a whole remains open.
 - **Still open** · The global classification and the planar logarithmic law are among the remaining results.
 
 ### A short proof tour
@@ -125,6 +125,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Do two-scale limits exist along subsequences? | Yes, for a split solution with at least two long axes. The section diameter satisfies $a(t)^{k+1}\le Ct$ at large heights. | [Diameter](P21481/SplitDiameterPowerUpper.lean) · [Compactness](P21481/SplitCylinderCompactness.lean) · [Argument](Claims.md#compactness-for-split-solutions) |
 | What does a large section look like? | After division by the diameter at height $t$, the section at height $tv$ approaches a ball in the fixed long plane. Its radius is $v^{1/(k+1)}/2$. | [Limit theorem](P21481/SplitChartLimit.lean) · [Argument](Claims.md#round-sections-at-infinity) |
 | How do the two scales interact? | The limit is the sum of a power on the long plane and the support function of the transverse body. Its coefficient is fixed by the projected mass. | [Theorem](P21481/CylinderCorollary.lean) · [Proof guide](Claims.md#two-scales-from-round-sections) |
+| Does the choice of axes affect the limiting plane? | A cylinder with compact nonempty base determines its own long plane. The sphere maximum has a positive leading coefficient given by the same cylinder. | [Uniqueness](P21481/CylinderPlaneUnique.lean) · [Growth](P21481/GrowthProfileOfCylinder.lean) |
 
 </details>
 
@@ -187,7 +188,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/cylinder-conjugacy-axioms.txt) · [Source checksums](verification/cylinder-conjugacy.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/cylinder-classification-axioms.txt) · [Source checksums](verification/cylinder-classification.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

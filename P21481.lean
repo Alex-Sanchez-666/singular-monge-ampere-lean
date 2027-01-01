@@ -1599,3 +1599,15 @@ import P21481.SplitLongProfiles
 import P21481.ScaledDualCylinder
 import P21481.TwoScalesAtInfinity
 import P21481.CylinderCorollary
+import P21481.ExactDualClosure
+import P21481.CylinderPlaneUnique
+import P21481.ProfileLongSubsequence
+import P21481.CylinderOfLiouville
+import P21481.RealJointLocalLimit
+import P21481.IsotropicOfCylinder
+import P21481.SphereMaximumLimit
+import P21481.CylinderConstant
+import P21481.GrowthOfPowerLimit
+import P21481.NormalizeSphereProfile
+import P21481.GrowthProfileOfCylinder
+import P21481.ExactSplitGrowthProfile

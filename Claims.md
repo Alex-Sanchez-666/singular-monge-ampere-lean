@@ -29,7 +29,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | [proved in phase 1](P21481/LeastDimension.lean) by least_dimension. See [the proof and inputs](#least-dimension) |
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
-| profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved under axis splitting](P21481/CylinderCorollary.lean) · [scope and argument](#two-scales-from-round-sections). Classification link pending |
+| profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
 | fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
@@ -1217,7 +1217,7 @@ $$
 \lVert x\rVert^{1+1/k}+h_J(z).
 $$
 
-Here $x\in V$ and $z\in V^\perp$. Lean uses the ambient coordinate $x+z$ via [orthogonal projection](P21481/CylinderPotential.lean). The proof uses the literature inputs for [round sections](#round-sections-at-infinity) and Alexandrov weak continuity. The remaining classification task is to connect the paper’s $k,V$ to the split branch in this statement.
+Here $x\in V$ and $z\in V^\perp$. Lean uses the ambient coordinate $x+z$ via [orthogonal projection](P21481/CylinderPotential.lean). The proof uses the literature inputs for [round sections](#round-sections-at-infinity) and Alexandrov weak continuity. The [classification argument](#the-liouville-branch-and-the-cylinder) below identifies the plane intrinsically.
 
 **Passing through the supremum.** Work first with the normalized potential $u$. Along a subsequence take a two-scale limit $H$ and a [limit](P21481/DiameterScaleSubseq.lean) $q$ of $a(t)t^{k/(k+1)}/t$. For each $x\in V$, [convex conjugacy](P21481/ChartConjugateLimit.lean) and the [support of a ball](P21481/PlaneBallGain.lean) give
 
@@ -1228,3 +1228,19 @@ $$
 The lower bound uses [each fixed section](P21481/ChartSupportBounds.lean). For the upper bound choose a slope $y$ at $w=t^{k/(k+1)}x$. Its [contact height](P21481/SlopeContactHeight.lean) satisfies $0\le \langle y,w\rangle-u(w)\le u(2w)$. After division by $t$ these heights stay bounded. Take a convergent subsequence and test any fixed height just above its limit. This also covers a limiting contact height of zero.
 
 [Optimization](P21481/RoundGainPower.lean) gives a common power coefficient for every $x$. If the trace vanished, every slope based on $V$ would lie in $V^\perp$, contradicting [positive projected mass](P21481/ProjectedTracePositive.lean). Thus the [coefficient is positive](P21481/RoundChartTrace.lean). Finally [restore the density](P21481/ScaledDualCylinder.lean) and apply [uniqueness of the two-scale limit](P21481/TwoScalesAtInfinity.lean).
+
+## The Liouville branch and the cylinder
+
+**What has been proved?** The [corollary](P21481/CylinderOfLiouville.lean) uses exactly the given plane $V$ and dimension $k\ge 2$ of the nonradial Liouville branch. For the exact equation it needs three conclusions of that branch. These are the two-sided power growth of the sphere maximum $M(R)$, the locally uniform profile after division by $M(R)$, and the closed slope image $V+J$ with compact convex base of nonempty interior. The only additional literature input is Alexandrov weak continuity. This implication counts as the corollary. Establishing the full classification for all solutions remains a separate open row.
+
+Put $p=1+1/k$ and $R=t^{1/p}$. The ratio $M(R)/t$ stays in a compact subinterval of the positive reals. On a [single subsequence](P21481/ProfileLongSubsequence.lean) it converges to a positive constant, so the given normalized profile supplies the long trace for all $x\in V$. The [closed dual domain equals the closed slope image](P21481/ExactDualClosure.lean). Projection recovers $J$ exactly. The [mass calculation](#the-two-scale-coefficient) now identifies every subsequential coefficient.
+
+**Independent derivation from splitting.** The [exact split theorem](P21481/ExactSplitGrowthProfile.lean) uses the [conjugacy proof](P21481/CylinderCorollary.lean) of the two-scale formula. It uses neither the Liouville theorem nor the implication above. In the two-scale limit take $t=R^p$ and transverse argument $R^{-1/k}P_{V^\perp}x$. [Joint convergence](P21481/IsotropicOfCylinder.lean) gives, locally uniformly,
+
+$$
+U(Rx)/R^p\longrightarrow c\lVert P_V x\rVert^p .
+$$
+
+The [coefficient](P21481/CylinderConstant.lean) is positive. The limit attains its maximum $c$ on the unit sphere in $V$. [Uniform convergence on the sphere](P21481/SphereMaximumLimit.lean) gives $M(R)/R^p\to c$, hence the [logarithmic growth exponent](P21481/GrowthOfPowerLimit.lean) is $p$ and the [normalized profile](P21481/NormalizeSphereProfile.lean) follows.
+
+**Why is the plane unique?** Every line parallel to $V$ in one cylinder has bounded projection to the short space of any second representation. Its direction therefore belongs to the second long plane. [Apply both inclusions](P21481/CylinderPlaneUnique.lean) to obtain equality, and hence equality of the dimensions.
