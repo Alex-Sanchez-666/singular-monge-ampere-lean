@@ -2020,3 +2020,5 @@ import P21481.PlaneLocalTransfer
 import P21481.PlaneScaledMomentLimit
 import P21481.PlaneProfileTransfer
 import P21481.PlaneLogAsymptotic
+import P21481.PlaneSectionScale
+import P21481.PlaneSectionProfile

@@ -4,6 +4,8 @@
 
 **Lean 4 · Phase 1 in progress** &nbsp; [Proof guide](GUIDE.md) · [39 statements](Claims.md) · [12-step plan](PROOF_PLAN.md) · [Verification](#checking-the-proofs)
 
+[Median](#why-is-the-median-a-single-point) · [Progress](#how-far-is-the-lean-formalization) · [Classification](#which-growth-rates-are-possible) · [Planar case](#why-is-the-planar-case-special)
+
 ## Why is the median a single point?
 
 The center-outward median is the set of supporting slopes of a convex transport potential $u$ at the origin. Even for a distribution with convex support, this set can meet the boundary of the support. What prevents it from containing a whole segment?
@@ -127,6 +129,16 @@ $$
 
 To [return to the potential](Claims.md#the-planar-logarithmic-asymptotic), choose $P=M_U(R)/R$. At this scale the inverse slope divided by $R$ converges to $u/2$ at input $Pu$. Integrating this limit determines the normalization of $M_U(R)$ and hence the locally uniform limit above.
 
+### What remains in the plane?
+
+For the dual section $K_t=\{p:U^*(p)\le t\}$ the paper predicts a precise diameter and a much smaller transverse width. The [change of scale](P21481/PlaneSectionProfile.lean) gives the locally uniform limit
+
+$$
+\frac{U(\sqrt{t\log t}\,x)}{t}\longrightarrow 2c_U\langle x,e\rangle^2.
+$$
+
+The [dual length scale](P21481/PlaneSectionScale.lean) is $\sqrt{t/\log t}$. The diameter constant and the transverse length estimate remain to be proved.
+
 ## Checking the proofs
 
 The project pins [Lean 4.34.1](lean-toolchain) and [Mathlib](lakefile.toml). With Lean installed, run the following in the repository root.
@@ -136,7 +148,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/planar-theorem-axioms.txt) · [Source checksums](verification/planar-theorem.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/section-profile-axioms.txt) · [Source checksums](verification/section-profile.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
