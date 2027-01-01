@@ -1446,3 +1446,15 @@ For the normalized equation, [normalized_alternatives](P21481/NormalizedAlternat
 [Liouville](P21481/Liouville.lean) chooses the threshold and constant before the density $D>0$, the error and the solution. [Normalization](P21481/NormalizeDensity.lean) divides the potential by $D^{1/d}$. On restoring the density, the [radial error](P21481/RestoreDensityBounds.lean) gains that same factor. The [fast branch](P21481/RescaleFastAlternative.lean) retains the limiting plane and exponent. For $k\ge2$ it also retains two-sided growth and the cylindrical description of the closed slope image.
 
 At zero error [the radial estimate forces equality and the radial profile](P21481/RadialExactProfile.lean). Existence is a separate assertion. [The full-rank solution](P21481/ExactDensity.lean) uses the radial mass formula including the origin. [Every proper plane](P21481/RealizeFastDensity.lean) is realized for Euclidean volume by scaling the unit-density construction, with its weak continuity, stability, Dirichlet and comparison inputs.
+
+## The planar boundary kernel
+
+The Green identity in the planar argument compares two smoothing scales. The Lean [kernel](P21481/PlaneKernel.lean) takes squared width $a=s^2$ as its first argument. Thus $K(a,p)=a/(2(p^2+a)^{3/2})$ and the height variable enters through $a=4cy$.
+
+| What the proof needs | Verified result |
+|---|---|
+| A probability density with controlled tails | [Mass one](P21481/PlaneKernelMass.lean), [first absolute moment](P21481/PlaneKernelMoment.lean) equal to $s$, and [mass outside radius $R$](P21481/PlaneKernelTail.lean) at most $s^2/R^2$ |
+| A solution of the homogeneous equation | [Horizontal](P21481/PlaneKernelHorizontal.lean) and [vertical](P21481/PlaneKernelVertical.lean) derivatives give [the equation and height derivative bound](P21481/PlaneKernelPDE.lean) |
+| Control of smoothing at width $r$ | The [mean value estimate](P21481/PlaneKernelConvolution.lean) and [derivative bound](P21481/PlaneKernelBound.lean) give [uniform error](P21481/PlaneKernelApproximation.lean) at most $3r/(2L^2)$ for a kernel of width $L$ |
+
+The last bound gives the required order on $|p|\le 2L$. The spatial decay at larger distances, derivative estimates for the convolution and passage to the two boundary limits in the Green identity remain open.

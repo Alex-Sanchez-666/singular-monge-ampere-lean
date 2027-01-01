@@ -35,7 +35,8 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 |---|---|---|
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
 | 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
-| 10–11 | Open | Planar logarithmic asymptotics, tangents, contrast and oscillation |
+| 10 | In progress | [Planar Green identity and logarithmic asymptotics](Claims.md#the-planar-boundary-kernel) |
+| 11 | Open | Tangents, contrast and oscillation |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
 ## Which growth rates are possible?
@@ -64,7 +65,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/liouville-axioms.txt) · [Source checksums](verification/liouville.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/plane-kernel-axioms.txt) · [Source checksums](verification/plane-kernel.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

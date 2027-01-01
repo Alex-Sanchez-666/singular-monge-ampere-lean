@@ -1727,3 +1727,13 @@ import P21481.RadialExactProfile
 import P21481.ExactDensity
 import P21481.Liouville
 import P21481.RealizeFastDensity
+import P21481.PlaneKernel
+import P21481.PlaneKernelMass
+import P21481.PlaneKernelMoment
+import P21481.PlaneKernelHorizontal
+import P21481.PlaneKernelVertical
+import P21481.PlaneKernelPDE
+import P21481.PlaneKernelBound
+import P21481.PlaneKernelConvolution
+import P21481.PlaneKernelTail
+import P21481.PlaneKernelApproximation
