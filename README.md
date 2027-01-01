@@ -62,7 +62,7 @@ Fix the height $y$ and replace $x$ by the slope $p=U_x(x,y)$. The key point is t
 
 [Construct the inverse](P21481/PlaneCoordinatesExist.lean) → [Differentiate the transform](Claims.md#the-partial-legendre-transform) → [Integrate on strips](Claims.md#the-green-identity-on-a-strip)
 
-The [current Lean theorem](P21481/PlaneGreenNormalized.lean) makes the remaining estimates and integrability assumptions explicit. The planar Green lemma is still open.
+[Local integrability](Claims.md#local-integrability-of-the-fluxes) follows from classical regularity away from the axis. The [current Lean theorem](P21481/PlaneGreenClassical.lean) still needs global absolute integrability and estimates for the original solution.
 
 ## Checking the proofs
 
@@ -73,7 +73,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/legendre-plane-axioms.txt) · [Source checksums](verification/legendre-plane.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/green-box-axioms.txt) · [Source checksums](verification/green-box.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

@@ -1805,3 +1805,16 @@ import P21481.PlaneCoordinatesExist
 import P21481.PlaneAxisUpper
 import P21481.PlaneLegendreSup
 import P21481.PlaneGreenNormalized
+import P21481.PlaneJointConv
+import P21481.PlaneAverageJoint
+import P21481.PlaneAsinhJoint
+import P21481.PlanePhiJoint0
+import P21481.PlanePhiJoint1
+import P21481.PlanePhiJoint2
+import P21481.PlaneRowJoint
+import P21481.PlaneQJoint
+import P21481.PlaneRectangleIntegrable
+import P21481.PlaneFluxesJoint
+import P21481.PlanePotentialContinuous
+import P21481.PlaneBoxRegularity
+import P21481.PlaneGreenClassical

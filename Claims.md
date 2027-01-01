@@ -1534,4 +1534,14 @@ $$
 
 **Connection to the paper.** The [supremum formula](P21481/PlaneLegendreSup.lean) identifies $H$ with $\sup_x(px-U(x,y))$. At $U(0)=0$, the [vertical slope bound controls the vertical axis](P21481/PlaneAxisUpper.lean), so no separate estimate on that axis is needed.
 
-**What remains.** [Green cancellation for a normalized potential](P21481/PlaneGreenNormalized.lean) requires the coordinate theorem's inputs, the classical Hessian equation off the axis, a growth bound on the vertical slope, local integrability of flux derivatives, and absolute integrability of the paired source. We must justify these inputs for the paper's solution before counting the numbered lemma.
+The [normalized formulation](P21481/PlaneGreenNormalized.lean) separates integrability on compact rectangles from absolute integrability over the full half-plane. The next argument handles the first of these.
+
+## Local integrability of the fluxes
+
+Why can we integrate the divergence identity on a rectangle that stays above the axis? Write $V=K B_y-K_yB$ and $W=c(KQ-K_p B/y)$. We need both $V_y$ and $W_p$ to be integrable.
+
+1. [Dominated convergence](P21481/PlaneJointConv.lean) gives [joint continuity of the kernel and its first two horizontal derivatives](P21481/PlaneRowJoint.lean) at positive heights.
+2. [Continuity of the horizontal Hessian entry](P21481/PlaneAsinhJoint.lean) off the axis gives continuity of $Q_p$. The [averaged potential and its horizontal derivative](P21481/PlaneAverageJoint.lean) are continuous even across the axis.
+3. Hence $W_p$ is continuous. The [divergence identity](P21481/PlaneFluxesJoint.lean) now gives $V_y=cK_p F-W_p$, also continuous. This avoids taking a second derivative of the boundary trace.
+
+[Compactness gives both integrals](P21481/PlaneBoxRegularity.lean). The [resulting Green theorem](P21481/PlaneGreenClassical.lean) still requires the classical solution hypotheses and growth estimates above, and absolute integrability of $K_p F$ on the whole half-plane. Compactness gives no control as $y$ tends to zero or infinity.
