@@ -19,7 +19,7 @@ How can a probability distribution have a unique median on the boundary of its s
 **Phase 1 covers 30 of 39 numbered statements.** Earlier results enter as [explicit hypotheses](#what-is-assumed). The count tracks statements of different difficulty.
 
 - **Proved** · Steps 1–8 of the [12-step plan](PROOF_PLAN.md), including local regularity, the median, limiting sections and [splitting](Claims.md#splitting-on-one-solution).
-- **In progress** · Step 9. The [short-plane lemma](Claims.md#uniformly-bounded-projections) is proved. The [cylinder identity](Claims.md#the-dual-cylinder) is also proved. The two-scale limit remains open.
+- **In progress** · Step 9. The [short-plane lemma](Claims.md#uniformly-bounded-projections) is proved. The [cylinder identity](Claims.md#the-dual-cylinder) is also proved. The [short-direction limit](Claims.md#the-short-direction-limit) is proved. The joint limit remains open.
 - **Still open** · The global classification and the planar logarithmic law are among the remaining results.
 
 ### A short proof tour
@@ -117,6 +117,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How much of the doubled slice lies in the original section? | With at least two long axes, the only possible exceptions lie within a shrinking boundary layer in normalized coordinates. | [Rate](P21481/ShortCoreRate.lean) · [Proof guide](Claims.md#a-shrinking-interior-margin) |
 | Can the whole section drift in a short direction? | For $k\ge 2$, every projection onto the fixed short plane lies in a single ball, uniformly over all positive heights. | [Short-plane lemma](P21481/ShortPlane.lean) · [Proof guide](Claims.md#uniformly-bounded-projections) |
 | What is the shape of the closed slope image? | For $k\ge 2$ it is a cylinder with a compact convex base of nonempty relative interior. | [Cylinder identity](P21481/DualCylinder.lean) · [Proof guide](Claims.md#the-dual-cylinder) |
+| What survives after rescaling in the short directions? | On the short plane the rescaled potentials converge locally uniformly to the support function of the base. | [Limit](P21481/ShortSupportLimit.lean) · [Two-scale restriction](P21481/CylinderRestriction.lean) · [Proof guide](Claims.md#the-short-direction-limit) |
 
 </details>
 
@@ -179,7 +180,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/dual-cylinder-axioms.txt) · [Source checksums](verification/dual-cylinder.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/short-support-axioms.txt) · [Source checksums](verification/short-support.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

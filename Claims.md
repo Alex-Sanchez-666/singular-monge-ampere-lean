@@ -1072,4 +1072,28 @@ Here $J$ is a compact convex body in $F$. The proof works with [positive subleve
 2. Fix $x\in\overline D$ and $v\in V$. For each $0<b\le1$, choose $y\in D$ with $P_Vy=v/b$. The point $(1-b)x+by$ belongs to $\overline D$ and differs from $x+v$ by $b(P_Fy-x)$. Bounded short projections make this error tend to zero. This proves [translation invariance](P21481/TranslateFullProjection.lean).
 3. Subtracting the long component now puts every projected point back in the closed domain. The [base](P21481/CylinderFullProjection.lean) is closed and bounded, convex, and has interior in $F$ because $D$ contains an open ball.
 
-This proves the geometric conclusion of the two-scale corollary. The locally uniform limit and its coefficient are still open.
+This proves the geometric conclusion of the two-scale corollary. The joint limit and its coefficient are still open.
+
+## The short-direction limit
+
+Let $F=V^\perp$ and let $J$ be the compact base above. Its [support function](P21481/BaseSupport.lean) is $h_J(z)=\sup_{p\in J}\langle p,z\rangle$. The [limit on the short plane](P21481/ShortSupportLimit.lean) holds locally uniformly in $z\in F$ as $t\to\infty$.
+
+$$
+\frac{U(tz)}{t}\longrightarrow h_J(z).
+$$
+
+The proof uses only convexity, nonnegativity, $U(0)=0$ and compactness of the closed projection of the effective domain. A [supporting slope at the endpoint](P21481/ShortIncrement.lean) gives the [upper bound](P21481/SupportIncrement.lean) for any starting point $a$ and any $t>0$.
+
+$$
+U(a+tz)\le U(a)+t h_J(z).
+$$
+
+For the lower bound, [choose a slope in the effective domain](P21481/SupportWitness.lean) whose pairing with $z$ is within $\varepsilon/2$ of the supremum. Continuity preserves the strict estimate on a neighborhood of $z$. The chosen slope belongs to some $K_A$, so at every nearby $w$ we have $U(tw)/t\ge\langle p,w\rangle-A/t$. The same $A$ works on the whole neighborhood.
+
+For $H_t(x,z)=U(t^{k/(k+1)}x+tz)/t$, [every pointwise subsequential limit](P21481/CylinderRestriction.lean) satisfies
+
+$$
+H(0,z)=h_J(z),\qquad 0\le H(x,z)\le H(x,0)+h_J(z).
+$$
+
+This conditional statement does not establish existence of a joint limit. The reverse inequality, the long-direction profile and its normalization still require proof.
