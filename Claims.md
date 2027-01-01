@@ -28,7 +28,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | [proved in phase 1](P21481/ConeReflection.lean) by cone_reflection |
 | spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | [proved in phase 1](P21481/LeastDimension.lean) by least_dimension. See [the proof and inputs](#least-dimension) |
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
-| short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | open |
+| short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | open |
 | fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
@@ -1033,4 +1033,26 @@ The theorem states existence of an exponent. The [scalar estimate](P21481/Margin
 
 **Why two axes?** Suppose the conclusion fails for a margin $\delta$. A [ball of slopes](P21481/TwoAxisFailure.lean) of radius $\delta/16$ must then come from a set of ranks on which [compression in two directions](P21481/TwoAxisGain.lean) gives a mass gain proportional to $\delta^{-(d+1)}$. Multiplying by the ball volume leaves [a factor proportional to $1/\delta$](P21481/GainBallThreshold.lean), contradicting the uniform mass bound for small $\delta$.
 
-The [quantitative inclusion](P21481/QuantitativeCore.lean) needs $64B\ell_{k+1}\le\delta^{d+3}R$, where $B$ bounds the normalized section and $R$ is a common lower bound for the long axes. Taking $R=c\ell_1$ explains the choice of exponent. Along $t,2t,4t,\ldots$ the margins form a summable geometric sequence. Turning this into a uniform bound on the projections still requires controlling the slice diameters and the rotation of the long planes.
+The [quantitative inclusion](P21481/QuantitativeCore.lean) needs $64B\ell_{k+1}\le\delta^{d+3}R$, where $B$ bounds the normalized section and $R$ is a common lower bound for the long axes. Taking $R=c\ell_1$ explains the choice of exponent. Along $t,2t,4t,\ldots$ the margins form a summable geometric sequence.
+
+## Uniformly bounded projections
+
+The [short-plane lemma](P21481/ShortPlane.lean) combines all three conclusions on the same plane $F=V^\perp$. The volume comparison and doubling limit hold for $k\ge 1$. For $k\ge 2$ there is a radius $R$ such that $P_F K_t\subseteq \overline B_F(0,R)$ for every $t>0$.
+
+**First bound the slice.** Write $D(t)=\mathrm{diam}(K_t\cap F)$. Contract the doubled slice toward the center of an inscribed ball of normalized radius $r$. The [contraction estimate](P21481/SliceDiameterStep.lean) gives
+
+$$
+(1-t^{-\alpha}/r)D(2t)\le D(t).
+$$
+
+Put $A=1/(r(1-2^{-\alpha}))$. Starting at a sufficiently large $T$, [induction](P21481/DyadicDiameterBound.lean) bounds $D(t)$ by $C(1-A t^{-\alpha})$ at $t=2^n T$. Nesting fills the gaps. A [transverse direction](P21481/SliceAxisLower.lean) in the inscribed ball gives $r\ell_{k+1}\le D(t)$, so the distance of every point of $K_t$ from the moving long plane is uniformly bounded at large heights.
+
+**Then bound the projection.** Fix $x\in K_t$. For any sufficiently large $s\ge t$, the projected ball in $V$ provides $y\in K_s$ with $P_Vy=-cP_Vx$ for a fixed $c>0$. Although $y$ may depend on $s$, its long component is prescribed. Choose $s$ so large that the projection operators differ by at most $1/(2(1+c\lVert P_Vx\rVert))$. The [tilt estimate](P21481/TiltedFiberBound.lean) now bounds $\lVert P_Fy\rVert$ independently of $x$. By convexity,
+
+$$
+\frac{cx+y}{1+c}\in K_s\cap F.
+$$
+
+The slice contains zero. Its diameter therefore controls the norm of this combination, and the [triangle inequality](P21481/BalancedFiberBound.lean) bounds $\lVert P_Fx\rVert$. The [argument](P21481/BoundedShortProjection.lean) allows the auxiliary height $s$ to depend on $x$, while the final radius is independent of both $x$ and $t$.
+
+**Scope.** The manuscript deduces the projection bound by estimating the rotation rate after proving $a(t)\asymp t^{1/(k+1)}$. The argument above proves the stated lemma directly. The diameter growth law for the full sections remains a separate obligation in the classification proof.

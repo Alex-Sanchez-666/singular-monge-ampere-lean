@@ -1524,3 +1524,11 @@ import P21481.TwoAxisFailure
 import P21481.QuantitativeCore
 import P21481.MarginPower
 import P21481.ShortCoreRate
+import P21481.SliceDiameterStep
+import P21481.SliceAxisLower
+import P21481.DyadicDiameterBound
+import P21481.BoundedShortSlice
+import P21481.TiltedFiberBound
+import P21481.BalancedFiberBound
+import P21481.BoundedShortProjection
+import P21481.ShortPlane
