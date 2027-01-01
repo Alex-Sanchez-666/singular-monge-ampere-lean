@@ -1946,3 +1946,11 @@ import P21481.PlaneMomentKernelError
 import P21481.PlaneSmoothedMoment
 import P21481.PlaneMomentScales
 import P21481.PlaneMomentTail
+import P21481.PlaneQuarterTail
+import P21481.PlaneMomentMeasurable
+import P21481.PlaneCrossHeight
+import P21481.PlaneTailIntegral
+import P21481.PlaneMiddleIntegral
+import P21481.PlaneLogInterval
+import P21481.PlaneHeightSum
+import P21481.PlaneCombinedHeight

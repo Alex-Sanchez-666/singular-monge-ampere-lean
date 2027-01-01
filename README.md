@@ -73,7 +73,19 @@ $$
 \int_0^\infty\!\int_{\mathbb R}(\Phi_P'-\Phi_1')F\,dp\,dy=0.
 $$
 
-The [height integral](Claims.md#where-the-logarithm-enters) explains how a logarithm arises. The [weighted estimate](Claims.md#the-low-height-model) controls the logarithmic error. The [convolved kernel](Claims.md#restoring-the-convolved-kernel) satisfies the same order of error. The [nonlinear flux estimate](Claims.md#the-nonlinear-flux-below-the-splitting-height) now reduces the low-height term to two slope bounds. The [transverse estimate](Claims.md#eliminating-the-transverse-slope-hypothesis) follows from the limiting profile and the slope bounds perpendicular to its axis. [Positivity of the axial moment](Claims.md#why-the-axial-moment-is-positive) follows from monotonicity. [The axial estimates](Claims.md#the-low-height-term-from-the-profile) complete the low-height calculation. For large heights, the [two kernel scales](Claims.md#comparing-the-two-kernel-scales) give a decaying bound on the difference of the smoothed moments.
+### Where does the logarithm come from?
+
+Write $A(P)$ for the axial moment and $A_P(y)$ for its smoothing at height $y$. For large $P$, split the integral at $H=P\sqrt P$ and $b=P^2/(4c)$.
+
+| Height | Contribution | Proof |
+|---|---|---|
+| Below $H$ | The nonlinear flux gives $A(P)\log(H/(P A(P)))$ up to order $A(P)$. | [Low heights](Claims.md#the-low-height-term-from-the-profile) |
+| From $H$ to $b$ | The smoothed moment contributes $A(P)\log(b/H)$ up to the same error. | [Moment comparison](Claims.md#comparing-the-two-kernel-scales) |
+| Above $b$ | Subtracting the two smoothed moments leaves an absolutely integrable tail. | [Tail estimate](P21481/PlaneTailIntegral.lean) |
+
+The two logarithms add, so $H$ drops out. The [combined estimate](Claims.md#adding-the-height-integrals) gives $A(P)\log(P/A(P))+O(A(P))$ for these three terms.
+
+**Still open in the balance argument** are the fixed-scale subtraction and the error from replacing the nonlinear flux at large heights.
 
 ## Checking the proofs
 
@@ -84,7 +96,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/moment-scales-axioms.txt) · [Source checksums](verification/moment-scales.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/weighted-tail-axioms.txt) · [Source checksums](verification/weighted-tail.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

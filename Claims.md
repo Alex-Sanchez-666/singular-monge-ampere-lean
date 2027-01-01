@@ -1786,4 +1786,24 @@ $$
 |A_P(y)-A_1(y)|\le D A(P)\sqrt{P/s}.
 $$
 
-The right side decays like $y^{-1/4}$ for fixed $P$. The integral with measure $dy/y$ and the error from linearizing the flux above $P\sqrt P$ still need to be formalized.
+The right side decays like $y^{-1/4}$ for fixed $P$.
+
+### Adding the height integrals
+
+Put $H=P\sqrt P$ and $b=P^2/(4c)$, with $c>0$ fixed. Denote the [low-height contribution](#the-low-height-term-from-the-profile) by $N(P)$. The [middle interval](P21481/PlaneMiddleIntegral.lean) and [tail](P21481/PlaneTailIntegral.lean) satisfy
+
+$$
+\int_0^b |A_P(y)-A(P)|\,\frac{dy}{y}
++\int_b^\infty |A_P(y)-A_1(y)|\,\frac{dy}{y}
+\lesssim A(P).
+$$
+
+After division by $y$, the respective bounds are proportional to $y^{-1/2}$ near zero and $y^{-5/4}$ at infinity. [Integrating the constant moment](P21481/PlaneLogInterval.lean) over $(H,b]$ and adding $N(P)$ now gives the [combined estimate](P21481/PlaneCombinedHeight.lean)
+
+$$
+N(P)+\int_H^b A_P(y)\,\frac{dy}{y}
++\int_b^\infty (A_P(y)-A_1(y))\,\frac{dy}{y}
+=A(P)\log\frac{P}{A(P)}+O(A(P)).
+$$
+
+The [logarithm calculation](P21481/PlaneHeightSum.lean) absorbs the fixed factor $4c$ in the error. To finish the balance one still needs to subtract the integral of $A_1(y)/y$ from $1$ to $b$ and bound the nonlinear remainder above the splitting height.
