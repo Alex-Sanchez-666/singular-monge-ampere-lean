@@ -1505,3 +1505,12 @@ import P21481.CoreFailureBall
 import P21481.CoreFailureMass
 import P21481.FixedSliceRadius
 import P21481.CoreOfRankBound
+import P21481.FrameTailPacking
+import P21481.CoreTubeTail
+import P21481.FixedLongComponent
+import P21481.FrameTailSmall
+import P21481.EntireRankUpper
+import P21481.FrameTailNoBall
+import P21481.ShortCoreThreshold
+import P21481.ShortSliceDoubling
+import P21481.SplitShortSections

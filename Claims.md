@@ -978,11 +978,11 @@ The Lean proof uses parallel slices and Fubini. [Projection convergence](P21481/
 * At any base point $z$ with $\|z\|\le cR/2$, take midpoints of the central slice with a point above $2z$. This gives a translated half-sized copy in the slice at $z$.
 * For any nonempty slice at $z$, choose a point above $-cz$. Convex combinations with weight $c/(1+c)$ on the slice give a scaled copy in the central slice.
 
-[Integrating](P21481/CentralSliceIntegral.lean) these [two inclusions](P21481/SliceMassBounds.lean) compares ambient volume with central volume times $R^k$. [Frame bounds](P21481/FrameVolumeBounds.lean) then replace ambient volume by the absolute determinant. The doubling limit and the boundedness of projections for $k\ge 2$ remain open.
+[Integrating](P21481/CentralSliceIntegral.lean) these [two inclusions](P21481/SliceMassBounds.lean) compares ambient volume with central volume times $R^k$. [Frame bounds](P21481/FrameVolumeBounds.lean) then replace ambient volume by the absolute determinant. The doubling limit follows below. Bounded projections for $k\ge 2$ remain open.
 
 ## Contracting the short slice
 
-The [doubling reduction](P21481/ShortDoublingOfCore.lean) uses the fixed plane $F$ throughout. Write $B_j=L_t^{-1}K_{jt}$. The remaining interior inclusion asks that for each $\delta>0$, eventually every $x\in F$ satisfying $\overline B(L_t^{-1}x,\delta)\subset B_2$ belongs to $K_t$.
+The [doubling reduction](P21481/ShortDoublingOfCore.lean) uses the fixed plane $F$ throughout. Write $B_j=L_t^{-1}K_{jt}$. The interior inclusion asks that for each $\delta>0$, eventually every $x\in F$ satisfying $\overline B(L_t^{-1}x,\delta)\subset B_2$ belongs to $K_t$.
 
 A [uniform ball](P21481/FixedSliceInball.lean) of radius $r>0$ in $B_1$ has center in $L_t^{-1}F$. To find it, take the given inner ball and mix it with a point whose projection in physical coordinates points opposite to the projected center. For any $0<b<1$, contracting the larger slice toward this center with factor $1-b$ gives interior margin $br$. Applying the inclusion at that margin yields the [volume bounds](P21481/SliceContractionBound.lean)
 
@@ -1000,4 +1000,21 @@ $$
 \|L_t^*w\|\le 4t/\delta,\qquad \langle z,w\rangle> t/2.
 $$
 
-Once the two long projections differ by at most $1/2$ in operator norm, the [slice radius estimate](P21481/FixedSliceRadius.lean) implies $\|z\|\le 4B\ell_{k+1}$, with $B$ the outer radius in the frame bounds. Consequently $8B\ell_{k+1}\|w\|>t$. The [resulting sufficient mass bound](P21481/CoreOfRankBound.lean) is uniform in the missing point. Proving the required smallness of that mass remains open.
+Once the two long projections differ by at most $1/2$ in operator norm, the [slice radius estimate](P21481/FixedSliceRadius.lean) implies $\|z\|\le 4B\ell_{k+1}$, with $B$ the outer radius in the frame bounds. Consequently $8B\ell_{k+1}\|w\|>t$. The [resulting sufficient mass bound](P21481/CoreOfRankBound.lean) is uniform in the missing point. The proof below uses a smaller set of ranks, retaining information about the missing point.
+
+## Doubling on the fixed plane
+
+[Two consequences of splitting](P21481/SplitShortSections.lean) hold on the same fixed plane $F$, with any Haar normalization on $F$.
+
+$$
+S(t)\asymp \frac{|\det L_t|}{a(t)^k},\qquad
+\lim_{t\to\infty}\frac{S(2t)}{S(t)}=1.
+$$
+
+The second conclusion uses the following argument for the interior inclusion. Fix $\delta>0$ and suppose there is a missing point. In normalized coordinates write $y=L_t^{-1}z$. The [inverse slope ball](P21481/CoreFailureBall.lean) comes from ranks $x$ satisfying $\|x\|\le 4/\delta$ and $\langle y,x\rangle>1/2$.
+
+1. The [long components of the center](P21481/FixedLongComponent.lean) tend uniformly to zero by the semiaxis gap. The [inner product bound](P21481/CoreTubeTail.lean) forces a short component of each rank to stay away from zero.
+2. [Disjoint bands](P21481/FrameTailPacking.lean) give [small relative mass](P21481/FrameTailSmall.lean) for those ranks, even when $k=1$. The [normalized measure comparison](P21481/EntireRankUpper.lean) then [excludes a ball](P21481/FrameTailNoBall.lean) of the required radius in their slope image.
+3. Hence the [interior inclusion](P21481/ShortCoreThreshold.lean) holds for sufficiently small axis ratio. [Contraction](P21481/ShortDoublingOfCore.lean) proves the [doubling limit](P21481/ShortSliceDoubling.lean).
+
+The estimate gives no summable rate yet. The bounded-projection assertion of the short-plane lemma for $k\ge 2$ remains open.
