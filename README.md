@@ -62,7 +62,7 @@ Fix the height $y$ and replace $x$ by the slope $p=U_x(x,y)$. The key point is t
 
 [Construct the inverse](P21481/PlaneCoordinatesExist.lean) → [Differentiate the transform](Claims.md#the-partial-legendre-transform) → [Integrate on strips](Claims.md#the-green-identity-on-a-strip)
 
-[Local integrability](Claims.md#local-integrability-of-the-fluxes) follows from classical regularity away from the axis. The [paired integrand is absolutely integrable down to zero height](Claims.md#approaching-the-singular-axis) on bounded horizontal intervals. The [current Green theorem](P21481/PlaneGreenClassical.lean) still needs tail bounds and estimates for the original solution.
+[Local integrability](Claims.md#local-integrability-of-the-fluxes) follows from classical regularity away from the axis. The [paired integrand is absolutely integrable down to zero height](Claims.md#approaching-the-singular-axis) on bounded horizontal intervals. The [tail estimate](Claims.md#absolute-convergence-on-the-half-plane) gives absolute convergence on the entire half-plane. The [Green identity](P21481/PlaneGreenOfProfile.lean) still requires classical regularity, the axial profile and a vertical slope estimate for the original solution.
 
 ## Checking the proofs
 
@@ -73,7 +73,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/green-near-axioms.txt) · [Source checksums](verification/green-near.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/green-global-axioms.txt) · [Source checksums](verification/green-global.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

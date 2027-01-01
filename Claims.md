@@ -1563,4 +1563,21 @@ $$
 \le \frac{8(N+LM)}{\sqrt y}.
 $$
 
-For fixed $L$, compactness supplies uniform $M,N$ up to height $L^2$. A [square root bound](P21481/PlaneArsinhRoot.lean) controls the remaining term. Since the [kernel derivative is uniformly bounded](P21481/PlanePhiUniformDP.lean), [absolute integrability of the paired source](P21481/PlaneSourceNear.lean) follows on $(0,L^2]\times[-L,L]$ in $(y,p)$ coordinates. The constants depend on $L$, so the full half-plane still requires tail estimates. For the horizontal tails, we have [fourth-order decay](P21481/PlanePhiSmallDecay.lean) of the kernel derivative when $\sqrt{4cy}\le r$.
+For fixed $L$, compactness supplies uniform $M,N$ up to height $L^2$. A [square root bound](P21481/PlaneArsinhRoot.lean) controls the remaining term. Since the [kernel derivative is uniformly bounded](P21481/PlanePhiUniformDP.lean), [absolute integrability of the paired source](P21481/PlaneSourceNear.lean) follows on $(0,L^2]\times[-L,L]$ in $(y,p)$ coordinates. The constants depend on $L$. The next section tracks this dependence. For the horizontal tails, we have [fourth-order decay](P21481/PlanePhiSmallDecay.lean) of the kernel derivative when $\sqrt{4cy}\le r$.
+
+## Absolute convergence on the half-plane
+
+[Green identity from the axial profile](P21481/PlaneGreenOfProfile.lean) proves both absolute convergence and cancellation. The two estimates that make the tail sum converge have different origins.
+
+* **Growth of the solution.** Write $M(r)$ for the spherical maximum. If $\log M(r)/\log r\to 2$ and $U(\pm r,0)/M(r)\to 1$, the [axial lower estimate](P21481/PlaneAxisProfile.lean) of order $5/3$ gives [growth of the inverse trace](P21481/PlaneTraceGrowth.lean) of order $3/2$. Together with the [vertical bound](P21481/PlaneVerticalShell.lean), this controls the constants in the preceding argument.
+* **Decay of the kernel.** When the smoothing scale exceeds both fixed widths, the leading terms of the two horizontal derivatives cancel. [Combining the small and large scales](P21481/PlaneRowDecay.lean) gives cubic decay in $1+\sqrt{4cy}+|p|$.
+
+For $t=2^n$, [cover the half-plane](P21481/PlaneShell.lean) by the regions
+
+$$
+t^4/16 \le 1+\sqrt{y}+|p|\le t^4,\qquad y>0.
+$$
+
+On each region, the [integral of the absolute flux](P21481/PlaneBlockGrowth.lean) is at most $44Ct^{11}$, while the [kernel derivative](P21481/PlaneShellKernel.lean) is bounded by $D/t^{12}$. Thus the absolute integral of $K_p F$ is at most $44CD/t$. [Summing the geometric series](P21481/PlanePairIntegrable.lean) covers both tails.
+
+**Remaining work for the numbered lemma.** The theorem still takes the classical coordinate equation and regularity, strict horizontal convexity, the profile limits and a vertical slope bound as inputs. These must be supplied for the original solution. The logarithmic balance is a separate step.
