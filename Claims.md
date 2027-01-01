@@ -1396,3 +1396,7 @@ $$
 Both sides [converge](P21481/EllipsoidUnshiftLimit.lean) to $v_L(x)$. Subtract the value at zero. On a unit ray, choose interior points just below and above the unique level-one crossing. Their strict inequalities persist, so [the crossing varies continuously](P21481/CrossingContinuousOfValues.lean).
 
 **What is now proved?** [OrderedEntireSolution](P21481/OrderedEntireSolution.lean) combines this continuity with the endpoint estimates, intermediate value theorem and exhaustion. Given a unit direction in each of the two orthogonal blocks, it produces a nonradial entire solution for $D=1$ with block symmetry, axial order and level-one crossings in ratio two. The explicit literature inputs are Dirichlet existence, zero-boundary comparison and fixed-ball stability. Identification of its asymptotic profile remains a separate step.
+
+## From nonradiality to splitting
+
+For the normalized exact equation in dimension at least two, [exact_nonradial_split](P21481/ExactNonradialSplit.lean) applies to the solution [constructed by exhaustion](P21481/OrderedEntireSolution.lean#L41). If splitting failed, the [splitting theorem](P21481/AxisSplitting.lean) at zero error would rule out every positive power loss in section volume. [Rigidity without loss](P21481/RadialOfNoLoss.lean) would then force the radial model. This uses the same Alexandrov expansion, scalar Brascamp–Lieb and open-set Brunn–Minkowski inputs on the relevant subspaces. The argument does not determine the dimension of the long plane.

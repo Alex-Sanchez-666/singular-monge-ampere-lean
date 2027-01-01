@@ -38,7 +38,7 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 | 10–11 | Open | Planar logarithmic asymptotics, tangents, contrast and oscillation |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
-**Current question.** Can one prescribe the subspace of fast growth? The [ellipsoid construction](P21481/OrderedEntireSolution.lean#L41) gives a nonradial entire solution whose level-one crossings in two orthogonal directions have ratio $2$. It remains to identify its limiting profile at infinity. [Follow the construction](Claims.md#continuity-and-the-entire-solution) · [Growth from splitting for $k\ge 2$](P21481/ExactSplitGrowthProfile.lean)
+**Current question.** Can one prescribe the subspace of fast growth? The [ellipsoid construction](P21481/OrderedEntireSolution.lean#L41) gives a nonradial entire solution whose level-one crossings in two orthogonal directions have ratio $2$. [Nonradiality forces axis splitting](P21481/ExactNonradialSplit.lean). It remains to identify the limiting plane and profile. [Follow the construction](Claims.md#continuity-and-the-entire-solution) · [Growth from splitting for $k\ge 2$](P21481/ExactSplitGrowthProfile.lean)
 
 ## Checking the proofs
 
@@ -49,7 +49,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/arxiv-guide-axioms.txt) · [Source checksums](verification/arxiv-guide.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/nonradial-split-axioms.txt) · [Source checksums](verification/nonradial-split.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
