@@ -3,7 +3,7 @@ import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
-Compactness and convergence of regions in Lemma regions of Zenodo 25606870.
+Compactness and convergence of regions in Lemma regions of arXiv:2612.45031.
 The relation is abstract. Its closed graph and locally bounded values remain
 inputs to be proved for the manuscript's subdifferential.
 -/

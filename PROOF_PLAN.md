@@ -1,6 +1,6 @@
 # Proof plan for the full manuscript
 
-[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Theorem guide](README.md) · [Statement inventory and assumptions](Claims.md)
+[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Theorem guide](GUIDE.md) · [Statement inventory and assumptions](Claims.md)
 
 Phase 1 covers the paper's new proofs. Theorems from earlier literature may appear as explicit hypotheses with the precise source and the place where they are used. Each numbered statement belongs to one step below. The final review also covers arguments outside numbered statements. Steps are mathematical milestones, not equal units of effort.
 

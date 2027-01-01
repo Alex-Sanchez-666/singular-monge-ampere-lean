@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # The normalized singular radial reference measure
 
-The density is exactly equation (source) of Zenodo v4, with Haar measure
+The density is exactly equation (source) of arXiv:2612.45031, with Haar measure
 as the underlying volume. Its value at the origin does not affect the
 measure in positive dimension.
 -/

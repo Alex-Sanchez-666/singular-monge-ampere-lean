@@ -9,7 +9,7 @@ import Mathlib.Tactic.FieldSimp
 # The final tube comparison for contact dimension
 
 This module formalizes the final comparison in section `contact.tex` of
-Zenodo v4. The geometric construction of the tube, the subgradient volume
+arXiv:2612.45031. The geometric construction of the tube, the subgradient volume
 bounds, and the decay of its longitudinal slopes are separate obligations.
 -/
 
