@@ -1702,3 +1702,8 @@ import P21481.CylinderSectionVolume
 import P21481.LogGrowthOfBounds
 import P21481.SphereLowerOfCylinder
 import P21481.PinchedSplitGrowth
+import P21481.SubpowerOfDoubling
+import P21481.SectionSliceMono
+import P21481.SplitSubpowerVolume
+import P21481.RankOneDiameterLower
+import P21481.ExpandingSlabMass

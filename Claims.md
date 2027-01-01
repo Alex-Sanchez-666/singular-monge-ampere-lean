@@ -1422,3 +1422,9 @@ The [profile theorem for a split exact solution](P21481/ExactSplitSphereProfile.
 Suppose the normalized Monge–Ampère measure lies between half and three halves of the reference measure. Given axis splitting with $k\ge 2$, [pinched_split_growth](P21481/PinchedSplitGrowth.lean) proves the cylinder description of the closed slope image, two-sided growth of the spherical maximum with exponent $1+1/k$, and the corresponding logarithmic limit.
 
 The [upper estimate](P21481/SphereUpperOfPowerDiameter.lean) chooses a height at which the radius times the dual diameter is at most the height. In the other direction, a bounded transverse projection gives [a volume bound](P21481/CylinderSectionVolume.lean) by a constant times the diameter to power $k$. Combining this with the diameter estimate and the half-ball mass bound gives the [lower estimate](P21481/SphereLowerOfCylinder.lean). The [logarithmic limit](P21481/LogGrowthOfBounds.lean) follows by squeezing. This proof uses no exact profile. The full dichotomy must also select the branch and handle rank one.
+
+## The rank-one diameter
+
+Write $a(t)$ for the diameter of the dual section $K_t$. Its central transverse slice has [nondecreasing volume](P21481/SectionSliceMono.lean). The ratio at heights $2t$ and $t$ tends to one, so [dyadic iteration](P21481/SubpowerOfDoubling.lean) bounds this volume by $C_\delta t^\delta$ for every $\delta>0$. The [volume comparison](P21481/SplitSubpowerVolume.lean) gives $|K_t|\le C_\delta t^\delta a(t)^k$. In rank one this and the mass lower bound imply [the eventual estimate](P21481/RankOneDiameterLower.lean) $a(t)\ge t^{1/2-\delta}$.
+
+For the upper estimate, the reference mass in a fixed-width slab inside a ball of radius $Bt$ is [at most logarithmic](P21481/ExpandingSlabMass.lean). Applying this to the principal frame and deducing the growth exponent remain open.
