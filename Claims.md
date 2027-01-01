@@ -1751,3 +1751,14 @@ $$
 The integrand is nonnegative everywhere. Restrict to $[P,2P]$, where [the kernel derivative](P21481/PlaneKernelBandLower.lean) satisfies $-\mathsf P_P'(p)\ge 1/(162P^2)$. Monotonicity bounds the other factor below by $q(P)-q(-P)$. No symmetry of the potential is needed.
 
 The [updated low-height theorem](P21481/PlaneNearAxialReduction.lean) now needs just the logarithmic growth rate of $A$ and the uniform bound on the normalized inverse slope, in addition to the previously established geometric and coordinate data.
+
+## The low-height term from the profile
+
+[Theorem plane_near_profile](P21481/PlaneNearProfile.lean) proves the low-height formula at $H=P\sqrt P$ from the geometric profile and the partial Legendre coordinates. It requires no separate estimate on $A$ or the inverse slopes. The argument for the two missing estimates is as follows.
+
+1. **Use the profile at fixed dilations.** Along either ray let $g$ be the restriction of $U$ and $X$ the outward derivative. Write $M$ for the spherical maximum. Since [the rescaled values](P21481/PlaneAxisDilate.lean) converge to $a^2$ at $ar$, [secants at fixed multiples of $r$](P21481/PlaneRaySecants.lean) give
+   $M(r)/2\le r X(r)\le 3M(r)$ and $4X(r)<X(8r)$ eventually.
+2. **Invert the derivative.** For the outward inverse slope $u$, [the secant bounds](P21481/PlaneRayGrowth.lean) give $u(4P)\le 8u(P)$ eventually. [Iteration](P21481/PlaneRayScale.lean) yields the exponent $3/2$. Since $P u(P)$ is comparable to $M(u(P))$, [the logarithmic growth exponent of $u$](P21481/PlaneRayExponent.lean) is one.
+3. **Combine both rays.** For $q(p)=T(p,0)$ put $B(P)=\max(q(P),-q(-P))$. [The kernel moment bounds](P21481/PlaneSpanBound.lean) give $B(P)/324\le P A(P)\le 768 B(P)$ for all sufficiently large $P$. Hence [the paired estimate](P21481/PlaneAxialPair.lean) gives both $\log A(P)/\log P\to0$ and the uniform normalized slope bound.
+
+The remaining part of the balance involves the integral above the splitting height. The estimates here do not yet identify the leading constant in the asymptotic of $A(P)$.

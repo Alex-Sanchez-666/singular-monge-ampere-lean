@@ -73,7 +73,7 @@ $$
 \int_0^\infty\!\int_{\mathbb R}(\Phi_P'-\Phi_1')F\,dp\,dy=0.
 $$
 
-The [height integral](Claims.md#where-the-logarithm-enters) explains how a logarithm arises. The [weighted estimate](Claims.md#the-low-height-model) controls the logarithmic error. The [convolved kernel](Claims.md#restoring-the-convolved-kernel) satisfies the same order of error. The [nonlinear flux estimate](Claims.md#the-nonlinear-flux-below-the-splitting-height) now reduces the low-height term to two slope bounds. The [transverse estimate](Claims.md#eliminating-the-transverse-slope-hypothesis) follows from the limiting profile and the slope bounds perpendicular to its axis. [Positivity of the axial moment](Claims.md#why-the-axial-moment-is-positive) follows from monotonicity. Two axial growth estimates and the large-height calculation remain open.
+The [height integral](Claims.md#where-the-logarithm-enters) explains how a logarithm arises. The [weighted estimate](Claims.md#the-low-height-model) controls the logarithmic error. The [convolved kernel](Claims.md#restoring-the-convolved-kernel) satisfies the same order of error. The [nonlinear flux estimate](Claims.md#the-nonlinear-flux-below-the-splitting-height) now reduces the low-height term to two slope bounds. The [transverse estimate](Claims.md#eliminating-the-transverse-slope-hypothesis) follows from the limiting profile and the slope bounds perpendicular to its axis. [Positivity of the axial moment](Claims.md#why-the-axial-moment-is-positive) follows from monotonicity. [The axial estimates](Claims.md#the-low-height-term-from-the-profile) complete the low-height calculation. The large-height calculation remains open.
 
 ## Checking the proofs
 
@@ -84,7 +84,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/axis-moment-axioms.txt) · [Source checksums](verification/axis-moment.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/near-profile-axioms.txt) · [Source checksums](verification/near-profile.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

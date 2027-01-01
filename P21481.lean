@@ -1930,3 +1930,14 @@ import P21481.PlaneKernelBandLower
 import P21481.PlaneAxisIntegrable
 import P21481.PlaneMomentLower
 import P21481.PlaneNearAxialReduction
+import P21481.PlaneRaySecants
+import P21481.PlaneRayInverse
+import P21481.PlaneAxisDilate
+import P21481.PlaneRayScale
+import P21481.PlaneLogComparison
+import P21481.PlaneRayGrowth
+import P21481.PlaneSpanBound
+import P21481.PlaneRayExponent
+import P21481.PlaneAxialPair
+import P21481.PlaneAxisRays
+import P21481.PlaneNearProfile
