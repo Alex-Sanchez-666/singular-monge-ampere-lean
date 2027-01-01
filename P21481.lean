@@ -1925,3 +1925,8 @@ import P21481.PlaneChartInverseBound
 import P21481.PlaneChartWindow
 import P21481.PlaneSplitHeight
 import P21481.PlaneNearFromAxis
+import P21481.PlaneMomentPair
+import P21481.PlaneKernelBandLower
+import P21481.PlaneAxisIntegrable
+import P21481.PlaneMomentLower
+import P21481.PlaneNearAxialReduction

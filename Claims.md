@@ -1733,3 +1733,21 @@ The first two give [the required scales](P21481/PlaneSplitHeight.lean), includin
 3. Since $(AP/\sqrt H)^8\ge P$, [taking roots](P21481/PlaneVerticalWindow.lean) yields the required [uniform bound](P21481/PlaneChartWindow.lean) by a constant times $t AP/\sqrt H$.
 
 This argument needs no sharp logarithmic asymptotic for $A$.
+
+## Why the axial moment is positive
+
+Write $q(p)=T(p,0)$. For every $P\ge1$ the [moment estimate](P21481/PlaneMomentLower.lean) gives
+
+$$
+0<q(P)-q(-P)\le324P A(P).
+$$
+
+The [inverse is strictly increasing](P21481/PlaneAxisIntegrable.lean) because it is monotone and applying the horizontal derivative recovers $p$. The quadratic bound on $T$ makes the defining integral for $A(P)$ absolutely convergent. [Reflecting the integration variable](P21481/PlaneMomentPair.lean) gives
+
+$$
+2A(P)=\int_{\mathbb R}-\mathsf P_P'(p)\big(q(p)-q(-p)\big)\,dp.
+$$
+
+The integrand is nonnegative everywhere. Restrict to $[P,2P]$, where [the kernel derivative](P21481/PlaneKernelBandLower.lean) satisfies $-\mathsf P_P'(p)\ge 1/(162P^2)$. Monotonicity bounds the other factor below by $q(P)-q(-P)$. No symmetry of the potential is needed.
+
+The [updated low-height theorem](P21481/PlaneNearAxialReduction.lean) now needs just the logarithmic growth rate of $A$ and the uniform bound on the normalized inverse slope, in addition to the previously established geometric and coordinate data.
