@@ -1514,3 +1514,13 @@ import P21481.FrameTailNoBall
 import P21481.ShortCoreThreshold
 import P21481.ShortSliceDoubling
 import P21481.SplitShortSections
+import P21481.TwoAxisMap
+import P21481.TwoAxisRankBound
+import P21481.TwoAxisMass
+import P21481.TwoAxisGain
+import P21481.FarRankOfPair
+import P21481.GainBallThreshold
+import P21481.TwoAxisFailure
+import P21481.QuantitativeCore
+import P21481.MarginPower
+import P21481.ShortCoreRate

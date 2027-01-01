@@ -1017,4 +1017,20 @@ The second conclusion uses the following argument for the interior inclusion. Fi
 2. [Disjoint bands](P21481/FrameTailPacking.lean) give [small relative mass](P21481/FrameTailSmall.lean) for those ranks, even when $k=1$. The [normalized measure comparison](P21481/EntireRankUpper.lean) then [excludes a ball](P21481/FrameTailNoBall.lean) of the required radius in their slope image.
 3. Hence the [interior inclusion](P21481/ShortCoreThreshold.lean) holds for sufficiently small axis ratio. [Contraction](P21481/ShortDoublingOfCore.lean) proves the [doubling limit](P21481/ShortSliceDoubling.lean).
 
-The estimate gives no summable rate yet. The bounded-projection assertion of the short-plane lemma for $k\ge 2$ remains open.
+The limit alone does not control the accumulated error over infinitely many doublings. The next argument gives a rate when at least two axes are long.
+
+## A shrinking interior margin
+
+Fix the limiting short plane $F$ and put $B_j=L_t^{-1}K_{jt}$. Assume $k\ge 2$ and $\ell_{k+1}/\ell_1\le D t^{-\nu}$, with all $k$ long axes comparable to the diameter as in splitting. The [rate theorem](P21481/ShortCoreRate.lean) gives, for all sufficiently large $t$,
+
+$$
+z\in F,\qquad \overline B(L_t^{-1}z,t^{-\alpha})\subseteq B_2
+\quad\Longrightarrow\quad z\in K_t,
+\qquad \alpha=\frac{\nu}{2(d+3)}.
+$$
+
+The theorem states existence of an exponent. The [scalar estimate](P21481/MarginPower.lean) chooses the displayed value. The ball is ambient, even though its center lies over the fixed slice.
+
+**Why two axes?** Suppose the conclusion fails for a margin $\delta$. A [ball of slopes](P21481/TwoAxisFailure.lean) of radius $\delta/16$ must then come from a set of ranks on which [compression in two directions](P21481/TwoAxisGain.lean) gives a mass gain proportional to $\delta^{-(d+1)}$. Multiplying by the ball volume leaves [a factor proportional to $1/\delta$](P21481/GainBallThreshold.lean), contradicting the uniform mass bound for small $\delta$.
+
+The [quantitative inclusion](P21481/QuantitativeCore.lean) needs $64B\ell_{k+1}\le\delta^{d+3}R$, where $B$ bounds the normalized section and $R$ is a common lower bound for the long axes. Taking $R=c\ell_1$ explains the choice of exponent. Along $t,2t,4t,\ldots$ the margins form a summable geometric sequence. Turning this into a uniform bound on the projections still requires controlling the slice diameters and the rotation of the long planes.

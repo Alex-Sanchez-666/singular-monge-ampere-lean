@@ -19,7 +19,7 @@ How can a probability distribution have a unique median on the boundary of its s
 **Phase 1 covers 29 of 39 numbered statements.** Earlier results enter as [explicit hypotheses](#what-is-assumed). The count tracks statements of different difficulty.
 
 - **Proved** · Steps 1–8 of the [12-step plan](PROOF_PLAN.md), including local regularity, the median, limiting sections and [splitting](Claims.md#splitting-on-one-solution).
-- **In progress** · Step 9. The [short-slice doubling limit](Claims.md#doubling-on-the-fixed-plane) is proved. Boundedness of the projected sections for at least two long axes is next.
+- **In progress** · Step 9. [Short-slice doubling](Claims.md#doubling-on-the-fixed-plane) holds for all $k$. For $k\ge 2$ we now have a [power estimate](Claims.md#a-shrinking-interior-margin). Uniform boundedness of the projections remains open.
 - **Still open** · The global classification and the planar logarithmic law are among the remaining results.
 
 ### A short proof tour
@@ -114,6 +114,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What suffices for the doubling limit? | It suffices to show that points in the fixed short slice of the doubled section with a fixed normalized interior margin eventually belong to the original section. | [Reduction](P21481/ShortDoublingOfCore.lean) · [Proof guide](Claims.md#contracting-the-short-slice) |
 | What would failure of the interior inclusion cost? | A whole ball of slopes would have to come from ranks far from zero in a thin ellipsoid. | [Mass estimate](P21481/CoreFailureMass.lean) · [Proof guide](Claims.md#mass-forced-by-a-missing-point) |
 | Does doubling the height enlarge the short slice? | On the fixed plane the ratio of slice volumes tends to one, including when there is only one long axis. | [Doubling](P21481/ShortSliceDoubling.lean) · [Both estimates](P21481/SplitShortSections.lean) · [Proof guide](Claims.md#doubling-on-the-fixed-plane) |
+| How much of the doubled slice lies in the original section? | With at least two long axes, the only possible exceptions lie within a shrinking boundary layer in normalized coordinates. | [Rate](P21481/ShortCoreRate.lean) · [Proof guide](Claims.md#a-shrinking-interior-margin) |
 
 </details>
 
@@ -176,7 +177,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/short-doubling-axioms.txt) · [Source checksums](verification/short-doubling.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/quantitative-core-axioms.txt) · [Source checksums](verification/quantitative-core.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
