@@ -2085,3 +2085,7 @@ import P21481.MedianStrongTests
 import P21481.MedianMassError
 import P21481.MedianRelativeLimit
 import P21481.MedianRelativeTests
+import P21481.MedianImageUpper
+import P21481.MedianMovingTest
+import P21481.MedianMovingDensity
+import P21481.MedianImageMass

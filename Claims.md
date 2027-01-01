@@ -2003,3 +2003,13 @@ Extend $p$ by zero outside the open support $X$. Suppose the average of $|p-b|$ 
 Only the upper bound $|X\cap B_r(m)|\le |B_r(m)|$ is needed. Multiply the [mean error](P21481/MedianMassError.lean) by this volume and [change variables](P21481/MedianBallChange.lean) with $r=sR$. The factor $s^{-d}$ cancels, giving [local integral convergence](P21481/MedianRelativeLimit.lean) on each fixed ball $B_R(0)$. The [local density bound](P21481/MedianErrorBound.lean) controls the error when [approximating integrable tests](P21481/MedianStrongTests.lean) by bounded ones.
 
 Thus [condition (1)](P21481/MedianRelativeTests.lean) holds along the full limit $s=a^{1/d}\downarrow0$. The argument allows $m$ on the boundary.
+
+### Testing on moving subgradient images
+
+The weak-star hypothesis tests a fixed set, yet the subgradient images $E_i=\partial u_i(A)$ vary with the scale. For a compact $A$, let $E=\partial U(A)$.
+
+1. Under pointwise convergence along an ultrafilter, expanding domains and uniform slope bounds on $A$, [every open neighbourhood of $E$ eventually contains $E_i$](P21481/MedianImageUpper.lean).
+2. Suppose also that $E$ is compact, $E_i$ measurable and $|E_i|\to |E|$. Inside a common compact bound $K$, take a fixed test set $O$ by intersecting $K$ with an open neighbourhood of $E$ of nearly minimal volume. For a locally bounded error $q_i$, the [cost of replacing the test set](P21481/MedianMovingTest.lean) is at most $C(|O|-|E_i|)$.
+3. If $m+s_i E_i\subset\overline X$, the null boundary of the convex support permits [removal of the support indicator](P21481/MedianMovingDensity.lean) almost everywhere on $E_i$.
+
+Thus if the scaled transport integral over $E_i$ is eventually $r$, then [the limiting mass is $r=b|E|$](P21481/MedianImageMass.lean). Applying this lemma to the median still requires the volume convergence and transport identity.

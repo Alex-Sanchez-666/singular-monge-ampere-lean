@@ -172,7 +172,7 @@ The [converse direction](Claims.md#testing-the-density-against-integrable-functi
 
 **When does the density condition hold?** If the average of $|p-b|$ on $X\cap B_r(m)$ tends to zero, [the weak-star condition holds at every scale](Claims.md#from-relative-lebesgue-values-to-weak-star-tests) as $a\downarrow0$. This step allows a boundary median.
 
-The implication from density convergence to the radial quantile limit remains open.
+The implication from density convergence to the radial quantile limit remains open. One step is now proved for [moving subgradient images](Claims.md#testing-on-moving-subgradient-images) whose volumes converge.
 
 ## Checking the proofs
 
@@ -183,7 +183,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/relative-density-axioms.txt) · [Source checksums](verification/relative-density.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/moving-images-axioms.txt) · [Source checksums](verification/moving-images.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
