@@ -114,6 +114,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Why is the ratio two useful? | At level one it supplies both a common inner ball and a uniform bound on the first crossing. | [Argument](Claims.md#uniform-bounds-at-level-one) · [Lean](P21481/EntireOfTunedSections.lean) |
 | Why does exhaustion produce a limit? | Contraction expands an inner ball at each doubling of the height. This gives local compactness. | [Argument](Claims.md#compactness-on-expanding-domains) · [Lean](P21481/OrderedExhaustionLimit.lean) |
 | Does the limit satisfy the equation? | Test the equation inside a fixed ball, then increase the radius. No boundary mass is needed. | [Argument](Claims.md#passing-the-equation-to-the-limit) · [Lean](P21481/EntireOfOrderedDomains.lean) |
+| Can a line be the fast space? | Yes. The limit after division by the spherical maximum is the squared norm of projection onto the prescribed line. | [Realization](P21481/RealizeFast.lean) · [Normalization](Claims.md#spherical-normalization) |
 | Which block grows faster? | Symmetry and axial order select the first block once a proper nonzero profile is known. | [Proof guide](Claims.md#selecting-the-fast-block) · [Two-sided bounds](P21481/OrderedFastGrowth.lean) |
 
 </details>
