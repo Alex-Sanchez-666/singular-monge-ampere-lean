@@ -1544,3 +1544,10 @@ import P21481.SupportWitness
 import P21481.SupportIncrement
 import P21481.ShortSupportLimit
 import P21481.CylinderRestriction
+import P21481.SlopesDenseCarrier
+import P21481.CarrierConjugate
+import P21481.CarrierTranslation
+import P21481.FiniteConjugatePower
+import P21481.CarrierSuperadditive
+import P21481.CylinderLimitConvex
+import P21481.CylinderLimitSplit

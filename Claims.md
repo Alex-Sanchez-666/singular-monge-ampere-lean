@@ -1096,4 +1096,26 @@ $$
 H(0,z)=h_J(z),\qquad 0\le H(x,z)\le H(x,0)+h_J(z).
 $$
 
-This conditional statement does not establish existence of a joint limit. The reverse inequality, the long-direction profile and its normalization still require proof.
+This conditional statement does not establish existence of a joint limit. The next argument gives the reverse inequality under additional hypotheses.
+
+## Why the limit splits
+
+The [splitting theorem for candidate limits](P21481/CylinderLimitSplit.lean) starts with pointwise convergence of the two-scale potentials along a sequence. It uses the compact base and normalization from the preceding section and two additional inputs.
+
+* On the long plane $V$, the limit satisfies $H(x)=c\lVert x\rVert^{1+1/k}$ with $c>0$.
+* The slope image of the whole space has positive Haar measure. The slope image of the complement of $V$ has measure zero.
+
+Then for $x\in V$ and $z\in V^\perp$,
+
+$$
+H(x+z)=H(x)+H(z)=c\lVert x\rVert^{1+1/k}+h_J(z).
+$$
+
+**How the lower bound works.** Put $D=\mathrm{dom}\,H^*$ and $G(p)=\sup_{y\in V}(\langle y,p\rangle-H(y))$. [Power growth](P21481/FiniteConjugatePower.lean) makes $G$ finite everywhere.
+
+1. [Density](P21481/SlopesDenseCarrier.lean). Some positive sublevel of the conjugate has positive volume, hence interior. Enlarge it to contain any prescribed point of $D$. Interior points are attained slopes. Every open ball in the interior has positive volume, so it meets the slopes attained on $V$.
+2. [Restricted conjugacy](P21481/CarrierConjugate.lean). For a slope $p$ attained on $V$, one has $\langle y,p\rangle-H(y)\le G(p)$ for all $y$. Continuity of the finite convex function $G$ extends this to $\overline D$.
+3. [Translation](P21481/CarrierTranslation.lean). If a translate $p+v$ of a point of $D$ by $v\in V$ lay outside $\overline D$, a separating direction $w$ would give a linear upper bound on $H(tw)$. Combining with the linear bound on the opposite short component gives a linear bound in a nonzero long direction, contradicting finiteness of $G$.
+4. [Combine two slopes](P21481/CarrierSuperadditive.lean). Take $q\in\partial H(x)$ and $p\in\partial H(z)$. The slope candidate $r=p+P_V(q-p)$ lies in $\overline D$. Its long component gives $G(r)=\langle x,r\rangle-H(x)$, and its short component gives $\langle z,r\rangle\ge H(z)$. Step 2 at $y=x+z$ proves the lower bound.
+
+This argument avoids differentiating the conjugate along fibers. It remains to establish subsequential compactness, the long profile and limiting measure from the equation, and the precise coefficient independent of the sequence.
