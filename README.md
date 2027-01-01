@@ -38,7 +38,13 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 | 10–11 | Open | Planar logarithmic asymptotics, tangents, contrast and oscillation |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
-**Current question.** Can one prescribe the subspace of fast growth? The [ellipsoid construction](P21481/OrderedEntireSolution.lean#L41) gives a nonradial entire solution whose level-one crossings in two orthogonal directions have ratio $2$. [Nonradiality forces axis splitting](P21481/ExactNonradialSplit.lean). It remains to identify the limiting plane and profile. [Follow the construction](Claims.md#continuity-and-the-entire-solution) · [Growth from splitting for $k\ge 2$](P21481/ExactSplitGrowthProfile.lean)
+**Can one prescribe the fast directions?** The [ellipsoid construction](P21481/OrderedEntireSolution.lean#L41) gives a nonradial solution. Its [long axes converge to the chosen plane](P21481/OrderedSplitPlane.lean), even for a line. For $2\le k<d$, [the full growth estimate](P21481/RealizeFastHigher.lean) holds globally on the two blocks.
+
+$$
+1+U(x,z)\asymp 1+|x|^{1+1/k}+|z|.
+$$
+
+For $k=1$, passing from the [local rescaling](Claims.md#identifying-the-fast-plane) to convergence normalized by the spherical maximum remains open.
 
 ## Checking the proofs
 
@@ -49,7 +55,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/nonradial-split-axioms.txt) · [Source checksums](verification/nonradial-split.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/fast-plane-axioms.txt) · [Source checksums](verification/fast-plane.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

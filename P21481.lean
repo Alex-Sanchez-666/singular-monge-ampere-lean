@@ -1683,3 +1683,9 @@ import P21481.EllipsoidSolutionSandwich
 import P21481.EllipsoidUnshiftLimit
 import P21481.OrderedEntireSolution
 import P21481.ExactNonradialSplit
+import P21481.ProjectedBallGain
+import P21481.ChartSmallBound
+import P21481.ChartLocalProfile
+import P21481.OrderedLocalPlane
+import P21481.OrderedSplitPlane
+import P21481.RealizeFastHigher

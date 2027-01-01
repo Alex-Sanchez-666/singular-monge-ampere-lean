@@ -18,7 +18,7 @@ theorem split_chart_limit
     (hd : Module.finrank ℝ E = d)
     (u : EntirePotential μ) (L : ℝ → E ≃ₗ[ℝ] E) (a : ℝ → E) (hf : SectionFrames u.f L a)
     (p : ∀ t, PrincipalFrame (L t) d) (k : Fin d) (hs : AxisSplitting u.f L p k)
-    (hu : u.Pinched 0) (hk : 2 ≤ k.val)
+    (hu : u.Pinched 0) (hk : 0 < k.val)
     (V : Submodule ℝ E)
     (hv : Tendsto (fun t => (longPlane (p t).w k.val).starProjection) atTop (𝓝 V.starProjection)) :
     ∃ X : C(Ioi (0:ℝ), NonemptyCompacts E),

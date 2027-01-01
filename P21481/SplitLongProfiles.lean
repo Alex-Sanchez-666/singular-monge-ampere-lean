@@ -30,7 +30,7 @@ theorem split_long_profiles
           atTop (𝓝 (c * ‖x‖ ^ (1+1/(k.val:ℝ)))) := by
   have hu' := hu.mono (by norm_num : (0:ℝ) ≤ 1/2)
   obtain ⟨V,hv,hlim,_,_,_,hsub⟩ := split_cylinder_compactness μ hd u hu' L a hf p k hk hs
-  obtain ⟨X,hr,hchart⟩ := split_chart_limit alex bl bm' bm hd u L a hf p k hs hu hk V hlim
+  obtain ⟨X,hr,hchart⟩ := split_chart_limit alex bl bm' bm hd u L a hf p k hs hu (by omega) V hlim
   obtain ⟨C,_,hdiam⟩ := split_diameter_power_upper μ u hu' L a hf p k hk hs
   have he : u.ν = ENNReal.ofReal 1 • singularRadialMeasure μ := by
     ext S hS

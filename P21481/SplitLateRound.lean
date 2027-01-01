@@ -1,3 +1,4 @@
+import P21481.RankOneExact
 import P21481.SplitLateRankLower
 import P21481.SplitLateRankUpper
 import P21481.LeastAxisProfile
@@ -20,7 +21,7 @@ theorem split_late_round
     (u : EntirePotential μ) (L : ℝ → E ≃ₗ[ℝ] E) (a : ℝ → E) (hf : SectionFrames u.f L a)
     (p : ∀ t, PrincipalFrame (L t) d) (k : Fin d) (hs : AxisSplitting u.f L p k)
     {X : C(Ioi (0:ℝ), NonemptyCompacts E)}
-    (hx : X ∈ lateFamily (fun _ => rotatedInputs u) (fun _ => 1)) (hu : u.Pinched 0) (hk : 2 ≤ k.val) :
+    (hx : X ∈ lateFamily (fun _ => rotatedInputs u) (fun _ => 1)) (hu : u.Pinched 0) (hk : 0 < k.val) :
     ∀ v, (X v : Set E) = (Submodule.span ℝ (sectionDomain X)).subtype ''
       closedBall 0 ((1/2)*v.val^((k.val:ℝ)+1)⁻¹) := by
   let U := fun _ : ℕ => rotatedInputs u
@@ -46,8 +47,10 @@ theorem split_late_round
   have : Nontrivial W := Module.finrank_pos_iff.mp (by omega : 0 < Module.finrank ℝ W)
   have law := (least_power_laws μ W Measure.addHaar hx
     (fun Y hy => eq.ge.trans (hmin Y hy)) B
-    (fun v hv' hz' _ hno => radial_of_no_loss Measure.addHaar (alex W) (bl W) (bm' W)
-      (by omega) v hv' hno)
+    (fun v hv' hz' hs' hno => by
+      by_cases h1 : Module.finrank ℝ W = 1
+      · exact rank_one_exact Measure.addHaar h1 v hv' hz' hs'
+      exact radial_of_no_loss Measure.addHaar (alex W) (bl W) (bm' W) (by omega) v hv' hno)
     G c e hg he hv hc hc' he₀ he' hf' h0 hn hz hmass).1
   obtain ⟨O,_,_,_,ho,hn',_,hdom,_⟩ := hw
   rw [sectionDomain_span W W.closed_of_finiteDimensional ho hn' hdom,← hdim]

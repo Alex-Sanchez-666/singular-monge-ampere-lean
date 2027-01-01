@@ -17,7 +17,7 @@ theorem round_chart_trace (V : Submodule ℝ E) {k : ℕ} (hk : 0 < k)
     {H : E → ℝ} (hu : ∀ x ∈ V, Tendsto (fun n => f (b n • x)/t n) atTop (𝓝 (H x)))
     (hpos : ∃ x ∈ V, 0 < H x) :
     ∃ c > (0:ℝ), ∀ x ∈ V, H x = c * ‖x‖^(1+1/(k:ℝ)) := by
-  obtain ⟨c,hc'⟩ := round_gain_power hk D
+  obtain ⟨c,_,hc'⟩ := round_gain_power hk D
   have h (x) (hx : x ∈ V) : H x = c * ‖x‖^(1+1/(k:ℝ)) := by
     have h2 := (hu _ (V.smul_mem (2:ℝ) hx)).bddAbove_range
     have he := chart_conjugate_limit hc hn hz hp hA hb hd (hu x hx) h2
