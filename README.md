@@ -2,9 +2,14 @@
 
 **Qihang Wang and Weiye Li** · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [arXiv PDF](https://arxiv.org/pdf/2612.45031)
 
-**Lean 4 · Phase 1 in progress** &nbsp; [Proof guide](GUIDE.md) · [39 statements](Claims.md) · [12-step plan](PROOF_PLAN.md) · [Verification](#checking-the-proofs)
+**Lean 4 · Phase 1** &nbsp; 36 of 39 numbered statements covered under explicit literature hypotheses.
 
-[Median](#why-is-the-median-a-single-point) · [Progress](#how-far-is-the-lean-formalization) · [Classification](#which-growth-rates-are-possible) · [Planar case](#why-is-the-planar-case-special)
+| Start here | What you will find |
+|---|---|
+| [Mathematical overview](GUIDE.md#a-short-proof-tour) | The argument from section geometry to a unique median |
+| [Statement index](Claims.md) | Individual results and links to their Lean proofs |
+| [Remaining work](#how-far-is-the-lean-formalization) | The three open statements and the [12-step plan](PROOF_PLAN.md) |
+| [Verification](#checking-the-proofs) | Build instructions, sources and axiom dependencies |
 
 ## Why is the median a single point?
 
@@ -165,6 +170,8 @@ converge locally uniformly to $(b\omega_d)^{-1/d}\|x\|^{1/d-1}x$ for some $b>0$,
 
 The [converse direction](Claims.md#testing-the-density-against-integrable-functions) of the tangent theorem then gives $m\in X$ and local weak-star convergence of the rescaled density to $b$. We also obtain [Hausdorff convergence of the central regions](Claims.md#geometry-of-a-radial-tangent) and [weak convergence of their conditional laws](Claims.md#the-limiting-conditional-law) to the corresponding ball and its uniform distribution.
 
+**When does the density condition hold?** If the average of $|p-b|$ on $X\cap B_r(m)$ tends to zero, [the weak-star condition holds at every scale](Claims.md#from-relative-lebesgue-values-to-weak-star-tests) as $a\downarrow0$. This step allows a boundary median.
+
 The implication from density convergence to the radial quantile limit remains open.
 
 ## Checking the proofs
@@ -176,7 +183,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/tangent-converse-axioms.txt) · [Source checksums](verification/tangent-converse.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/relative-density-axioms.txt) · [Source checksums](verification/relative-density.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

@@ -2079,3 +2079,9 @@ import P21481.MedianWeakTests
 import P21481.MedianRootScale
 import P21481.MedianDensityTests
 import P21481.MedianTangentConverse
+import P21481.MedianBallChange
+import P21481.MedianErrorBound
+import P21481.MedianStrongTests
+import P21481.MedianMassError
+import P21481.MedianRelativeLimit
+import P21481.MedianRelativeTests

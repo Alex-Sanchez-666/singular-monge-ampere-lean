@@ -1995,3 +1995,11 @@ $$
 $$
 
 The [change of variables](P21481/MedianDensityChange.lean) converts the observation measure limit to the density pairing for continuous tests. The [local density bound](P21481/MedianLocalBound.lean) supplies a single constant on a fixed neighborhood of the median. For each compact support the rescaled points eventually enter this neighborhood. This order of quantifiers makes the [approximation error](P21481/MedianPairError.lean) uniform even as the support of the continuous approximant changes. The [extension to integrable tests](P21481/MedianWeakTests.lean) and [support indicator](P21481/MedianDensityTests.lean) give the stated limit.
+
+### From relative Lebesgue values to weak-star tests
+
+Extend $p$ by zero outside the open support $X$. Suppose the average of $|p-b|$ on $X\cap B_r(m)$ tends to zero. How much of the ball must lie inside $X$?
+
+Only the upper bound $|X\cap B_r(m)|\le |B_r(m)|$ is needed. Multiply the [mean error](P21481/MedianMassError.lean) by this volume and [change variables](P21481/MedianBallChange.lean) with $r=sR$. The factor $s^{-d}$ cancels, giving [local integral convergence](P21481/MedianRelativeLimit.lean) on each fixed ball $B_R(0)$. The [local density bound](P21481/MedianErrorBound.lean) controls the error when [approximating integrable tests](P21481/MedianStrongTests.lean) by bounded ones.
+
+Thus [condition (1)](P21481/MedianRelativeTests.lean) holds along the full limit $s=a^{1/d}\downarrow0$. The argument allows $m$ on the boundary.
