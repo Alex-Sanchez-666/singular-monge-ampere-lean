@@ -107,6 +107,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Do the long directions stabilize? | Under the one-step growth and determinant estimates and a lower bound on the relative long lengths, the orthogonal projections converge in operator norm to a projection of rank $k$. | [Conditional limit](P21481/SectionPlaneLimit.lean) · [Proof guide](Claims.md#convergence-of-the-long-planes) |
 | How much of a late section survives projection? | Once the next relative axis is small, projection onto the first $k$ directions contains a ball centered at zero of radius one quarter of the diameter. | [Uniform estimate](P21481/LateCenteredProjection.lean) · [Proof guide](Claims.md#centered-projections-of-late-sections) |
 | Where does the small axis ratio first come from? | Along a sequence approaching a minimum-dimensional limit, the next axis becomes arbitrarily short relative to the first, uniformly over admissible frames. | [Entry estimate](P21481/LateAxisEntry.lean) · [Proof guide](Claims.md#entry-into-the-small-axis-regime) |
+| How fast do the long axes grow? | With a sufficiently small next-axis ratio, increasing height by a factor $H$ increases the diameter by at least $H^{1/(k+1)}/2$. Each long axis grows by at least the corresponding factor divided by $4B$. | [Long axes](P21481/UniformLongGrowth.lean) · [Proof guide](Claims.md#growth-of-the-long-axes) |
 
 </details>
 
@@ -169,7 +170,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/axis-entry-axioms.txt) · [Source checksums](verification/axis-entry.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/long-growth-axioms.txt) · [Source checksums](verification/long-growth.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

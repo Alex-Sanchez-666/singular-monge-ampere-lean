@@ -1468,3 +1468,8 @@ import P21481.AxisOuterDiameter
 import P21481.NormalDistanceBound
 import P21481.AxisRatioDistance
 import P21481.LateAxisEntry
+import P21481.UniformThinTest
+import P21481.ChartDiameterLimit
+import P21481.UniformDiameterGrowth
+import P21481.LongAxisGrowth
+import P21481.UniformLongGrowth

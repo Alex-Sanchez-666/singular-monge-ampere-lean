@@ -928,4 +928,18 @@ $$
 
 Choose a [unit vector](P21481/TransverseAxis.lean) among the first $k+1$ principal directions whose image is perpendicular to the plane. Two points of the inner ball separated by that vector give a transverse segment. After normalization, [each endpoint](P21481/NormalDistanceBound.lean) lies within $d_H(A,K)$ of the plane. The [outer diameter bound](P21481/AxisOuterDiameter.lean) converts this to the displayed estimate.
 
-[Passing to a minimum-dimensional limit](P21481/LateAxisEntry.lean) gives an arbitrarily small ratio at arbitrarily large indices and relative heights, for every admissible frame at the chosen section. The one-step growth and determinant bounds and their use in propagation remain open.
+[Passing to a minimum-dimensional limit](P21481/LateAxisEntry.lean) gives an arbitrarily small ratio at arbitrarily large indices and relative heights, for every admissible frame at the chosen section.
+
+## Growth of the long axes
+
+Fix $H>1$ and put $q=H^{1/(k+1)}$. Under the minimum-dimension and roundness conclusions, sufficiently late sections with sufficiently small next-axis ratio satisfy
+
+$$
+a(Ht)\ge (q/2)a(t),\qquad B\ell_j(Ht)\ge(q/8)\ell_j(t)\quad(1\le j\le k).
+$$
+
+1. The [uniform test](P21481/UniformThinTest.lean) reduces a failure to a sequence whose limiting dimension is exactly $k$.
+2. The [diameter ratio](P21481/ChartDiameterLimit.lean) converges to the diameter of the limiting section at $H$. Its radius is $q/2$, so the [uniform diameter estimate](P21481/UniformDiameterGrowth.lean) follows.
+3. [Nesting](P21481/SectionAxisBetween.lean) controls the next-axis ratio at $Ht$ by $HB^2$ times its initial value. Taking a smaller initial threshold lets us apply the centered projection estimate there. [Comparison with the diameter](P21481/LongAxisGrowth.lean) yields the [simultaneous bounds](P21481/UniformLongGrowth.lean) in any admissible frames.
+
+The determinant estimate and the iteration on a single solution remain open.
