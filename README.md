@@ -122,6 +122,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Where does the limiting mass go? | For the exact equation and at least two long directions, the limit measure is the projected radial measure times the original density constant. | [Measure identity](P21481/CylinderLimitMass.lean) · [Application](P21481/CylinderExactSplit.lean) · [Proof guide](Claims.md#mass-on-the-long-plane) |
 | What fixes the leading coefficient? | Compute the slope mass over the punctured unit ball in the long plane in two ways. The answer depends on the volume of the short base. | [Coefficient](P21481/CylinderCoefficient.lean) · [Conditional convergence](P21481/CylinderLimitOfProfiles.lean) · [Proof guide](Claims.md#the-two-scale-coefficient) |
 | Why is pointwise control enough? | Compactness of the short base controls transverse increments. Convexity then gives local uniform convergence along a further subsequence. | [Compactness](P21481/CylinderSubsequence.lean) · [Reduction](P21481/CylinderLongProfiles.lean) |
+| Do two-scale limits exist along subsequences? | Yes, for a split solution with at least two long axes. The section diameter satisfies $a(t)^{k+1}\le Ct$ at large heights. | [Diameter](P21481/SplitDiameterPowerUpper.lean) · [Compactness](P21481/SplitCylinderCompactness.lean) · [Argument](Claims.md#compactness-for-split-solutions) |
 
 </details>
 
@@ -184,7 +185,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/cylinder-compactness-axioms.txt) · [Source checksums](verification/cylinder-compactness.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/split-compactness-axioms.txt) · [Source checksums](verification/split-compactness.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

@@ -1577,3 +1577,8 @@ import P21481.CylinderPointwiseBound
 import P21481.ConvexFamilySubsequence
 import P21481.CylinderSubsequence
 import P21481.CylinderLongProfiles
+import P21481.LongMomentUpper
+import P21481.SplitVolumeLower
+import P21481.SplitDiameterPowerUpper
+import P21481.PowerDiameterBound
+import P21481.SplitCylinderCompactness

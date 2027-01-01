@@ -1170,3 +1170,20 @@ The subsequence must work simultaneously for every $x\in V$. The constant may in
 3. Uniqueness of pointwise limits preserves the long profile on this further subsequence. The [mass calculation](#the-two-scale-coefficient) now fixes the same coefficient for every limit.
 
 The pointwise power law above remains to be proved for the solutions in the paper.
+
+## Compactness for split solutions
+
+Assume the normalized measure bounds with error $1/2$, John frames for the sections $K_t$, and axis splitting with $k\ge 2$. Write $a(t)=\operatorname{diam} K_t$ and let $D_t$ be the absolute determinant of the frame map. We prove
+
+$$
+b\,a(t)^k\le D_t\le A\,t/a(t)
+$$
+
+for all sufficiently large $t$, with $b,A>0$ independent of height.
+
+* **Lower bound.** The first $k$ axes each have length at least $c\,a(t)$. Nesting with $K_1$ bounds each remaining length away from zero. [Multiply the axis lengths.](P21481/SplitVolumeLower.lean)
+* **Upper bound.** Rotate the input of the normalized adjoint to align the long directions with a fixed plane. The preimage of the unit ball lies in the cylinder over that plane’s unit ball. Its radial mass is finite for $k\ge 2$. This [uniform angular moment estimate](P21481/LongMomentUpper.lean) and the normalized mass comparison give the [diameter estimate](P21481/SplitDiameterPowerUpper.lean).
+
+For a slope $y$ at $z$, put $r=\lVert z\rVert\lVert y\rVert$. Then $u(z)\le r$ and $0,y\in K_r$. For large $r$ we obtain $r^k\le C\lVert z\rVert^{k+1}$. At $z=t^{k/(k+1)}x$ this [bounds the quotient](P21481/PowerDiameterBound.lean) by a constant depending on $x$. Bounded $r$ is immediate as $t\to\infty$.
+
+Thus [every sequence of heights tending to infinity has a locally uniformly convergent two-scale subsequence](P21481/SplitCylinderCompactness.lean). This argument needs no power profile assumption. Identifying the limit on the long plane for the exact equation remains open.
