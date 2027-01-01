@@ -29,13 +29,13 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 
 ## How far is the Lean formalization?
 
-**34 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The five open statements concern planar asymptotics and tangent limits.
+**35 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The four open statements concern transverse sections in the plane, tangents, contrast and oscillation.
 
 | Steps | Status | Scope |
 |---|---|---|
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
 | 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
-| 10 | In progress | [Planar Green identity and logarithmic asymptotics](Claims.md#the-partial-legendre-transform) |
+| 10 | In progress | [Planar logarithmic asymptotic](P21481/PlaneLogAsymptotic.lean) proved in phase 1. The transverse corollary remains open. |
 | 11 | Open | Tangents, contrast and oscillation |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
@@ -58,7 +58,15 @@ For **every** $D>0$, the [radial model](P21481/ExactDensity.lean) realizes $k=d$
 
 ## Why is the planar case special?
 
-For a nonradial solution in dimension two, the limiting subspace is a line. Choose $x$ along that line and $y$ perpendicular to it. The partial Legendre transform replaces $x$ by the slope $p=U_x(x,y)$ while keeping $y$ fixed.
+**[Planar theorem](P21481/PlaneLogAsymptotic.lean) · proved in phase 1.** For a nonradial normalized entire solution of the exact equation in dimension two, there are a unit vector $e$ and a constant $c_U>0$ such that
+
+$$
+\frac{\log R}{R^2}U(Rx)\longrightarrow c_U\langle x,e\rangle^2
+$$
+
+locally uniformly in $x$. The factor $\log R$ distinguishes the planar case from a pure quadratic scaling.
+
+The limiting subspace is a line. Choose $x$ along that line and $y$ perpendicular to it. The partial Legendre transform replaces $x$ by the slope $p=U_x(x,y)$ while keeping $y$ fixed.
 
 | Question | Proof |
 |---|---|
@@ -108,6 +116,7 @@ $$
 $$
 
 The [proof of the balance](Claims.md#the-logarithmic-balance) uses the phase 1 literature hypotheses.
+
 ### How fast does the moment grow?
 
 The [section diameter estimate](Claims.md#the-axial-lower-bound-from-sections) supplies the lower bound needed by the [differential inequality](Claims.md#from-the-balance-to-a-limit). For every aligned frame, [the moment limit theorem](P21481/PlaneEntireMomentLimit.lean) gives a constant $b>0$ with
@@ -116,7 +125,7 @@ $$
 \lim_{P\to\infty}\frac{A(P)}{\log P}=2b.
 $$
 
-The next step is to transfer this limit from the smoothed moment to the original convex potential.
+To [return to the potential](Claims.md#the-planar-logarithmic-asymptotic), choose $P=M_U(R)/R$. At this scale the inverse slope divided by $R$ converges to $u/2$ at input $Pu$. Integrating this limit determines the normalization of $M_U(R)$ and hence the locally uniform limit above.
 
 ## Checking the proofs
 
@@ -127,7 +136,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/entire-moment-axioms.txt) · [Source checksums](verification/entire-moment.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/planar-theorem-axioms.txt) · [Source checksums](verification/planar-theorem.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

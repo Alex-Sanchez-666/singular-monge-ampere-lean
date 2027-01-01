@@ -2008,3 +2008,15 @@ import P21481.PlaneAxialSection
 import P21481.PlaneDiameterFloor
 import P21481.PlaneEntireDiameter
 import P21481.PlaneEntireMomentLimit
+import P21481.PlaneInverseLimit
+import P21481.PlaneMomentDilation
+import P21481.PlaneMomentPositiveModel
+import P21481.PlaneNaturalScale
+import P21481.PlaneMomentDomination
+import P21481.PlaneMomentDct
+import P21481.PlaneLineProjection
+import P21481.PlaneScalarTransfer
+import P21481.PlaneLocalTransfer
+import P21481.PlaneScaledMomentLimit
+import P21481.PlaneProfileTransfer
+import P21481.PlaneLogAsymptotic

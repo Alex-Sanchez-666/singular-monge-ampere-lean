@@ -40,7 +40,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | tangent.tex 41 | theorem | th:contrast | 8486fbc7aed5270a | open |
 | tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | open |
 | cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | proved by cone_shape in PrescribedCone.lean for j ≥ 2 and 2j < d-1, including all intervals and positive-curvature sections. ConeJacobianBounds discharges the determinant premise in ConeDetReduction |
-| planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | open |
+| planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | [proved in phase 1](#the-planar-logarithmic-asymptotic) · [Lean](P21481/PlaneLogAsymptotic.lean) |
 | planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | [proved in phase 1](#the-planar-green-identity) · [Lean](P21481/PlaneGreen.lean) |
 | log-balance.tex 133 | corollary | cor:planar-transverse | 5a4f8c63493868a1 | open |
 
@@ -1880,7 +1880,7 @@ $$
 A(P)\log\frac{P}{A(P)}=2\int_1^P A(s)\frac{ds}{s}+O(1+A(P)).
 $$
 
-This is an intermediate equation in the proof of the planar theorem. The moment limit is established below. Its transfer back to the original potential remains open.
+This is an intermediate equation in the proof of the planar theorem. The moment limit is established below. The final transfer is given below.
 
 ### From the balance to a limit
 
@@ -1911,3 +1911,22 @@ P^2\le\operatorname{diam}(K_t)^2\le C Pq(P)\log(Pq(P)).
 $$
 
 The ray exponent yields $\log q(P)\le 2\log P$ eventually. Cancelling $P$ proves the [required bound](P21481/PlaneDiameterFloor.lean) $P\le3Cq(P)\log P$. Thus the [entire moment theorem](P21481/PlaneEntireMomentLimit.lean) derives the positive finite limit from the planar equation with the same phase 1 literature hypotheses as the Green theorem.
+
+### The planar logarithmic asymptotic
+
+[The planar theorem](P21481/PlaneLogAsymptotic.lean) gives a unit vector $e$ and a positive constant $c_U$ for every normalized nonradial entire solution of the exact equation in dimension two, relative to the phase 1 literature hypotheses. The convergence is locally uniform in the full spatial variable.
+
+Here is a direct way to recover the potential from the moment. Write $M=M_U(R)$, $P=M/R$ and $q(p)=T(p,0)$. The [scale tends to infinity](P21481/PlaneNaturalScale.lean) and $\log P/\log R\to1$. On the limiting axis, the rescaled potential converges to $x^2$. Testing supporting lines on either side of $u/2$ gives the [inverse limit](P21481/PlaneInverseLimit.lean)
+
+$$
+q(Pu)/R\longrightarrow u/2.
+$$
+
+The [two ray bounds](P21481/PlaneMomentDomination.lean) give $|q(Pu)/R|\le8(1+|u|)^2$ for all $u$ and all sufficiently large $R$. [Dilating the kernel](P21481/PlaneMomentDilation.lean) and applying [dominated convergence](P21481/PlaneMomentDct.lean) yields
+
+$$
+\frac{P}{R}A(P)\longrightarrow d
+=-\int_{\mathbb R}\mathsf{P}_1'(u)\frac u2\,du>0.
+$$
+
+[Positivity](P21481/PlaneMomentPositiveModel.lean) suffices here. Dividing by $A(P)/\log R\to2b$ gives the [scalar normalization](P21481/PlaneScalarTransfer.lean) $M_U(R)\log R/R^2\to d/(2b)$. The [profile transfer](P21481/PlaneProfileTransfer.lean) multiplies this scalar limit by the locally uniform normalized profile. The [rank-one projection formula](P21481/PlaneLineProjection.lean) gives the claimed square of the inner product.
