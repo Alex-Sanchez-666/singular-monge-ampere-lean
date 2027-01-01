@@ -107,7 +107,16 @@ $$
 \le C(1+A(P)).
 $$
 
-The [proof of the balance](Claims.md#the-logarithmic-balance) uses the phase 1 literature hypotheses. The [differential inequality](Claims.md#from-the-balance-to-a-limit) gives a finite, strictly positive limit for $A(P)/\log P$ under an axial lower bound. Deriving that bound from the section geometry is the next step.
+The [proof of the balance](Claims.md#the-logarithmic-balance) uses the phase 1 literature hypotheses.
+### How fast does the moment grow?
+
+The [section diameter estimate](Claims.md#the-axial-lower-bound-from-sections) supplies the lower bound needed by the [differential inequality](Claims.md#from-the-balance-to-a-limit). For every aligned frame, [the moment limit theorem](P21481/PlaneEntireMomentLimit.lean) gives a constant $b>0$ with
+
+$$
+\lim_{P\to\infty}\frac{A(P)}{\log P}=2b.
+$$
+
+The next step is to transfer this limit from the smoothed moment to the original convex potential.
 
 ## Checking the proofs
 
@@ -118,7 +127,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/moment-ode-axioms.txt) · [Source checksums](verification/moment-ode.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/entire-moment-axioms.txt) · [Source checksums](verification/entire-moment.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

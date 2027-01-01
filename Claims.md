@@ -1880,7 +1880,7 @@ $$
 A(P)\log\frac{P}{A(P)}=2\int_1^P A(s)\frac{ds}{s}+O(1+A(P)).
 $$
 
-This is an intermediate equation in the proof of the planar theorem. The limiting constant and the transfer back to the original potential remain open.
+This is an intermediate equation in the proof of the planar theorem. The moment limit is established below. Its transfer back to the original potential remains open.
 
 ### From the balance to a limit
 
@@ -1899,3 +1899,15 @@ $$
 $$
 
 Adding and subtracting $K(1+\log t)/t$ makes $\log J(t)-2\log t$ [monotone in opposite directions](P21481/PlaneOdeBarrier.lean). Both corrections tend to zero, giving a finite limit. Thus [the differential inequality](P21481/PlaneOdeAsymptotic.lean) implies $J(t)/t^2\to b>0$ and $a(t)/t\to2b$. The [moment theorem](P21481/PlaneRayMomentLimit.lean) returns to $P$ and records the axial lower bound explicitly.
+
+### The axial lower bound from sections
+
+Write $K_t=\{f^*\le t\}$ and $q(P)=T(P,0)$. For a nonradial entire solution in the plane the [splitting estimate](P21481/PlaneLogDiameter.lean), with [density normalization](P21481/PlaneEntireDiameter.lean), gives $\operatorname{diam}(K_t)^2\le Ct\log t$ for large $t$.
+
+Use the particular height $t=Pq(P)$. At $x=q(P)e$ the gradient $z$ has axial component $P$. The support inequality gives $f^*(z)=\langle z,x\rangle-f(x)\le Pq(P)$. Since $0\in K_t$, [both points in the section](P21481/PlaneAxialSection.lean) give
+
+$$
+P^2\le\operatorname{diam}(K_t)^2\le C Pq(P)\log(Pq(P)).
+$$
+
+The ray exponent yields $\log q(P)\le 2\log P$ eventually. Cancelling $P$ proves the [required bound](P21481/PlaneDiameterFloor.lean) $P\le3Cq(P)\log P$. Thus the [entire moment theorem](P21481/PlaneEntireMomentLimit.lean) derives the positive finite limit from the planar equation with the same phase 1 literature hypotheses as the Green theorem.

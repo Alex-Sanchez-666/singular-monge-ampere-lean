@@ -2003,3 +2003,8 @@ import P21481.PlaneLogPrimitive
 import P21481.PlaneBalanceLimit
 import P21481.PlaneMomentFloor
 import P21481.PlaneRayMomentLimit
+import P21481.PlaneLogDiameter
+import P21481.PlaneAxialSection
+import P21481.PlaneDiameterFloor
+import P21481.PlaneEntireDiameter
+import P21481.PlaneEntireMomentLimit
