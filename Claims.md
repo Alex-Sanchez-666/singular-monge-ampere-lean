@@ -30,7 +30,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
-| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open |
+| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [limit and growth estimates](#selecting-the-fast-block) |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
@@ -1244,3 +1244,19 @@ $$
 The [coefficient](P21481/CylinderConstant.lean) is positive. The limit attains its maximum $c$ on the unit sphere in $V$. [Uniform convergence on the sphere](P21481/SphereMaximumLimit.lean) gives $M(R)/R^p\to c$, hence the [logarithmic growth exponent](P21481/GrowthOfPowerLimit.lean) is $p$ and the [normalized profile](P21481/NormalizeSphereProfile.lean) follows.
 
 **Why is the plane unique?** Every line parallel to $V$ in one cylinder has bounded projection to the short space of any second representation. Its direction therefore belongs to the second long plane. [Apply both inclusions](P21481/CylinderPlaneUnique.lean) to obtain equality, and hence equality of the dimensions.
+
+## Selecting the fast block
+
+**What survives the limit?** Suppose the level-one crossings on two unit axes occur at $r_i$ and $2r_i$, with $r_i$ bounded. For a locally uniform convex limit $U$ with $U(0)=0$, [pass to a subsequence](P21481/NonradialAxialLimit.lean) with $r_i\to a$. The first crossing forces $a>0$. Convexity gives
+
+$$
+U(ag)\le \tfrac12 U(2ag)=\tfrac12 < 1=U(ae).
+$$
+
+Thus the limit is nonradial. [Block symmetry and axial order](P21481/AxialCrossingLimit.lean) also pass to the limit, even if each comparison holds only eventually.
+
+**Which plane occurs?** Suppose a normalized profile has the form $\lVert P_W y\rVert^p$ for a proper nonzero plane $W$ and $p>0$. On a sphere its maximum is attained precisely in $W$. By symmetry a maximizing vector remains maximizing when its second component changes sign. Subtraction puts that component in $W$. If it were nonzero, symmetry would put the entire second block in $W$, and axial order would put the first block there too. Hence [the maximizing plane](P21481/OrderedProjectionPlane.lean) is exactly the first block $V$.
+
+**How does this yield global bounds?** For $k\ge 2$, [the estimate](P21481/OrderedFastGrowth.lean) uses the growth, profile and slope cylinder of the classification branch for the exact equation with $D=1$. The [power estimate on the first block](P21481/LongPowerComparison.lean) and [bounded transverse slopes](P21481/ShortLipschitz.lean) give the upper bound. For the lower bound, [evenness and an interior ball in the dual domain](P21481/EvenLinearLower.lean) control the linear term, and the transverse slope bound then controls $U(x,0)$ by $1+U(x,z)$. The [combined estimate](P21481/FastBoxEstimate.lean) holds on the whole space.
+
+The existence proposition remains open. Constructing the ellipsoidal solutions, choosing the ratio and obtaining an entire limit with the required measure are separate steps.

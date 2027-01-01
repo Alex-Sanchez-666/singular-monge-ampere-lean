@@ -1611,3 +1611,13 @@ import P21481.GrowthOfPowerLimit
 import P21481.NormalizeSphereProfile
 import P21481.GrowthProfileOfCylinder
 import P21481.ExactSplitGrowthProfile
+import P21481.EvenLinearLower
+import P21481.ShortLipschitz
+import P21481.LongPowerComparison
+import P21481.BlockPowerComparison
+import P21481.FastBoxEstimate
+import P21481.OrderedBlocks
+import P21481.OrderedProjectionPlane
+import P21481.OrderedFastGrowth
+import P21481.AxialCrossingLimit
+import P21481.NonradialAxialLimit

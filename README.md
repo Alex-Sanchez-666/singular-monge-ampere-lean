@@ -126,6 +126,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What does a large section look like? | After division by the diameter at height $t$, the section at height $tv$ approaches a ball in the fixed long plane. Its radius is $v^{1/(k+1)}/2$. | [Limit theorem](P21481/SplitChartLimit.lean) · [Argument](Claims.md#round-sections-at-infinity) |
 | How do the two scales interact? | The limit is the sum of a power on the long plane and the support function of the transverse body. Its coefficient is fixed by the projected mass. | [Theorem](P21481/CylinderCorollary.lean) · [Proof guide](Claims.md#two-scales-from-round-sections) |
 | Does the choice of axes affect the limiting plane? | A cylinder with compact nonempty base determines its own long plane. The sphere maximum has a positive leading coefficient given by the same cylinder. | [Uniqueness](P21481/CylinderPlaneUnique.lean) · [Growth](P21481/GrowthProfileOfCylinder.lean) |
+| Which block grows faster? | Symmetry and axial order select the first block once a proper nonzero profile is known. | [Proof guide](Claims.md#selecting-the-fast-block) · [Two-sided bounds](P21481/OrderedFastGrowth.lean) |
 
 </details>
 
@@ -188,7 +189,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/cylinder-classification-axioms.txt) · [Source checksums](verification/cylinder-classification.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/fast-blocks-axioms.txt) · [Source checksums](verification/fast-blocks.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
