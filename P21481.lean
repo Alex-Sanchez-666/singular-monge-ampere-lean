@@ -1656,3 +1656,8 @@ import P21481.PairedSetVolume
 import P21481.SymmetricSectionProduct
 import P21481.StrictSectionClosure
 import P21481.FastSectionProduct
+import P21481.PackingDirection
+import P21481.DepthTiltSlopes
+import P21481.SymmetricDepthPacking
+import P21481.FastSectionExpansion
+import P21481.UniformFastContraction
