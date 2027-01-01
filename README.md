@@ -111,6 +111,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How much can the determinant grow? | The volume ratio is at most twice the limiting power of the height ratio. Comparing with inner and outer balls gives a determinant bound with a constant independent of the height ratio. | [Volume](P21481/UniformVolumeGrowth.lean) · [Determinant](P21481/UniformDeterminantGrowth.lean) · [Proof guide](Claims.md#volume-and-determinant-growth) |
 | Do the same long directions work at every large height? | With fixed positive volume loss and sufficiently small density error, exactly $k$ axes stay comparable to the diameter. The next relative axis decays by a power and the long planes converge. | [Splitting](P21481/AxisSplitting.lean) · [Proof guide](Claims.md#splitting-on-one-solution) |
 | How large is the central slice perpendicular to the limiting plane? | Its volume is comparable to the product of the semiaxes divided by the diameter to the power $k$. | [Comparison](P21481/ShortSliceVolume.lean) · [Proof guide](Claims.md#fixed-short-slices) |
+| What suffices for the doubling limit? | It suffices to show that points in the fixed short slice of the doubled section with a fixed normalized interior margin eventually belong to the original section. | [Reduction](P21481/ShortDoublingOfCore.lean) · [Proof guide](Claims.md#contracting-the-short-slice) |
 
 </details>
 
@@ -173,7 +174,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/short-slice-axioms.txt) · [Source checksums](verification/short-slice.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/slice-contraction-axioms.txt) · [Source checksums](verification/slice-contraction.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

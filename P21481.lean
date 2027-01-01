@@ -1495,3 +1495,9 @@ import P21481.BoundedDensityIntegral
 import P21481.CentralSliceIntegral
 import P21481.CentralSliceComparison
 import P21481.ShortSliceVolume
+import P21481.ConvexBallMix
+import P21481.VolumeOfContraction
+import P21481.DoublingLimitOfContractions
+import P21481.FixedSliceInball
+import P21481.SliceContractionBound
+import P21481.ShortDoublingOfCore

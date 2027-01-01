@@ -979,3 +979,15 @@ The Lean proof uses parallel slices and Fubini. [Projection convergence](P21481/
 * For any nonempty slice at $z$, choose a point above $-cz$. Convex combinations with weight $c/(1+c)$ on the slice give a scaled copy in the central slice.
 
 [Integrating](P21481/CentralSliceIntegral.lean) these [two inclusions](P21481/SliceMassBounds.lean) compares ambient volume with central volume times $R^k$. [Frame bounds](P21481/FrameVolumeBounds.lean) then replace ambient volume by the absolute determinant. The doubling limit and the boundedness of projections for $k\ge 2$ remain open.
+
+## Contracting the short slice
+
+The [doubling reduction](P21481/ShortDoublingOfCore.lean) uses the fixed plane $F$ throughout. Write $B_j=L_t^{-1}K_{jt}$. The remaining interior inclusion asks that for each $\delta>0$, eventually every $x\in F$ satisfying $\overline B(L_t^{-1}x,\delta)\subset B_2$ belongs to $K_t$.
+
+A [uniform ball](P21481/FixedSliceInball.lean) of radius $r>0$ in $B_1$ has center in $L_t^{-1}F$. To find it, take the given inner ball and mix it with a point whose projection in physical coordinates points opposite to the projected center. For any $0<b<1$, contracting the larger slice toward this center with factor $1-b$ gives interior margin $br$. Applying the inclusion at that margin yields the [volume bounds](P21481/SliceContractionBound.lean)
+
+$$
+1\le S(2t)/S(t)\le (1-b)^{-\dim F}.
+$$
+
+[Sending the contraction loss to zero](P21481/DoublingLimitOfContractions.lean) gives the limit conditional on the interior inclusion.
