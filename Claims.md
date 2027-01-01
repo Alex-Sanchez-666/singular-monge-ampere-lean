@@ -1820,3 +1820,20 @@ $$
 The constant may depend on the profile and $c$. To see why it is independent of $P$, fix a sufficiently large $R$ with $b_R\ge1$. For $y\ge b_R$ the [pointwise error](P21481/PlaneFixedPoint.lean) is at most $D A(R)(b_R/y)^{1/4}$. Its [absolute integral](P21481/PlaneFixedIntegral.lean) against $dy/y$ is at most $4D A(R)$. The [change of variables](P21481/PlaneFixedChange.lean) takes $b_R,b_P$ to $R,P$ exactly. The two [compact integrals](P21481/PlaneFixedCompact.lean) starting at one are constants.
 
 [Subtracting this term](P21481/PlaneMomentBalance.lean) from the preceding three contributions gives the moment expression with error $O(1+A(P))$. This calculation still uses the linearized flux above the splitting height. Comparing it with the nonlinear Green identity remains open.
+
+### Linearizing the flux
+
+The [scalar estimate](P21481/PlaneFluxRemainder.lean)
+
+$$
+|\operatorname{arsinh} x-x|\le |x|^{3/2}
+$$
+
+applies separately at $y$ and $-y$. Subtracting $T(p,0)/y$ from the flux cancels the remaining linear terms. For a kernel derivative $k$ and a length $L>0$, suppose
+
+$$
+|k(p)|\le\frac{4872L^2}{(L+|p|)^4},\qquad
+|T(p,\pm y)/y|^3\le M^2(1+|p|/L)^4,\qquad M\ge0.
+$$
+
+Then the [horizontal integral](P21481/PlaneFluxSliceRemainder.lean) of the absolute error is bounded by $19488M/L$. This is a conditional estimate at one height. To use it in the Green identity we still need bounds on $M$ from the profile that give an integrable function of height.
