@@ -1880,3 +1880,11 @@ import P21481.PlaneGreenReduction
 import P21481.PlaneLocalMass
 import P21481.StrictInteriorTwo
 import P21481.PlaneInteriorDet
+import P21481.LocalHessian
+import P21481.PlaneFrameDet
+import P21481.PlaneFrameNorm
+import P21481.PlaneQuadraticSign
+import P21481.PlaneGradientJet
+import P21481.PlaneFormSign
+import P21481.PlaneClassicalOfMass
+import P21481.PlaneGreen

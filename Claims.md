@@ -41,7 +41,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | open |
 | cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | proved by cone_shape in PrescribedCone.lean for j ≥ 2 and 2j < d-1, including all intervals and positive-curvature sections. ConeJacobianBounds discharges the determinant premise in ConeDetReduction |
 | planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | open |
-| planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | open · [partial proof](#the-partial-legendre-transform) |
+| planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | [proved in phase 1](#the-planar-green-identity) · [Lean](P21481/PlaneGreen.lean) |
 | log-balance.tex 133 | corollary | cor:planar-transverse | 5a4f8c63493868a1 | open |
 
 ## Phase 1
@@ -1616,7 +1616,7 @@ The estimate holds for every supporting slope. To see why the direction matters,
 3. [Project onto the fixed perpendicular](P21481/PlaneTransverseSection.lean). Multiplying the rotation error by the diameter and adding the short length bounds the transverse extent of $K_t$ by $Ct^{3\delta}$.
 4. [Use a secant at twice the point](P21481/PlaneSlopeHeight.lean). The logarithmic growth exponent gives a coarse cubic bound on the necessary height. Choosing $\delta=1/(9n)$ proves the [slope estimate](P21481/PlaneTransverseSlope.lean).
 
-[The normalized theorem](P21481/PlaneNormalizedGrowth.lean) uses the same line for the profile and the transverse estimate. [Rescaling](P21481/PlaneGrowthData.lean) restores arbitrary positive density. Taking $n=8$ supplies the growth input in the [Green reduction](P21481/PlaneGreenReduction.lean). The remaining inputs are differentiability away from zero and the [classical coordinate equation and regularity](P21481/PlaneChartSlope.lean).
+[The normalized theorem](P21481/PlaneNormalizedGrowth.lean) uses the same line for the profile and the transverse estimate. [Rescaling](P21481/PlaneGrowthData.lean) restores arbitrary positive density. Taking $n=8$ supplies the growth input in the [Green reduction](P21481/PlaneGreenReduction.lean). The next two arguments supply the remaining regularity and coordinate equation.
 
 ## The equation away from zero
 
@@ -1628,4 +1628,26 @@ $$
 \left|\det D^2 U(z)\right|=\frac{D}{2\mu(B)\,\|z\|}.
 $$
 
-The absolute value matters. The remaining coordinate argument must use convexity to recover the sign and strict positivity in the longitudinal direction.
+The absolute value matters. Convexity recovers the sign and strict positivity in the longitudinal direction as follows.
+
+## The planar Green identity
+
+[Theorem plane_green](P21481/PlaneGreen.lean) starts with the exact nonradial equation and the [phase 1 literature hypotheses](GUIDE.md#what-is-assumed). It selects the limiting line and proves the identity for **every** choice of unit vectors along and perpendicular to that line, and for every $P>1$.
+
+**From the density to the coordinate equation.** In the chosen orthonormal frame let $a=U_{xx}$, $b=U_{xy}$ and $d=U_{yy}$. Away from zero the [Hessian is symmetric and nonnegative](P21481/LocalHessian.lean). Its [determinant](P21481/PlaneFrameDet.lean) is $ad-b^2$. The density makes this nonzero, so [the quadratic form argument](P21481/PlaneFormSign.lean) gives both $a>0$ and $ad-b^2>0$. The [chain rule](P21481/PlaneGradientJet.lean) now yields the [classical equation](P21481/PlaneClassicalOfMass.lean) required for the partial Legendre transform.
+
+**From the coordinate equation to cancellation.** Write $T=H_p$ for the inverse slope and average over the two signs with $y>0$ fixed.
+
+$$
+F(p,y)=\frac12\sum_{\sigma=\pm1}\left[
+\operatorname{arsinh}\frac{T(p,\sigma y)}{y}
+-\frac{T(p,\sigma y)-T(p,0)}{y}\right].
+$$
+
+The [kernel](P21481/PlaneKernel.lean) takes the square of the scale as its first argument. Thus [the convolution](P21481/PlanePhi.lean) uses $4cy$ and $P^2$. The [conclusion](P21481/PlaneChartGreen.lean) gives absolute integrability of the paired source and
+
+$$
+\int_0^\infty\!\int_{\mathbb R}\partial_p(\Phi_P-\Phi_1)\,F\,dp\,dy=0.
+$$
+
+The [Green reduction](P21481/PlaneGreenReduction.lean) uses the same limiting line for the growth bounds and the integration argument.

@@ -29,7 +29,7 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 
 ## How far is the Lean formalization?
 
-**33 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The six open statements concern planar asymptotics and tangent limits.
+**34 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The five open statements concern planar asymptotics and tangent limits.
 
 | Steps | Status | Scope |
 |---|---|---|
@@ -67,7 +67,13 @@ For a nonradial solution in dimension two, the limiting subspace is a line. Choo
 | Can we recover $x$ from $p$? | [Invert the slope](P21481/PlaneCoordinatesExist.lean) even at $y=0$, then [differentiate the transform](Claims.md#the-partial-legendre-transform) away from that axis. |
 | How do the boundary terms disappear? | [Integrate on strips](Claims.md#the-green-identity-on-a-strip), [approach the axis](Claims.md#approaching-the-singular-axis) and [control the tails](Claims.md#absolute-convergence-on-the-half-plane). |
 
-**Next step.** Express the Hessian in these coordinates and prove that $U_{xx}>0$ away from zero. This will connect the [original equation](P21481/PlaneInteriorDet.lean) to the [Green identity](P21481/PlaneGreenReduction.lean).
+**[Planar Green identity](Claims.md#the-planar-green-identity).** For every $P>1$, the difference of the two kernel derivatives pairs to zero with the nonlinear remainder $F$.
+
+$$
+\int_0^\infty\!\int_{\mathbb R}(\Phi_P'-\Phi_1')F\,dp\,dy=0.
+$$
+
+The next step is to extract the logarithmic balance as $P$ tends to infinity.
 
 ## Checking the proofs
 
@@ -78,7 +84,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/plane-interior-axioms.txt) · [Source checksums](verification/plane-interior.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/green-identity-axioms.txt) · [Source checksums](verification/green-identity.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
