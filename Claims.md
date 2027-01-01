@@ -1666,4 +1666,29 @@ At $q=0$ the value is zero. The [primitive](P21481/PlaneHeightPrimitive.lean) ex
 * [$(1+\log 3)|q|$](P21481/PlaneHeightEstimate.lean) when $0<|q|\le Y$,
 * [$(2+\log(|q|/Y))|q|$](P21481/PlaneHeightLarge.lean) when $|q|\ge Y$.
 
-These pointwise estimates leave the flux replacement and the integration against the kernel derivative at growing scale to be justified.
+The following argument integrates these estimates against the kernel derivative.
+
+## The low-height model
+
+The goal is to extract a logarithm whose argument is independent of the horizontal coordinate. For a measurable function $q$ write
+
+$$
+A(P)=-\int_{\mathbb R}\mathsf P_P'(p)q(p)\,dp,\qquad B=P A(P),\qquad t=1+|p|/P.
+$$
+
+Suppose $P>0$, $0<B\le Y$ and $|q(p)|/B\le C t^{3/2}$ with $C\ge1$. The [model estimate](P21481/PlaneLowModel.lean) proves absolute integrability and
+
+$$
+\left|-\int_0^Y\!\int_{\mathbb R}\mathsf P_P'(p)
+\operatorname{arsinh}(q(p)/y)\,dp\,dy
+-A(P)\log(Y/B)\right|
+\le 96(1+C(C+8))A(P).
+$$
+
+The bound has no extra logarithmic factor. Three steps explain why.
+
+1. [Change the scale](P21481/PlaneLogShift.lean) inside the logarithm. For $z=|q|/B$ the error at fixed $p$ is at most $B(4z+z|\log z|)$, including the case $z=0$.
+2. [Bound this expression](P21481/PlaneLogEnvelope.lean) by a constant times $Bt^2$. The [fourth-power decay of the kernel derivative](P21481/PlaneKernelEnvelope.lean) makes the result integrable with a bound proportional to $B/P$.
+3. [Exchange the integrals](P21481/PlaneHeightFubini.lean). At fixed $p$ the sign of the integrand is constant in $y>0$, so the absolute height integral is the absolute value of the signed one.
+
+For the application one still needs the normalized growth bound for $q=h'$, control of the changes from the nonlinear flux and the convolved kernel, and the large-height estimates.

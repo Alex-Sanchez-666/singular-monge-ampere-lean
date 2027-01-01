@@ -73,7 +73,7 @@ $$
 \int_0^\infty\!\int_{\mathbb R}(\Phi_P'-\Phi_1')F\,dp\,dy=0.
 $$
 
-The [height integral](Claims.md#where-the-logarithm-enters) explains how a logarithm arises. The full balance remains open as $P$ tends to infinity.
+The [height integral](Claims.md#where-the-logarithm-enters) explains how a logarithm arises. The [weighted estimate](Claims.md#the-low-height-model) controls the logarithmic error. The full balance still requires estimates for the nonlinear flux and the large heights.
 
 ## Checking the proofs
 
@@ -84,7 +84,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/height-integral-axioms.txt) · [Source checksums](verification/height-integral.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/low-model-axioms.txt) · [Source checksums](verification/low-model.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

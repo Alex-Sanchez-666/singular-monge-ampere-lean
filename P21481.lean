@@ -1894,3 +1894,10 @@ import P21481.PlaneHeightEndpoint
 import P21481.PlaneHeightEstimate
 import P21481.PlaneArsinhIntegral
 import P21481.PlaneHeightLarge
+import P21481.PlaneLogShift
+import P21481.PlaneLogEnvelope
+import P21481.PlaneKernelEnvelope
+import P21481.PlaneLogWeighted
+import P21481.PlaneHeightFubini
+import P21481.PlaneSlopeMoment
+import P21481.PlaneLowModel
