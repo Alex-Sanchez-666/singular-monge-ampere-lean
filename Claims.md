@@ -964,3 +964,18 @@ The [conclusion](P21481/SectionFrames.lean) chooses $1\le k<d$ before the family
 1. [Choose the height multiplier](P21481/SplitHeight.lean) so the relative axis contracts by at least a factor of two. Take common thresholds for the three estimates above.
 2. [Undo the rotation](P21481/OriginalAxisEntry.lean) at the first small ratio. The [sequence argument](P21481/SequenceAxisSplit.lean) selects one original solution on which all the estimates apply.
 3. [Iterate](P21481/IterateSplitting.lean) to get power decay at every sufficiently large height and convergence of orthogonal projections in operator norm. Once the power bound falls below the threshold, the centered projection and long-axis estimates apply directly at every such height.
+
+## Fixed short slices
+
+Let $V$ be the limiting long plane, $F=V^\perp$ and $k=\dim V$. Write $S(t)$ for the volume of the central slice $K_t\cap F$, measured inside $F$. The [first estimate of the short-plane lemma](P21481/ShortSliceVolume.lean) holds for all sufficiently large heights with constants independent of height.
+
+$$
+S(t)\asymp \frac{|\det L_t|}{a(t)^k}.
+$$
+
+The Lean proof uses parallel slices and Fubini. [Projection convergence](P21481/FixedProjectionBall.lean) transfers the centered ball to the fixed plane. For a compact convex body of diameter $R$ containing zero, suppose its projection contains the ball of radius $cR$ in $V$.
+
+* At any base point $z$ with $\|z\|\le cR/2$, take midpoints of the central slice with a point above $2z$. This gives a translated half-sized copy in the slice at $z$.
+* For any nonempty slice at $z$, choose a point above $-cz$. Convex combinations with weight $c/(1+c)$ on the slice give a scaled copy in the central slice.
+
+[Integrating](P21481/CentralSliceIntegral.lean) these [two inclusions](P21481/SliceMassBounds.lean) compares ambient volume with central volume times $R^k$. [Frame bounds](P21481/FrameVolumeBounds.lean) then replace ambient volume by the absolute determinant. The doubling limit and the boundedness of projections for $k\ge 2$ remain open.

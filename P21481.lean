@@ -1488,3 +1488,10 @@ import P21481.OriginalAxisEntry
 import P21481.SectionFrames
 import P21481.SequenceAxisSplit
 import P21481.AxisSplitting
+import P21481.ParallelSlice
+import P21481.FixedProjectionBall
+import P21481.SliceMassBounds
+import P21481.BoundedDensityIntegral
+import P21481.CentralSliceIntegral
+import P21481.CentralSliceComparison
+import P21481.ShortSliceVolume
