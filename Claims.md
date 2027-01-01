@@ -29,7 +29,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | [proved in phase 1](P21481/LeastDimension.lean) by least_dimension. See [the proof and inputs](#least-dimension) |
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
-| profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | open |
+| profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved under axis splitting](P21481/CylinderCorollary.lean) · [scope and argument](#two-scales-from-round-sections). Classification link pending |
 | fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
@@ -982,7 +982,7 @@ The Lean proof uses parallel slices and Fubini. [Projection convergence](P21481/
 * At any base point $z$ with $\|z\|\le cR/2$, take midpoints of the central slice with a point above $2z$. This gives a translated half-sized copy in the slice at $z$.
 * For any nonempty slice at $z$, choose a point above $-cz$. Convex combinations with weight $c/(1+c)$ on the slice give a scaled copy in the central slice.
 
-[Integrating](P21481/CentralSliceIntegral.lean) these [two inclusions](P21481/SliceMassBounds.lean) compares ambient volume with central volume times $R^k$. [Frame bounds](P21481/FrameVolumeBounds.lean) then replace ambient volume by the absolute determinant. The doubling limit follows below. Bounded projections for $k\ge 2$ remain open.
+[Integrating](P21481/CentralSliceIntegral.lean) these [two inclusions](P21481/SliceMassBounds.lean) compares ambient volume with central volume times $R^k$. [Frame bounds](P21481/FrameVolumeBounds.lean) then replace ambient volume by the absolute determinant. The doubling limit follows below. See [bounded projections](#uniformly-bounded-projections) below.
 
 ## Contracting the short slice
 
@@ -1153,7 +1153,7 @@ $$
 c=\frac{1}{1+1/k}\left(\frac{D m_{d,k}}{\omega_k |J|_{d-k}}\right)^{1/k}.
 $$
 
-**What remains.** [Uniqueness](P21481/CylinderLimitUnique.lean) now identifies every such limit with the same explicit function. The [convergence reduction](P21481/CylinderLimitOfProfiles.lean) passes from subsequences to all positive real heights tending to infinity. Its remaining subsequence hypothesis requires that every such sequence admit a locally uniformly convergent subsequence whose limit restricts to a positive power profile on $V$. The coefficient in that hypothesis is allowed to depend on the subsequence.
+**From subsequences to convergence.** [Uniqueness](P21481/CylinderLimitUnique.lean) now identifies every such limit with the same explicit function. The [convergence reduction](P21481/CylinderLimitOfProfiles.lean) passes from subsequences to all positive real heights tending to infinity. Its remaining subsequence hypothesis requires that every such sequence admit a locally uniformly convergent subsequence whose limit restricts to a positive power profile on $V$. The coefficient in that hypothesis is allowed to depend on the subsequence.
 
 ## Compactness from the long plane
 
@@ -1169,7 +1169,7 @@ The subsequence must work simultaneously for every $x\in V$. The constant may in
 2. The supremum of these nonnegative convex functions is finite and convex, hence [bounded on compact sets](P21481/ConvexFamilyBound.lean). Interior slope estimates and [Arzelà–Ascoli](P21481/ConvexFamilySubsequence.lean) give a [locally uniformly convergent subsequence](P21481/CylinderSubsequence.lean).
 3. Uniqueness of pointwise limits preserves the long profile on this further subsequence. The [mass calculation](#the-two-scale-coefficient) now fixes the same coefficient for every limit.
 
-The pointwise power law above remains to be proved for the solutions in the paper.
+The [conjugacy argument](#two-scales-from-round-sections) supplies this law in the split branch.
 
 ## Compactness for split solutions
 
@@ -1186,7 +1186,7 @@ for all sufficiently large $t$, with $b,A>0$ independent of height.
 
 For a slope $y$ at $z$, put $r=\lVert z\rVert\lVert y\rVert$. Then $u(z)\le r$ and $0,y\in K_r$. For large $r$ we obtain $r^k\le C\lVert z\rVert^{k+1}$. At $z=t^{k/(k+1)}x$ this [bounds the quotient](P21481/PowerDiameterBound.lean) by a constant depending on $x$. Bounded $r$ is immediate as $t\to\infty$.
 
-Thus [every sequence of heights tending to infinity has a locally uniformly convergent two-scale subsequence](P21481/SplitCylinderCompactness.lean). This argument needs no power profile assumption. Identifying the limit on the long plane for the exact equation remains open.
+Thus [every sequence of heights tending to infinity has a locally uniformly convergent two-scale subsequence](P21481/SplitCylinderCompactness.lean). This argument needs no power profile assumption. The next two sections identify the limit for the exact equation.
 
 ## Round sections at infinity
 
@@ -1203,4 +1203,28 @@ The statement covers every sequence of positive heights tending to infinity. Con
 2. **Why a ball?** Every member of this family now has minimal dimension. [Apply the projected equation and the least-dimension power laws](P21481/SplitLateRound.lean). The literature inputs are explicit parameters for Alexandrov expansion, the scalar Brascamp–Lieb inequality and open-set Brunn–Minkowski.
 3. **Why the same plane?** In the original coordinates, [convergence of the orthogonal projections](P21481/SplitChartPlane.lean) identifies the span with $V$. The radius at $v=1$ is fixed by the unit diameter. Compactness and uniqueness then give convergence of the whole sequence.
 
-The remaining conjugacy step concerns the values of the potential on $V$.
+We now pass from the limiting sections to the potential.
+
+## Two scales from round sections
+
+[Theorem in Lean](P21481/CylinderCorollary.lean) · [Long profile](P21481/SplitLongProfiles.lean) · [Exact coefficient](#the-two-scale-coefficient)
+
+**Scope.** Start with the exact equation with density $D>0$ for Euclidean volume. Normalize by dividing the potential by $D^{1/d}$. Suppose the normalized sections have John frames satisfying [axis splitting](P21481/IterateSplitting.lean) with $2\le k<d$. The theorem produces the limiting long plane $V$, the compact convex body $J$ with nonempty interior in $V^\perp$, the identity $\overline{\operatorname{dom}U^*}=V+J$, and the locally uniform limit
+
+$$
+\frac{U(t^{k/(k+1)}x+tz)}t\longrightarrow
+\frac{1}{1+1/k}\left(\frac{D m_{d,k}}{\omega_k\,\operatorname{vol}_{d-k}(J)}\right)^{1/k}
+\lVert x\rVert^{1+1/k}+h_J(z).
+$$
+
+Here $x\in V$ and $z\in V^\perp$. Lean uses the ambient coordinate $x+z$ via [orthogonal projection](P21481/CylinderPotential.lean). The proof uses the literature inputs for [round sections](#round-sections-at-infinity) and Alexandrov weak continuity. The remaining classification task is to connect the paper’s $k,V$ to the split branch in this statement.
+
+**Passing through the supremum.** Work first with the normalized potential $u$. Along a subsequence take a two-scale limit $H$ and a [limit](P21481/DiameterScaleSubseq.lean) $q$ of $a(t)t^{k/(k+1)}/t$. For each $x\in V$, [convex conjugacy](P21481/ChartConjugateLimit.lean) and the [support of a ball](P21481/PlaneBallGain.lean) give
+
+$$
+H(x)=\sup_{v>0}\left\{\tfrac12 q\,v^{1/(k+1)}\lVert x\rVert-v\right\}.
+$$
+
+The lower bound uses [each fixed section](P21481/ChartSupportBounds.lean). For the upper bound choose a slope $y$ at $w=t^{k/(k+1)}x$. Its [contact height](P21481/SlopeContactHeight.lean) satisfies $0\le \langle y,w\rangle-u(w)\le u(2w)$. After division by $t$ these heights stay bounded. Take a convergent subsequence and test any fixed height just above its limit. This also covers a limiting contact height of zero.
+
+[Optimization](P21481/RoundGainPower.lean) gives a common power coefficient for every $x$. If the trace vanished, every slope based on $V$ would lie in $V^\perp$, contradicting [positive projected mass](P21481/ProjectedTracePositive.lean). Thus the [coefficient is positive](P21481/RoundChartTrace.lean). Finally [restore the density](P21481/ScaledDualCylinder.lean) and apply [uniqueness of the two-scale limit](P21481/TwoScalesAtInfinity.lean).

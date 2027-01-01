@@ -1587,3 +1587,15 @@ import P21481.SplitLateRankUpper
 import P21481.SplitLateRound
 import P21481.SplitChartPlane
 import P21481.SplitChartLimit
+import P21481.PlaneBallGain
+import P21481.SlopeContactHeight
+import P21481.ChartSupportBounds
+import P21481.ChartConjugateLimit
+import P21481.RoundGainPower
+import P21481.DiameterScaleSubseq
+import P21481.ProjectedTracePositive
+import P21481.RoundChartTrace
+import P21481.SplitLongProfiles
+import P21481.ScaledDualCylinder
+import P21481.TwoScalesAtInfinity
+import P21481.CylinderCorollary
