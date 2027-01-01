@@ -1944,3 +1944,9 @@ For the reverse bound, take $x=ae$ and $x=-ae$. On either ray, $F_t(sx)\to s^2$.
 The [planar result](P21481/PlaneEntireUnbounded.lean) holds for the orthogonal complement of every line, in particular for the one perpendicular to the limiting axis. Here is a proof independent of the estimate for transverse length.
 
 Write $d_t=\operatorname{diam} K_t$. A bounded projection would place every $K_t$ in a strip of fixed width, so the [cylinder estimate](P21481/CylinderSectionVolume.lean) would give $\mu(K_t)\le A d_t$. Slopes above the open ball of radius $t/d_t$ lie in $K_t$. The exact equation therefore gives the [lower bound](P21481/PlaneExactVolumeFloor.lean) $\mu(K_t)\ge Dt/d_t$ in the normalization of the radial measure. Together these estimates force $D\le A d_t^2/t$, [contradicting the diameter asymptotic](P21481/PlaneLogObstruction.lean).
+
+### The logarithmic contribution to planar section volume
+
+For a normalized planar solution with a rank-one split, write $V_t$ for the volume factor of a section frame, $d_t$ for the diameter and $\ell_1,\ell_2$ for the long and short lengths. The [frame volume estimate](P21481/PlaneFrameVolume.lean) gives $V_t d_t\asymp t\log t$.
+
+To get the lower bound, [pack disjoint balls](P21481/PlanePackedAxis.lean) of radius one half along the short axis in the preimage of the unit ball under the normalized adjoint. At integer distance $i$ the [radial mass](P21481/PlanePackedMass.lean) is bounded below by a fixed multiple of $1/(i+1)$. A [harmonic sum](P21481/PlaneHarmonicFloor.lean) therefore bounds the [angular moment](P21481/PlaneMomentLogFloor.lean) from below by a multiple of $\log(\ell_1/(2\ell_2))$. The [axis estimates](P21481/PlaneRatioLog.lean) make this at least a multiple of $\log t$. The [slab bound](P21481/SlabMomentUpper.lean) supplies the other direction.
