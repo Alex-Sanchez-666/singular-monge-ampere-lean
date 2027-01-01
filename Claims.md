@@ -1154,3 +1154,19 @@ c=\frac{1}{1+1/k}\left(\frac{D m_{d,k}}{\omega_k |J|_{d-k}}\right)^{1/k}.
 $$
 
 **What remains.** [Uniqueness](P21481/CylinderLimitUnique.lean) now identifies every such limit with the same explicit function. The [convergence reduction](P21481/CylinderLimitOfProfiles.lean) passes from subsequences to all positive real heights tending to infinity. Its remaining subsequence hypothesis requires that every such sequence admit a locally uniformly convergent subsequence whose limit restricts to a positive power profile on $V$. The coefficient in that hypothesis is allowed to depend on the subsequence.
+
+## Compactness from the long plane
+
+**What needs to be checked on a sequence of heights?** Given any $t_i\to\infty$ with $t_i>0$, find one subsequence and one constant $c>0$ such that, along this subsequence,
+
+$$
+\frac{u(t_i^{k/(k+1)}x)}{t_i}\longrightarrow c\lVert x\rVert^{1+1/k}\qquad(x\in V).
+$$
+
+The subsequence must work simultaneously for every $x\in V$. The constant may initially depend on the subsequence. Here is why the [reduction](P21481/CylinderLongProfiles.lean) only asks for pointwise convergence on this plane.
+
+1. For $x\in V$ and $z\in V^\perp$, adding $t_i z$ inside $u$ increases the quotient by at most the support function of $J$ at $z$. This gives a [pointwise upper bound](P21481/CylinderPointwiseBound.lean) on the whole space.
+2. The supremum of these nonnegative convex functions is finite and convex, hence [bounded on compact sets](P21481/ConvexFamilyBound.lean). Interior slope estimates and [Arzelà–Ascoli](P21481/ConvexFamilySubsequence.lean) give a [locally uniformly convergent subsequence](P21481/CylinderSubsequence.lean).
+3. Uniqueness of pointwise limits preserves the long profile on this further subsequence. The [mass calculation](#the-two-scale-coefficient) now fixes the same coefficient for every limit.
+
+The pointwise power law above remains to be proved for the solutions in the paper.

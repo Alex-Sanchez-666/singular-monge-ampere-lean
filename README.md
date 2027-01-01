@@ -19,7 +19,7 @@ How can a probability distribution have a unique median on the boundary of its s
 **Phase 1 covers 30 of 39 numbered statements.** Earlier results enter as [explicit hypotheses](#what-is-assumed). The count tracks statements of different difficulty.
 
 - **Proved** · Steps 1–8 of the [12-step plan](PROOF_PLAN.md), including local regularity, the median, limiting sections and [splitting](Claims.md#splitting-on-one-solution).
-- **In progress** · Step 9. The [short-plane lemma](Claims.md#uniformly-bounded-projections) and [dual cylinder](Claims.md#the-dual-cylinder) are proved. The [exact coefficient](Claims.md#the-two-scale-coefficient) is fixed for every candidate limit with the long power law. Existence of such subsequences remains open.
+- **In progress** · Step 9. The [short-plane lemma](Claims.md#uniformly-bounded-projections) and [dual cylinder](Claims.md#the-dual-cylinder) are proved. The [two-scale limit](Claims.md#compactness-from-the-long-plane) now reduces to a pointwise power law on the long plane. Proving that law remains open.
 - **Still open** · The global classification and the planar logarithmic law are among the remaining results.
 
 ### A short proof tour
@@ -121,6 +121,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Why must a candidate limit split as a sum? | A long-direction power law and concentration of the limiting Monge–Ampère measure on the long plane force the reverse inequality. | [Splitting](P21481/CylinderLimitSplit.lean) · [Proof guide](Claims.md#why-the-limit-splits) |
 | Where does the limiting mass go? | For the exact equation and at least two long directions, the limit measure is the projected radial measure times the original density constant. | [Measure identity](P21481/CylinderLimitMass.lean) · [Application](P21481/CylinderExactSplit.lean) · [Proof guide](Claims.md#mass-on-the-long-plane) |
 | What fixes the leading coefficient? | Compute the slope mass over the punctured unit ball in the long plane in two ways. The answer depends on the volume of the short base. | [Coefficient](P21481/CylinderCoefficient.lean) · [Conditional convergence](P21481/CylinderLimitOfProfiles.lean) · [Proof guide](Claims.md#the-two-scale-coefficient) |
+| Why is pointwise control enough? | Compactness of the short base controls transverse increments. Convexity then gives local uniform convergence along a further subsequence. | [Compactness](P21481/CylinderSubsequence.lean) · [Reduction](P21481/CylinderLongProfiles.lean) |
 
 </details>
 
@@ -183,7 +184,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/cylinder-coefficient-axioms.txt) · [Source checksums](verification/cylinder-coefficient.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/cylinder-compactness-axioms.txt) · [Source checksums](verification/cylinder-compactness.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
