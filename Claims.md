@@ -30,7 +30,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
-| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [endpoint estimates](#bracketing-the-axial-ratio) · [uniform bounds](#uniform-bounds-at-level-one) · [contraction](#uniform-section-contraction) · [section product](#the-section-volume-product) · [axial order](#axial-order-on-ellipsoids) · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
+| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [entire solution](#continuity-and-the-entire-solution) · [endpoint estimates](#bracketing-the-axial-ratio) · [uniform bounds](#uniform-bounds-at-level-one) · [contraction](#uniform-section-contraction) · [section product](#the-section-volume-product) · [axial order](#axial-order-on-ellipsoids) · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
@@ -1259,7 +1259,7 @@ Thus the limit is nonradial. [Block symmetry and axial order](P21481/AxialCrossi
 
 **How does this yield global bounds?** For $k\ge 2$, [the estimate](P21481/OrderedFastGrowth.lean) uses the growth, profile and slope cylinder of the classification branch for the exact equation with $D=1$. The [power estimate on the first block](P21481/LongPowerComparison.lean) and [bounded transverse slopes](P21481/ShortLipschitz.lean) give the upper bound. For the lower bound, [evenness and an interior ball in the dual domain](P21481/EvenLinearLower.lean) control the linear term, and the transverse slope bound then controls $U(x,0)$ by $1+U(x,z)$. The [combined estimate](P21481/FastBoxEstimate.lean) holds on the whole space.
 
-The existence proposition remains open. The remaining construction must obtain the chosen axial ratio at arbitrarily large boundary heights for the ellipsoidal family.
+The existence proposition remains open. The [construction](#continuity-and-the-entire-solution) gives the ordered entire solution. It remains to establish the classification data needed to identify its profile.
 
 ## Compactness on expanding domains
 
@@ -1283,7 +1283,7 @@ For any fixed ball, choose $j$ first. Since $H_i\to\infty$, the [same upper boun
 
 **From balls to the whole space.** Intersect a Borel set with the increasing balls of radii $1,2,\ldots$. The slope images increase to the full slope image. [Continuity from below](P21481/MassFromOpenBalls.lean) on both sides yields the [global equation](P21481/MassOnExpandingDomains.lean), even for sets of infinite mass.
 
-[The combined theorem](P21481/EntireOfOrderedDomains.lean) produces a nonradial entire solution with $D=1$ and the given block order from the stated finite-domain data. Constructing those data for every prescribed block dimension remains open.
+[The combined theorem](P21481/EntireOfOrderedDomains.lean) produces a nonradial entire solution with $D=1$ and the given block order from the stated finite-domain data. The [tuning argument](#continuity-and-the-entire-solution) now supplies these data.
 
 ## Solving on a centered domain
 
@@ -1365,7 +1365,7 @@ $$
 
 Since $\mathcal U(B_t)=t$, comparing the [volume product](#the-section-volume-product) with the two balls gives [constants](P21481/RadialProductBallBounds.lean) $a,B>0$ independent of the domain with $a\le s$ and $r\le B$. Already $s\le 2r$ gives $a/2\le r$, hence a [common inner ball](P21481/UniformCrossingBounds.lean).
 
-**Remaining finite-domain target.** For any prescribed height threshold, find a solution above that threshold with $s=2r$. [The exhaustion theorem](P21481/EntireOfTunedSections.lean) then gives a nonradial entire solution of the exact equation with that same ratio and block order. It derives the uniform bounds and contraction internally and uses the fixed-ball stability input for the measure passage.
+**Finite-domain reduction.** For any prescribed height threshold, it suffices to find a solution above that threshold with $s=2r$. [The exhaustion theorem](P21481/EntireOfTunedSections.lean) then gives a nonradial entire solution of the exact equation with that same ratio and block order. It derives the uniform bounds and contraction internally and uses the fixed-ball stability input for the measure passage.
 
 ## Bracketing the axial ratio
 
@@ -1375,4 +1375,24 @@ Write $R\le L$ for the two radii of the domain and $r,s$ for the level-one cross
 
 **The two endpoints.** At $L=R$, comparison on the ball gives [equal crossings](P21481/RoundCrossingsEqual.lean). For fixed $R$ and large $L$, suppose $s\le 2r$. The uniform bounds give $r\ge a/2$. [Iterating expansion](P21481/IteratedLevelExpansion.lean) gives $b^jr<R$ whenever $2^j\le H$. Choose $j$ with $b^ja/2>R$ and then $L$ large enough. This contradiction proves [the strict reverse inequality](P21481/LongEllipsoidRatio.lean) $s>2r$.
 
-**The remaining continuity step.** [The intermediate value argument](P21481/TuneByCrossingContinuity.lean) uses the difference $s-2r$. Its continuity currently depends on an explicit, still unproved hypothesis about the crossings as functions of $L$.
+**The continuity step.** [The intermediate value argument](P21481/TuneByCrossingContinuity.lean) uses the difference $s-2r$. The next argument proves the required continuity of the crossings as functions of $L$.
+
+## Continuity and the entire solution
+
+Fix the first radius $R$ and vary the second radius $L\ge R$. Let $v_L=u_L-H_L$ denote the solution with zero boundary values. The [pullback](P21481/PullRadiusMass.lean)
+
+$$
+v(x)\longmapsto t^{-1-1/d}v(tx)
+$$
+
+preserves the exact equation. Indeed the slopes scale by $t^{-1/d}$, which cancels the factor $t$ from the singular mass. It also [preserves the zero boundary condition](P21481/PullRadiusBoundary.lean).
+
+For a nearby radius $K$, take $a=\min(1,L/K)$ and $b=\min(1,K/L)$. The [domain inclusions](P21481/BlockEllipsoidScale.lean) and comparison give [two bounds](P21481/EllipsoidSolutionSandwich.lean) at any fixed interior point $x$ once $K$ is close enough to $L$,
+
+$$
+a^{-1-1/d}v_L(ax)\le v_K(x)\le b^{1+1/d}v_L(x/b).
+$$
+
+Both sides [converge](P21481/EllipsoidUnshiftLimit.lean) to $v_L(x)$. Subtract the value at zero. On a unit ray, choose interior points just below and above the unique level-one crossing. Their strict inequalities persist, so [the crossing varies continuously](P21481/CrossingContinuousOfValues.lean).
+
+**What is now proved?** [OrderedEntireSolution](P21481/OrderedEntireSolution.lean) combines this continuity with the endpoint estimates, intermediate value theorem and exhaustion. Given a unit direction in each of the two orthogonal blocks, it produces a nonradial entire solution for $D=1$ with block symmetry, axial order and level-one crossings in ratio two. The explicit literature inputs are Dirichlet existence, zero-boundary comparison and fixed-ball stability. Identification of its asymptotic profile remains a separate step.

@@ -19,7 +19,7 @@ How can a probability distribution have a unique median on the boundary of its s
 **Phase 1 covers 31 of 39 numbered statements, including the two-scale corollary as an implication from the Liouville branch.** Earlier results enter as [explicit hypotheses](#what-is-assumed). The count tracks statements of different difficulty.
 
 - **Proved** · Steps 1–8 of the [12-step plan](PROOF_PLAN.md), including local regularity, the median, limiting sections and [splitting](Claims.md#splitting-on-one-solution).
-- **In progress** · Step 9. The [two-scale corollary](Claims.md#the-liouville-branch-and-the-cylinder) is proved for the plane and dimension in the classification statement. An independent argument gives the [exact growth and profile](P21481/ExactSplitGrowthProfile.lean) from splitting for $k\ge 2$. The Liouville theorem as a whole remains open.
+- **In progress** · Step 9. The [two-scale corollary](Claims.md#the-liouville-branch-and-the-cylinder) is proved for the plane and dimension in the classification statement. An independent argument gives the [exact growth and profile](P21481/ExactSplitGrowthProfile.lean) from splitting for $k\ge 2$. [Ellipsoid exhaustion](Claims.md#continuity-and-the-entire-solution) now gives a nonradial entire solution with the prescribed block order. The full Liouville theorem remains open.
 - **Still open** · The global classification and the planar logarithmic law are among the remaining results.
 
 ### A short proof tour
@@ -130,7 +130,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Why is the potential larger along the shorter axis? | At a fixed distance from zero the value increases with the length of the projection onto the first block. | [Comparison proof](Claims.md#axial-order-on-ellipsoids) · [Lean](P21481/EllipsoidDirichletOrder.lean) |
 | How large is a section? | The product of its volume and singular mass is comparable to the height raised to dimension $d$, up to the outer level. | [Argument](Claims.md#the-section-volume-product) · [Lean](P21481/FastSectionProduct.lean) |
 | Can a half-height section approach the outer boundary? | A single dilation factor greater than one sends each half-height section strictly inside its full-height section. | [Packing proof](Claims.md#uniform-section-contraction) · [Lean](P21481/UniformFastContraction.lean) |
-| Can the ratio cross two? | It starts at one on a ball and exceeds two on a sufficiently long ellipsoid. Continuity remains to be shown. | [Argument](Claims.md#bracketing-the-axial-ratio) · [Lean](P21481/TuneByCrossingContinuity.lean) |
+| Can the ratio be tuned to two? | Yes. It starts at one on a ball, exceeds two on long ellipsoids and varies continuously. | [Argument](Claims.md#continuity-and-the-entire-solution) · [Lean](P21481/OrderedEntireSolution.lean) |
 | Why is the ratio two useful? | At level one it supplies both a common inner ball and a uniform bound on the first crossing. | [Argument](Claims.md#uniform-bounds-at-level-one) · [Lean](P21481/EntireOfTunedSections.lean) |
 | Why does exhaustion produce a limit? | Contraction expands an inner ball at each doubling of the height. This gives local compactness. | [Argument](Claims.md#compactness-on-expanding-domains) · [Lean](P21481/OrderedExhaustionLimit.lean) |
 | Does the limit satisfy the equation? | Test the equation inside a fixed ball, then increase the radius. No boundary mass is needed. | [Argument](Claims.md#passing-the-equation-to-the-limit) · [Lean](P21481/EntireOfOrderedDomains.lean) |
@@ -197,7 +197,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/axial-endpoints-axioms.txt) · [Source checksums](verification/axial-endpoints.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/ordered-entire-axioms.txt) · [Source checksums](verification/ordered-entire.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
