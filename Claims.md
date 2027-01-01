@@ -30,7 +30,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
-| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [limit and growth estimates](#selecting-the-fast-block) |
+| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
@@ -1260,3 +1260,17 @@ Thus the limit is nonradial. [Block symmetry and axial order](P21481/AxialCrossi
 **How does this yield global bounds?** For $k\ge 2$, [the estimate](P21481/OrderedFastGrowth.lean) uses the growth, profile and slope cylinder of the classification branch for the exact equation with $D=1$. The [power estimate on the first block](P21481/LongPowerComparison.lean) and [bounded transverse slopes](P21481/ShortLipschitz.lean) give the upper bound. For the lower bound, [evenness and an interior ball in the dual domain](P21481/EvenLinearLower.lean) control the linear term, and the transverse slope bound then controls $U(x,0)$ by $1+U(x,z)$. The [combined estimate](P21481/FastBoxEstimate.lean) holds on the whole space.
 
 The existence proposition remains open. Constructing the ellipsoidal solutions, choosing the ratio and obtaining an entire limit with the required measure are separate steps.
+
+## Compactness on expanding domains
+
+Suppose the level-one sections contain a common ball of radius $a>0$. Write $b>1$ for the reciprocal of the contraction factor. If dilation by $b$ carries the half-height section into the full-height section up to height $H_i$, [induction](P21481/DyadicSectionBall.lean) gives
+
+$$
+B(0,ab^j)\subseteq S_{2^j}(u_i)\qquad (2^j\le H_i).
+$$
+
+For any fixed ball, choose $j$ first. Since $H_i\to\infty$, the [same upper bound](P21481/ContractingSectionsSubsequence.lean) works there for all sufficiently large indices.
+
+[Interior slope bounds](P21481/InteriorUnitDifference.lean) give equicontinuity on smaller balls. For the finitely many earlier indices, only continuity of the extensions is needed. [Arzelà–Ascoli](P21481/ExpandingConvexSubsequence.lean) supplies one locally uniformly convergent subsequence. The functions need to be convex only on their original domains.
+
+[The resulting limit](P21481/OrderedExhaustionLimit.lean) is convex, nonnegative and normalized at zero. Given block symmetry, axial order and bounded level-one crossings in ratio two, it retains these properties and is nonradial. This step establishes compactness conditional on the section estimates. Identifying the limiting Monge–Ampère measure is a separate step.
