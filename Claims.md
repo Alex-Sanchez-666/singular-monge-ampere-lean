@@ -30,7 +30,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
-| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
+| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [Dirichlet solutions](#solving-on-a-centered-domain) · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
@@ -1259,7 +1259,7 @@ Thus the limit is nonradial. [Block symmetry and axial order](P21481/AxialCrossi
 
 **How does this yield global bounds?** For $k\ge 2$, [the estimate](P21481/OrderedFastGrowth.lean) uses the growth, profile and slope cylinder of the classification branch for the exact equation with $D=1$. The [power estimate on the first block](P21481/LongPowerComparison.lean) and [bounded transverse slopes](P21481/ShortLipschitz.lean) give the upper bound. For the lower bound, [evenness and an interior ball in the dual domain](P21481/EvenLinearLower.lean) control the linear term, and the transverse slope bound then controls $U(x,0)$ by $1+U(x,z)$. The [combined estimate](P21481/FastBoxEstimate.lean) holds on the whole space.
 
-The existence proposition remains open. The remaining construction must supply the finite-domain solutions, the section estimates and the chosen axial ratio.
+The existence proposition remains open. The remaining construction must establish axial order, section estimates and the chosen ratio for the ellipsoidal family.
 
 ## Compactness on expanding domains
 
@@ -1284,3 +1284,19 @@ For any fixed ball, choose $j$ first. Since $H_i\to\infty$, the [same upper boun
 **From balls to the whole space.** Intersect a Borel set with the increasing balls of radii $1,2,\ldots$. The slope images increase to the full slope image. [Continuity from below](P21481/MassFromOpenBalls.lean) on both sides yields the [global equation](P21481/MassOnExpandingDomains.lean), even for sets of infinite mass.
 
 [The combined theorem](P21481/EntireOfOrderedDomains.lean) produces a nonradial entire solution with $D=1$ and the given block order from the stated finite-domain data. Constructing those data for every prescribed block dimension remains open.
+
+## Solving on a centered domain
+
+Let $S$ be a bounded open convex set containing zero and invariant under $x\mapsto -x$. The [normalized Dirichlet theorem](P21481/CenteredRadialDirichlet.lean) gives a convex solution of the exact equation with $D=1$, minimum zero at the origin and constant boundary value $H$. It is invariant under every linear isometry preserving $S$.
+
+**Why is the singular measure admissible?** The [Dirichlet input](P21481/ZeroBoundaryConvex.lean) takes the Alexandrov measure of a convex function on a neighborhood of the closed domain. Use the [convex radial model](P21481/RadialModelConvex.lean) on the whole space. Its [Jacobian calculation](P21481/ModelRadialMass.lean) applies away from zero. If $p$ is a supporting slope at zero, evaluate its inequality at $tp$ and divide by $t>0$. Homogeneity gives
+
+$$
+\lVert p\rVert^2\le t^{1/d}U_{\rm rad}(p).
+$$
+
+Letting $t$ decrease to zero [forces $p=0$](P21481/RadialModelOrigin.lean). The singleton has zero volume and the prescribed measure also has no atom at zero. Hence the [measure identity holds on every Borel set](P21481/RadialDirichlet.lean).
+
+**How is the solution normalized?** For any orthogonal symmetry $R$ of $S$, the [change of coordinates](P21481/RotatedRadialEquation.lean) preserves the equation. Zero-boundary comparison in both directions gives [equality of the solutions](P21481/RadialDirichletSymmetry.lean). In particular the solution $v$ is even, so convexity gives $v(0)\le v(x)$. [Comparison with zero](P21481/ZeroDirichletNonpos.lean) gives $v(x)\le 0$. Subtracting $v(0)$ preserves all supporting slopes and gives $H=-v(0)$.
+
+For unequal ellipsoid radii, exchanging one axis from each block generally changes the domain. The sector comparison needed for axial order remains a separate step.
