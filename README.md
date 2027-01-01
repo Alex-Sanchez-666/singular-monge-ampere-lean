@@ -143,7 +143,7 @@ $$
 \frac{\operatorname{diam} K_t}{\sqrt{t/\log t}}\longrightarrow 4\sqrt{2c_U}.
 $$
 
-[Why the factor four?](Claims.md#diameter-of-planar-dual-sections) The transverse length estimate and the unbounded projection remain open.
+[Why the factor four?](Claims.md#diameter-of-planar-dual-sections) The [projection of the dual domain](Claims.md#why-no-projection-is-bounded) onto any line is unbounded. It remains to prove that the length of $K_t$ on the line perpendicular to $e$ is comparable to $(\log t)^2$.
 
 ## Checking the proofs
 
@@ -154,7 +154,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/exact-diameter-axioms.txt) · [Source checksums](verification/exact-diameter.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/unbounded-projection-axioms.txt) · [Source checksums](verification/unbounded-projection.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
