@@ -1545,3 +1545,22 @@ Why can we integrate the divergence identity on a rectangle that stays above the
 3. Hence $W_p$ is continuous. The [divergence identity](P21481/PlaneFluxesJoint.lean) now gives $V_y=cK_p F-W_p$, also continuous. This avoids taking a second derivative of the boundary trace.
 
 [Compactness gives both integrals](P21481/PlaneBoxRegularity.lean). The [resulting Green theorem](P21481/PlaneGreenClassical.lean) still requires the classical solution hypotheses and growth estimates above, and absolute integrability of $K_p F$ on the whole half-plane. Compactness gives no control as $y$ tends to zero or infinity.
+
+## Approaching the singular axis
+
+The difficulty at $y=0$ is the difference quotient $(T(p,y)-T(p,0))/y$ in the nonlinear flux $F$. Continuity alone gives no integrable rate. [Compare supporting slopes](P21481/PlaneSlopePair.lean) at $(T(p,\pm y),\pm y)$ and $(T(p\pm s,0),0)$ with $s=\sqrt y$.
+
+For $0<s\le L$, bound $|T(q,0)|$ by $N$ for $|q|\le 2L$ and $|U_y(T(q,t),t)|$ by $M$ for $|q|\le 2L$, $|t|\le s^2$. The [pointwise comparison](P21481/PlaneSecantBound.lean) and [integration of the shifted trace](P21481/PlaneShiftFTC.lean) give
+
+$$
+\int_{-L}^L |T(p,\pm y)-T(p,0)|\,dp \le 4\sqrt y\,(N+LM).
+$$
+
+The [Lipschitz estimate for inverse hyperbolic sine](P21481/PlaneNearError.lean) then yields the [integrated approximation](P21481/PlaneNearL1.lean)
+
+$$
+\int_{-L}^L |F(p,y)-\operatorname{arsinh}(T(p,0)/y)|\,dp
+\le \frac{8(N+LM)}{\sqrt y}.
+$$
+
+For fixed $L$, compactness supplies uniform $M,N$ up to height $L^2$. A [square root bound](P21481/PlaneArsinhRoot.lean) controls the remaining term. Since the [kernel derivative is uniformly bounded](P21481/PlanePhiUniformDP.lean), [absolute integrability of the paired source](P21481/PlaneSourceNear.lean) follows on $(0,L^2]\times[-L,L]$ in $(y,p)$ coordinates. The constants depend on $L$, so the full half-plane still requires tail estimates. For the horizontal tails, we have [fourth-order decay](P21481/PlanePhiSmallDecay.lean) of the kernel derivative when $\sqrt{4cy}\le r$.
