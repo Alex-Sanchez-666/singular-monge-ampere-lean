@@ -1772,3 +1772,17 @@ import P21481.PlaneAverage
 import P21481.PlaneAverageBound
 import P21481.PlaneFluxLimits
 import P21481.PlaneFluxFTC
+import P21481.PlaneRectangle
+import P21481.PlaneTestPartials
+import P21481.PlaneDivergence
+import P21481.PlaneGreenBox
+import P21481.PlaneExpandStrip
+import P21481.PlaneCloseStrip
+import P21481.PlaneGreenStrip
+import P21481.PlaneConvDecay
+import P21481.PlaneSideBound
+import P21481.PlanePhiLocal
+import P21481.PlaneTestLocal
+import P21481.PlaneSideLimit
+import P21481.PlaneFluxIntegrable
+import P21481.PlaneGreenOfEquation

@@ -1501,3 +1501,19 @@ $$
 * **At infinity**, the upper-edge cancellation and the first moment give [an integral bound](P21481/PlaneFluxUpper.lean) proportional to $P/\sqrt L$ with $L=2\sqrt{cy}$. [This tends to zero](P21481/PlaneFluxInfty.lean).
 
 [The fundamental theorem of calculus](P21481/PlaneFluxFTC.lean) then gives the desired cancellation once the derivative of $G$ has been identified and its integrability proved. Establishing these facts and deriving the input estimates from the original solution remain part of the planar argument.
+
+## The Green identity on a strip
+
+[Green cancellation under explicit inputs](P21481/PlaneGreenOfEquation.lean) uses the vertical equation $B_{yy}=-c Q_p$. In the paper, $Q$ is the average of the two inverse hyperbolic sine terms and $F=Q-B_p/y$. With $K=\Phi_P-\Phi_1$, the [divergence calculation](P21481/PlaneDivergence.lean) gives
+
+$$
+\partial_y(KB_y-K_yB)+c\,\partial_p(KQ-K_p B/y)=cK_p F .
+$$
+
+The [homogeneous equation for the test function](P21481/PlaneTestPartials.lean) cancels the terms containing $B$ without differentiating $B_p$ a second time. This matters because the boundary trace in $B$ need not have a classical second derivative.
+
+1. [Integrate on a rectangle](P21481/PlaneGreenBox.lean) by [Fubini and the fundamental theorem of calculus](P21481/PlaneRectangle.lean).
+2. [Widen the rectangle](P21481/PlaneGreenStrip.lean) at fixed positive heights. The [side terms vanish](P21481/PlaneSideLimit.lean) by the [spatial bounds](P21481/PlaneTestLocal.lean) and at most quadratic growth of $Q$ on each strip. The [horizontal slices of the vertical flux are integrable](P21481/PlaneFluxIntegrable.lean).
+3. [Pass to the two height limits](P21481/PlaneCloseStrip.lean) using the [vanishing boundary terms](P21481/PlaneFluxLimits.lean).
+
+**Open inputs for the paper.** The combined theorem assumes the transformed equation and regularity, the growth and measurability conditions, local integrability of the two flux derivatives on rectangles, and absolute integrability of $K_p F$ over the half-plane. Deriving these from the original solution is still required for the numbered Green lemma.
