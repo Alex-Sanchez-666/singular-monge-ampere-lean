@@ -2012,4 +2012,22 @@ The weak-star hypothesis tests a fixed set, yet the subgradient images $E_i=\par
 2. Suppose also that $E$ is compact, $E_i$ measurable and $|E_i|\to |E|$. Inside a common compact bound $K$, take a fixed test set $O$ by intersecting $K$ with an open neighbourhood of $E$ of nearly minimal volume. For a locally bounded error $q_i$, the [cost of replacing the test set](P21481/MedianMovingTest.lean) is at most $C(|O|-|E_i|)$.
 3. If $m+s_i E_i\subset\overline X$, the null boundary of the convex support permits [removal of the support indicator](P21481/MedianMovingDensity.lean) almost everywhere on $E_i$.
 
-Thus if the scaled transport integral over $E_i$ is eventually $r$, then [the limiting mass is $r=b|E|$](P21481/MedianImageMass.lean). Applying this lemma to the median still requires the volume convergence and transport identity.
+Thus if the scaled transport integral over $E_i$ is eventually $r$, then [the limiting mass is $r=b|E|$](P21481/MedianImageMass.lean). The next step supplies the transport identity. Volume convergence remains open.
+
+### The transport identity at small scales
+
+Put $m=Q(0)$ and $a=s^d$. Subtract the supporting plane at zero and rescale the potential by
+
+$$
+u_s(x)=\frac{u(ax)-u(0)-a\langle m,x\rangle}{as}.
+$$
+
+For a compact rank set $A$, write $E_s=\partial u_s(A)$. The [slope transformation](P21481/MedianSlopePreimage.lean) gives $m+sE_s=\partial u(aA)$. For sufficiently small $s$, [compactness](P21481/MedianCompactImage.lean) and [change of variables](P21481/MedianScaledIntegral.lean) give the [exact transport identity](P21481/MedianScaledTransport.lean)
+
+$$
+\int_{E_s}p(m+sy)\,dy=\frac{P(\partial u(aA))}{s^d}=\frac{\nu(aA)}{a}=\nu(A),
+$$
+
+where $\nu$ is the singular radial measure. This argument does not require an interior median.
+
+Along any ultrafilter approaching zero from above satisfying the weak-star condition, [the normalized potentials have a pointwise limit](P21481/MedianTangentExtract.lean) on the whole space. It is convex and satisfies $0\le U(z)\le L\|z\|^{1+1/d}$. For each compact $A$ **for which** $|E_s|\to|\partial U(A)|$, we obtain $\nu(A)=b|\partial U(A)|$. Establishing this volume convergence for closed balls is still needed.

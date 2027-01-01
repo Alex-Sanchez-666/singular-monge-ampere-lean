@@ -2089,3 +2089,8 @@ import P21481.MedianImageUpper
 import P21481.MedianMovingTest
 import P21481.MedianMovingDensity
 import P21481.MedianImageMass
+import P21481.MedianCompactImage
+import P21481.MedianScaledIntegral
+import P21481.MedianSlopePreimage
+import P21481.MedianScaledTransport
+import P21481.MedianTangentExtract
