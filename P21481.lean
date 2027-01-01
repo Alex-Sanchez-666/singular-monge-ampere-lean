@@ -1982,3 +1982,11 @@ import P21481.PlaneGreenDifference
 import P21481.PlaneCommonGreen
 import P21481.PlaneReferenceLow
 import P21481.PlaneReferenceProfile
+import P21481.PlaneCutIntegral
+import P21481.PlaneLinearSlice
+import P21481.PlaneRowFubini
+import P21481.PlaneCutGreen
+import P21481.PlaneFluxFubini
+import P21481.PlaneBalanceBound
+import P21481.PlaneLogBalance
+import P21481.PlaneEntireLogBalance

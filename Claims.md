@@ -1761,7 +1761,7 @@ The [updated low-height theorem](P21481/PlaneNearAxialReduction.lean) now needs 
 2. **Invert the derivative.** For the outward inverse slope $u$, [the secant bounds](P21481/PlaneRayGrowth.lean) give $u(4P)\le 8u(P)$ eventually. [Iteration](P21481/PlaneRayScale.lean) yields the exponent $3/2$. Since $P u(P)$ is comparable to $M(u(P))$, [the logarithmic growth exponent of $u$](P21481/PlaneRayExponent.lean) is one.
 3. **Combine both rays.** For $q(p)=T(p,0)$ put $B(P)=\max(q(P),-q(-P))$. [The kernel moment bounds](P21481/PlaneSpanBound.lean) give $B(P)/324\le P A(P)\le 768 B(P)$ for all sufficiently large $P$. Hence [the paired estimate](P21481/PlaneAxialPair.lean) gives both $\log A(P)/\log P\to0$ and the uniform normalized slope bound.
 
-The remaining part of the balance involves the integral above the splitting height. The estimates here do not yet identify the leading constant in the asymptotic of $A(P)$.
+The other part of the balance involves the integral above the splitting height. The estimates here do not yet identify the leading constant in the asymptotic of $A(P)$.
 
 ## Comparing the two kernel scales
 
@@ -1819,7 +1819,7 @@ $$
 
 The constant may depend on the profile and $c$. To see why it is independent of $P$, fix a sufficiently large $R$ with $b_R\ge1$. For $y\ge b_R$ the [pointwise error](P21481/PlaneFixedPoint.lean) is at most $D A(R)(b_R/y)^{1/4}$. Its [absolute integral](P21481/PlaneFixedIntegral.lean) against $dy/y$ is at most $4D A(R)$. The [change of variables](P21481/PlaneFixedChange.lean) takes $b_R,b_P$ to $R,P$ exactly. The two [compact integrals](P21481/PlaneFixedCompact.lean) starting at one are constants.
 
-[Subtracting this term](P21481/PlaneMomentBalance.lean) from the preceding three contributions gives the moment expression with error $O(1+A(P))$. This calculation still uses the linearized flux above the splitting height. Comparing it with the nonlinear Green identity remains open.
+[Subtracting this term](P21481/PlaneMomentBalance.lean) from the preceding three contributions gives the moment expression with error $O(1+A(P))$. This calculation still uses the linearized flux above the splitting height. The comparison with the nonlinear Green identity follows below.
 
 ### Linearizing the flux
 
@@ -1853,10 +1853,31 @@ $$
 \lesssim L^{11/16}y^{-3/2}\lesssim y^{-25/24}.
 $$
 
-The [product integral](P21481/PlaneHighIntegral.lean) converges absolutely. The [profile theorem](P21481/PlaneHighProfile.lean) bounds it by a single constant for every $P\ge 1$ under the planar growth and coordinate hypotheses. It therefore covers both nonlinear errors above their respective splitting heights. Pairing the resulting terms in the Green identity remains open.
+The [product integral](P21481/PlaneHighIntegral.lean) converges absolutely. The [profile theorem](P21481/PlaneHighProfile.lean) bounds it by a single constant for every $P\ge 1$ under the planar growth and coordinate hypotheses. It therefore covers both nonlinear errors above their respective splitting heights. The pairing is given below.
 
 ### One inverse map for all kernels
 
 The Green identity supplies an inverse map $T$ for each parameter $P>1$. Why can we keep $T$ fixed as $P$ varies? For two choices $T,S$ and $p<q$, the supporting-plane inequalities imply $T(p,y)\le S(q,y)$. Let $q$ decrease to $p$ and exchange the two choices. [Uniqueness](P21481/PlaneCoordinatesUnique.lean) gives a [common coordinate system](P21481/PlaneCommonGreen.lean).
 
 Write $G_P(y,p)=\partial_p\Phi_P(p,y)F(y,p)$. The [Green difference](P21481/PlaneGreenDifference.lean) is absolutely integrable over all positive heights and has integral zero. Choose one sufficiently large $P$ for the low-height estimate. On $0<y\le 1$ both $G_P$ and $G_P-G_1$ are absolutely integrable, hence so is [their difference](P21481/PlaneReferenceLow.lean) $G_1$. The [profile theorem](P21481/PlaneReferenceProfile.lean) records this together with the common Green identities. This argument avoids separating the two kernels over the infinite tail.
+
+### The logarithmic balance
+
+The [entire-solution theorem](P21481/PlaneEntireLogBalance.lean) starts with a two-dimensional nonradial entire potential with exact singular radial measure and the explicit phase 1 literature hypotheses. It applies [the planar Green theorem](P21481/PlaneGreen.lean) in each orthonormal frame aligned with the limiting line.
+
+To see the cancellation, let $g_P(y)=\int_{\mathbb R} G_P(y,p)\,dp$ and $a_P(y)=A_P(y)/y$. Since the moment includes a minus sign, the high-height error is $g_P+a_P$. Its [absolute integral is bounded](P21481/PlaneFluxFubini.lean) using [the linear term](P21481/PlaneLinearSlice.lean). Write $E_P=\int_H^\infty (g_P+a_P)$ and $E_1=\int_1^\infty (g_1+a_1)$.
+
+The [Green difference integrates to zero](P21481/PlaneRowFubini.lean). [Splitting at the common height](P21481/PlaneCutGreen.lean) $b=P^2/(4c)$ gives the exact identity
+
+$$
+-\int_0^H g_P + \int_H^b a_P + \int_b^\infty(a_P-a_1)-\int_1^b a_1
+=E_P-E_1-\int_0^1 g_1.
+$$
+
+The right side is bounded independently of $P$. The [moment calculation](P21481/PlaneMomentBalance.lean) evaluates the left side up to $O(1+A(P))$. Combining the estimates proves the [logarithmic balance](P21481/PlaneLogBalance.lean)
+
+$$
+A(P)\log\frac{P}{A(P)}=2\int_1^P A(s)\frac{ds}{s}+O(1+A(P)).
+$$
+
+This is an intermediate equation in the proof of the planar theorem. The limiting constant and the transfer back to the original potential remain open.

@@ -97,7 +97,17 @@ $$
 
 No. Above the splitting height, the [absolute error at height $y$](Claims.md#integrating-the-nonlinear-error) is at most a constant times $y^{-25/24}$. Its integral stays bounded uniformly for $P\ge 1$, including the reference parameter.
 
-The [reference flux below height one](Claims.md#one-inverse-map-for-all-kernels) is absolutely integrable. One fixed inverse map works for every kernel parameter. The remaining step for the balance is to combine these integrals in the Green identity.
+The [reference flux below height one](Claims.md#one-inverse-map-for-all-kernels) is absolutely integrable. One fixed inverse map works for every kernel parameter.
+### The logarithmic balance
+
+For nonradial entire solutions of the planar equation, [the resulting theorem](P21481/PlaneEntireLogBalance.lean) gives a constant $C>0$ such that for all sufficiently large $P$,
+
+$$
+\left|A(P)\log\frac{P}{A(P)} - 2\int_1^P A(s)\frac{ds}{s}\right|
+\le C(1+A(P)).
+$$
+
+The [proof of the balance](Claims.md#the-logarithmic-balance) uses the phase 1 literature hypotheses. To obtain the planar asymptotic, the next task is to prove that $A(P)/\log P$ has a finite, strictly positive limit.
 
 ## Checking the proofs
 
@@ -108,7 +118,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/reference-flux-axioms.txt) · [Source checksums](verification/reference-flux.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/log-balance-axioms.txt) · [Source checksums](verification/log-balance.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
