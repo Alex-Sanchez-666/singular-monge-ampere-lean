@@ -1056,3 +1056,20 @@ $$
 The slice contains zero. Its diameter therefore controls the norm of this combination, and the [triangle inequality](P21481/BalancedFiberBound.lean) bounds $\lVert P_Fx\rVert$. The [argument](P21481/BoundedShortProjection.lean) allows the auxiliary height $s$ to depend on $x$, while the final radius is independent of both $x$ and $t$.
 
 **Scope.** The manuscript deduces the projection bound by estimating the rotation rate after proving $a(t)\asymp t^{1/(k+1)}$. The argument above proves the stated lemma directly. The diameter growth law for the full sections remains a separate obligation in the classification proof.
+
+## The dual cylinder
+
+Assume the normalized potential satisfies the pinching and splitting hypotheses of the short-plane lemma, with $2\le k<d$. Let $V$ be the limiting long plane, $F=V^\perp$ and $D=\mathrm{dom}\,U^*$. The [cylinder identity](P21481/DualCylinder.lean) gives
+
+$$
+J=\overline{P_F D}=\overline D\cap F,\qquad
+\overline{\partial U(\mathbb R^d)}=\overline D=V+J.
+$$
+
+Here $J$ is a compact convex body in $F$. The proof works with [positive sublevels of the conjugate](P21481/DualEffective.lean). Their union is exactly $D$. Every slope belongs to this union, and every interior point of a sublevel is a slope. The inscribed balls let us pass to closures.
+
+1. By nesting, the next semiaxis stays bounded below. Its ratio to the longest tends to zero, so [the diameter tends to infinity](P21481/DiameterOfRatio.lean). The centered projected balls then [cover the entire long plane](P21481/FullLongProjection.lean).
+2. Fix $x\in\overline D$ and $v\in V$. For each $0<b\le1$, choose $y\in D$ with $P_Vy=v/b$. The point $(1-b)x+by$ belongs to $\overline D$ and differs from $x+v$ by $b(P_Fy-x)$. Bounded short projections make this error tend to zero. This proves [translation invariance](P21481/TranslateFullProjection.lean).
+3. Subtracting the long component now puts every projected point back in the closed domain. The [base](P21481/CylinderFullProjection.lean) is closed and bounded, convex, and has interior in $F$ because $D$ contains an open ball.
+
+This proves the geometric conclusion of the two-scale corollary. The locally uniform limit and its coefficient are still open.

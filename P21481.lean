@@ -1532,3 +1532,9 @@ import P21481.TiltedFiberBound
 import P21481.BalancedFiberBound
 import P21481.BoundedShortProjection
 import P21481.ShortPlane
+import P21481.DiameterOfRatio
+import P21481.DualEffective
+import P21481.TranslateFullProjection
+import P21481.CylinderFullProjection
+import P21481.FullLongProjection
+import P21481.DualCylinder
