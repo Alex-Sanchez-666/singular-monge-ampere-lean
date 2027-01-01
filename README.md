@@ -31,13 +31,13 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 
 ## How far is the Lean formalization?
 
-**35 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The four open statements concern transverse sections in the plane, tangents, contrast and oscillation.
+**36 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The three open statements concern tangents, contrast and oscillation.
 
 | Steps | Status | Scope |
 |---|---|---|
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
 | 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
-| 10 | In progress | [Planar logarithmic asymptotic](P21481/PlaneLogAsymptotic.lean) proved in phase 1. The transverse corollary remains open. |
+| 10 | Proved in phase 1 | [Planar logarithmic asymptotic](P21481/PlaneLogAsymptotic.lean) and [transverse sections](P21481/PlaneTransverseCorollary.lean) |
 | 11 | Open | Tangents, contrast and oscillation |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
@@ -129,9 +129,9 @@ $$
 
 To [return to the potential](Claims.md#the-planar-logarithmic-asymptotic), choose $P=M_U(R)/R$. At this scale the inverse slope divided by $R$ converges to $u/2$ at input $Pu$. Integrating this limit determines the normalization of $M_U(R)$ and hence the locally uniform limit above.
 
-### What remains in the plane?
+### How thin are the planar sections?
 
-For the dual section $K_t=\{p:U^*(p)\le t\}$ the paper predicts a precise diameter and a much smaller transverse width. The [change of scale](P21481/PlaneSectionProfile.lean) gives the locally uniform limit
+For the dual section $K_t=\{p:U^*(p)\le t\}$ the diameter and the length of the perpendicular slice grow at different rates. The [change of scale](P21481/PlaneSectionProfile.lean) gives the locally uniform limit
 
 $$
 \frac{U(\sqrt{t\log t}\,x)}{t}\longrightarrow 2c_U\langle x,e\rangle^2.
@@ -143,7 +143,15 @@ $$
 \frac{\operatorname{diam} K_t}{\sqrt{t/\log t}}\longrightarrow 4\sqrt{2c_U}.
 $$
 
-[Why the factor four?](Claims.md#diameter-of-planar-dual-sections) The [projection of the dual domain](Claims.md#why-no-projection-is-bounded) onto any line is unbounded. It remains to prove that the length of $K_t$ on the line perpendicular to $e$ is comparable to $(\log t)^2$.
+[Why the factor four?](Claims.md#diameter-of-planar-dual-sections) The [projection of the dual domain](Claims.md#why-no-projection-is-bounded) onto any line is unbounded.
+
+The [transverse corollary](P21481/PlaneTransverseCorollary.lean) gives the length of the central slice perpendicular to the same axis $e$,
+
+$$
+\big|K_t\cap (\mathbb R e)^\perp\big|_1\asymp_U(\log t)^2.
+$$
+
+One logarithm comes from [summing the radial mass of disjoint balls](Claims.md#the-logarithmic-contribution-to-planar-section-volume). The other comes from [dividing by the squared diameter](Claims.md#the-transverse-length).
 
 ## Checking the proofs
 
@@ -154,7 +162,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/frame-volume-axioms.txt) · [Source checksums](verification/frame-volume.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/transverse-axioms.txt) · [Source checksums](verification/transverse.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

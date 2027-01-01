@@ -2041,3 +2041,11 @@ import P21481.PlaneMomentLogFloor
 import P21481.PlaneRatioLog
 import P21481.PlaneVolumeArithmetic
 import P21481.PlaneFrameVolume
+import P21481.PlaneGrowthUnique
+import P21481.PlaneSliceScale
+import P21481.PlaneSliceProduct
+import P21481.PlaneLengthArithmetic
+import P21481.PlaneNormalizedSlice
+import P21481.PlaneSliceRescale
+import P21481.PlaneEntireSlice
+import P21481.PlaneTransverseCorollary

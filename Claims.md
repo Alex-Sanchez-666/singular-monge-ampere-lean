@@ -42,7 +42,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | proved by cone_shape in PrescribedCone.lean for j ≥ 2 and 2j < d-1, including all intervals and positive-curvature sections. ConeJacobianBounds discharges the determinant premise in ConeDetReduction |
 | planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | [proved in phase 1](#the-planar-logarithmic-asymptotic) · [Lean](P21481/PlaneLogAsymptotic.lean) |
 | planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | [proved in phase 1](#the-planar-green-identity) · [Lean](P21481/PlaneGreen.lean) |
-| log-balance.tex 133 | corollary | cor:planar-transverse | 5a4f8c63493868a1 | open |
+| log-balance.tex 133 | corollary | cor:planar-transverse | 5a4f8c63493868a1 | [proved in phase 1](#the-transverse-length) · [Lean](P21481/PlaneTransverseCorollary.lean) |
 
 ## Phase 1
 
@@ -1950,3 +1950,9 @@ Write $d_t=\operatorname{diam} K_t$. A bounded projection would place every $K_t
 For a normalized planar solution with a rank-one split, write $V_t$ for the volume factor of a section frame, $d_t$ for the diameter and $\ell_1,\ell_2$ for the long and short lengths. The [frame volume estimate](P21481/PlaneFrameVolume.lean) gives $V_t d_t\asymp t\log t$.
 
 To get the lower bound, [pack disjoint balls](P21481/PlanePackedAxis.lean) of radius one half along the short axis in the preimage of the unit ball under the normalized adjoint. At integer distance $i$ the [radial mass](P21481/PlanePackedMass.lean) is bounded below by a fixed multiple of $1/(i+1)$. A [harmonic sum](P21481/PlaneHarmonicFloor.lean) therefore bounds the [angular moment](P21481/PlaneMomentLogFloor.lean) from below by a multiple of $\log(\ell_1/(2\ell_2))$. The [axis estimates](P21481/PlaneRatioLog.lean) make this at least a multiple of $\log t$. The [slab bound](P21481/SlabMomentUpper.lean) supplies the other direction.
+
+### The transverse length
+
+The [combined theorem](P21481/PlaneTransverseCorollary.lean) uses one unit vector $e$ and one coefficient $c_U$ for the planar limit and the diameter. It measures the section on the orthogonal complement of the span of $e$. Any Haar length on this line works, with comparison constants allowed to depend on its normalization.
+
+Write $S_t$ for that length. The [short-plane estimate](P21481/ShortPlane.lean) compares $S_t$ with $V_t/d_t$. Multiplying by $d_t^2$ gives the [product estimate](P21481/PlaneSliceProduct.lean) $S_t d_t^2\asymp t\log t$. The [rescaling argument](P21481/PlaneSliceRescale.lean) restores the original density. The [uniqueness of the limiting line](P21481/PlaneGrowthUnique.lean) identifies this slice with the one in the planar theorem. Since $d_t^2\sim 32c_U t/\log t$, the [two bounds](P21481/PlaneLengthArithmetic.lean) give $S_t\asymp(\log t)^2$.
