@@ -1,3 +1,5 @@
+import P21481.MedianCompactVolume
+import P21481.MedianMassDomination
 import P21481.MedianScaledTransport
 import P21481.MedianImageMass
 import P21481.TangentPointLimit
@@ -28,7 +30,7 @@ theorem median_tangent_extract
       (∃ L > (0:ℝ), ∀ z, U z ≤ L*‖z‖^(1+1/(d:ℝ))) ∧
       ∀ A : Set E, IsCompact A →
         Tendsto (fun s => μ.real (slopeImage (tangentDomain d s D) (tangentScale d s v) A))
-          (F : Filter ℝ) (𝓝 (μ.real (slopeImage univ U A))) →
+          (F : Filter ℝ) (𝓝 (μ.real (slopeImage univ U A))) ∧
         (singularRadialMeasure μ).real A = b * μ.real (slopeImage univ U A) := by
   intro v D
   let m := gradient u 0
@@ -66,7 +68,20 @@ theorem median_tangent_extract
     unfold tangentScale
     apply (div_le_iff₀ (by positivity : 0 < s^d*s)).mpr
     exact hi.trans_eq (by rw [one_div]; ring)
-  intro A hk hvol
+  intro A hk
+  obtain ⟨ν,hν,hdom⟩ := tangent_mass_domination (comparable_normalized hma m) he
+  have hvol : Tendsto (fun s => μ.real (slopeImage (tangentDomain d s D) (tangentScale d s v) A))
+      (F : Filter ℝ) (𝓝 (μ.real (slopeImage univ U A))) := by
+    apply (ENNReal.tendsto_toReal ((compact_entire_slope_image hk hU).measure_lt_top (μ:=μ)).ne).comp
+    refine compact_slope_volume (ν:=ν) (D:=fun s => tangentDomain d s D)
+      F hU ht ?_ ?_ (fun K hK => (hdom K hK).filter_mono hF) hk
+    · apply Eventually.filter_mono hF
+      filter_upwards [self_mem_nhdsWithin] with s hsp
+      exact tangent_convex_open hcv isOpen_ball d hsp
+    intro K hK
+    obtain ⟨M,_,hM⟩ := tangent_local_bounds hd' isOpen_ball h0 hcv hL hs hK
+    exact ⟨M,hM.filter_mono hF⟩
+  refine ⟨hvol,?_⟩
   obtain ⟨M,_,hM⟩ := tangent_local_bounds hd' isOpen_ball h0 hcv hL hs hk
   have htr := (median_scaled_transport hc hlaw hx hfull hp hn m he hk).filter_mono hF
   refine median_image_mass ho hx hp hz hb F (show Tendsto id (F : Filter ℝ) (𝓝[>] 0) from hF)

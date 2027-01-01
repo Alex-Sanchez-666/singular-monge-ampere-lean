@@ -2094,3 +2094,9 @@ import P21481.MedianScaledIntegral
 import P21481.MedianSlopePreimage
 import P21481.MedianScaledTransport
 import P21481.MedianTangentExtract
+import P21481.MedianUniqueRanks
+import P21481.MedianRankCoverage
+import P21481.MedianCompactVolume
+import P21481.MedianMassDomination
+import P21481.MedianBorelMass
+import P21481.MedianEntireTangent

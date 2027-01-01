@@ -2012,7 +2012,7 @@ The weak-star hypothesis tests a fixed set, yet the subgradient images $E_i=\par
 2. Suppose also that $E$ is compact, $E_i$ measurable and $|E_i|\to |E|$. Inside a common compact bound $K$, take a fixed test set $O$ by intersecting $K$ with an open neighbourhood of $E$ of nearly minimal volume. For a locally bounded error $q_i$, the [cost of replacing the test set](P21481/MedianMovingTest.lean) is at most $C(|O|-|E_i|)$.
 3. If $m+s_i E_i\subset\overline X$, the null boundary of the convex support permits [removal of the support indicator](P21481/MedianMovingDensity.lean) almost everywhere on $E_i$.
 
-Thus if the scaled transport integral over $E_i$ is eventually $r$, then [the limiting mass is $r=b|E|$](P21481/MedianImageMass.lean). The next step supplies the transport identity. Volume convergence remains open.
+Thus if the scaled transport integral over $E_i$ is eventually $r$, then [the limiting mass is $r=b|E|$](P21481/MedianImageMass.lean). The next two steps supply the transport identity and volume convergence.
 
 ### The transport identity at small scales
 
@@ -2030,4 +2030,18 @@ $$
 
 where $\nu$ is the singular radial measure. This argument does not require an interior median.
 
-Along any ultrafilter approaching zero from above satisfying the weak-star condition, [the normalized potentials have a pointwise limit](P21481/MedianTangentExtract.lean) on the whole space. It is convex and satisfies $0\le U(z)\le L\|z\|^{1+1/d}$. For each compact $A$ **for which** $|E_s|\to|\partial U(A)|$, we obtain $\nu(A)=b|\partial U(A)|$. Establishing this volume convergence for closed balls is still needed.
+Along any ultrafilter approaching zero from above satisfying the weak-star condition, [the normalized potentials have a pointwise limit](P21481/MedianTangentExtract.lean) on the whole space. It is convex and satisfies $0\le U(z)\le L\|z\|^{1+1/d}$. For every compact $A$, the image volumes converge and the limiting mass identity holds.
+
+### Why the subgradient image volumes converge
+
+Fix a compact rank set $A$. Pointwise convergence and local slope bounds give the [upper estimate](P21481/MedianImageUpper.lean) by outer approximation. For the lower estimate, enclose $A$ in the interior of a slightly larger compact set $K$.
+
+1. Restrict the convex conjugate to ranks in $K$. Its differentiability almost everywhere gives [unique maximizing ranks](P21481/MedianUniqueRanks.lean) on a compact subset of $\partial U(A)$ of arbitrarily close volume.
+2. For these slopes, [minimizing the tilted potentials on $K$](P21481/MedianRankCoverage.lean) eventually produces only interior minimizers. A boundary minimizer persisting along the ultrafilter would give a second maximizing rank in the limit.
+3. The [scaled upper measure comparison](P21481/MedianMassDomination.lean) bounds the contribution of $K\setminus A$ by a fixed locally finite measure of this thin layer. Outer regularity makes that error arbitrarily small.
+
+This proves [volume convergence on compact sets](P21481/MedianCompactVolume.lean) without an extra stability hypothesis. [Exhausting open sets by compact sets](P21481/MedianBorelMass.lean) then extends the mass identity to every Borel set. The [resulting entire potential](P21481/MedianEntireTangent.lean) satisfies
+
+$$
+U(0)=0,\qquad 0\le U(z)\le L\|z\|^{1+1/d},\qquad \mathrm{MA}_U=b^{-1}\nu.
+$$
