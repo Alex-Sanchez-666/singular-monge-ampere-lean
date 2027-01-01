@@ -6,6 +6,13 @@
 
 For the boundary case, start with the [median fiber](P21481/MedianFiber.lean). The [sphere map](P21481/SphereCollapse.lean) identifies all unit normals. Its [radial extension](P21481/TangentRank.lean) sends the sphere of radius $a$ to a sphere of radius $a$ centered at $ae$ for one fixed unit vector $e$. The delicate point is continuity of the inverse at the point of tangency. The [normal limit estimate](P21481/QuantileNormalLimit.lean) handles sequences whose ranks approach the unit sphere.
 
+## Growth and rigidity
+
+1. [Choose a branch](P21481/NormalizedAlternatives.lean) at unit density. The failure of radial stability forces the long and short axes to split.
+2. [Separate the exponents](P21481/RadialExcludesFast.lean). The radial bound allows growth at most $R^{1+1/d}$, while a proper fast plane has $k<d$.
+3. [Restore the density](P21481/Liouville.lean). Multiplying the potential by $D^{1/d}$ preserves the [limiting plane](P21481/RescaleAxes.lean) and the [normalized profile](P21481/RescaleFastAlternative.lean).
+4. For zero error, [identify the radial solution](P21481/RadialExactProfile.lean) and [construct the other profiles](P21481/RealizeFastDensity.lean).
+
 ## A guide to the mathematics
 
 Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support and $m=Q(0)$. The links in the last column lead to Lean statements and proofs.

@@ -5,7 +5,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | Source | Kind | Label | Statement SHA-256 prefix | Status |
 |---|---|---|---|---|
 | introduction.tex 70 | theorem | th:local | 10b5f6546e9b9652 | proved by local_regularity in LongAxes.lean, including both pointwise rates and closed-ball diameter bounds |
-| introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | open |
+| introduction.tex 159 | theorem | th:liouville | b8c43880d81e882d | [growth and rigidity](#growth-and-rigidity-at-positive-density) |
 | introduction.tex 364 | theorem | th:unique | e2092f1ea79e7462 | phase 1 proved in MedianRates and FullSupport, given the McCann transport and using Figalli off zero only for full support |
 | introduction.tex 405 | theorem | th:range | af61360fcd38406f | phase 1 proved by distribution_range in DistributionRange.lean with the McCann transport and ContactSum. realize_normal_dimension proves existence for every admissible j without literature assumptions |
 | uniqueness.tex 13 | lemma | lem:regions | d5ce8eab6136ab24 | proved for the given transport potential via ConvexRegions, GradientRegions and MedianRates |
@@ -398,7 +398,7 @@ In [the Lean theorem](P21481/QualitativeStability.lean) the mass tolerance
 is chosen before the potential and its positive lower bound. The
 [unit sphere reduction](P21481/RadialUnitScale.lean) uses height
 $\|x\|^{1+1/d}$. This result covers the qualitative estimate in gap.tex.
-The [linear rate](#preliminary-rigidity) is now proved in phase 1. Classification of fast profiles remains open.
+The [linear rate](#preliminary-rigidity) is now proved in phase 1. See [growth and rigidity](#growth-and-rigidity-at-positive-density) for the classification.
 
 ### From one low height to growth on every large sphere
 
@@ -1231,7 +1231,7 @@ The lower bound uses [each fixed section](P21481/ChartSupportBounds.lean). For t
 
 ## The Liouville branch and the cylinder
 
-**What has been proved?** The [corollary](P21481/CylinderOfLiouville.lean) uses exactly the given plane $V$ and dimension $k\ge 2$ of the nonradial Liouville branch. For the exact equation it needs three conclusions of that branch. These are the two-sided power growth of the sphere maximum $M(R)$, the locally uniform profile after division by $M(R)$, and the closed slope image $V+J$ with compact convex base of nonempty interior. The only additional literature input is Alexandrov weak continuity. This implication counts as the corollary. Establishing the full classification for all solutions remains a separate open row.
+**What has been proved?** The [corollary](P21481/CylinderOfLiouville.lean) uses exactly the given plane $V$ and dimension $k\ge 2$ of the nonradial Liouville branch. For the exact equation it needs three conclusions of that branch. These are the two-sided power growth of the sphere maximum $M(R)$, the locally uniform profile after division by $M(R)$, and the closed slope image $V+J$ with compact convex base of nonempty interior. The only additional literature input is Alexandrov weak continuity. This implication counts as the corollary. The [classification](P21481/Liouville.lean) supplies these conclusions.
 
 Put $p=1+1/k$ and $R=t^{1/p}$. The ratio $M(R)/t$ stays in a compact subinterval of the positive reals. On a [single subsequence](P21481/ProfileLongSubsequence.lean) it converges to a positive constant, so the given normalized profile supplies the long trace for all $x\in V$. The [closed dual domain equals the closed slope image](P21481/ExactDualClosure.lean). Projection recovers $J$ exactly. The [mass calculation](#the-two-scale-coefficient) now identifies every subsequential coefficient.
 
@@ -1259,7 +1259,7 @@ Thus the limit is nonradial. [Block symmetry and axial order](P21481/AxialCrossi
 
 **How does this yield global bounds?** For $k\ge 2$, [the estimate](P21481/OrderedFastGrowth.lean) uses the growth, profile and slope cylinder of the classification branch for the exact equation with $D=1$. The [power estimate on the first block](P21481/LongPowerComparison.lean) and [bounded transverse slopes](P21481/ShortLipschitz.lean) give the upper bound. For the lower bound, [evenness and an interior ball in the dual domain](P21481/EvenLinearLower.lean) control the linear term, and the transverse slope bound then controls $U(x,0)$ by $1+U(x,z)$. The [combined estimate](P21481/FastBoxEstimate.lean) holds on the whole space.
 
-The existence proposition remains open. The [construction](#continuity-and-the-entire-solution) gives the ordered entire solution. It remains to establish the classification data needed to identify its profile.
+The [construction](#continuity-and-the-entire-solution) gives the ordered entire solution. The [realization proof](P21481/RealizeFast.lean) identifies its profile.
 
 ## Compactness on expanding domains
 
@@ -1439,4 +1439,10 @@ For $k=1$, the [diameter estimate](P21481/SplitDiameterLogUpper.lean) gives $a(t
 
 For the normalized equation, [normalized_alternatives](P21481/NormalizedAlternatives.lean) chooses both the error threshold and the stability constant before taking any solution. The preliminary linear estimate either holds for every nonzero point and every supporting slope, or a fixed power loss in volume gives splitting. This second case yields the growth branch above. All inputs from earlier work are the same as for preliminary rigidity and splitting.
 
-[Mutual exclusion](P21481/RadialExcludesFast.lean) follows from the strict exponent gap. The radial estimate bounds the spherical maximum by a constant times $R^{1+1/d}$, whereas every proper fast plane gives a strictly larger logarithmic exponent. The general density and the radial exact profile still require assembly.
+[Mutual exclusion](P21481/RadialExcludesFast.lean) follows from the strict exponent gap. The radial estimate bounds the spherical maximum by a constant times $R^{1+1/d}$, whereas every proper fast plane gives a strictly larger logarithmic exponent.
+
+## Growth and rigidity at positive density
+
+[Liouville](P21481/Liouville.lean) chooses the threshold and constant before the density $D>0$, the error and the solution. [Normalization](P21481/NormalizeDensity.lean) divides the potential by $D^{1/d}$. On restoring the density, the [radial error](P21481/RestoreDensityBounds.lean) gains that same factor. The [fast branch](P21481/RescaleFastAlternative.lean) retains the limiting plane and exponent. For $k\ge2$ it also retains two-sided growth and the cylindrical description of the closed slope image.
+
+At zero error [the radial estimate forces equality and the radial profile](P21481/RadialExactProfile.lean). Existence is a separate assertion. [The full-rank solution](P21481/ExactDensity.lean) uses the radial mass formula including the origin. [Every proper plane](P21481/RealizeFastDensity.lean) is realized for Euclidean volume by scaling the unit-density construction, with its weak continuity, stability, Dirichlet and comparison inputs.

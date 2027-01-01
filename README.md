@@ -29,22 +29,31 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 
 ## How far is the Lean formalization?
 
-**32 of 39 numbered statements** are covered in phase 1. This includes the [two-scale corollary](Claims.md#the-liouville-branch-and-the-cylinder) as an implication from the Liouville branch. The full Liouville theorem remains open. Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed).
+**33 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The six open statements concern planar asymptotics and tangent limits.
 
 | Steps | Status | Scope |
 |---|---|---|
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
-| 9 | In progress | [Growth after splitting](Claims.md#the-growth-branch-in-all-ranks) and the [normalized dichotomy](Claims.md#choosing-between-the-two-alternatives) |
+| 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
 | 10–11 | Open | Planar logarithmic asymptotics, tangents, contrast and oscillation |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
-**Can one prescribe the fast directions?** Yes. For each $k$ with $1\le k<d$ and each $k$-plane $V$, [the realization proposition](P21481/RealizeFast.lean) constructs an entire solution of the exact equation with $D=1$. Write $M_U(R)$ for the maximum on the sphere of radius $R$. Then locally uniformly in $x$,
+## Which growth rates are possible?
+
+Let $U$ be an entire convex solution with $U(0)=\min U=0$. Write $M_U(R)$ for its maximum on the sphere of radius $R$. For a sufficiently small relative error in the density, [the Liouville theorem](P21481/Liouville.lean) gives two mutually exclusive possibilities.
+
+| Case | Conclusion |
+|---|---|
+| [Radial estimate](P21481/RestoreDensityBounds.lean) | The potential and all supporting slopes stay within a scale-invariant error of the radial model. The error is linear in the density tolerance. |
+| [Faster growth](P21481/NormalizedAlternatives.lean) | The logarithmic growth exponent is $1+1/k$ for $1\le k<d$. The longest axes of the dual sections select a unique limiting $k$-plane $V$. |
+
+For the exact equation, the normalized profile converges locally uniformly,
 
 $$
-\frac{U(Rx)}{M_U(R)}\longrightarrow |P_V x|^{1+1/k}.
+\frac{U(Rx)}{M_U(R)}\longrightarrow \lvert P_V x\rvert^{1+1/k}.
 $$
 
-For $k=1$ this gives a quadratic profile in the chosen direction. For $k\ge2$ the [global estimate](P21481/RealizeFastHigher.lean) also gives $1+U(x,z)\asymp 1+|x|^{1+1/k}+|z|$ on the two blocks. [Why the spherical normalization works](Claims.md#spherical-normalization)
+For **every** $D>0$, the [radial model](P21481/ExactDensity.lean) realizes $k=d$ with $V=\mathbb R^d$. For $k<d$, [one can prescribe the plane](P21481/RealizeFastDensity.lean). In particular, $k=1$ gives a quadratic profile along a chosen line. [Read the proof in four steps](GUIDE.md#growth-and-rigidity)
 
 ## Checking the proofs
 
@@ -55,7 +64,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/split-growth-axioms.txt) · [Source checksums](verification/split-growth.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/liouville-axioms.txt) · [Source checksums](verification/liouville.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
