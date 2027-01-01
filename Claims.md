@@ -828,4 +828,14 @@ For any fixed $h>0$ with positive limiting diameter, replace $t$ by $th$ in the 
 
 [Nonemptiness](P21481/LateFamilyNonempty.lean) follows for positive thresholds if each admissible class includes a normalized entire potential satisfying the two mass bounds with error at most one half. The lower mass estimate gives positive section diameters by the John inclusions. Choosing $t_i=(i+1)s_i$ and passing to a subsequence produces a member.
 
-Define the [long dimension](P21481/LongDimension.lean) by the rank of the linear span of the closed union of the sections. The unit diameter excludes dimension zero, and a minimum exists. If this closed union is the closure of a nonempty relatively open projected domain in $W$, its span is exactly $W$. Consequently [every minimizer fills its projected space](P21481/LeastProjectedFull.lean) provided each member satisfies the domain conditions proved in [LongDomain](P21481/LongDomain.lean) from the projected equation. The passage from arbitrary late limits to those projected data and the upper bound on dimension remain open.
+Define the [long dimension](P21481/LongDimension.lean) by the rank of the linear span of the closed union of the sections. The unit diameter excludes dimension zero, and a minimum exists. If this closed union is the closure of a nonempty relatively open projected domain in $W$, its span is exactly $W$. Consequently [every minimizer fills its projected space](P21481/LeastProjectedFull.lean) provided each member satisfies the domain conditions proved in [LongDomain](P21481/LongDomain.lean) from the projected equation. The dimension bound follows below. Obtaining projected data for all members remains open.
+
+### Dimension drop
+
+Write $V=|K_t|$, $a=\operatorname{diam} K_t$ and $\gamma=d/(d+1)$. The [mass estimate](P21481/DiamVolumeLower.lean) gives $t/a\le 2V$. Under the strict power loss, [choose thresholds](P21481/LossThreshold.lean) so that $V\le \delta_i t^\gamma$ above the threshold, with $\delta_i=1/(i+1)$. [Rotations](P21481/RotatedInputs.lean) preserve both inequalities. The cancellation $\gamma(d+1)=d$ gives
+
+$$
+\frac{V}{a^d}\le 2^d\frac{V^{d+1}}{t^d}\le 2^d\delta_i^{d+1}.
+$$
+
+Thus the limiting section at height one has zero ambient volume. It is convex and contains the origin, so [its span is proper](P21481/SectionSpanRank.lean). [All heights give the same span](P21481/LateSpanAtOne.lean). Hence [the minimum dimension lies between one and d−1](P21481/RotatedLateRankDrop.lean). The [coordinate formula](P21481/ChartLimitCoordinates.lean) identifies the physical limit with the image of the affine limit after dividing by its image diameter at height one.
