@@ -34,7 +34,7 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 | Steps | Status | Scope |
 |---|---|---|
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
-| 9 | In progress | [Growth after splitting](Claims.md#growth-with-measure-error) and classification of entire solutions |
+| 9 | In progress | [Growth after splitting](Claims.md#the-growth-branch-in-all-ranks) and the [normalized dichotomy](Claims.md#choosing-between-the-two-alternatives) |
 | 10–11 | Open | Planar logarithmic asymptotics, tangents, contrast and oscillation |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
@@ -55,7 +55,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/slice-subpower-axioms.txt) · [Source checksums](verification/slice-subpower.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/split-growth-axioms.txt) · [Source checksums](verification/split-growth.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

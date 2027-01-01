@@ -1707,3 +1707,15 @@ import P21481.SectionSliceMono
 import P21481.SplitSubpowerVolume
 import P21481.RankOneDiameterLower
 import P21481.ExpandingSlabMass
+import P21481.SlabMomentUpper
+import P21481.FrameLinearEccentricity
+import P21481.PowerUpperOfLog
+import P21481.DiameterOfSphereBound
+import P21481.LogLimitTwo
+import P21481.SplitDiameterLogUpper
+import P21481.SpherePowerWindow
+import P21481.RankOneGrowth
+import P21481.SplitPlaneAllFrames
+import P21481.GrowthOfAxisSplit
+import P21481.NormalizedAlternatives
+import P21481.RadialExcludesFast

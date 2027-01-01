@@ -1421,10 +1421,22 @@ The [profile theorem for a split exact solution](P21481/ExactSplitSphereProfile.
 
 Suppose the normalized Monge–Ampère measure lies between half and three halves of the reference measure. Given axis splitting with $k\ge 2$, [pinched_split_growth](P21481/PinchedSplitGrowth.lean) proves the cylinder description of the closed slope image, two-sided growth of the spherical maximum with exponent $1+1/k$, and the corresponding logarithmic limit.
 
-The [upper estimate](P21481/SphereUpperOfPowerDiameter.lean) chooses a height at which the radius times the dual diameter is at most the height. In the other direction, a bounded transverse projection gives [a volume bound](P21481/CylinderSectionVolume.lean) by a constant times the diameter to power $k$. Combining this with the diameter estimate and the half-ball mass bound gives the [lower estimate](P21481/SphereLowerOfCylinder.lean). The [logarithmic limit](P21481/LogGrowthOfBounds.lean) follows by squeezing. This proof uses no exact profile. The full dichotomy must also select the branch and handle rank one.
+The [upper estimate](P21481/SphereUpperOfPowerDiameter.lean) chooses a height at which the radius times the dual diameter is at most the height. In the other direction, a bounded transverse projection gives [a volume bound](P21481/CylinderSectionVolume.lean) by a constant times the diameter to power $k$. Combining this with the diameter estimate and the half-ball mass bound gives the [lower estimate](P21481/SphereLowerOfCylinder.lean). The [logarithmic limit](P21481/LogGrowthOfBounds.lean) follows by squeezing. This proof uses no exact profile. The rank-one proof below uses a different diameter estimate.
 
 ## The rank-one diameter
 
 Write $a(t)$ for the diameter of the dual section $K_t$. Its central transverse slice has [nondecreasing volume](P21481/SectionSliceMono.lean). The ratio at heights $2t$ and $t$ tends to one, so [dyadic iteration](P21481/SubpowerOfDoubling.lean) bounds this volume by $C_\delta t^\delta$ for every $\delta>0$. The [volume comparison](P21481/SplitSubpowerVolume.lean) gives $|K_t|\le C_\delta t^\delta a(t)^k$. In rank one this and the mass lower bound imply [the eventual estimate](P21481/RankOneDiameterLower.lean) $a(t)\ge t^{1/2-\delta}$.
 
-For the upper estimate, the reference mass in a fixed-width slab inside a ball of radius $Bt$ is [at most logarithmic](P21481/ExpandingSlabMass.lean). Applying this to the principal frame and deducing the growth exponent remain open.
+For the upper estimate, the reference mass in a fixed-width slab inside a ball of radius $Bt$ is [at most logarithmic](P21481/ExpandingSlabMass.lean). The [axis ratio bound](P21481/FrameLinearEccentricity.lean) lets us apply this to [the angular integral](P21481/SlabMomentUpper.lean).
+
+## The growth branch in all ranks
+
+[Growth from splitting](P21481/GrowthOfAxisSplit.lean) starts from the normalized equation with relative error at most one half and a split of the dual sections. It gives the logarithmic growth exponent $1+1/k$. The [limiting plane](P21481/SplitPlaneAllFrames.lean) is the same for every admissible family of section frames. For $k\ge2$ one also gets the two-sided power bound and a cylinder with compact transverse base. In the exact case it gives the locally uniform spherical profile in every rank.
+
+For $k=1$, the [diameter estimate](P21481/SplitDiameterLogUpper.lean) gives $a(t)^2\le Ct(1+\log t)$. The logarithm [costs less than any positive power](P21481/PowerUpperOfLog.lean). Combined with the lower estimate this puts the diameter between $t^{1/2-\delta}$ and $t^{1/2+\delta}$ for all large heights, for every $\delta>0$. Testing the section at heights $R^p$ gives [power bounds on the spherical maximum](P21481/SpherePowerWindow.lean) for exponents on either side of two. Hence the [logarithmic exponent is two](P21481/RankOneGrowth.lean). This leaves room for the logarithmic correction in the planar theorem.
+
+## Choosing between the two alternatives
+
+For the normalized equation, [normalized_alternatives](P21481/NormalizedAlternatives.lean) chooses both the error threshold and the stability constant before taking any solution. The preliminary linear estimate either holds for every nonzero point and every supporting slope, or a fixed power loss in volume gives splitting. This second case yields the growth branch above. All inputs from earlier work are the same as for preliminary rigidity and splitting.
+
+[Mutual exclusion](P21481/RadialExcludesFast.lean) follows from the strict exponent gap. The radial estimate bounds the spherical maximum by a constant times $R^{1+1/d}$, whereas every proper fast plane gives a strictly larger logarithmic exponent. The general density and the radial exact profile still require assembly.
