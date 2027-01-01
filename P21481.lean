@@ -1463,3 +1463,8 @@ import P21481.LeastAxisProfile
 import P21481.UniformLateTest
 import P21481.UniformAxisBall
 import P21481.LateCenteredProjection
+import P21481.TransverseAxis
+import P21481.AxisOuterDiameter
+import P21481.NormalDistanceBound
+import P21481.AxisRatioDistance
+import P21481.LateAxisEntry

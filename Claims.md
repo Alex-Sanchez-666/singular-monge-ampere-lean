@@ -918,4 +918,14 @@ Here $a(t)$ is the diameter and $k$ is the minimum dimension. The estimate allow
 * The [least-dimension profile](P21481/LeastAxisProfile.lean) gives radius $1/2$ there. [Transfer under changes of body and plane](P21481/ProjectedBallTransfer.lean) recovers radius $1/4$ in the moving planes. [Diagonal selection](P21481/UniformLateTest.lean) makes the thresholds uniform.
 * [Interpolation](P21481/ProjectedBallBetween.lean) also controls a nested section at intermediate heights when the projection moves sufficiently little.
 
-For the splitting proposition it remains to find an initial small ratio on a single solution, prove the one-step growth and determinant estimates and combine the bounds.
+## Entry into the small axis regime
+
+Let $A$ be a section divided by its diameter and let $K$ lie in a $k$-plane. For any admissible frame with outer radius $B$, the [axis estimate](P21481/AxisRatioDistance.lean) gives
+
+$$
+\frac{\ell_{k+1}}{\ell_1}\le 4B\,d_H(A,K).
+$$
+
+Choose a [unit vector](P21481/TransverseAxis.lean) among the first $k+1$ principal directions whose image is perpendicular to the plane. Two points of the inner ball separated by that vector give a transverse segment. After normalization, [each endpoint](P21481/NormalDistanceBound.lean) lies within $d_H(A,K)$ of the plane. The [outer diameter bound](P21481/AxisOuterDiameter.lean) converts this to the displayed estimate.
+
+[Passing to a minimum-dimensional limit](P21481/LateAxisEntry.lean) gives an arbitrarily small ratio at arbitrarily large indices and relative heights, for every admissible frame at the chosen section. The one-step growth and determinant bounds and their use in propagation remain open.

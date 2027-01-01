@@ -106,6 +106,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How can a short axis stay short? | Once the long axes grow by a factor comparable to $q$ and the determinant grows by at most a constant times $q^k$, the next relative length decays by a power of height for sufficiently large $q$. | [Conditional decay](P21481/SectionAxisDecay.lean) · [Proof guide](Claims.md#propagation-of-the-axis-ratio) |
 | Do the long directions stabilize? | Under the one-step growth and determinant estimates and a lower bound on the relative long lengths, the orthogonal projections converge in operator norm to a projection of rank $k$. | [Conditional limit](P21481/SectionPlaneLimit.lean) · [Proof guide](Claims.md#convergence-of-the-long-planes) |
 | How much of a late section survives projection? | Once the next relative axis is small, projection onto the first $k$ directions contains a ball centered at zero of radius one quarter of the diameter. | [Uniform estimate](P21481/LateCenteredProjection.lean) · [Proof guide](Claims.md#centered-projections-of-late-sections) |
+| Where does the small axis ratio first come from? | Along a sequence approaching a minimum-dimensional limit, the next axis becomes arbitrarily short relative to the first, uniformly over admissible frames. | [Entry estimate](P21481/LateAxisEntry.lean) · [Proof guide](Claims.md#entry-into-the-small-axis-regime) |
 
 </details>
 
@@ -168,7 +169,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/centered-projection-axioms.txt) · [Source checksums](verification/centered-projection.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/axis-entry-axioms.txt) · [Source checksums](verification/axis-entry.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
