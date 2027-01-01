@@ -38,7 +38,7 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
 | 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
 | 10 | Proved in phase 1 | [Planar logarithmic asymptotic](P21481/PlaneLogAsymptotic.lean) and [transverse sections](P21481/PlaneTransverseCorollary.lean) |
-| 11 | In progress | [Geometry of a radial tangent](Claims.md#geometry-of-a-radial-tangent), density contrast and oscillation |
+| 11 | In progress | [Geometry of a radial tangent](Claims.md#geometry-of-a-radial-tangent) and [conditional law](Claims.md#the-limiting-conditional-law) under the radial limit. Density contrast and oscillation remain open. |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
 ## Which growth rates are possible?
@@ -162,7 +162,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/tangent-geometry-axioms.txt) · [Source checksums](verification/tangent-geometry.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/conditional-limit-axioms.txt) · [Source checksums](verification/conditional-limit.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

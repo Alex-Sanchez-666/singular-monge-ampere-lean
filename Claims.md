@@ -1964,4 +1964,12 @@ Suppose the [rescaled quantile maps](P21481/MedianZoom.lean) converge locally un
 * A boundary median has an [outward normal ray](P21481/MedianEscape.lean) on which the quantile map is constant. Even [one sphere](P21481/MedianZoomInterior.lean) with error strictly less than $R$ rules this out. The median lies in the open support and the rank map covers the open unit ball.
 * The [rescaled central region](P21481/MedianZoomRegion.lean) is the image of the closed unit ball under the rescaled quantile map. Uniform convergence on this ball gives [Hausdorff convergence of the images](P21481/MedianImageLimit.lean). The [limiting image](P21481/MedianProfileBall.lean) is exactly the closed ball of radius $R$.
 
-The equivalence with density convergence and the conditional distribution require further arguments.
+The equivalence with density convergence remains open.
+
+### The limiting conditional law
+
+The [conditional limit theorem](P21481/MedianConditionalLimit.lean) assumes the radial quantile limit. It proves convergence against every bounded continuous real function, along a sequence or as the rank radius tends to zero.
+
+Conditioning the rank law on the closed ball of radius $a$ is exactly [dilation by $a$](P21481/MedianRankCondition.lean) of the original rank law. The [region identity](P21481/GradientRegions.lean) thus identifies the rescaled conditional observations with the image of that fixed probability under the rescaled quantile map. [Dominated convergence](P21481/MedianTestLimit.lean) passes to the radial limit.
+
+For radius one the limit map inverts $y\mapsto\|y\|^{d-1}y$. The [unit law](P21481/MedianUnitLaw.lean) follows from the ball transport calculation. [Scaling the law](P21481/MedianProfileLaw.lean) gives normalized volume on the closed ball of radius $R$. Spheres are null for both measures.
