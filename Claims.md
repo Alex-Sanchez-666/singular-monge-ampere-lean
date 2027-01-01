@@ -1691,10 +1691,29 @@ The bound has no extra logarithmic factor. Three steps explain why.
 2. [Bound this expression](P21481/PlaneLogEnvelope.lean) by a constant times $Bt^2$. The [fourth-power decay of the kernel derivative](P21481/PlaneKernelEnvelope.lean) makes the result integrable with a bound proportional to $B/P$.
 3. [Exchange the integrals](P21481/PlaneHeightFubini.lean). At fixed $p$ the sign of the integrand is constant in $y>0$, so the absolute height integral is the absolute value of the signed one.
 
-For the application one still needs the normalized growth bound for $q=h'$, control of the change from the nonlinear flux, and the large-height estimates.
+For the application one still needs the normalized growth bound for $q=h'$, the transverse slope bound below, and the large-height estimates.
 
 ## Restoring the convolved kernel
 
 In the low-height model, replace $\mathsf P_P'$ by $\partial_p\Phi_P$. Assume in addition that $c>0$ and $2\sqrt{cY}\le P$. The [convolved estimate](P21481/PlaneLowConvolved.lean) retains absolute integrability and the same leading term $A(P)\log(Y/(P A(P)))$. The [change in the integral](P21481/PlaneLowKernel.lean) has absolute value at most $38784 C A(P)$.
 
-The [pointwise error](P21481/PlaneLowPoint.lean) is bounded by a product of $y^{-1/2}$ and $(P+|p|)\mathsf P_P(p)$, times $9696 C A(P)\sqrt{4c}/P^2$. The [two factors integrate](P21481/PlaneProductError.lean) to $2\sqrt Y$ and $2P$. This argument uses only the normalized slope bound and the restriction on $Y$. The nonlinear flux still needs a separate estimate.
+The [pointwise error](P21481/PlaneLowPoint.lean) is bounded by a product of $y^{-1/2}$ and $(P+|p|)\mathsf P_P(p)$, times $9696 C A(P)\sqrt{4c}/P^2$. The [two factors integrate](P21481/PlaneProductError.lean) to $2\sqrt Y$ and $2P$. This argument uses only the normalized slope bound and the restriction on $Y$. The next argument treats the nonlinear flux.
+
+## The nonlinear flux below the splitting height
+
+[The low-height theorem](P21481/PlaneNearFluxBalance.lean) uses the actual averaged flux $F$ and the convolved kernel of the Green identity. Write $H$ for the splitting height, $q(p)=T(p,0)$ and $A=A(P)$. The conclusion is absolute integrability and
+
+$$
+\left|-\int_0^H\!\int_{\mathbb R}\partial_p\Phi_P\, F\,dp\,dy
+-A\log\frac{H}{PA}\right|
+\le \big(96(1+C(C+8))+44939136C\big)A.
+$$
+
+Here $c,P,A>0$, $C\ge1$, $PA\le H$, $\sqrt H\le P$ and $2\sqrt{cH}\le P$. In addition to the partial Legendre coordinates, the proof needs two estimates.
+
+* **Axial slope.** With $s=1+|p|/P$, assume $|q(p)|\le CPA s^{3/2}$.
+* **Transverse slope.** For $t\ge1$, $|p|\le2tP$ and $|v|\le H$, assume $|U_y(T(p,v),v)|\le Ct AP/\sqrt H$.
+
+To see why the constants are independent of the splitting height, first [bound the difference of the fluxes on an interval](P21481/PlaneNearL1.lean). Its integral in absolute value grows at most quadratically in the interval scale. On the [dyadic bands](P21481/PlaneWindowCover.lean), the kernel derivative decays as the fourth power. [Summing these bounds](P21481/PlaneWindowWeighted.lean) gives an [integrable error at each height](P21481/PlaneLowFluxSlice.lean). Finally [integrate the inverse square root of height](P21481/PlaneLowFluxError.lean).
+
+This proves the low-height calculation conditional on the two slope estimates and the scale inequalities. Deriving them for the entire solution with $H=P^{3/2}$ is still required.

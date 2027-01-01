@@ -73,7 +73,7 @@ $$
 \int_0^\infty\!\int_{\mathbb R}(\Phi_P'-\Phi_1')F\,dp\,dy=0.
 $$
 
-The [height integral](Claims.md#where-the-logarithm-enters) explains how a logarithm arises. The [weighted estimate](Claims.md#the-low-height-model) controls the logarithmic error. The [convolved kernel](Claims.md#restoring-the-convolved-kernel) satisfies the same order of error. The full balance still requires estimates for the nonlinear flux and the large heights.
+The [height integral](Claims.md#where-the-logarithm-enters) explains how a logarithm arises. The [weighted estimate](Claims.md#the-low-height-model) controls the logarithmic error. The [convolved kernel](Claims.md#restoring-the-convolved-kernel) satisfies the same order of error. The [nonlinear flux estimate](Claims.md#the-nonlinear-flux-below-the-splitting-height) now reduces the low-height term to two slope bounds. The large-height calculation is open.
 
 ## Checking the proofs
 
@@ -84,7 +84,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/low-kernel-axioms.txt) · [Source checksums](verification/low-kernel.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/near-flux-axioms.txt) · [Source checksums](verification/near-flux.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

@@ -1907,3 +1907,12 @@ import P21481.PlanePhiLowMeasurable
 import P21481.PlaneIntegralPerturbation
 import P21481.PlaneLowKernel
 import P21481.PlaneLowConvolved
+import P21481.PlaneWindowSum
+import P21481.PlaneWindowCover
+import P21481.PlaneWindowDecay
+import P21481.PlaneHeightBudget
+import P21481.PlaneWindowWeighted
+import P21481.PlaneLowFluxSlice
+import P21481.PlaneLowFluxError
+import P21481.PlaneLowSlopeWindow
+import P21481.PlaneNearFluxBalance
