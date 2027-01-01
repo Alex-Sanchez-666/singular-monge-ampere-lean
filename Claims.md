@@ -1472,4 +1472,17 @@ With $L=2\sqrt{cy}$, write $K=\Phi_P-\Phi_1$. The [differentiation under the int
 * At the [upper edge](P21481/PlanePhiUpper.lean), $L\ge P>1$. The common leading kernel cancels, giving $\lvert K\rvert+y\lvert K_y\rvert\le 2424 LP/(L+|p|)^3$.
 * At the [lower edge](P21481/PlanePhiLower.lean), $L\le r$. Exchanging the two widths bounds $\lvert\Phi_r\rvert+y\lvert\partial_y\Phi_r\rvert$ by $1624r^2/(r+|p|)^3$.
 
-These are kernel estimates. The spatial derivative of the convolution needs a further order of decay. The integration by parts and limits against the solution data in the Green identity remain open.
+## Why the spatial derivative gains one power
+
+Write $f=\mathsf P_L$ and let $E(p)$ denote the derivative of $f*\mathsf P_r-f$ for $0<r\le L$. The [derivative estimate](P21481/PlaneKernelDerivativeError.lean) is
+
+$$
+|E(p)|\le 4848\,\frac{Lr}{(L+|p|)^4}.
+$$
+
+The proof estimates the two summands of $(L+|p|)|E(p)|$ separately.
+
+1. For [the width term](P21481/PlaneKernelWidthError.lean), apply the weighted estimate to $Lf'/2$. The [second derivative bound](P21481/PlaneKernelWidthSecond.lean) controls its derivative.
+2. For the other term, write $p=(p-q)+q$ inside the integral. The first part uses [the estimate for $xf'(x)/2$](P21481/PlaneKernelLinearError.lean). For the second, [integrate by parts on the real line](P21481/PlaneKernelWeightedIBP.lean) with factors $f(p)-f(p-q)$ and $q\mathsf P_r(q)$. Its derivative in the second factor is the negative logarithmic width derivative, so [the translated difference](P21481/PlaneKernelDeltaWidth.lean) supplies the small factor $r$.
+
+The [paired derivative](P21481/PlanePhiUpperDP.lean) therefore decays to fourth order at the upper edge. Differentiation under the integral in space ([once](P21481/PlaneKernelConvDP.lean), [twice](P21481/PlaneKernelConvDPP.lean)) and [in height](P21481/PlanePhiEquation.lean) also proves the homogeneous equation for the smoothed kernel. The Green identity still requires the pairing with the solution, integration by parts on the strip and passage to the boundary limits.

@@ -1748,3 +1748,14 @@ import P21481.PlaneKernelUniform
 import P21481.PlanePhi
 import P21481.PlanePhiUpper
 import P21481.PlanePhiLower
+import P21481.PlaneKernelWidthSecond
+import P21481.PlaneKernelConvDP
+import P21481.PlaneKernelDeltaWidth
+import P21481.PlaneKernelWeightedIBP
+import P21481.PlaneKernelWidthError
+import P21481.PlaneKernelLinearError
+import P21481.PlaneKernelSecondUniform
+import P21481.PlaneKernelDerivativeError
+import P21481.PlaneKernelConvDPP
+import P21481.PlanePhiEquation
+import P21481.PlanePhiUpperDP
