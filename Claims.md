@@ -1854,3 +1854,9 @@ $$
 $$
 
 The [product integral](P21481/PlaneHighIntegral.lean) converges absolutely. The [profile theorem](P21481/PlaneHighProfile.lean) bounds it by a single constant for every $P\ge 1$ under the planar growth and coordinate hypotheses. It therefore covers both nonlinear errors above their respective splitting heights. Pairing the resulting terms in the Green identity remains open.
+
+### One inverse map for all kernels
+
+The Green identity supplies an inverse map $T$ for each parameter $P>1$. Why can we keep $T$ fixed as $P$ varies? For two choices $T,S$ and $p<q$, the supporting-plane inequalities imply $T(p,y)\le S(q,y)$. Let $q$ decrease to $p$ and exchange the two choices. [Uniqueness](P21481/PlaneCoordinatesUnique.lean) gives a [common coordinate system](P21481/PlaneCommonGreen.lean).
+
+Write $G_P(y,p)=\partial_p\Phi_P(p,y)F(y,p)$. The [Green difference](P21481/PlaneGreenDifference.lean) is absolutely integrable over all positive heights and has integral zero. Choose one sufficiently large $P$ for the low-height estimate. On $0<y\le 1$ both $G_P$ and $G_P-G_1$ are absolutely integrable, hence so is [their difference](P21481/PlaneReferenceLow.lean) $G_1$. The [profile theorem](P21481/PlaneReferenceProfile.lean) records this together with the common Green identities. This argument avoids separating the two kernels over the infinite tail.
