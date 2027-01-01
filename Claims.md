@@ -1076,7 +1076,7 @@ Here $J$ is a compact convex body in $F$. The proof works with [positive subleve
 2. Fix $x\in\overline D$ and $v\in V$. For each $0<b\le1$, choose $y\in D$ with $P_Vy=v/b$. The point $(1-b)x+by$ belongs to $\overline D$ and differs from $x+v$ by $b(P_Fy-x)$. Bounded short projections make this error tend to zero. This proves [translation invariance](P21481/TranslateFullProjection.lean).
 3. Subtracting the long component now puts every projected point back in the closed domain. The [base](P21481/CylinderFullProjection.lean) is closed and bounded, convex, and has interior in $F$ because $D$ contains an open ball.
 
-This proves the geometric conclusion of the two-scale corollary. The joint limit and its coefficient are still open.
+This proves the geometric conclusion of the two-scale corollary. The proof of the joint limit continues below.
 
 ## The short-direction limit
 
@@ -1136,4 +1136,21 @@ $$
 2. **Convergence on tests.** The norm of the transformed point dominates the norm of its long projection. Hence the preimages of a fixed test support lie in one cylinder of finite radial mass for $k\ge 2$. [Dominated convergence](P21481/CylinderTestLimit.lean) gives the test limit. The [local finiteness proof](P21481/CylinderMeasureLimit.lean) uses the same cylinder estimate.
 3. **Identification.** [Weak continuity](#alexandrov-weak-continuity) and uniqueness on compactly supported tests identify the limiting measure. For $D>0$ it has positive total mass and vanishes off $V$. [Splitting for the exact equation](P21481/CylinderExactSplit.lean) thus needs no separate concentration hypothesis.
 
-Subsequential compactness, the long-direction power law and determination of the coefficient remain open.
+The mass identity determines the coefficient once the long-direction power law is available.
+
+## The two-scale coefficient
+
+Use Euclidean volume and the probability measure on the unit sphere. Let $k=\dim V\ge 2$, let $\omega_k$ denote the volume of the unit ball in $V$, and let $J$ be the compact convex base in $F=V^\perp$. Suppose a locally uniform subsequential limit satisfies $H(x)=c\lVert x\rVert^{1+1/k}$ on $V$ for some $c>0$.
+
+**Compute one mass in two ways.** Take the punctured unit ball in $V$, viewed as a subset of the ambient space.
+
+* By the projected equation, its mass is $D m_{d,k}$. The [removed point has zero mass](P21481/ProjectedPuncturedMass.lean). [Polar integration](P21481/ProjectedBallMoment.lean) gives $m_{d,k}=\int\lVert P_V\theta\rVert^{-1}\,d\sigma(\theta)$, since a ray stays in the projected unit ball for that length. The kernel directions have zero spherical measure.
+* By [additive splitting](P21481/CylinderExactSplit.lean), the [slope image factors](P21481/SplitSlopeImage.lean). Its short factor is [exactly $J$](P21481/BaseSupportSlopes.lean). The [long factor](P21481/PowerSlopeMass.lean) has volume $\omega_k(c(1+1/k))^k$. The [orthogonal product](P21481/OrthogonalRectangleVolume.lean) preserves Euclidean volume, so there is no additional Haar normalization constant.
+
+[Equating the masses](P21481/CylinderCoefficient.lean) gives
+
+$$
+c=\frac{1}{1+1/k}\left(\frac{D m_{d,k}}{\omega_k |J|_{d-k}}\right)^{1/k}.
+$$
+
+**What remains.** [Uniqueness](P21481/CylinderLimitUnique.lean) now identifies every such limit with the same explicit function. The [convergence reduction](P21481/CylinderLimitOfProfiles.lean) passes from subsequences to all positive real heights tending to infinity. Its remaining subsequence hypothesis requires that every such sequence admit a locally uniformly convergent subsequence whose limit restricts to a positive power profile on $V$. The coefficient in that hypothesis is allowed to depend on the subsequence.
