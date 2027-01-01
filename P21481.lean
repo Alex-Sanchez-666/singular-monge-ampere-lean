@@ -1941,3 +1941,8 @@ import P21481.PlaneRayExponent
 import P21481.PlaneAxialPair
 import P21481.PlaneAxisRays
 import P21481.PlaneNearProfile
+import P21481.PlaneMomentGrowth
+import P21481.PlaneMomentKernelError
+import P21481.PlaneSmoothedMoment
+import P21481.PlaneMomentScales
+import P21481.PlaneMomentTail

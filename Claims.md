@@ -1762,3 +1762,28 @@ The [updated low-height theorem](P21481/PlaneNearAxialReduction.lean) now needs 
 3. **Combine both rays.** For $q(p)=T(p,0)$ put $B(P)=\max(q(P),-q(-P))$. [The kernel moment bounds](P21481/PlaneSpanBound.lean) give $B(P)/324\le P A(P)\le 768 B(P)$ for all sufficiently large $P$. Hence [the paired estimate](P21481/PlaneAxialPair.lean) gives both $\log A(P)/\log P\to0$ and the uniform normalized slope bound.
 
 The remaining part of the balance involves the integral above the splitting height. The estimates here do not yet identify the leading constant in the asymptotic of $A(P)$.
+
+## Comparing the two kernel scales
+
+For $q(p)=T(p,0)$ define the [smoothed moment](P21481/PlaneSmoothedMoment.lean) by
+
+$$
+A_P(y)=-\int_{\mathbb R}\partial_p\Phi_P(p,y)\,q(p)\,dp,
+\qquad s=2\sqrt{cy}.
+$$
+
+The [two-scale theorem](P21481/PlaneMomentScales.lean) uses the monotonicity, continuity and [two ray estimates](P21481/PlaneAxisRays.lean) of the inverse slope. For sufficiently large $P$ and $s\le P$ it gives
+
+$$
+|A_P(y)-A(P)|\le K A(P)\,s/P.
+$$
+
+For sufficiently large $s$ and every $0<r\le s$ it gives $|A_r(y)-A(s)|\le K A(s)\,r/s$. The same [kernel error estimate](P21481/PlaneMomentKernelError.lean) applies in both orders of the convolution.
+
+For $s\ge P$ the [growth bound](P21481/PlaneMomentGrowth.lean) gives $A(s)\le K A(P)\sqrt{s/P}$. Applying the comparison at $r=P$ and $r=1$ yields [the tail estimate](P21481/PlaneMomentTail.lean)
+
+$$
+|A_P(y)-A_1(y)|\le D A(P)\sqrt{P/s}.
+$$
+
+The right side decays like $y^{-1/4}$ for fixed $P$. The integral with measure $dy/y$ and the error from linearizing the flux above $P\sqrt P$ still need to be formalized.
