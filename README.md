@@ -85,7 +85,15 @@ Write $A(P)$ for the axial moment and $A_P(y)$ for its smoothing at height $y$. 
 
 The two logarithms add, so $H$ drops out. The [combined estimate](Claims.md#adding-the-height-integrals) gives $A(P)\log(P/A(P))+O(A(P))$ for these three terms.
 
-**Still open in the balance argument** are the fixed-scale subtraction and the error from replacing the nonlinear flux at large heights.
+### Why does the balance contain a factor of two?
+
+The reference kernel has parameter one. To subtract its contribution, set $s=2\sqrt{cy}$. Then $dy/y=2\,ds/s$. The [fixed-scale estimate](Claims.md#subtracting-the-reference-kernel) shows that this substitution costs only a bounded error. After subtraction the [moment calculation](P21481/PlaneMomentBalance.lean) gives
+
+$$
+A(P)\log\frac{P}{A(P)}-2\int_1^P A(s)\,\frac{ds}{s}+O(1+A(P)).
+$$
+
+**Remaining step for the balance.** Bound the error from linearizing the flux at large heights and account for the reference flux below height one. The Green identity can then be applied to the original nonlinear expression.
 
 ## Checking the proofs
 
@@ -96,7 +104,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/weighted-tail-axioms.txt) · [Source checksums](verification/weighted-tail.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/fixed-balance-axioms.txt) · [Source checksums](verification/fixed-balance.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

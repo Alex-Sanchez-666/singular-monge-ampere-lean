@@ -1806,4 +1806,17 @@ N(P)+\int_H^b A_P(y)\,\frac{dy}{y}
 =A(P)\log\frac{P}{A(P)}+O(A(P)).
 $$
 
-The [logarithm calculation](P21481/PlaneHeightSum.lean) absorbs the fixed factor $4c$ in the error. To finish the balance one still needs to subtract the integral of $A_1(y)/y$ from $1$ to $b$ and bound the nonlinear remainder above the splitting height.
+The [logarithm calculation](P21481/PlaneHeightSum.lean) absorbs the fixed factor $4c$ in the error.
+
+### Subtracting the reference kernel
+
+For fixed $c>0$, write $b_R=R^2/(4c)$ and $s=\sqrt{4cy}$. The [fixed-scale theorem](P21481/PlaneFixedBalance.lean) gives, for sufficiently large $P$,
+
+$$
+\left|\int_1^{b_P} A_1(y)\,\frac{dy}{y}
+-2\int_1^P A(s)\,\frac{ds}{s}\right|\le K.
+$$
+
+The constant may depend on the profile and $c$. To see why it is independent of $P$, fix a sufficiently large $R$ with $b_R\ge1$. For $y\ge b_R$ the [pointwise error](P21481/PlaneFixedPoint.lean) is at most $D A(R)(b_R/y)^{1/4}$. Its [absolute integral](P21481/PlaneFixedIntegral.lean) against $dy/y$ is at most $4D A(R)$. The [change of variables](P21481/PlaneFixedChange.lean) takes $b_R,b_P$ to $R,P$ exactly. The two [compact integrals](P21481/PlaneFixedCompact.lean) starting at one are constants.
+
+[Subtracting this term](P21481/PlaneMomentBalance.lean) from the preceding three contributions gives the moment expression with error $O(1+A(P))$. This calculation still uses the linearized flux above the splitting height. Comparing it with the nonlinear Green identity remains open.

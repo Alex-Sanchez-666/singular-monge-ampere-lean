@@ -1954,3 +1954,13 @@ import P21481.PlaneMiddleIntegral
 import P21481.PlaneLogInterval
 import P21481.PlaneHeightSum
 import P21481.PlaneCombinedHeight
+import P21481.PlaneFixedChange
+import P21481.PlaneAxisMeasurable
+import P21481.PlaneFixedPoint
+import P21481.PlaneAxisQuadratic
+import P21481.PlaneFixedEnvelope
+import P21481.PlaneFixedIntegral
+import P21481.PlaneFixedCompact
+import P21481.PlaneFixedSplit
+import P21481.PlaneFixedBalance
+import P21481.PlaneMomentBalance
