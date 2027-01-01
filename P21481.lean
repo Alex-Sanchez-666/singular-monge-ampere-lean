@@ -1851,3 +1851,15 @@ import P21481.PlanePairIntegrable
 import P21481.PlaneGreenWithGrowth
 import P21481.PlaneAxisProfile
 import P21481.PlaneGreenOfProfile
+import P21481.PlaneFastAxis
+import P21481.PlaneChart
+import P21481.PlaneOriginRigidity
+import P21481.PlaneCoercive
+import P21481.PlaneLocalization
+import P21481.PlaneStrictConvex
+import P21481.PlaneFiberUnique
+import P21481.PlaneChartMidpoint
+import P21481.PlaneNonradialFast
+import P21481.PlaneChartGreen
+import P21481.PlaneEntireStrict
+import P21481.PlaneEntireGreen

@@ -1580,4 +1580,22 @@ $$
 
 On each region, the [integral of the absolute flux](P21481/PlaneBlockGrowth.lean) is at most $44Ct^{11}$, while the [kernel derivative](P21481/PlaneShellKernel.lean) is bounded by $D/t^{12}$. Thus the absolute integral of $K_p F$ is at most $44CD/t$. [Summing the geometric series](P21481/PlanePairIntegrable.lean) covers both tails.
 
-**Remaining work for the numbered lemma.** The theorem still takes the classical coordinate equation and regularity, strict horizontal convexity, the profile limits and a vertical slope bound as inputs. These must be supplied for the original solution. The logarithmic balance is a separate step.
+The following argument recovers strict convexity and both axial limits from the original equation.
+
+## From the entire solution to the Green identity
+
+[Start with the planar equation](P21481/PlaneEntireGreen.lean) for a normalized entire convex potential. Its Monge–Ampère measure is exactly $D$ times the singular radial measure. Nonradiality is witnessed by two points of equal norm at which the values differ.
+
+### Why is the potential strictly convex?
+
+1. [At the origin](P21481/PlaneOriginRigidity.lean), the contact dimension inequality becomes $2\dim Z<1$ for the span of the zero set. Thus only the origin minimizes the potential. Local regularity makes the supporting slope there unique.
+2. [Minimize on the unit circle](P21481/PlaneCoercive.lean) to obtain a positive linear lower bound up to an additive constant. This allows an unbounded contact set to be cut down to a cap with an exposed point.
+3. If one slope touched at distinct points, the [cap argument](P21481/PlaneFiberUnique.lean) would produce an exposed point away from the origin. [Localization with constant weight](P21481/PlaneLocalization.lean) forces the entire contact set to be that one point. This proves [strict convexity and differentiability at zero](P21481/PlaneEntireStrict.lean).
+
+### Which coordinates enter the calculation?
+
+[The Liouville dichotomy](P21481/PlaneNonradialFast.lean) rules out the radial alternative. In dimension two the only possible fast rank is one. On its [limiting line](P21481/PlaneFastAxis.lean), both unit directions give normalized limit one. Choose a unit vector $e$ on that line and a unit vector $w$ on its orthogonal complement. In [these coordinates](P21481/PlaneChart.lean), the two gradient components give continuous supporting slopes once differentiability off zero is known.
+
+The [combined theorem](P21481/PlaneEntireGreen.lean) uses the density constant $D/(2\mu(B_1))$, equal to $D/(2\pi)$ for ordinary planar area. It retains the explicit literature inputs of the Liouville theorem.
+
+**Open inputs.** Differentiability off zero, the classical Hessian equation and regularity in the chosen coordinates, and the bound $|U_y|^8\le C(1+|x|+|y|)$ remain explicit in the [coordinate hypotheses](P21481/PlaneChartGreen.lean) and the combined theorem. The last estimate is part of the paper's own argument.
