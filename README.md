@@ -35,7 +35,7 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 |---|---|---|
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
 | 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
-| 10 | In progress | [Planar Green identity and logarithmic asymptotics](Claims.md#the-green-identity-on-a-strip) |
+| 10 | In progress | [Planar Green identity and logarithmic asymptotics](Claims.md#the-partial-legendre-transform) |
 | 11 | Open | Tangents, contrast and oscillation |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
@@ -56,6 +56,14 @@ $$
 
 For **every** $D>0$, the [radial model](P21481/ExactDensity.lean) realizes $k=d$ with $V=\mathbb R^d$. For $k<d$, [one can prescribe the plane](P21481/RealizeFastDensity.lean). In particular, $k=1$ gives a quadratic profile along a chosen line. [Read the proof in four steps](GUIDE.md#growth-and-rigidity)
 
+## How does the planar argument begin?
+
+Fix the height $y$ and replace $x$ by the slope $p=U_x(x,y)$. The key point is that this change of variables works even on the singular axis. The determinant equation then becomes an equation for a single second derivative away from that axis.
+
+[Construct the inverse](P21481/PlaneCoordinatesExist.lean) → [Differentiate the transform](Claims.md#the-partial-legendre-transform) → [Integrate on strips](Claims.md#the-green-identity-on-a-strip)
+
+The [current Lean theorem](P21481/PlaneGreenNormalized.lean) makes the remaining estimates and integrability assumptions explicit. The planar Green lemma is still open.
+
 ## Checking the proofs
 
 The project pins [Lean 4.34.1](lean-toolchain) and [Mathlib](lakefile.toml). With Lean installed, run the following in the repository root.
@@ -65,7 +73,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/green-strip-axioms.txt) · [Source checksums](verification/green-strip.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/legendre-plane-axioms.txt) · [Source checksums](verification/legendre-plane.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

@@ -41,7 +41,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | open |
 | cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | proved by cone_shape in PrescribedCone.lean for j ≥ 2 and 2j < d-1, including all intervals and positive-curvature sections. ConeJacobianBounds discharges the determinant premise in ConeDetReduction |
 | planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | open |
-| planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | open |
+| planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | open · [partial proof](#the-partial-legendre-transform) |
 | log-balance.tex 133 | corollary | cor:planar-transverse | 5a4f8c63493868a1 | open |
 
 ## Phase 1
@@ -1516,4 +1516,22 @@ The [homogeneous equation for the test function](P21481/PlaneTestPartials.lean) 
 2. [Widen the rectangle](P21481/PlaneGreenStrip.lean) at fixed positive heights. The [side terms vanish](P21481/PlaneSideLimit.lean) by the [spatial bounds](P21481/PlaneTestLocal.lean) and at most quadratic growth of $Q$ on each strip. The [horizontal slices of the vertical flux are integrable](P21481/PlaneFluxIntegrable.lean).
 3. [Pass to the two height limits](P21481/PlaneCloseStrip.lean) using the [vanishing boundary terms](P21481/PlaneFluxLimits.lean).
 
-**Open inputs for the paper.** The combined theorem assumes the transformed equation and regularity, the growth and measurability conditions, local integrability of the two flux derivatives on rectangles, and absolute integrability of $K_p F$ over the half-plane. Deriving these from the original solution is still required for the numbered Green lemma.
+The next section derives the transformed equation and several of these hypotheses from properties of the original potential.
+
+## The partial Legendre transform
+
+Fix a height $y$. To exchange the horizontal position $x$ for the slope $p$, solve $U_x(x,y)=p$ and write $x=T(p,y)$. The [coordinate theorem](P21481/PlaneCoordinatesExist.lean) needs a continuous supporting gradient, strict midpoint convexity along horizontal lines and a lower growth estimate on the horizontal axis.
+
+* **Existence.** [Compare opposite heights](P21481/PlaneHorizontalSurjective.lean) to transfer growth on the axis to each horizontal line. The slopes then bracket any prescribed $p$.
+* **Uniqueness and continuity.** [Strict increase](P21481/PlaneHorizontalStrict.lean) gives uniqueness. [Trapping the inverse between nearby points](P21481/PlaneInverseContinuous.lean) gives joint continuity even at $y=0$.
+* **Differentiation.** The [envelope identities](P21481/PlaneEnvelope.lean) for $H(p,y)=pT(p,y)-U(T(p,y),y)$ give $H_p=T$ and $H_y=-U_y(T,y)$. Away from the axis the [inverse derivatives](P21481/PlaneInverse.lean) and [Schur complement](P21481/PlaneSchur.lean) yield
+
+$$
+H_{yy}=-\frac{\det D^2 U}{U_{xx}}=-c\,\partial_p\operatorname{arsinh}\left(\frac{T}{|y|}\right).
+$$
+
+[Averaging the equation](P21481/PlaneTransformedEquation.lean) at opposite heights gives the equation used in the [strip calculation](#the-green-identity-on-a-strip).
+
+**Connection to the paper.** The [supremum formula](P21481/PlaneLegendreSup.lean) identifies $H$ with $\sup_x(px-U(x,y))$. At $U(0)=0$, the [vertical slope bound controls the vertical axis](P21481/PlaneAxisUpper.lean), so no separate estimate on that axis is needed.
+
+**What remains.** [Green cancellation for a normalized potential](P21481/PlaneGreenNormalized.lean) requires the coordinate theorem's inputs, the classical Hessian equation off the axis, a growth bound on the vertical slope, local integrability of flux derivatives, and absolute integrability of the paired source. We must justify these inputs for the paper's solution before counting the numbered lemma.
