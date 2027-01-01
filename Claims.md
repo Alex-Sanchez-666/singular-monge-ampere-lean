@@ -1930,3 +1930,11 @@ $$
 $$
 
 [Positivity](P21481/PlaneMomentPositiveModel.lean) suffices here. Dividing by $A(P)/\log R\to2b$ gives the [scalar normalization](P21481/PlaneScalarTransfer.lean) $M_U(R)\log R/R^2\to d/(2b)$. The [profile transfer](P21481/PlaneProfileTransfer.lean) multiplies this scalar limit by the locally uniform normalized profile. The [rank-one projection formula](P21481/PlaneLineProjection.lean) gives the claimed square of the inner product.
+
+### Diameter of planar dual sections
+
+The [entire solution theorem](P21481/PlaneEntireExactDiameter.lean) proves the diameter part of the transverse corollary. It supplies the potential limit and the diameter limit together, with the same axis and coefficient.
+
+Put $R=\sqrt{t\log t}$, $S=t/R$ and $a=1/\sqrt{2c_U}$. The [rescaled potential](P21481/PlaneSectionProfile.lean) $F_t(x)=U(Rx)/t$ tends locally uniformly to $2c_U\langle x,e\rangle^2$. Its limit on the sphere of radius $a$ is at most one. For $p\in K_t$, test the defining inequality in the direction of $p$ on this sphere. This gives $a\|p\|/S\le 2+o(1)$ [uniformly in the direction](P21481/PlaneSectionUpperLimit.lean).
+
+For the reverse bound, take $x=ae$ and $x=-ae$. On either ray, $F_t(sx)\to s^2$. The [secant inequalities](P21481/PlaneUnitSecant.lean) at $s=1$ imply that the slope $z=\nabla U(Rx)$ satisfies $\langle z,Rx\rangle/t\to 2$. Its conjugate cost divided by $t$ therefore tends to one. Divide $z$ by the larger of one and this ratio. The [resulting point](P21481/PlaneSectionWitness.lean) belongs to $K_t$ and has the same limiting scaled projection. The [two points](P21481/PlaneSectionLowerLimit.lean) have opposite limiting projections of magnitude $2/a$ in units of $S$. The [bounds agree](P21481/PlaneExactDiameter.lean) at $4/a$.

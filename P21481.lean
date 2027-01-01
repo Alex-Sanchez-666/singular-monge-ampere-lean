@@ -2022,3 +2022,11 @@ import P21481.PlaneProfileTransfer
 import P21481.PlaneLogAsymptotic
 import P21481.PlaneSectionScale
 import P21481.PlaneSectionProfile
+import P21481.PlaneUnitSecant
+import P21481.PlaneSectionClip
+import P21481.PlaneSectionCeiling
+import P21481.PlaneSectionWitness
+import P21481.PlaneSectionUpperLimit
+import P21481.PlaneSectionLowerLimit
+import P21481.PlaneExactDiameter
+import P21481.PlaneEntireExactDiameter

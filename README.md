@@ -137,7 +137,13 @@ $$
 \frac{U(\sqrt{t\log t}\,x)}{t}\longrightarrow 2c_U\langle x,e\rangle^2.
 $$
 
-The [dual length scale](P21481/PlaneSectionScale.lean) is $\sqrt{t/\log t}$. The diameter constant and the transverse length estimate remain to be proved.
+The [dual length scale](P21481/PlaneSectionScale.lean) is $\sqrt{t/\log t}$. The [diameter theorem](P21481/PlaneEntireExactDiameter.lean) gives the first conclusion of the transverse corollary with the same constant as in the planar theorem,
+
+$$
+\frac{\operatorname{diam} K_t}{\sqrt{t/\log t}}\longrightarrow 4\sqrt{2c_U}.
+$$
+
+[Why the factor four?](Claims.md#diameter-of-planar-dual-sections) The transverse length estimate and the unbounded projection remain open.
 
 ## Checking the proofs
 
@@ -148,7 +154,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/section-profile-axioms.txt) · [Source checksums](verification/section-profile.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/exact-diameter-axioms.txt) · [Source checksums](verification/exact-diameter.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
