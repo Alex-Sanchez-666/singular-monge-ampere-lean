@@ -30,7 +30,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | [proved in phase 1](P21481/AxisSplitting.lean) by axis_splitting. See [quantifiers and inputs](#splitting-on-one-solution) |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | [proved from splitting](P21481/ShortPlane.lean) · [proof guide](#uniformly-bounded-projections) |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | [proved as a corollary of the stated Liouville branch](P21481/CylinderOfLiouville.lean) · [independent proof from splitting and dependency scope](#the-liouville-branch-and-the-cylinder) |
-| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
+| fast.tex 10 | proposition | pr:fast | a0dcbed97dac605b | open · [limit equation](#passing-the-equation-to-the-limit) · [compactness](#compactness-on-expanding-domains) · [limit and growth estimates](#selecting-the-fast-block) |
 | ray.tex 16 | proposition | pr:ray | 06a8446e2764ac7d | proved by ray_realization and rayDomain_frontier. See [clause-by-clause correspondence](RAY.md) |
 | range.tex 94 | lemma | lem:contact | 22609ab1296693e3 | phase 1 proved by contact_rigidity in ContactRigidity with ContactSum |
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
@@ -1259,7 +1259,7 @@ Thus the limit is nonradial. [Block symmetry and axial order](P21481/AxialCrossi
 
 **How does this yield global bounds?** For $k\ge 2$, [the estimate](P21481/OrderedFastGrowth.lean) uses the growth, profile and slope cylinder of the classification branch for the exact equation with $D=1$. The [power estimate on the first block](P21481/LongPowerComparison.lean) and [bounded transverse slopes](P21481/ShortLipschitz.lean) give the upper bound. For the lower bound, [evenness and an interior ball in the dual domain](P21481/EvenLinearLower.lean) control the linear term, and the transverse slope bound then controls $U(x,0)$ by $1+U(x,z)$. The [combined estimate](P21481/FastBoxEstimate.lean) holds on the whole space.
 
-The existence proposition remains open. Constructing the ellipsoidal solutions, choosing the ratio and obtaining an entire limit with the required measure are separate steps.
+The existence proposition remains open. The remaining construction must supply the finite-domain solutions, the section estimates and the chosen axial ratio.
 
 ## Compactness on expanding domains
 
@@ -1273,4 +1273,14 @@ For any fixed ball, choose $j$ first. Since $H_i\to\infty$, the [same upper boun
 
 [Interior slope bounds](P21481/InteriorUnitDifference.lean) give equicontinuity on smaller balls. For the finitely many earlier indices, only continuity of the extensions is needed. [Arzelà–Ascoli](P21481/ExpandingConvexSubsequence.lean) supplies one locally uniformly convergent subsequence. The functions need to be convex only on their original domains.
 
-[The resulting limit](P21481/OrderedExhaustionLimit.lean) is convex, nonnegative and normalized at zero. Given block symmetry, axial order and bounded level-one crossings in ratio two, it retains these properties and is nonradial. This step establishes compactness conditional on the section estimates. Identifying the limiting Monge–Ampère measure is a separate step.
+[The resulting limit](P21481/OrderedExhaustionLimit.lean) is convex, nonnegative and normalized at zero. Given block symmetry, axial order and bounded level-one crossings in ratio two, it retains these properties and is nonradial. This step establishes compactness conditional on the section estimates. The next argument identifies the limiting Monge–Ampère measure.
+
+## Passing the equation to the limit
+
+**Literature input.** We use the [fixed-measure case on one open ball](P21481/BallAlexandrovStability.lean) of [Alexandrov weak continuity](#alexandrov-weak-continuity). If a sequence of convex functions on the ball has the same Alexandrov measure there and converges locally uniformly there to a convex function, the limit has that measure there. This local form is an explicit Phase 1 hypothesis. The whole-space formulation used for cylinders requires global convexity of every approximant.
+
+**Why does it apply?** Extend each potential by its [constant boundary value](P21481/ConstantBoundaryExtension.lean) to obtain a continuous function. Fix an open ball centered at zero. All sufficiently late domains contain the ball. At its interior points [restriction preserves the set of supporting slopes](P21481/Restriction.lean). Apply stability to this tail on the ball. The extension outside the original domain plays no role in computing slopes.
+
+**From balls to the whole space.** Intersect a Borel set with the increasing balls of radii $1,2,\ldots$. The slope images increase to the full slope image. [Continuity from below](P21481/MassFromOpenBalls.lean) on both sides yields the [global equation](P21481/MassOnExpandingDomains.lean), even for sets of infinite mass.
+
+[The combined theorem](P21481/EntireOfOrderedDomains.lean) produces a nonradial entire solution with $D=1$ and the given block order from the stated finite-domain data. Constructing those data for every prescribed block dimension remains open.

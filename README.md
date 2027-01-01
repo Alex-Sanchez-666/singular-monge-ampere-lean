@@ -127,6 +127,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | How do the two scales interact? | The limit is the sum of a power on the long plane and the support function of the transverse body. Its coefficient is fixed by the projected mass. | [Theorem](P21481/CylinderCorollary.lean) · [Proof guide](Claims.md#two-scales-from-round-sections) |
 | Does the choice of axes affect the limiting plane? | A cylinder with compact nonempty base determines its own long plane. The sphere maximum has a positive leading coefficient given by the same cylinder. | [Uniqueness](P21481/CylinderPlaneUnique.lean) · [Growth](P21481/GrowthProfileOfCylinder.lean) |
 | Why does exhaustion produce a limit? | Contraction expands an inner ball at each doubling of the height. This gives local compactness. | [Argument](Claims.md#compactness-on-expanding-domains) · [Lean](P21481/OrderedExhaustionLimit.lean) |
+| Does the limit satisfy the equation? | Test the equation inside a fixed ball, then increase the radius. No boundary mass is needed. | [Argument](Claims.md#passing-the-equation-to-the-limit) · [Lean](P21481/EntireOfOrderedDomains.lean) |
 | Which block grows faster? | Symmetry and axial order select the first block once a proper nonzero profile is known. | [Proof guide](Claims.md#selecting-the-fast-block) · [Two-sided bounds](P21481/OrderedFastGrowth.lean) |
 
 </details>
@@ -179,7 +180,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 
 ## What is assumed?
 
-Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. The second-order argument takes Alexandrov’s almost everywhere quadratic approximation theorem as input. The variance proof uses the scalar whole-space Brascamp–Lieb inequality. The modes lemma uses [classical spherical harmonic separation](Claims.md#spherical-harmonics). The replacement argument invokes [Dirichlet existence and comparison](Claims.md#local-replacement), [interior regularity](Claims.md#interior-regularity) and [linear Schauder estimates](Claims.md#derivative-estimates), including the [Hessian Hölder bound](Claims.md#second-derivative-compactness). The cylinder argument uses [weak continuity of Alexandrov measures](Claims.md#alexandrov-weak-continuity). See [precise inputs and uses](Claims.md#phase-1).
+Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. The second-order argument takes Alexandrov’s almost everywhere quadratic approximation theorem as input. The variance proof uses the scalar whole-space Brascamp–Lieb inequality. The modes lemma uses [classical spherical harmonic separation](Claims.md#spherical-harmonics). The replacement argument invokes [Dirichlet existence and comparison](Claims.md#local-replacement), [interior regularity](Claims.md#interior-regularity) and [linear Schauder estimates](Claims.md#derivative-estimates), including the [Hessian Hölder bound](Claims.md#second-derivative-compactness). The exhaustion uses [fixed-measure stability on an open ball](Claims.md#passing-the-equation-to-the-limit). The cylinder argument uses [weak continuity of Alexandrov measures](Claims.md#alexandrov-weak-continuity). See [precise inputs and uses](Claims.md#phase-1).
 
 ## Checking the proofs
 
@@ -190,7 +191,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/ordered-exhaustion-axioms.txt) · [Source checksums](verification/ordered-exhaustion.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/entire-exhaustion-axioms.txt) · [Source checksums](verification/entire-exhaustion.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
