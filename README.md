@@ -62,7 +62,7 @@ Fix the height $y$ and replace $x$ by the slope $p=U_x(x,y)$. The key point is t
 
 [Construct the inverse](P21481/PlaneCoordinatesExist.lean) → [Differentiate the transform](Claims.md#the-partial-legendre-transform) → [Integrate on strips](Claims.md#the-green-identity-on-a-strip)
 
-[Local integrability](Claims.md#local-integrability-of-the-fluxes) follows from classical regularity away from the axis. The [paired integrand is absolutely integrable down to zero height](Claims.md#approaching-the-singular-axis) on bounded horizontal intervals. The [tail estimate](Claims.md#absolute-convergence-on-the-half-plane) gives absolute convergence on the entire half-plane. The [passage from the original equation](Claims.md#from-the-entire-solution-to-the-green-identity) now includes strict convexity and the choice of axes. Classical regularity off the origin and the transverse slope estimate remain to be supplied.
+[Local integrability](Claims.md#local-integrability-of-the-fluxes) follows from classical regularity away from the axis. The [paired integrand is absolutely integrable down to zero height](Claims.md#approaching-the-singular-axis) on bounded horizontal intervals. The [tail estimate](Claims.md#absolute-convergence-on-the-half-plane) gives absolute convergence on the entire half-plane. The [passage from the original equation](Claims.md#from-the-entire-solution-to-the-green-identity) now includes strict convexity and the choice of axes. The [transverse slope estimate](Claims.md#growth-perpendicular-to-the-limiting-line) follows from a quantitative bound on the rotation of the axes. The classical equation off the origin remains to be connected.
 
 ## Checking the proofs
 
@@ -73,7 +73,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/green-entire-axioms.txt) · [Source checksums](verification/green-entire.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/transverse-growth-axioms.txt) · [Source checksums](verification/transverse-growth.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

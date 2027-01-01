@@ -1598,4 +1598,22 @@ The following argument recovers strict convexity and both axial limits from the 
 
 The [combined theorem](P21481/PlaneEntireGreen.lean) uses the density constant $D/(2\mu(B_1))$, equal to $D/(2\pi)$ for ordinary planar area. It retains the explicit literature inputs of the Liouville theorem.
 
-**Open inputs.** Differentiability off zero, the classical Hessian equation and regularity in the chosen coordinates, and the bound $|U_y|^8\le C(1+|x|+|y|)$ remain explicit in the [coordinate hypotheses](P21481/PlaneChartGreen.lean) and the combined theorem. The last estimate is part of the paper's own argument.
+The transverse slope estimate in the coordinate hypotheses follows from the same rank-one splitting as the profile, as detailed below.
+
+## Growth perpendicular to the limiting line
+
+Let $V$ be the limiting line of the nonradial solution. For every positive integer $n$, [the growth theorem](P21481/PlaneEntireGrowth.lean) gives a constant $A_n$ such that
+
+$$
+|\langle p,w\rangle|^n \le A_n(1+\|x\|),\qquad
+p\in\partial U(x),\quad w\in V^\perp,\quad \|w\|=1.
+$$
+
+The estimate holds for every supporting slope. To see why the direction matters, write $K_t$ for the height-$t$ sublevel set of the conjugate and fix $0<\delta<1/4$.
+
+1. [Control the short axis](P21481/PlaneShortLength.lean). In dimension two the area factor is the product of the two principal lengths. Divide out the long length in the subpower volume bound to get $\ell_2(t)\le Ct^\delta$.
+2. [Track the rotations](P21481/PlaneRotationRate.lean). The diameter is eventually between $t^{1/2-\delta}$ and $t^{1/2+\delta}$. Comparing heights $t$ and $2t$ and [summing along doublings](P21481/PlaneDyadicTail.lean) bounds the distance between the moving and limiting projections by $Ct^{2\delta-1/2}$.
+3. [Project onto the fixed perpendicular](P21481/PlaneTransverseSection.lean). Multiplying the rotation error by the diameter and adding the short length bounds the transverse extent of $K_t$ by $Ct^{3\delta}$.
+4. [Use a secant at twice the point](P21481/PlaneSlopeHeight.lean). The logarithmic growth exponent gives a coarse cubic bound on the necessary height. Choosing $\delta=1/(9n)$ proves the [slope estimate](P21481/PlaneTransverseSlope.lean).
+
+[The normalized theorem](P21481/PlaneNormalizedGrowth.lean) uses the same line for the profile and the transverse estimate. [Rescaling](P21481/PlaneGrowthData.lean) restores arbitrary positive density. Taking $n=8$ supplies the growth input in the [Green reduction](P21481/PlaneGreenReduction.lean). The remaining inputs are differentiability away from zero and the [classical coordinate equation and regularity](P21481/PlaneChartSlope.lean).
