@@ -26,7 +26,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | [proved in phase 1](P21481/ModesLemma.lean) for classical polar solutions using spherical harmonic separation |
 | linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | [proved in phase 1](P21481/PreliminaryRigidity.lean) by preliminary_rigidity and exact_critical_rigidity. See [inputs and normalization](#preliminary-rigidity) |
 | cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | [proved in phase 1](P21481/ConeReflection.lean) by cone_reflection |
-| spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | open |
+| spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | [proved in phase 1](P21481/LeastDimension.lean) by least_dimension. See [the proof and inputs](#least-dimension) |
 | spectrum.tex 117 | proposition | pr:split | 0704256bd76f3eb3 | open |
 | short-plane.tex 10 | lemma | lem:short-plane | 08fe923edc8fb5ed | open |
 | profiles.tex 28 | corollary | cor:cylinder | 38a9bb68c04d9bb3 | open |
@@ -864,4 +864,17 @@ For $k≥2$, [both conclusions of the least-dimension lemma](P21481/LeastHigherD
 * If this solution had strict power loss, it would have a limit of rank less than $k$. [Compactness and the span bound](P21481/EmbeddedLimitRank.lean) give an ambient limit of at most that rank, [contradicting minimality](P21481/MinimalExcludesLoss.lean).
 * [Qualitative stability](P21481/RadialOfNoLoss.lean) at arbitrarily small error now forces the radial model. Unit diameter [fixes the radius](P21481/ScaledRadialUnitSections.lean) at $v^{1/(k+1)}/2$. The constant density [cancels from the volume ratio](P21481/RoundWeightedVolume.lean), giving $v^{k/(k+1)}$.
 
-This route avoids an independent growth estimate. The case $k=1$ remains open.
+This route avoids an independent growth estimate.
+
+### Least dimension
+
+[Theorem `least_dimension`](P21481/LeastDimension.lean) chooses thresholds for a sequence of normalized solutions with vanishing pinching errors bounded by one half and a common positive power loss. It gives a nonempty family, a positive minimum dimension $k<d$ and the following identities for **every** minimizing limit and **every** associated affine view at positive heights.
+
+$$
+C(v)=\overline B_W\!\left(0,\tfrac12 v^{1/(k+1)}\right),
+\qquad \frac{|B(v)|}{|B(1)|}=v^{k/(k+1)}.
+$$
+
+Here $W$ is the long space, $C$ denotes the physical limit and $B$ the affine limit. The [affine projection theorem](P21481/AffineProjectedMember.lean) supplies the relation between the two. The literature inputs are open-set Brunn–Minkowski on ambient subspaces and, on subspaces of the long space, the same three inputs as for the plateau argument (Alexandrov expansion, scalar Brascamp–Lieb and open-set Brunn–Minkowski).
+
+For $k=1$, the radial reference density is constant. [Monotonicity and surjectivity of slopes](P21481/LineSlopeInterval.lean) bound the slope image of the open segment from zero to $x$ inside the segment from zero to a supporting slope at $x$. The reverse inclusion holds for the image of the closed segment. The endpoints have zero mass. Comparing lengths [determines the slope](P21481/RankOneExact.lean) and [successive bisection](P21481/QuadraticOfLinearSupport.lean) gives the centered quadratic. For $k≥2$ use [descent](#descent-in-the-long-space). Both cases share the [normalization and volume calculation](P21481/LeastPowerLaws.lean).

@@ -21,6 +21,7 @@ theorem least_power_laws (μ : Measure E) (W : Submodule ℝ E) [Nontrivial W]
     (hx : X ∈ lateFamily U s) (hmin : ∀ Y ∈ lateFamily U s, Module.finrank ℝ W ≤ longDimension Y)
     (B : ℝ → NonemptyCompacts E)
     (hr : ∀ u : EntirePotential ν, u.Pinched 0 → slopes univ u.f 0 = {0} →
+      (univ ⊆ slopeImage univ u.f univ) →
       (∀ ξ > (0:ℝ), ¬ ∃ A > (0:ℝ), ∀ᶠ t : ℝ in atTop, ν.real (sectionAt univ u.f t) ≤
         A*t^(1 - ((Module.finrank ℝ W:ℝ)+1)⁻¹ - ξ)) →
       u.f = modelRadial (Module.finrank ℝ W) (ν.real (ball (0:W) 1)))
@@ -45,7 +46,12 @@ theorem least_power_laws (μ : Measure E) (W : Submodule ℝ E) [Nontrivial W]
     ext p
     rw [← scaled_support_iff hb,← hu,hz,mem_singleton_iff,mem_singleton_iff]
     simp [hb.ne']
-  have hu' := hr u hp hz' (fun _ h => minimal_excludes_loss W ν hx hmin hb u hp hs h)
+  have hsur : univ ⊆ slopeImage univ u.f univ := by
+    intro p _
+    obtain ⟨x,_,hx'⟩ := (open_conjugate_range hf isOpen_univ hg univ_nonempty).1 (mem_univ (b • p))
+    rw [hu] at hx'
+    exact ⟨x,mem_univ _,(scaled_support_iff hb).mp hx'⟩
+  have hu' := hr u hp hz' hsur (fun _ h => minimal_excludes_loss W ν hx hmin hb u hp hs h)
   have hi : Isometry W.subtype := fun _ _ => rfl
   have ht := lateFamily_unit_diameter hx
   rw [hs,hi.diam_image,hu'] at ht

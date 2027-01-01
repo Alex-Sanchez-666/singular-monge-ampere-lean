@@ -4,7 +4,7 @@
 
 This Lean 4 project studies what a singular Monge–Ampère density tells us about the slopes of a convex function. Near the origin the slopes shrink to a single point. In center-outward transport that point is the median. When the median lies on the boundary, a whole cone of ranks can map to it.
 
-**Phase 1 covers 27 of 39 numbered statements.** The local regularity theorem is proved. The median and range results are proved relative to the literature inputs below. The global classification and planar logarithmic law remain open in Lean.
+**Phase 1 covers 28 of 39 numbered statements.** The local regularity theorem is proved. The median and range results are proved relative to the literature inputs below. The global classification and planar logarithmic law remain open in Lean.
 
 [12-step proof plan](PROOF_PLAN.md) · [All 39 statements](Claims.md) · [Development history](HISTORY.md)
 
@@ -49,7 +49,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Which section limits are allowed? | Both the solution index and the ratio of height to threshold must diverge. The resulting family is compact and stable under any change of base height with positive limiting diameter. | [Definition and sequences](P21481/LateFamily.lean) · [Proof guide](Claims.md#late-section-limits) |
 | Why does at least one axis disappear? | The volume after diameter normalization tends to zero. All positive sections of the limit span the same subspace. | [Rank drop](P21481/RotatedLateRankDrop.lean) · [Proof guide](Claims.md#dimension-drop) |
 | Which equation survives in the smallest dimension? | The projected domain fills the long space. Its density is constant, so the conjugate solves the exact radial measure equation up to a positive factor. | [Theorem](P21481/LeastProjectedEquation.lean) · [Proof guide](Claims.md#the-equation-in-the-long-space) |
-| Why are minimum-rank limits round for $k≥2$? | Any further volume loss would produce a limit of smaller dimension in the original family. Stability then forces the radial model. | [Power laws](P21481/LeastHigherDimension.lean) · [Descent argument](Claims.md#descent-in-the-long-space) |
+| What do all limits of minimum dimension look like? | In dimension $k$, every section is a ball of radius $v^{1/(k+1)}/2$ in its span. The affine volume ratio is $v^{k/(k+1)}$. | [Least-dimension lemma](P21481/LeastDimension.lean) · [Proof guide](Claims.md#least-dimension) |
 | Can a linearized solution grow at the radial rate at both ends? | Only the zero solution satisfies the bound on the punctured space. The critical exponent is excluded for every spherical harmonic degree. | [Modes lemma](P21481/ModesLemma.lean) · [Euler equation](P21481/HarmonicModeVanish.lean) |
 | How close is the local replacement? | On a smaller ball the error after removing an affine term is at most $Cεr^2$. The scaled sum of the first three sup norms of $V-W$ is bounded by $C(E+εr^2)$. | [Full lemma](P21481/ReplacementSupremum.lean) · [Pointwise version](P21481/ReplacementLemma.lean) · [Proof guide](Claims.md#derivative-estimates) |
 | How does a linear value bound control all slopes? | On the unit sphere, iteratively subtract affine functions until the radius is at most $ε$. Homogeneity transfers the bound to each nonzero point. | [All slopes](P21481/LinearSlopesOfValue.lean) · [Sphere estimate](P21481/SphereSlopesOfValue.lean) |
@@ -98,6 +98,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/least-higher-axioms.txt) · [Source checksums](verification/least-higher.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/least-axioms.txt) · [Source checksums](verification/least.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

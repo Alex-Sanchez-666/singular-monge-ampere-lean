@@ -1424,3 +1424,8 @@ import P21481.ScaledRadialUnitSections
 import P21481.RoundWeightedVolume
 import P21481.LeastPowerLaws
 import P21481.LeastHigherDimension
+import P21481.LineSlopeInterval
+import P21481.QuadraticOfLinearSupport
+import P21481.UnitRayMeasure
+import P21481.RankOneExact
+import P21481.LeastDimension

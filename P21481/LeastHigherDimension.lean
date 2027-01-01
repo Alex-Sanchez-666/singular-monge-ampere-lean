@@ -44,7 +44,7 @@ theorem least_higher_dimension {μ : Measure E} [μ.IsAddHaarMeasure]
   have : Nontrivial W := Module.finrank_pos_iff.mp (Nat.zero_lt_of_lt hdim)
   refine ⟨eq,least_power_laws μ W Measure.addHaar hX (fun Y hY => eq.ge.trans (hm Y hY)) B
     ?_ G c d hg he' hv hc hc' hd₀ hd' hf h0 hn' hz hmass⟩
-  intro v hv' _ hno
+  intro v hv' _ _ hno
   exact radial_of_no_loss Measure.addHaar (alex W) (bl W) (bm' W) hdim v hv' hno
 
 end P21481
