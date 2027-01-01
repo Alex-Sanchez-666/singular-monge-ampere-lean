@@ -52,6 +52,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What do all limits of minimum dimension look like? | In dimension $k$, every section is a ball of radius $v^{1/(k+1)}/2$ in its span. The affine volume ratio is $v^{k/(k+1)}$. | [Least-dimension lemma](P21481/LeastDimension.lean) · [Proof guide](Claims.md#least-dimension) |
 | How can a short axis stay short? | Once the long axes grow by a factor comparable to $q$ and the determinant grows by at most a constant times $q^k$, the next relative length decays by a power of height for sufficiently large $q$. | [Conditional decay](P21481/SectionAxisDecay.lean) · [Proof guide](Claims.md#propagation-of-the-axis-ratio) |
 | Do the long directions stabilize? | Under the one-step growth and determinant estimates and a lower bound on the relative long lengths, the orthogonal projections converge in operator norm to a projection of rank $k$. | [Conditional limit](P21481/SectionPlaneLimit.lean) · [Proof guide](Claims.md#convergence-of-the-long-planes) |
+| How much of a late section survives projection? | Once the next relative axis is small, projection onto the first $k$ directions contains a ball centered at zero of radius one quarter of the diameter. | [Uniform estimate](P21481/LateCenteredProjection.lean) · [Proof guide](Claims.md#centered-projections-of-late-sections) |
 | Can a linearized solution grow at the radial rate at both ends? | Only the zero solution satisfies the bound on the punctured space. The critical exponent is excluded for every spherical harmonic degree. | [Modes lemma](P21481/ModesLemma.lean) · [Euler equation](P21481/HarmonicModeVanish.lean) |
 | How close is the local replacement? | On a smaller ball the error after removing an affine term is at most $Cεr^2$. The scaled sum of the first three sup norms of $V-W$ is bounded by $C(E+εr^2)$. | [Full lemma](P21481/ReplacementSupremum.lean) · [Pointwise version](P21481/ReplacementLemma.lean) · [Proof guide](Claims.md#derivative-estimates) |
 | How does a linear value bound control all slopes? | On the unit sphere, iteratively subtract affine functions until the radius is at most $ε$. Homogeneity transfers the bound to each nonzero point. | [All slopes](P21481/LinearSlopesOfValue.lean) · [Sphere estimate](P21481/SphereSlopesOfValue.lean) |
@@ -100,6 +101,6 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/plane-limit-axioms.txt) · [Source checksums](verification/plane-limit.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/centered-projection-axioms.txt) · [Source checksums](verification/centered-projection.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.

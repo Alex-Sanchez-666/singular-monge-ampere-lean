@@ -887,7 +887,7 @@ Write $\rho(s)=\ell_{k+1}(s)/\ell_1(s)$, with axes in decreasing order. In Lean 
 2. Assume $q\ell_i(s)\le B\ell_i(Hs)$ for the first $k$ axes and that the product of all lengths grows by at most $Cq^k$. [Cancelling the first k factors](P21481/NextAxisBound.lean) bounds the growth of the next length by $CB^{d-1}$. Hence $q\ge 2CB^d$ gives [contraction by one half](P21481/NestedAxisContraction.lean).
 3. For $s\le r\le Hs$, the inclusions $K_s\subseteq K_r\subseteq HK_s$ give [the bound](P21481/SectionAxisBetween.lean) $\rho(r)\le HB^2\rho(s)$. [Iteration](P21481/SectionAxisDecay.lean) gives power decay at all subsequent heights if the estimates in step 2 hold whenever the ratio is below a threshold and the initial ratio meets that threshold.
 
-The splitting proposition still requires establishing those hypotheses from the minimum-rank limits, the centered projection bound and the uniform lower bound on the relative long lengths.
+The next two sections address plane convergence and the centered projection bound.
 
 ### Convergence of the long planes
 
@@ -901,4 +901,21 @@ The proof [bounds each projection on the other plane’s orthogonal complement](
 
 If the ratio halves at each step, the bounds are summable. [Geometric interpolation](P21481/GeometricWindowLimit.lean) covers every intermediate height. The limit [is an orthogonal projection](P21481/ProjectionLimitRange.lean). When two projections differ by less than one in operator norm, each restricts to an injection on the other range, so [the rank stays equal to k](P21481/LongPlaneRank.lean).
 
-[The combined theorem](P21481/SectionPlaneLimit.lean) assumes the initial small ratio, the long-axis bounds and the determinant estimate. Obtaining these from the least-dimension lemma and establishing the centered projection bound remain part of the open splitting proposition.
+[The combined theorem](P21481/SectionPlaneLimit.lean) assumes the initial small ratio, the long-axis bounds and the determinant estimate. The centered projection estimate below supplies the relative long-axis bound when the ratio is small.
+
+### Centered projections of late sections
+
+[The uniform estimate](P21481/LateCenteredProjection.lean) starts with the sequence of solutions and literature hypotheses of the least-dimension lemma. Fix the outer radius $B$ of the normalized ellipsoid coordinates. There are thresholds $N,T,\eta$ such that for $i\ge N$, $t\ge Ts_i$ and $\ell_{k+1}/\ell_1\le\eta$, every admissible principal frame satisfies
+
+$$
+P_{E_t}K_t\supseteq\overline B_{E_t}(0,a(t)/4),
+\qquad \ell_j(t)\ge a(t)/(4B)\quad(1\le j\le k).
+$$
+
+Here $a(t)$ is the diameter and $k$ is the minimum dimension. The estimate allows all orthogonal rotations.
+
+* [Thin sections](P21481/NormalizedSectionThin.lean) stay within $B\ell_{k+1}/\ell_1$ of the long plane after diameter normalization. A [subsequence of the planes](P21481/ThinPlaneSubsequence.lean) converges to a plane containing the limiting section. Minimality forces equality with its span.
+* The [least-dimension profile](P21481/LeastAxisProfile.lean) gives radius $1/2$ there. [Transfer under changes of body and plane](P21481/ProjectedBallTransfer.lean) recovers radius $1/4$ in the moving planes. [Diagonal selection](P21481/UniformLateTest.lean) makes the thresholds uniform.
+* [Interpolation](P21481/ProjectedBallBetween.lean) also controls a nested section at intermediate heights when the projection moves sufficiently little.
+
+For the splitting proposition it remains to find an initial small ratio on a single solution, prove the one-step growth and determinant estimates and combine the bounds.
