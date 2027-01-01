@@ -803,3 +803,15 @@ $$V(x)=(1+\delta)F(Sx)+c\langle e,x\rangle-\delta M.$$
 * [Choose a single margin](P21481/ReflectionMargin.lean) for all positive $\delta$. On the open subset $H$ of the upper half-ball where $V>F$, the map $p\mapsto (1+\delta)Sp+ce$ adds a vector in the closed cone to each slope at $Sx$. Its weight cannot decrease.
 * [Compare supporting slopes](P21481/HalfBallSlopeComparison.lean) on $H$. The transformed slopes belong to the slope image of $F$ on $H$. Their [weighted mass](P21481/ExpandingWeightBound.lean) grows by at least the volume factor $(1+\delta)^k$. But $H$ and $SH$ have equal radial mass. [This forces](P21481/NoExpandingReflection.lean) $H$ to be empty.
 * [Let the perturbation tend to zero](P21481/SlopeAtZeroFromComparison.lean). Since $F$ is nonnegative and vanishes at zero, the resulting inequality makes $ce$ a supporting slope there. This contradicts the singleton zero subdifferential.
+
+### Minimal domains
+
+For a continuous family of physical sections write $D(C)$ for the closure of their union over positive heights. [Projection](P21481/SectionDomainProjection.lean) identifies this set with the closure of the projected open domain in ambient coordinates. [Unboundedness](P21481/ProjectedDomainUnbounded.lean) follows because a bounded domain has finite weighted mass, while the radial mass of a ball grows linearly with its radius.
+
+Here is an alternative to minimizing the volume of a recession cone. Work in a compact collection of such families of the same long dimension, each containing zero at every height. Assume the collection is closed under the changes of base height used below.
+
+1. Below a given domain choose an [inclusion-minimal domain](P21481/MinimalCompactDomain.lean). For each closed set $F$, the condition $D(C)\subseteq F$ is [closed](P21481/SectionDomain.lean). Thus every descending chain has a lower bound by compactness.
+2. A [change of base height](P21481/SectionDomainRebase.lean) divides the domain by the diameter at that height. Diameters are arbitrarily large. Convexity and the presence of zero imply that every such contraction with divisor at least one lands inside the original domain. Minimality forces equality. This makes the [minimal domain a cone](P21481/CompactFamilyHasCone.lean).
+3. [Reflection](P21481/LongDomain.lean) now fills the minimal long space. It lies inside the original long space, so equality of dimensions forces equality of spaces. The original projected domain is open, convex and dense there, hence [fills that space](P21481/CompactFamilyFillsLongSpace.lean). Its [weight is constant](P21481/FullSpaceWeightConstant.lean) by monotonicity along rays.
+
+The application to the paper still needs the compact family of least-dimensional limits, its stability under changes of height and the growth and rigidity arguments identifying the sections and volume ratios.

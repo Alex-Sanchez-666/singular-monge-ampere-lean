@@ -1376,3 +1376,13 @@ import P21481.NoExpandingReflection
 import P21481.SlopeAtZeroFromComparison
 import P21481.ReflectedHalfBall
 import P21481.ConeReflection
+import P21481.FullSpaceWeightConstant
+import P21481.ProjectedDomainUnbounded
+import P21481.MinimalCompactDomain
+import P21481.MinimalDomainCone
+import P21481.SectionDomain
+import P21481.SectionDomainRebase
+import P21481.SectionDomainProjection
+import P21481.CompactFamilyHasCone
+import P21481.LongDomain
+import P21481.CompactFamilyFillsLongSpace
