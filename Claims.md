@@ -991,3 +991,13 @@ $$
 $$
 
 [Sending the contraction loss to zero](P21481/DoublingLimitOfContractions.lean) gives the limit conditional on the interior inclusion.
+
+## Mass forced by a missing point
+
+Suppose $z\in F$ lies outside $K_t$ but the closed ball of radius $\delta$ around $L_t^{-1}z$ lies in $B_2$. In normalized coordinates the [inverse slope argument](P21481/CoreFailureBall.lean) gives a ball of radius $\delta/16$ in the slope image. [Changing coordinates](P21481/CoreFailureMass.lean) bounds its mass using ranks $w$ with
+
+$$
+\|L_t^*w\|\le 4t/\delta,\qquad \langle z,w\rangle> t/2.
+$$
+
+Once the two long projections differ by at most $1/2$ in operator norm, the [slice radius estimate](P21481/FixedSliceRadius.lean) implies $\|z\|\le 4B\ell_{k+1}$, with $B$ the outer radius in the frame bounds. Consequently $8B\ell_{k+1}\|w\|>t$. The [resulting sufficient mass bound](P21481/CoreOfRankBound.lean) is uniform in the missing point. Proving the required smallness of that mass remains open.

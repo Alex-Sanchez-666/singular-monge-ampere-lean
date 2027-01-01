@@ -1501,3 +1501,7 @@ import P21481.DoublingLimitOfContractions
 import P21481.FixedSliceInball
 import P21481.SliceContractionBound
 import P21481.ShortDoublingOfCore
+import P21481.CoreFailureBall
+import P21481.CoreFailureMass
+import P21481.FixedSliceRadius
+import P21481.CoreOfRankBound

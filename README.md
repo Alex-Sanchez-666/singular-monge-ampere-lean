@@ -112,6 +112,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | Do the same long directions work at every large height? | With fixed positive volume loss and sufficiently small density error, exactly $k$ axes stay comparable to the diameter. The next relative axis decays by a power and the long planes converge. | [Splitting](P21481/AxisSplitting.lean) · [Proof guide](Claims.md#splitting-on-one-solution) |
 | How large is the central slice perpendicular to the limiting plane? | Its volume is comparable to the product of the semiaxes divided by the diameter to the power $k$. | [Comparison](P21481/ShortSliceVolume.lean) · [Proof guide](Claims.md#fixed-short-slices) |
 | What suffices for the doubling limit? | It suffices to show that points in the fixed short slice of the doubled section with a fixed normalized interior margin eventually belong to the original section. | [Reduction](P21481/ShortDoublingOfCore.lean) · [Proof guide](Claims.md#contracting-the-short-slice) |
+| What would failure of the interior inclusion cost? | A whole ball of slopes would have to come from ranks far from zero in a thin ellipsoid. | [Mass estimate](P21481/CoreFailureMass.lean) · [Proof guide](Claims.md#mass-forced-by-a-missing-point) |
 
 </details>
 
@@ -174,7 +175,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/slice-contraction-axioms.txt) · [Source checksums](verification/slice-contraction.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/core-mass-axioms.txt) · [Source checksums](verification/core-mass.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
