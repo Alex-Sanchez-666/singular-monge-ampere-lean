@@ -52,6 +52,10 @@ the transport results start from the convex potential and gradient law
 supplied by McCann as cited in introduction.tex. Existence of that transport
 is outside phase 1. An assumption on a new assertion of v4 does not close it.
 
+### Alexandrov weak continuity
+
+[Figalli, *The Monge–Ampère Equation and Its Applications* (2017)](https://doi.org/10.4171/170), cited in contact.tex for weak continuity. The [explicit hypothesis](P21481/AlexandrovWeakContinuity.lean) says that under locally uniform convergence of finite convex functions on the whole space, their Alexandrov measures converge on nonnegative continuous compactly supported tests to a locally finite Alexandrov measure of the limit. [CylinderLimitMass](P21481/CylinderLimitMass.lean) uses it to identify the slope measure after an independent computation of the test integrals.
+
 ### th:unique
 
 * McCann, Main Theorem (introduction.tex). The inputs hc and hlaw
@@ -1118,4 +1122,18 @@ $$
 3. [Translation](P21481/CarrierTranslation.lean). If a translate $p+v$ of a point of $D$ by $v\in V$ lay outside $\overline D$, a separating direction $w$ would give a linear upper bound on $H(tw)$. Combining with the linear bound on the opposite short component gives a linear bound in a nonzero long direction, contradicting finiteness of $G$.
 4. [Combine two slopes](P21481/CarrierSuperadditive.lean). Take $q\in\partial H(x)$ and $p\in\partial H(z)$. The slope candidate $r=p+P_V(q-p)$ lies in $\overline D$. Its long component gives $G(r)=\langle x,r\rangle-H(x)$, and its short component gives $\langle z,r\rangle\ge H(z)$. Step 2 at $y=x+z$ proves the lower bound.
 
-This argument avoids differentiating the conjugate along fibers. It remains to establish subsequential compactness, the long profile and limiting measure from the equation, and the precise coefficient independent of the sequence.
+This argument avoids differentiating the conjugate along fibers. The next step derives the measure input for locally uniform limits from the exact equation.
+
+## Mass on the long plane
+
+Suppose $\mathrm{MA}_U=D\mathcal U$ and $k=\dim V\ge 2$. For every locally uniform limit $H$ along a sequence of positive heights tending to infinity, the [measure identity](P21481/CylinderLimitMass.lean) is
+
+$$
+\mathrm{MA}_H=D(P_V)_\ast\mathcal U.
+$$
+
+1. **Before passing to the limit.** Put $r=t^{1/(k+1)}$ and $F=V^\perp$. The [spatial transformation](P21481/CylinderCoordinates.lean) multiplies the long component by $t/r$ and the short component by $t$. The paired slope transformation has determinant $r^k=t/r$. This cancels the radial dilation factor. The [exact scaled measure](P21481/CylinderScaleMass.lean) is therefore the pushforward of $D\mathcal U$ by $P_V+r^{-1}P_F$.
+2. **Convergence on tests.** The norm of the transformed point dominates the norm of its long projection. Hence the preimages of a fixed test support lie in one cylinder of finite radial mass for $k\ge 2$. [Dominated convergence](P21481/CylinderTestLimit.lean) gives the test limit. The [local finiteness proof](P21481/CylinderMeasureLimit.lean) uses the same cylinder estimate.
+3. **Identification.** [Weak continuity](#alexandrov-weak-continuity) and uniqueness on compactly supported tests identify the limiting measure. For $D>0$ it has positive total mass and vanishes off $V$. [Splitting for the exact equation](P21481/CylinderExactSplit.lean) thus needs no separate concentration hypothesis.
+
+Subsequential compactness, the long-direction power law and determination of the coefficient remain open.

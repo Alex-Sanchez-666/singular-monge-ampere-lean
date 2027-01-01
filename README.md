@@ -119,6 +119,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 | What is the shape of the closed slope image? | For $k\ge 2$ it is a cylinder with a compact convex base of nonempty relative interior. | [Cylinder identity](P21481/DualCylinder.lean) · [Proof guide](Claims.md#the-dual-cylinder) |
 | What survives after rescaling in the short directions? | On the short plane the rescaled potentials converge locally uniformly to the support function of the base. | [Limit](P21481/ShortSupportLimit.lean) · [Two-scale restriction](P21481/CylinderRestriction.lean) · [Proof guide](Claims.md#the-short-direction-limit) |
 | Why must a candidate limit split as a sum? | A long-direction power law and concentration of the limiting Monge–Ampère measure on the long plane force the reverse inequality. | [Splitting](P21481/CylinderLimitSplit.lean) · [Proof guide](Claims.md#why-the-limit-splits) |
+| Where does the limiting mass go? | For the exact equation and at least two long directions, the limit measure is the projected radial measure times the original density constant. | [Measure identity](P21481/CylinderLimitMass.lean) · [Application](P21481/CylinderExactSplit.lean) · [Proof guide](Claims.md#mass-on-the-long-plane) |
 
 </details>
 
@@ -170,7 +171,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 
 ## What is assumed?
 
-Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. The second-order argument takes Alexandrov’s almost everywhere quadratic approximation theorem as input. The variance proof uses the scalar whole-space Brascamp–Lieb inequality. The modes lemma uses [classical spherical harmonic separation](Claims.md#spherical-harmonics). The replacement argument invokes [Dirichlet existence and comparison](Claims.md#local-replacement), [interior regularity](Claims.md#interior-regularity) and [linear Schauder estimates](Claims.md#derivative-estimates), including the [Hessian Hölder bound](Claims.md#second-derivative-compactness). See [precise inputs and uses](Claims.md#phase-1).
+Phase 1 treats earlier literature as explicit hypotheses. The transport results start with a convex potential and its gradient pushforward as supplied by McCann. The full-support extension uses Figalli's differentiability away from zero. The range proof uses the decomposition direction of Rockafellar's sum rule. The weight estimate uses Brunn–Minkowski on open sets of finite measure. The second-order argument takes Alexandrov’s almost everywhere quadratic approximation theorem as input. The variance proof uses the scalar whole-space Brascamp–Lieb inequality. The modes lemma uses [classical spherical harmonic separation](Claims.md#spherical-harmonics). The replacement argument invokes [Dirichlet existence and comparison](Claims.md#local-replacement), [interior regularity](Claims.md#interior-regularity) and [linear Schauder estimates](Claims.md#derivative-estimates), including the [Hessian Hölder bound](Claims.md#second-derivative-compactness). The cylinder argument uses [weak continuity of Alexandrov measures](Claims.md#alexandrov-weak-continuity). See [precise inputs and uses](Claims.md#phase-1).
 
 ## Checking the proofs
 
@@ -181,7 +182,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/cylinder-splitting-axioms.txt) · [Source checksums](verification/cylinder-splitting.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/cylinder-measure-axioms.txt) · [Source checksums](verification/cylinder-measure.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
