@@ -824,11 +824,11 @@ The [limit family](P21481/LateFamily.lean) is the intersection over $n$ of the c
 
 For any fixed $h>0$ with positive limiting diameter, replace $t$ by $th$ in the original sequence. The height ratio still diverges. The [finite formula](P21481/PhysicalChartRebase.lean) passes to the limit, so $v\mapsto C(hv)/\operatorname{diam} C(h)$ [belongs to the same family](P21481/LateFamilyRebase.lean).
 
-[The dimension argument](P21481/LeastDimensionFillsSpace.lean) permits other family members to have more long axes. The minimal closed domain lies inside the chosen one. Once reflection identifies it with its long space, inclusion and the lower bound on dimension force equality. The projected data for every member still have to be obtained from the original solutions.
+[The dimension argument](P21481/LeastDimensionFillsSpace.lean) permits other family members to have more long axes. The minimal closed domain lies inside the chosen one. Once reflection identifies it with its long space, inclusion and the lower bound on dimension force equality. The construction below supplies the projected data for every member.
 
 [Nonemptiness](P21481/LateFamilyNonempty.lean) follows for positive thresholds if each admissible class includes a normalized entire potential satisfying the two mass bounds with error at most one half. The lower mass estimate gives positive section diameters by the John inclusions. Choosing $t_i=(i+1)s_i$ and passing to a subsequence produces a member.
 
-Define the [long dimension](P21481/LongDimension.lean) by the rank of the linear span of the closed union of the sections. The unit diameter excludes dimension zero, and a minimum exists. If this closed union is the closure of a nonempty relatively open projected domain in $W$, its span is exactly $W$. Consequently [every minimizer fills its projected space](P21481/LeastProjectedFull.lean) provided each member satisfies the domain conditions proved in [LongDomain](P21481/LongDomain.lean) from the projected equation. The dimension bound follows below. Obtaining projected data for all members remains open.
+Define the [long dimension](P21481/LongDimension.lean) by the rank of the linear span of the closed union of the sections. The unit diameter excludes dimension zero, and a minimum exists. If this closed union is the closure of a nonempty relatively open projected domain in $W$, its span is exactly $W$. Consequently [every minimizer fills its projected space](P21481/LeastProjectedFull.lean) provided each member satisfies the domain conditions proved in [LongDomain](P21481/LongDomain.lean) from the projected equation. The dimension bound follows below.
 
 ### Dimension drop
 
@@ -839,3 +839,19 @@ $$
 $$
 
 Thus the limiting section at height one has zero ambient volume. It is convex and contains the origin, so [its span is proper](P21481/SectionSpanRank.lean). [All heights give the same span](P21481/LateSpanAtOne.lean). Hence [the minimum dimension lies between one and d−1](P21481/RotatedLateRankDrop.lean). The [coordinate formula](P21481/ChartLimitCoordinates.lean) identifies the physical limit with the image of the affine limit after dividing by its image diameter at height one.
+
+### The equation in the long space
+
+Assume the pinching errors tend to zero and are at most one half. Under the strict power loss in dimension $d>1$, [the theorem](P21481/LeastProjectedEquation.lean) applies to **every** limit of minimum dimension. The external input here is the open-set Brunn–Minkowski inequality on subspaces.
+
+1. [Select a realizing sequence](P21481/LateProjectedMember.lean) and [pass to affine coordinates](P21481/ChartProjectedMember.lean). The physical limit is unchanged along the subsequence.
+2. [Project the equation](P21481/AffineProjectedMember.lean). The resulting [data](P21481/ProjectedMember.lean) identify the span of the physical sections and imply the domain conditions used in the minimality argument.
+3. [Apply minimality and reflection](P21481/FullProjectedMember.lean). The projected domain fills the long space $W$. A positive concave root on all of $W$ is constant. Write $c$ for the resulting weight and $F=G^*$ for the conjugate.
+
+With Haar measure $\nu$ on $W$ and projected sections $K(v)$, we obtain
+
+$$
+|B(v)|=c\,\nu(K(v)),\qquad c\,\nu(\partial F(S))=d_0\,\mu_{\mathrm{rad}}(S)
+$$
+
+for every positive height and measurable $S$, with finite positive $c,d_0$. The growth estimate, radial classification and the two power laws of `lem:least` remain to be proved.

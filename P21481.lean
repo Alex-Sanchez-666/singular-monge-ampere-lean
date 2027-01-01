@@ -1408,3 +1408,9 @@ import P21481.LateFamilyOfLoss
 import P21481.RotatedInputs
 import P21481.RotatedLateRankDrop
 import P21481.ChartLimitCoordinates
+import P21481.ProjectedMember
+import P21481.AffineProjectedMember
+import P21481.FullProjectedMember
+import P21481.ChartProjectedMember
+import P21481.LateProjectedMember
+import P21481.LeastProjectedEquation
