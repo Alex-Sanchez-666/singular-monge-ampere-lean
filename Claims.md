@@ -878,3 +878,13 @@ $$
 Here $W$ is the long space, $C$ denotes the physical limit and $B$ the affine limit. The [affine projection theorem](P21481/AffineProjectedMember.lean) supplies the relation between the two. The literature inputs are open-set Brunn–Minkowski on ambient subspaces and, on subspaces of the long space, the same three inputs as for the plateau argument (Alexandrov expansion, scalar Brascamp–Lieb and open-set Brunn–Minkowski).
 
 For $k=1$, the radial reference density is constant. [Monotonicity and surjectivity of slopes](P21481/LineSlopeInterval.lean) bound the slope image of the open segment from zero to $x$ inside the segment from zero to a supporting slope at $x$. The reverse inclusion holds for the image of the closed segment. The endpoints have zero mass. Comparing lengths [determines the slope](P21481/RankOneExact.lean) and [successive bisection](P21481/QuadraticOfLinearSupport.lean) gives the centered quadratic. For $k≥2$ use [descent](#descent-in-the-long-space). Both cases share the [normalization and volume calculation](P21481/LeastPowerLaws.lean).
+
+### Propagation of the axis ratio
+
+Write $\rho(s)=\ell_{k+1}(s)/\ell_1(s)$, with axes in decreasing order. In Lean the index of the next axis is $k$, since indexing starts at zero.
+
+1. [Nested bodies](P21481/NestedAxes.lean) with the stated ellipsoid inclusions have $\ell_j(s)\le B\ell_j(Hs)$ for every $j$. The frames may rotate. A [common test direction](P21481/AxisCrossDirection.lean) lies in the first $j$ directions of the old frame and is orthogonal to the first $j-1$ directions of the new one.
+2. Assume $q\ell_i(s)\le B\ell_i(Hs)$ for the first $k$ axes and that the product of all lengths grows by at most $Cq^k$. [Cancelling the first k factors](P21481/NextAxisBound.lean) bounds the growth of the next length by $CB^{d-1}$. Hence $q\ge 2CB^d$ gives [contraction by one half](P21481/NestedAxisContraction.lean).
+3. For $s\le r\le Hs$, the inclusions $K_s\subseteq K_r\subseteq HK_s$ give [the bound](P21481/SectionAxisBetween.lean) $\rho(r)\le HB^2\rho(s)$. [Iteration](P21481/SectionAxisDecay.lean) gives power decay at all subsequent heights if the estimates in step 2 hold whenever the ratio is below a threshold and the initial ratio meets that threshold.
+
+The splitting proposition still requires establishing those hypotheses from the minimum-rank limits, the centered projection bound and convergence of the planes.

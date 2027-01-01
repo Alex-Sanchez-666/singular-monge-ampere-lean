@@ -1429,3 +1429,12 @@ import P21481.QuadraticOfLinearSupport
 import P21481.UnitRayMeasure
 import P21481.RankOneExact
 import P21481.LeastDimension
+import P21481.AxisCrossDirection
+import P21481.AxesOfAdjointBound
+import P21481.NestedAdjointBound
+import P21481.NestedAxes
+import P21481.NextAxisBound
+import P21481.NestedAxisContraction
+import P21481.AxisRatioDecay
+import P21481.SectionAxisBetween
+import P21481.SectionAxisDecay
