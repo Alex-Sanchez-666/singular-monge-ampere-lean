@@ -1,4 +1,4 @@
-# P21481 · Zenodo v4
+# Verification log · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031)
 2026-12-28. Open. Local regularity requires localization, singleton, dual sections and diameter estimates. Independent growth and rigidity arguments feed the global classification. Transport uses the local theorem and contact dimension. Track all statements and audit dependencies before claiming completion.
 2026-12-28. Local.lean verifies the conditional dual-to-primal estimates including x=0. Next remove the product cutoff by a local slope bound.
 2026-12-28. Independent rebuild of Local, Cutoff, Regions, Ray and root passed. Checked 24 theorem dependencies against standard axioms. Next: diameter, contact disk, specialization of the region lemma.

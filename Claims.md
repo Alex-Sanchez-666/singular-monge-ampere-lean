@@ -1,4 +1,4 @@
-# Zenodo v4 proof obligations
+# Statement inventory · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031)
 
 Each row tracks a complete statement. Partial results in HISTORY.md do not close a row. Unnumbered arguments and external inputs also require review.
 

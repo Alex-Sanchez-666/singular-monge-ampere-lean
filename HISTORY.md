@@ -1,5 +1,5 @@
 # P21481 · Lean 4
-Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://doi.org/10.5281/zenodo.25606870), v4. Local regularity and [prescribed normal cones](P21481/PrescribedCone.lean) are proved. The phase 1 transport and [range theorem](P21481/DistributionRange.lean) use the external inputs listed in Claims.md. Global classification and several corollaries remain open. See [Claims.md](Claims.md) for the current statement inventory. See ROADMAP.md. Run lake build with Lean 4.34.1.
+Partial formalization of [A singular Monge–Ampère equation and the center-outward median](https://arxiv.org/abs/2612.45031) · arXiv:2612.45031. Local regularity and [prescribed normal cones](P21481/PrescribedCone.lean) are proved. The phase 1 transport and [range theorem](P21481/DistributionRange.lean) use the external inputs listed in Claims.md. Global classification and several corollaries remain open. See [Claims.md](Claims.md) for the current statement inventory. See ROADMAP.md. Run lake build with Lean 4.34.1.
 
 ## Local regularity theorem proved
 
