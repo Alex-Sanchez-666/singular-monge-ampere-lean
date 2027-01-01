@@ -1648,3 +1648,11 @@ import P21481.BlockProjectionOrder
 import P21481.BlockEllipsoid
 import P21481.OrderedBlockDirichlet
 import P21481.EllipsoidDirichletOrder
+import P21481.SymmetricJohn
+import P21481.InteriorTiltSlopes
+import P21481.HalfSectionSecant
+import P21481.PairedSectionSlopes
+import P21481.PairedSetVolume
+import P21481.SymmetricSectionProduct
+import P21481.StrictSectionClosure
+import P21481.FastSectionProduct
