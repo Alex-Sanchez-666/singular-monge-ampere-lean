@@ -19,7 +19,7 @@ The links open the principal declarations. Some statements use several proofs. T
 | lem:views | monotonicity.tex 59 | [affine_views](P21481/Views.lean#L16) · [ProjectedViewLaw.principal](P21481/PrincipalViewLaw.lean#L11) |
 | pr:height-limit | monotonicity.tex 109 | [original_functional_limit](P21481/OriginalFunctionalLimit.lean#L11) · [limit_functional_bounds](P21481/LimitFunctionalBounds.lean#L10) · [limit_functional_ac](P21481/LimitFunctionalAC.lean#L16) · [height_dissipation_ae](P21481/HeightDissipationAE.lean#L14) · [height_limit](P21481/HeightLimit.lean#L13) |
 | lem:cutoff | height-limit.tex 34 | [cutoff_lemma](P21481/CutoffLemma.lean#L15) |
-| pr:project | projected-law.tex 17 | [projected_equation](P21481/ProjectedEquation.lean#L18) |
+| pr:project | projected-law.tex 17 | [physical_limit](P21481/PhysicalLimit.lean#L12) · [projected_equation](P21481/ProjectedEquation.lean#L18) |
 | lem:plateau | projection.tex 18 | [plateau_lemma](P21481/PlateauLemma.lean#L20) |
 | lem:bl | variance.tex 13 | [vector_variance_lemma](P21481/VectorVarianceLemma.lean#L15) |
 | lem:ball | variance.tex 53 | [ball_lemma](P21481/BallLemma.lean#L16) |
@@ -48,12 +48,13 @@ The links open the principal declarations. Some statements use several proofs. T
 
 ## Reproducing the index
 
-From the project root run `python3 scripts/correspondence.py /path/to/unpacked-paper` with the source tree containing `main.tex` and `sections/`. This checks locations and hashes. It cannot decide whether two statements have the same mathematical meaning.
+From the project root run `python3 scripts/correspondence.py /path/to/unpacked-paper` with the source tree containing `main.tex` and `sections/`. Run `python3 scripts/test_correspondence.py /path/to/unpacked-paper` to test rejection of changed sources. The index checks locations and hashes across the entire Lean project. It cannot decide whether two statements have the same mathematical meaning.
 
 <details><summary>SHA-256 of the main file, statement blocks and linked Lean files</summary>
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
+11495e99443e1c9fa9df0cdc609a19aaa38e20f191daee7938f247017640048e  Lean source manifest (2122 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville
@@ -97,6 +98,7 @@ d764f089af67de43ec270d192541ac064cd433c791bee9c7e54ee34727ffd203  P21481/HeightL
 4f309623a1a269e87f267240a72476daf2292f583843dc31e9916540e1dc4f73  lem:cutoff
 f59ab5cdd035b66bcaaaa9a185a0461a712c6fca9ec001eb1a88240a7829e97d  P21481/CutoffLemma.lean:15
 04e5a72ddfe05724a78f2786603cffc016bd90ddc7e338646ea9e8ff79b70bc3  pr:project
+69d082c796344b1e289f4e021a86e0eea992e527d91fcc3111af1c4c676f38ed  P21481/PhysicalLimit.lean:12
 eafec651380dacbe5fe0884e8f8ab32f8dc58cb4b553505033fc54e37799c8ff  P21481/ProjectedEquation.lean:18
 cbcc1f106ab9886654f59e3c74dea24dbb232cd61b6c284dde950fb6c46a5f2f  lem:plateau
 2d159f342b80b73359c98c4e878f235753cec952d77f7f649677b7f20fbf0958  P21481/PlateauLemma.lean:20

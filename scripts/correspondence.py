@@ -18,7 +18,7 @@ th:dimension contact_dimension
 lem:views affine_views ProjectedViewLaw.principal
 pr:height-limit original_functional_limit limit_functional_bounds limit_functional_ac height_dissipation_ae height_limit
 lem:cutoff cutoff_lemma
-pr:project projected_equation
+pr:project physical_limit projected_equation
 lem:plateau plateau_lemma
 lem:bl vector_variance_lemma
 lem:ball ball_lemma
@@ -64,7 +64,9 @@ def extract(sections):
 
 
 def render(paper):
-    _, decl = inventory([Path("P21481.lean"), *sorted(Path("P21481").glob("*.lean"))])
+    paths = [Path("P21481.lean"), *sorted(Path("P21481").rglob("*.lean"))]
+    _, decl = inventory(paths)
+    manifest = "".join(f"{sha256(path.read_bytes()).hexdigest()}  {path}\n" for path in paths)
     found = extract(paper / "sections")
     rows = [line for line in Path("Claims.md").read_text().splitlines()
             if re.match(r"^\| [^ |]+\.tex \d+ \|", line)]
@@ -74,7 +76,7 @@ def render(paper):
            "The links open the principal declarations. Some statements use several proofs. "
            "The detailed notes cover intermediate results and choices of coordinates.", "",
            "| Paper label | Source and line | Lean entry points |", "|---|---|---|"]
-    hashes = []
+    hashes = [f"{sha256(manifest.encode()).hexdigest()}  Lean source manifest ({len(paths)} files)"]
     for row, entry in zip(rows, ENTRIES):
         _, loc, kind, label, prefix, *_ = map(str.strip, row.split("|"))
         key, *names = entry.split()
@@ -92,7 +94,7 @@ def render(paper):
     out += ["", "## Reproducing the index", "",
             "From the project root run `python3 scripts/correspondence.py /path/to/unpacked-paper` "
             "with the source tree containing `main.tex` and `sections/`. "
-            "This checks locations and hashes. It cannot decide whether two statements have the same mathematical meaning.", "",
+            "Run `python3 scripts/test_correspondence.py /path/to/unpacked-paper` to test rejection of changed sources. The index checks locations and hashes across the entire Lean project. It cannot decide whether two statements have the same mathematical meaning.", "",
             "<details><summary>SHA-256 of the main file, statement blocks and linked Lean files</summary>", "",
             "```text", sha256((paper / "main.tex").read_bytes()).hexdigest() + "  main.tex",
             *hashes, "```", "", "</details>", ""]

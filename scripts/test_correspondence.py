@@ -1,0 +1,64 @@
+"""Exercise the index against independent in-memory source mutations."""
+from pathlib import Path
+from unittest.mock import patch
+from graphlib import CycleError
+import argparse
+import correspondence as c
+from audit import require, check_report
+
+
+def run(paper):
+    baseline = c.REPORT.read_text()
+    require(c.render(paper) == baseline, "baseline mismatch")
+    original = Path.read_bytes
+
+    def reject(label, path, old, new, reason):
+        source = original(path).decode()
+        require(old in source, f"stale test fixture for {label}")
+        copy = source.replace(old, new, 1).encode()
+
+        def read_bytes(p):
+            return copy if p == path else original(p)
+
+        def read_text(p, *args, **kwargs):
+            return read_bytes(p).decode()
+
+        with patch.object(Path, "read_bytes", read_bytes), patch.object(Path, "read_text", read_text):
+            try:
+                require(c.render(paper) == baseline, "index mismatch")
+            except (ValueError, CycleError) as error:
+                require(reason in str(error), f"{label} unexpected failure {error}")
+                print("rejected", label)
+                return
+        raise AssertionError(f"accepted {label}")
+
+    reject("weaker quantifier inside LocalRegularity", Path("P21481/Reduction.lean"),
+           "∀ y ∈ slopes D u x, ‖y - m‖", "∃ y ∈ slopes D u x, ‖y - m‖", "index mismatch")
+    reject("declaration kind", Path("P21481/LongAxes.lean"),
+           "theorem local_regularity", "lemma local_regularity", "index mismatch")
+    reject("moved declaration", Path("P21481/LongAxes.lean"),
+           "theorem local_regularity", "\ntheorem local_regularity", "index mismatch")
+    reject("missing inventory row", Path("Claims.md"), "| introduction.tex 70 |", "", "statement count")
+    reject("wrong source line", Path("Claims.md"), "introduction.tex 70", "introduction.tex 71", "th:local")
+    reject("duplicate label", paper / "sections/introduction.tex", "th:local}", "th:unique}", "duplicate label")
+    reject("omitted module", Path("P21481.lean"), "import P21481.LongAxes\n", "", "root import mismatch")
+    reject("import cycle", Path("P21481/LongAxes.lean"), "import ", "import P21481\nimport ", "cycle")
+    name = "P21481.local_regularity"
+    good = f"'{name}' depends on axioms: [propext]"
+    check_report([name], good)
+    for label, report in [("missing dependency row", ""), ("duplicate dependency row", good+"\n"+good),
+                          ("placeholder dependency", good.replace("propext", "sorryAx")),
+                          ("custom axiom", good.replace("propext", "P21481.assumption"))]:
+        try:
+            check_report([name], report)
+        except ValueError:
+            print("rejected", label)
+            continue
+        raise AssertionError(f"accepted {label}")
+    require(c.render(paper) == baseline, "baseline changed")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paper", type=Path)
+    run(parser.parse_args().paper)
