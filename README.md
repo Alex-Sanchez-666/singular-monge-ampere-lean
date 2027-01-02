@@ -4,7 +4,7 @@
 
 [Main results](#follow-the-argument) · [Proof guide](GUIDE.md) · [39 results](CORRESPONDENCE.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Verification](#checking-the-proofs)
 
-**Lean 4 progress.** Steps 1–11 of the [12-step plan](PROOF_PLAN.md) cover all 39 theorems, propositions, lemmas and corollaries, assuming the cited literature. Step 12 includes a [separate numbered remark and further examples](REVIEW.md#additional-arguments). A [fresh rebuild and axiom audit](verification/STEP12.md) passed for 2,123 modules plus the root. See the [mathematical comparison](REVIEW.md). See the [detailed proof notes](Claims.md) for intermediate lemmas.
+**Lean 4 progress.** Steps 1–11 of the [12-step plan](PROOF_PLAN.md) cover all 39 theorems, propositions, lemmas and corollaries, assuming the cited literature. The [thin-cylinder example](REVIEW.md#additional-arguments) is proved. The numbered remark on continuation remains open. See the [mathematical comparison](REVIEW.md) and [proof notes](Claims.md).
 
 ## Why is the median a single point?
 
@@ -49,7 +49,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/step12-axioms.txt) · [Source checksums](verification/step12.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/thin-axioms.txt) · [Source checksums](verification/thin.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

@@ -95,9 +95,22 @@ For [small contrast](P21481/MedianContrast.lean), both constants precede the pot
 
 ## Additional arguments
 
-Two items remain under review outside the list of 39 theorems, propositions, lemmas and corollaries.
+### Why does doubling fail?
 
-- The thin cylinder in scale.tex (lines 9–18) illustrates failure of doubling, including logarithmic divergence in the plane.
-- The numbered remark rem:extension in range.tex (line 149) explains how modifying a potential changes the exterior measure and the mass of normalized cuts.
+For $0<s<1/8$, put $A_s=(0,1/2)\times sB^{d-1}$. Its [half-sized copy](P21481/ThinHalf.lean) about $(1/4,0)$ is $(1/8,3/8)\times (s/2)B^{d-1}$. The [coordinate formula](P21481/ThinCoords.lean) separates the axial variable from the cross-section. Both [mass estimates](P21481/ThinBounds.lean) use the same transverse ball volume and the same positive normalization constant.
 
-The index checks all 30 included section files and locates the remark separately. Neither item is counted as a proved theorem in the table.
+The smaller cylinder stays away from the singularity. On the original cylinder, restricting to $s<t<1/2$ gives the extra factor
+
+$$
+\int_s^{1/2} t^{1-d}\,dt =
+\begin{cases}
+\log(1/(2s)), & d=2,\\
+(s^{2-d}-2^{d-2})/(d-2), & d>2.
+\end{cases}
+$$
+
+The [integral computation](P21481/ThinAxial.lean) gives at least logarithmic divergence in every dimension. [Cancelling the transverse volume](P21481/ThinRatio.lean) proves the [example in orthogonal coordinates](P21481/ThinExample.lean). For each fixed $M\ge0$, the original mass eventually exceeds $M$ times the mass of the half-sized copy.
+
+### Continuation of the potential
+
+The numbered remark rem:extension in range.tex (line 149) remains open. It concerns exterior mass after modifying the potential and the normalization of cuts at the new exposed point.

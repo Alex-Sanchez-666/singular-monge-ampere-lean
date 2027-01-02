@@ -1,5 +1,7 @@
 # Rebuild and statement review
 
+**Thin-cylinder update.** Six new modules were compiled against the verified build below. After rechecking the original source and object hashes, the extended root passed with 2,129 modules and [2,823 axiom reports](thin-axioms.txt). See the [current checksums](thin.sha256) and [proof outline](../REVIEW.md#why-does-doubling-fail). The remaining item is the continuation remark.
+
 [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Mathematical comparison](../REVIEW.md) · [Statement index](../CORRESPONDENCE.md)
 
 The [checked revision](https://github.com/Alex-Sanchez-666/singular-monge-ampere-lean/commit/c11c39fa3eb34a6219c597a86afce5de74b5b0f9) includes the global modes lemma and the growth classification in dimension three.

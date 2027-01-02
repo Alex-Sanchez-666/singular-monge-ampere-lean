@@ -2121,3 +2121,9 @@ import P21481.OscillationTests
 import P21481.MedianOscillation
 import P21481.ModesGlobal
 import P21481.GrowthThree
+import P21481.ThinCoords
+import P21481.ThinBounds
+import P21481.ThinAxial
+import P21481.ThinRatio
+import P21481.ThinHalf
+import P21481.ThinExample
