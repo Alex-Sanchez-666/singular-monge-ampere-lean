@@ -4,7 +4,7 @@
 
 [Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 2 is in progress.** We proved the [supporting slope decomposition](P21481/ContactSumProof.lean#L73) and [zero-boundary comparison](P21481/ZeroComparisonProof.lean#L81). In the full-support case, the [homeomorphism theorem](P21481/FullSupportClosed.lean#L10) now follows without assuming differentiability away from zero. These changes strengthen 24 Lean statements.
+**Phase 2 is in progress.** We proved the [supporting slope decomposition](P21481/ContactSumProof.lean#L73) and [zero-boundary comparison](P21481/ZeroComparisonProof.lean#L81). In the full-support case, the [homeomorphism theorem](P21481/FullSupportClosed.lean#L10) now follows without assuming differentiability away from zero. The [Alexandrov measure construction](P21481/EntireMeasureProof.lean) also removes an assumption from [small density contrast](P21481/MedianIntrinsic.lean). Together these results strengthen 24 Lean statements.
 
 The [phase 1 snapshot](https://github.com/Alex-Sanchez-666/singular-monge-ampere-lean/tree/79338906d356f9d7daca672b9a42eac2ddced0f4) covers all 39 numbered theorems, propositions, lemmas and corollaries under [explicit hypotheses](GUIDE.md#what-is-assumed), along with the [thin-cylinder example](REVIEW.md#why-does-doubling-fail) and [Remark 7.3](P21481/RayClosed.lean#L10).
 
@@ -44,7 +44,7 @@ Start with the [new statement](P21481/RangeClosed.lean#L22). The convex potentia
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, first increment](PHASE2.md) | 10 new modules and root against verified phase 1 objects | [2,864](verification/phase2-axioms.txt) | [71 unchanged, 5 supporting results, 24 applications](verification/phase2-types.txt) |
+| [Phase 2, two increments](PHASE2.md) | 14 new modules and root against verified phase 1 objects | [2,869](verification/phase2-axioms.txt) | [71 unchanged and 34 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 

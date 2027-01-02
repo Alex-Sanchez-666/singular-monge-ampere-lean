@@ -2416,3 +2416,73 @@
                                                           m * Real.log t ^ 2 ≤ S ∧ S ≤ M * Real.log t ^ 2) ∧
                                                 ¬Bornology.IsBounded
                                                     (⇑Vᗮ.orthogonalProjectionOnto '' P21481.dualEffective u.f)
+@P21481.entire_inverse_eventually : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {f : E → ℝ},
+  ConvexOn ℝ Set.univ f →
+    ∀ᵐ (y : E) ∂μ,
+      ∀ (x : E),
+        y ∈ P21481.slopes Set.univ f x →
+          ∀ᶠ (n : ℕ) in Filter.atTop, gradient (P21481.openConjugate (Metric.closedBall 0 ↑n) f) y = x
+@P21481.entire_inverse_selector : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {f : E → ℝ},
+  ConvexOn ℝ Set.univ f → ∃ g, Measurable g ∧ ∀ᵐ (y : E) ∂μ, ∀ (x : E), y ∈ P21481.slopes Set.univ f x → g y = x
+@P21481.entire_mass_of_inverse : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {f : E → ℝ},
+  ConvexOn ℝ Set.univ f →
+    ∀ {g : E → E},
+      Measurable g →
+        (∀ᵐ (y : E) ∂μ, ∀ (x : E), y ∈ P21481.slopes Set.univ f x → g y = x) →
+          ∃ ν,
+            MeasureTheory.IsLocallyFiniteMeasure ν ∧
+              ∀ (A : Set E), MeasurableSet A → ν A = μ (P21481.slopeImage Set.univ f A)
+@P21481.entire_alexandrov_measure_proved : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure], P21481.EntireAlexandrovMeasure μ
+@P21481.median_contrast_intrinsic : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E]
+  {μ : MeasureTheory.Measure E} [μ.IsAddHaarMeasure],
+  P21481.AlexandrovDirichlet μ →
+    P21481.AlexandrovInteriorHalf μ →
+      P21481.InteriorSchauderHalf E →
+        P21481.InteriorSchauderModulus E →
+          P21481.SphericalHarmonicSeparation E →
+            (∀ (W : Submodule ℝ E), P21481.AlexandrovExpansion MeasureTheory.Measure.addHaar) →
+              (∀ (W : Submodule ℝ E), P21481.ScalarBrascampLieb MeasureTheory.Measure.addHaar) →
+                (∀ (W : Submodule ℝ E) (V : Submodule ℝ ↥W), P21481.AlexandrovExpansion MeasureTheory.Measure.addHaar) →
+                  (∀ (W : Submodule ℝ E) (V : Submodule ℝ ↥W),
+                      P21481.ScalarBrascampLieb MeasureTheory.Measure.addHaar) →
+                    (∀ (W : Submodule ℝ E) (V : Submodule ℝ ↥W),
+                        P21481.OpenBrunnMinkowski MeasureTheory.Measure.addHaar) →
+                      (∀ (W : Submodule ℝ E), P21481.OpenBrunnMinkowski MeasureTheory.Measure.addHaar) →
+                        1 < Module.finrank ℝ E →
+                          have d := Module.finrank ℝ E;
+                          have ω := μ.real (Metric.ball 0 1);
+                          ∃ e > 0,
+                            ∃ C > 0,
+                              ∀ (u p : E → ℝ) (X : Set E),
+                                ConvexOn ℝ (Metric.ball 0 1) u →
+                                  (MeasureTheory.Measure.map (gradient u) (P21481.rankLaw μ) =
+                                      μ.withDensity fun y => ENNReal.ofReal (p y)) →
+                                    IsOpen X →
+                                      Convex ℝ X →
+                                        (∀ᵐ (y : E) ∂MeasureTheory.Measure.map (gradient u) (P21481.rankLaw μ), y ∈ X) →
+                                          AEMeasurable p μ →
+                                            (∀ᵐ (y : E) ∂μ, 0 ≤ p y) →
+                                              (∀ (M : ℝ),
+                                                  0 < M →
+                                                    ∃ c C,
+                                                      0 < c ∧
+                                                        c ≤ C ∧
+                                                          ∀ᵐ (y : E) ∂μ, y ∈ X ∩ Metric.ball 0 M → c ≤ p y ∧ p y ≤ C) →
+                                                ∀ V ∈ nhds (gradient u 0),
+                                                  ∀ b > 0,
+                                                    ∀ δ ∈ Set.Icc 0 e,
+                                                      (∀ᵐ (y : E) ∂μ, y ∈ X ∩ V → 1 - δ ≤ p y / b ∧ p y / b ≤ 1 + δ) →
+                                                        gradient u 0 ∈ X ∧
+                                                          gradient (P21481.dualBall u) '' X = Metric.ball 0 1 ∧
+                                                            Filter.limsup (fun a => sSup (⋯ '' Metric.sphere 0 1))
+                                                                (nhdsWithin 0 (Set.Ioi 0)) ≤
+                                                              C * δ

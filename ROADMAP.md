@@ -363,3 +363,5 @@ Earlier entries record progress in chronological order.
 2027-01-02. Phase 2 planned. The baseline maps 71 signatures to 14 named literature inputs, differentiability away from zero and the transport construction question. See PHASE2.md.
 
 2027-01-02. Phase 2, first increment. Ten modules and root checked against the verified phase 1 objects. All 2864 axiom reports accepted. The 71 baseline signatures were preserved and 24 declarations strengthened. See PHASE2.md and verification/phase2.sha256. Full independent phase 2 replay remains open.
+
+2027-01-02. Phase 2, second increment. Constructed the Alexandrov measure of a finite convex function on the whole space. Theorem 8.2 now also omits EntireAlexandrovMeasure. Four new modules and root verified, all 100 earlier signatures unchanged, five new declarations and 2869 axiom reports checked. See PHASE2.md and verification/phase2.sha256. Next prove weak continuity on compact tests.

@@ -8,6 +8,7 @@ REMOVED = {
         '(rock : ContactSum (rayDomain e a) (supportConjugate (rayDomain e a) (rayH e a)))'],
     'AlexandrovZeroComparison': ['(cmp : AlexandrovZeroComparison μ)',
         '(hcmp : AlexandrovZeroComparison (volume : Measure E))'],
+    'EntireAlexandrovMeasure': ['(ma : EntireAlexandrovMeasure μ)'],
     'OffOrigin': ['(figalli : ∀ x ∈ ball (0:E) 1, x ≠ 0 → DifferentiableAt ℝ u x)']
 }
 
@@ -33,12 +34,13 @@ def check(directory):
             assert original.count(pattern) == 1
             original = original.replace(pattern, '')
             counts[key] += 1
-        new = by_name.get(name + '_proved')
+        target = name + ('_intrinsic' if name == 'median_contrast' else '_proved')
+        new = by_name.get(target)
         if directory:
-            new = dict(declarations(Path(directory).glob("*.lean")))[name + '_proved']
+            new = dict(declarations(Path(directory).glob("*.lean")))[target]
         assert original.split() == new.split(), name
         changed += 1
-    assert changed == 24 and list(counts.values()) == [13, 14, 1]
+    assert changed == 24 and list(counts.values()) == [13, 14, 1, 1]
     print(f'{changed} explicit declarations matched after removing {counts}')
 
 if __name__ == "__main__":

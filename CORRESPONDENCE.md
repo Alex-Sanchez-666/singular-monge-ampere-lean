@@ -65,7 +65,7 @@ Numbers follow the shared theorem counter in the arXiv source. **Stronger proof*
 | **Corollary 7.5 · The inverse scale**<br>`cor:inverse` | inverse-scale.tex 11 | `inverse_slope_scale` · [proof](P21481/InverseSlopeScale.lean#L11) · [type](verification/phase1-types.txt#L1128)<br>`inverse_rank_scale` · **[stronger proof](P21481/RangeClosed.lean#L97)** · [type](verification/phase2-types.txt#L1809) · original [proof](P21481/InverseRankScale.lean#L13) · [type](verification/phase1-types.txt#L1145) |
 | **Proposition 7.6 · Flatness of the support**<br>`pr:flat` | inverse-scale.tex 36 | `support_flatness` · **[stronger proof](P21481/RangeClosed.lean#L109)** · [type](verification/phase2-types.txt#L1827) · original [proof](P21481/SupportFlatness.lean#L15) · [type](verification/phase1-types.txt#L1164)<br>`flat_optimal` · [proof](P21481/FlatOptimal.lean#L14) · [type](verification/phase1-types.txt#L1184)<br>`no_stronger_flatness` · [proof](P21481/FlatStrict.lean#L10) · [type](verification/phase1-types.txt#L1204)<br>`quadratic_separation_interior` · **[stronger proof](P21481/RangeClosed.lean#L122)** · [type](verification/phase2-types.txt#L1846) · original [proof](P21481/QuadraticSeparation.lean#L11) · [type](verification/phase1-types.txt#L1209) |
 | **Theorem 8.1 · The tangent at the median**<br>`th:tangent` | tangent.tex 13 | `median_tangent` · **[stronger proof](P21481/MedianReduced.lean#L13)** · [type](verification/phase2-types.txt#L1894) · original [proof](P21481/MedianTangent.lean#L13) · [type](verification/phase1-types.txt#L1226)<br>`median_tangent_relative` · **[stronger proof](P21481/MedianReduced.lean#L49)** · [type](verification/phase2-types.txt#L1943) · original [proof](P21481/MedianTangent.lean#L63) · [type](verification/phase1-types.txt#L1278) |
-| **Theorem 8.2 · Small density contrast**<br>`th:contrast` | tangent.tex 41 | `median_contrast` · **[stronger proof](P21481/MedianReduced.lean#L106)** · [type](verification/phase2-types.txt#L2042) · original [proof](P21481/MedianContrast.lean#L33) · [type](verification/phase1-types.txt#L1337) |
+| **Theorem 8.2 · Small density contrast**<br>`th:contrast` | tangent.tex 41 | `median_contrast` · **[stronger proof](P21481/MedianIntrinsic.lean#L10)** · [type](verification/phase2-types.txt#L2444) · original [proof](P21481/MedianContrast.lean#L33) · [type](verification/phase1-types.txt#L1337) |
 | **Corollary 8.3 · Vanishing lower mean oscillation**<br>`cor:oscillation` | tangent.tex 119 | `median_oscillation` · **[stronger proof](P21481/MedianReduced.lean#L82)** · [type](verification/phase2-types.txt#L2002) · original [proof](P21481/MedianOscillation.lean#L14) · [type](verification/phase1-types.txt#L1387) |
 
 ## Cones and the plane
@@ -97,7 +97,7 @@ From the project root run `python3 scripts/correspondence.py /path/to/unpacked-p
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
-65728bef2358a21c9749cf7147dd38529667891f6a79fcae9198427fb6d8f87d  Lean source manifest (2147 files)
+19d0261ad76d86f2c73bced43b0b393da293dbc204684b742d4312b385487452  Lean source manifest (2151 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville

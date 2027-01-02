@@ -167,7 +167,11 @@ def render(paper):
         old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
         if name not in updated:
             return old
-        src, row = decl["P21481." + name + "_proved"]
+        suffix = "_intrinsic" if name == "median_contrast" else "_proved"
+        if name == "median_contrast":
+            updated[name], = [i for i, line in enumerate(new_lines, 1)
+                              if line.startswith("@P21481.median_contrast_intrinsic ")]
+        src, row = decl["P21481." + name + suffix]
         return (f"**[stronger proof]({src}#L{row})** · [type]({newer}#L{updated[name]})"
                 f" · original {old}")
     hashes = [f"{sha256(manifest.encode()).hexdigest()}  Lean source manifest ({len(paths)} files)"]

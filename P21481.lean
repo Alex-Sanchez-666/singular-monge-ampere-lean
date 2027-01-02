@@ -2144,3 +2144,7 @@ import P21481.GrowthReduced
 import P21481.FastReduced
 import P21481.RigidityReduced
 import P21481.PlaneReduced
+import P21481.EntireInverseSelector
+import P21481.EntireMassOfInverse
+import P21481.EntireMeasureProof
+import P21481.MedianIntrinsic
