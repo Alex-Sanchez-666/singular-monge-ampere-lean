@@ -1,0 +1,151 @@
+# From the paper to Lean
+
+[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Detailed notes](Claims.md)
+
+The links open the principal declarations. Some statements use several proofs. The detailed notes cover intermediate results and choices of coordinates.
+
+| Paper label | Source and line | Lean entry points |
+|---|---|---|
+| th:local | introduction.tex 70 | [local_regularity](P21481/LongAxes.lean#L71) |
+| th:liouville | introduction.tex 159 | [liouville](P21481/Liouville.lean#L17) |
+| th:unique | introduction.tex 364 | [median_scale_local_density](P21481/MedianRates.lean#L12) · [median_scale_convex_support](P21481/MedianRates.lean#L26) · [full_support_homeomorphism](P21481/FullSupport.lean#L31) |
+| th:range | introduction.tex 405 | [distribution_range](P21481/DistributionRange.lean#L15) |
+| lem:regions | uniqueness.tex 13 | [unitBall_regions](P21481/ConvexRegions.lean#L95) · [unitBall_regions_inter](P21481/ConvexRegions.lean#L113) · [gradient_region_inverse](P21481/GradientRegions.lean#L9) · [gradient_region_law](P21481/GradientRegions.lean#L17) · [median_null](P21481/GradientRegions.lean#L33) |
+| lem:exposed | scale.tex 50 | [one_sided_localization](P21481/OneSided.lean#L14) |
+| lem:normal-mass | scale.tex 172 | [john_mass_and_width](P21481/JohnMass.lean#L15) |
+| lem:compression | compression.tex 3 | [compression](P21481/Compression.lean#L104) |
+| lem:long | long-axes.tex 3 | [long_axis_count](P21481/LongAxes.lean#L63) |
+| th:dimension | contact.tex 15 | [contact_dimension](P21481/ContactDimension.lean#L17) |
+| lem:views | monotonicity.tex 59 | [affine_views](P21481/Views.lean#L16) |
+| pr:height-limit | monotonicity.tex 109 | [original_functional_limit](P21481/OriginalFunctionalLimit.lean#L11) · [height_limit](P21481/HeightLimit.lean#L13) |
+| lem:cutoff | height-limit.tex 34 | [cutoff_lemma](P21481/CutoffLemma.lean#L15) |
+| pr:project | projected-law.tex 17 | [projected_equation](P21481/ProjectedEquation.lean#L18) |
+| lem:plateau | projection.tex 18 | [plateau_lemma](P21481/PlateauLemma.lean#L20) |
+| lem:bl | variance.tex 13 | [vector_variance_lemma](P21481/VectorVarianceLemma.lean#L15) |
+| lem:ball | variance.tex 53 | [ball_lemma](P21481/BallLemma.lean#L16) |
+| lem:propagation | gap.tex 18 | [propagation_in_height](P21481/PropagationInHeight.lean#L12) |
+| lem:replacement | linear-stability.tex 8 | [replacement_supremum](P21481/ReplacementSupremum.lean#L11) |
+| lem:modes | linear-stability.tex 63 | [modes_lemma](P21481/ModesLemma.lean#L9) |
+| cor:preliminary | linear-stability.tex 130 | [preliminary_rigidity](P21481/PreliminaryRigidity.lean#L13) |
+| lem:reflection | cone-reflection.tex 24 | [cone_reflection](P21481/ConeReflection.lean#L14) |
+| lem:least | spectrum.tex 43 | [least_dimension](P21481/LeastDimension.lean#L15) |
+| pr:split | spectrum.tex 117 | [axis_splitting](P21481/AxisSplitting.lean#L17) |
+| lem:short-plane | short-plane.tex 10 | [short_plane](P21481/ShortPlane.lean#L15) |
+| cor:cylinder | profiles.tex 28 | [cylinder_of_liouville](P21481/CylinderOfLiouville.lean#L15) |
+| pr:fast | fast.tex 10 | [realize_fast](P21481/RealizeFast.lean#L14) |
+| pr:ray | ray.tex 16 | [ray_realization](P21481/RayRealization.lean#L17) · [rayDomain_frontier](P21481/RayFrontier.lean#L22) |
+| lem:contact | range.tex 94 | [contact_rigidity](P21481/ContactRigidity.lean#L20) |
+| cor:contours | contours.tex 7 | [quantile_contour_properties](P21481/ContourProperties.lean#L12) · [boundary_contours](P21481/BoundaryContours.lean#L14) |
+| cor:inverse | inverse-scale.tex 11 | [inverse_slope_scale](P21481/InverseSlopeScale.lean#L11) · [inverse_rank_scale](P21481/InverseRankScale.lean#L13) |
+| pr:flat | inverse-scale.tex 36 | [support_flatness](P21481/SupportFlatness.lean#L15) · [flat_optimal](P21481/FlatOptimal.lean#L14) · [no_stronger_flatness](P21481/FlatStrict.lean#L10) · [quadratic_separation_interior](P21481/QuadraticSeparation.lean#L11) |
+| th:tangent | tangent.tex 13 | [median_tangent](P21481/MedianTangent.lean#L13) · [median_tangent_relative](P21481/MedianTangent.lean#L63) |
+| th:contrast | tangent.tex 41 | [median_contrast](P21481/MedianContrast.lean#L33) |
+| cor:oscillation | tangent.tex 119 | [median_oscillation](P21481/MedianOscillation.lean#L14) |
+| th:cone-shape | cones.tex 7 | [cone_shape](P21481/PrescribedCone.lean#L14) |
+| th:planar | planar.tex 10 | [plane_log_asymptotic](P21481/PlaneLogAsymptotic.lean#L12) |
+| lem:plane-green | planar.tex 128 | [plane_green](P21481/PlaneGreen.lean#L12) |
+| cor:planar-transverse | log-balance.tex 133 | [plane_transverse_corollary](P21481/PlaneTransverseCorollary.lean#L19) |
+
+## Reproducing the index
+
+From the project root run `python3 scripts/correspondence.py /path/to/unpacked-paper` with the source tree containing `main.tex` and `sections/`. This checks locations and hashes. It cannot decide whether two statements have the same mathematical meaning.
+
+<details><summary>SHA-256 of the main file, statement blocks and linked Lean files</summary>
+
+```text
+fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
+10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
+4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
+b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville
+71f10d977f90bbd99c559902ef7a00974c96f74a6cf6dda61c86ad0dba744222  P21481/Liouville.lean:17
+e2092f1ea79e7462e911293f93df53eec007efd6b177963beadaffa62e3e0ed2  th:unique
+4b81118fcd457b6c9fcb5951a19bf329dce20b31047b1008f873f49ac20b3454  P21481/MedianRates.lean:12
+4b81118fcd457b6c9fcb5951a19bf329dce20b31047b1008f873f49ac20b3454  P21481/MedianRates.lean:26
+92fbeb4eef998e060434af0adb568e7c38ce91ce787d3ee5d24b1b1a28aa4938  P21481/FullSupport.lean:31
+af61360fcd38406f3a41ee8c4b10f12cd149b54cce18ea365c813d7e0e065951  th:range
+eba7d885f8e0c23937295e529b36497baeeb7c7e770ffd04df788ffcd01d1bcf  P21481/DistributionRange.lean:15
+d5ce8eab6136ab24f2520d965585f30f244134409368a072be281aeb535f2456  lem:regions
+ca73ab8dde194246aa70eb2d9d612cb982ae9f63ba88892327ab1177c07e4300  P21481/ConvexRegions.lean:95
+ca73ab8dde194246aa70eb2d9d612cb982ae9f63ba88892327ab1177c07e4300  P21481/ConvexRegions.lean:113
+0424c1fe3b14b5e80ad7f32ef936c5fe4e56d5b31ac25ced060976a3d333473f  P21481/GradientRegions.lean:9
+0424c1fe3b14b5e80ad7f32ef936c5fe4e56d5b31ac25ced060976a3d333473f  P21481/GradientRegions.lean:17
+0424c1fe3b14b5e80ad7f32ef936c5fe4e56d5b31ac25ced060976a3d333473f  P21481/GradientRegions.lean:33
+90327c2af479e959570ed525e131920c39db5466adf3dd5d060aee5aa80e0b41  lem:exposed
+d071bc86d9dcd854862b27977c205f531ff6c3b1d27594ee23159da595e87129  P21481/OneSided.lean:14
+f0e630c74410d686658b971e5d7f0b37baaefab0ce8efe93740b28d3c541cd4f  lem:normal-mass
+b05c46a92acdd2acb9431500bc623399a21fc9b9d78ce189b490c4e1578271f2  P21481/JohnMass.lean:15
+06a0339f2565dcf018d08058c869b9d7b813df16229af82ed0f3f811c4b24942  lem:compression
+314870b2c7187df60e5cbd69fde32b3296e4a1e9de4e271faf5650ca419539b8  P21481/Compression.lean:104
+49239a9def5d07cd76e46c3e1aaa6d6549dcb85164caaafa16184ccf7becb72b  lem:long
+4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:63
+6c6d7a2f4fe72b17f45f632004f45516497a93f029102e4dd448c6728cf8fe57  th:dimension
+15490065612b1be83fd561f54966f672d2ef170a827ae2475f88609e1d1ef6c9  P21481/ContactDimension.lean:17
+ef4b855a6a582022b6c5eee073c4a601526c29cff6501aeca0497dd60b69dbfe  lem:views
+e6d1ee28976a4e9704731e652f7c3d269589e04eb2f9a3a48d0600a79fd54811  P21481/Views.lean:16
+341b31f01af245ea5e97bca351869c889f0bafe9911855c2e08b14a973f218e0  pr:height-limit
+0c889ae1ac5f56548cad6920a4c719bf0a1145ebde0f77b33a222f0a56976883  P21481/OriginalFunctionalLimit.lean:11
+d764f089af67de43ec270d192541ac064cd433c791bee9c7e54ee34727ffd203  P21481/HeightLimit.lean:13
+4f309623a1a269e87f267240a72476daf2292f583843dc31e9916540e1dc4f73  lem:cutoff
+f59ab5cdd035b66bcaaaa9a185a0461a712c6fca9ec001eb1a88240a7829e97d  P21481/CutoffLemma.lean:15
+04e5a72ddfe05724a78f2786603cffc016bd90ddc7e338646ea9e8ff79b70bc3  pr:project
+eafec651380dacbe5fe0884e8f8ab32f8dc58cb4b553505033fc54e37799c8ff  P21481/ProjectedEquation.lean:18
+cbcc1f106ab9886654f59e3c74dea24dbb232cd61b6c284dde950fb6c46a5f2f  lem:plateau
+2d159f342b80b73359c98c4e878f235753cec952d77f7f649677b7f20fbf0958  P21481/PlateauLemma.lean:20
+d1e452fe3d3589e91aa1bad7b594aba8e7b7da3565befd6e5d7eaef85553ce90  lem:bl
+2d18c75eb63fe8fee237398f23a7c3500e71ffda78e5fcd2bc0a9470964773fb  P21481/VectorVarianceLemma.lean:15
+ef9a6dae3611b329a27de8813115cfbafa75ccbb163c5655d3f680b127a4af1a  lem:ball
+dd808a18c8a1d56d0f5f80cf0b9a6b0582ade1f2bd3b6aa6c2c1b8426f22f223  P21481/BallLemma.lean:16
+91f5c7a65d2b5cd6c04bedc2f02e91b936252ba19dd1348c6fdd04a746f8d566  lem:propagation
+90f7e26018bb2a0f1a8bea1c96c35e2d1bdcd0220e218cf0b98b39fac61932a6  P21481/PropagationInHeight.lean:12
+fa813feb2cdfc747525675150fb22a770b21bcb59fbe5c2bb8e28e78900ca354  lem:replacement
+0c4fa910544fd585286579b93f33b25515245238b4a77f2561295ba7c3d256d7  P21481/ReplacementSupremum.lean:11
+cba5737b869dde9df67683aa661da5276428945baf7ed5d40abb81bfd0b7a4c0  lem:modes
+016e7560e4b1c1d8caa6be25be0ab9dcd0f5f2f0272a54c78ef6eb71916e7d4a  P21481/ModesLemma.lean:9
+94b4b15a6b0d8343eaaa3602a81228c7e777fb414a78a44d74854e3ee7eb3e6a  cor:preliminary
+80fe92d11706d5d7979689d2265bff698478df9b9216a2756dd67b03b0f27cdc  P21481/PreliminaryRigidity.lean:13
+ba3e3df0f71cf215d652af6d4d242730990bf8b509faa273059cb291137828fe  lem:reflection
+395be9dbc1da3c278fd8fb5fb07d6562d59381a179a2b07edd03bd6071d7b83c  P21481/ConeReflection.lean:14
+047954623f8c54ed020998146ac343f49ebdefd1d0dfc91e060ff1db7db91976  lem:least
+ad37a8e33b2295a1c1be7ca4e38eaf32696a49d43406eae7a060636323b8fc40  P21481/LeastDimension.lean:15
+0704256bd76f3eb38d421b1e55c479a6f4ec2c7fd41588688fe789d34b444d3d  pr:split
+334af4fe3f7d0467332d51220586c11b1729d1731ba4fdf564ce2139c96bffaa  P21481/AxisSplitting.lean:17
+08fe923edc8fb5ed6d913c10e1420867bbf446064121b2313e0f56a4f80b8f0d  lem:short-plane
+cffb73428f1384b5e5d727d982b2b5b2de4f7d66c37f9f730def9f46b1c08914  P21481/ShortPlane.lean:15
+38a9bb68c04d9bb3fb4f7adfcd2af7676baa1384d77e39689465e0b1f7d6f6a4  cor:cylinder
+0768093dcd16679749dd68bc24fc6dd26bcad2ad93aa6a8024150e38b89f4f16  P21481/CylinderOfLiouville.lean:15
+a0dcbed97dac605bf1db23e84fe27312a0c871177a2f84b62d48cf87835bd380  pr:fast
+bccb44c5650431f346deb1cdd87fd21915c92c1c8632433c98b3fbd2291112ab  P21481/RealizeFast.lean:14
+06a8446e2764ac7d97fba86ad8ca060472d3f23b9612adec1e745d149a3a7021  pr:ray
+1ac3ef31bef9986acdeb58baf71e1dbe900cfd47f0c9fb278265bb8afe72e12a  P21481/RayRealization.lean:17
+75560476a9d845cc4a6c8d83885bb05f5eb2938991c4d105d632402260e3ef7c  P21481/RayFrontier.lean:22
+22609ab1296693e36efe19d65966f026ffe5a5295e748c6c12e741b70e40b20b  lem:contact
+1e9fb1cd9a57ee68646fa917e704431cbb022a7c4973461caa7e487371ceccf7  P21481/ContactRigidity.lean:20
+d8a2cf74a579596cc1a4c4e2806ed81f204f4321193eccac1a74e43df138c569  cor:contours
+a5b304b7ba72f3185f9b15de557c3d2b128a31d55b6341150c1b6d7717f89f3b  P21481/ContourProperties.lean:12
+feb8a0c5b478d2f3ba5470e23709b19b0673479370e551b7200f0c4630d11dfa  P21481/BoundaryContours.lean:14
+09b043600f6163c3905ca960ee1ad861f54f3a79909df266bef0759c928116ac  cor:inverse
+35a95017d5153aaef794985fc20ec0b787decbdb7d247c68e05306e849b797d0  P21481/InverseSlopeScale.lean:11
+aa7c10083d2c0164d34a58b006e42f251aeb1449eebc6506de2945c04df11829  P21481/InverseRankScale.lean:13
+7842970d5f33b811f5e394cbf890d9b7938702d7e83005a04ec0a4b835ea61e1  pr:flat
+90b4c164e894ec82bb1b42e732d939283f4d00057ffda9e436d7cdbf190d9e50  P21481/SupportFlatness.lean:15
+b6e4ef929b0d889e039d18089b8d6799bec2dfb9f3f30de3820dadea8ae7e02d  P21481/FlatOptimal.lean:14
+b49294e8c9e0494ae61c7a5a352bba1d9adc9a109eadfd29801be1e6836cab7a  P21481/FlatStrict.lean:10
+d984c436c7aec03bbe3aefadb70e03597412c8a5eb5eae4fccee0777a0a3984b  P21481/QuadraticSeparation.lean:11
+c1c11c892af8921ece73cff56176f1b4e43c5b8732cb602513c5c30c34265dbd  th:tangent
+db67a0153cae2ffdb401b06253181ff9325f3dd1a8a8307e1c4fb0e3e1387dbb  P21481/MedianTangent.lean:13
+db67a0153cae2ffdb401b06253181ff9325f3dd1a8a8307e1c4fb0e3e1387dbb  P21481/MedianTangent.lean:63
+8486fbc7aed5270a09bb12725c078e3a75d804e2062a4216919f02d2e553958c  th:contrast
+acc6cdf4a9c00b42597508a0c981e452fbaa441b0083891e49e20a2f1479e708  P21481/MedianContrast.lean:33
+e21512f9ddf764c12583b1a8ee5d1b2d3317de3ed8df390e3514c707930b27d9  cor:oscillation
+4d598295ba42f0e84c405e3fff427789c16cd9d497b4c130945e40da8eb0d546  P21481/MedianOscillation.lean:14
+a62a7179d3959d91036316fdcf79688e1438f90e1683bc5ba5c83050fb2c9b07  th:cone-shape
+8d32a559bf45ae8affe2db4cfb923708d5966b72b75b57826f67fd9d2e73d5c2  P21481/PrescribedCone.lean:14
+ad511d1aae5da392bdd536f3b57f7f12bff2002f78c68b9edb1010f7fb5a76cd  th:planar
+5ab145c0186123a0a3b5c4ea57b9e32faf07e33d76396047c88201be70b26a6c  P21481/PlaneLogAsymptotic.lean:12
+12943408078f536d0c06903983a9339f497d0cf7e684ccd49347279de6a0df78  lem:plane-green
+81fb925d0ee4bf759731498933f1f28257466726ee8e966f62a91354809eff54  P21481/PlaneGreen.lean:12
+5a4f8c63493868a1137d45042a1964be76074c6f53f29725fdd99dc8a9674d60  cor:planar-transverse
+b602aec03f1843f15354369a0173580fedce00390d25367be35435efc35e4b59  P21481/PlaneTransverseCorollary.lean:19
+```
+
+</details>

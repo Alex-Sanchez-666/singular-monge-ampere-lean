@@ -1,0 +1,112 @@
+"""Compare the arXiv source and Lean entry points with the checked-in index."""
+from pathlib import Path
+from hashlib import sha256
+import argparse
+import re
+from audit import inventory, require
+
+ENTRIES = """th:local local_regularity
+th:liouville liouville
+th:unique median_scale_local_density median_scale_convex_support full_support_homeomorphism
+th:range distribution_range
+lem:regions unitBall_regions unitBall_regions_inter gradient_region_inverse gradient_region_law median_null
+lem:exposed one_sided_localization
+lem:normal-mass john_mass_and_width
+lem:compression compression
+lem:long long_axis_count
+th:dimension contact_dimension
+lem:views affine_views
+pr:height-limit original_functional_limit height_limit
+lem:cutoff cutoff_lemma
+pr:project projected_equation
+lem:plateau plateau_lemma
+lem:bl vector_variance_lemma
+lem:ball ball_lemma
+lem:propagation propagation_in_height
+lem:replacement replacement_supremum
+lem:modes modes_lemma
+cor:preliminary preliminary_rigidity
+lem:reflection cone_reflection
+lem:least least_dimension
+pr:split axis_splitting
+lem:short-plane short_plane
+cor:cylinder cylinder_of_liouville
+pr:fast realize_fast
+pr:ray ray_realization rayDomain_frontier
+lem:contact contact_rigidity
+cor:contours quantile_contour_properties boundary_contours
+cor:inverse inverse_slope_scale inverse_rank_scale
+pr:flat support_flatness flat_optimal no_stronger_flatness quadratic_separation_interior
+th:tangent median_tangent median_tangent_relative
+th:contrast median_contrast
+cor:oscillation median_oscillation
+th:cone-shape cone_shape
+th:planar plane_log_asymptotic
+lem:plane-green plane_green
+cor:planar-transverse plane_transverse_corollary""".splitlines()
+REPORT = Path("CORRESPONDENCE.md")
+BEGIN = re.compile(r"^\\begin\{(theorem|lemma|proposition|corollary)\}", re.M)
+
+
+def extract(sections):
+    found = {}
+    for path in sorted(sections.glob("*.tex")):
+        source = path.read_text(encoding="utf8")
+        for m in BEGIN.finditer(source):
+            kind = m[1]
+            end = "\\end{" + kind + "}"
+            block = source[m.start():source.index(end, m.end()) + len(end)]
+            label = re.search(r"\\label\{([^}]+)\}", block)[1]
+            require(label not in found, f"duplicate label {label}")
+            line = source.count("\n", 0, m.start()) + 1
+            found[label] = (f"{path.name} {line}", kind, sha256(block.encode()).hexdigest())
+    return found
+
+
+def render(paper):
+    _, decl = inventory([Path("P21481.lean"), *sorted(Path("P21481").glob("*.lean"))])
+    found = extract(paper / "sections")
+    rows = [line for line in Path("Claims.md").read_text().splitlines()
+            if re.match(r"^\| [^ |]+\.tex \d+ \|", line)]
+    require(len(rows) == len(found) == len(ENTRIES) == 39, "statement count changed")
+    out = ["# From the paper to Lean", "",
+           "[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Detailed notes](Claims.md)", "",
+           "The links open the principal declarations. Some statements use several proofs. "
+           "The detailed notes cover intermediate results and choices of coordinates.", "",
+           "| Paper label | Source and line | Lean entry points |", "|---|---|---|"]
+    hashes = []
+    for row, entry in zip(rows, ENTRIES):
+        _, loc, kind, label, prefix, *_ = map(str.strip, row.split("|"))
+        key, *names = entry.split()
+        require(label == key and label in found and names, entry)
+        place, env, digest = found.pop(label)
+        require((place, env, digest[:16]) == (loc, kind, prefix), label)
+        links = []
+        hashes.append(f"{digest}  {label}")
+        for name in names:
+            path, line = decl["P21481." + name]
+            links.append(f"[{name}]({path}#L{line})")
+            hashes.append(f"{sha256(path.read_bytes()).hexdigest()}  {path}:{line}")
+        out.append(f"| {label} | {loc} | {' · '.join(links)} |")
+    require(not found, "unlisted statements")
+    out += ["", "## Reproducing the index", "",
+            "From the project root run `python3 scripts/correspondence.py /path/to/unpacked-paper` "
+            "with the source tree containing `main.tex` and `sections/`. "
+            "This checks locations and hashes. It cannot decide whether two statements have the same mathematical meaning.", "",
+            "<details><summary>SHA-256 of the main file, statement blocks and linked Lean files</summary>", "",
+            "```text", sha256((paper / "main.tex").read_bytes()).hexdigest() + "  main.tex",
+            *hashes, "```", "", "</details>", ""]
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paper", type=Path)
+    parser.add_argument("--generate", action="store_true")
+    args = parser.parse_args()
+    result = render(args.paper)
+    if args.generate:
+        with REPORT.open("x", encoding="utf8") as stream:
+            stream.write(result)
+    require(REPORT.read_text(encoding="utf8") == result, "index mismatch")
+    print("39 statements matched")
