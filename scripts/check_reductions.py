@@ -1,4 +1,4 @@
-"""Compare the 30 phase 2 declarations with their phase 1 sources."""
+"""Compare the 32 phase 2 declarations with their phase 1 sources."""
 from pathlib import Path
 import re
 import sys
@@ -19,6 +19,7 @@ REMOVED = {
     'OpenBrunnMinkowski': [
         "(bm' : ∀ W : Submodule ℝ E, ∀ V : Submodule ℝ W, OpenBrunnMinkowski (Measure.addHaar : Measure V))",
         "(bm : ∀ W : Submodule ℝ E, OpenBrunnMinkowski (Measure.addHaar : Measure W))"],
+    'SphericalHarmonicSeparation': ['(spec : SphericalHarmonicSeparation E)'],
     'OffOrigin': ['(figalli : ∀ x ∈ ball (0:E) 1, x ≠ 0 → DifferentiableAt ℝ u x)']
 }
 
@@ -56,11 +57,13 @@ def check(directory):
             suffix = '_expanded'
         if 'OpenBrunnMinkowski' in keys:
             suffix = '_brunn'
+        if 'SphericalHarmonicSeparation' in keys:
+            suffix = '_spherical'
         target = name + suffix
         new = by_name.get(target)
         assert original.split() == new.split(), name
         changed += 1
-    assert changed == 30 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 17, 1]
+    assert changed == 32 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 17, 13, 1]
     print(f'{changed} explicit declarations matched after removing {counts}')
 
 if __name__ == "__main__":

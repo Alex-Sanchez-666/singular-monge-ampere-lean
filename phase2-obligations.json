@@ -17,7 +17,7 @@
     },
     {
       "id": "SphericalHarmonicSeparation",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": []
     },
     {
@@ -227,14 +227,14 @@
     },
     {
       "id": "apply.modes_global",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "SphericalHarmonicSeparation"
       ]
     },
     {
       "id": "apply.modes_lemma",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "SphericalHarmonicSeparation"
       ]

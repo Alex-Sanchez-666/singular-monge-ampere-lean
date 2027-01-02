@@ -4,7 +4,7 @@
 
 [Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 2 is in progress.** [30 statements](CORRESPONDENCE.md) have proofs with fewer assumptions. The fifth increment proves [Brunn–Minkowski for open sets](P21481/BrunnMinkowskiProof.lean) and removes that assumption from 17 of the 30 statements. Work on [spherical harmonics](PHASE2.md#spherical-harmonic-separation) has reached a reduction to an integral identity for powers of linear forms.
+**Phase 2 is in progress.** [32 statements](CORRESPONDENCE.md) have proofs with fewer assumptions. The [spherical harmonic separation proof](PHASE2.md#spherical-harmonic-separation) now supplies the eigenfunctional used in all 13 applications, including [both mode lemmas](P21481/ModesSpherical.lean).
 
 [What has been proved](PHASE2.md#what-has-changed) · [Second differentiability](P21481/ExpansionProof.lean) · [Weak continuity](P21481/EntireWeakLimit.lean) · [Stability on balls](P21481/BallStabilityProof.lean) · [Comparison](P21481/ZeroComparisonProof.lean#L81) · [Slope decomposition](P21481/ContactSumProof.lean#L73)
 
@@ -27,7 +27,7 @@ Every slope at zero belongs to every one of these sets. The upper bound forces a
 | Result | What to look for | Lean |
 |---|---|---|
 | [1.1 · Local regularity](REVIEW.md#the-four-theorems-in-the-introduction) | Counting the long axes of sections gives the sharp diameter estimate. | [Statement](P21481/Reduction.lean#L20) · [Proof](P21481/LongAxes.lean#L71) |
-| [1.2 · Growth and rigidity](ANALYSIS.md#which-growth-rates-are-possible) | Entire solutions obey a radial estimate or grow faster along a limiting plane. The profile convergence statement concerns the exact equation. | [Alternatives](P21481/NormalizedAlternatives.lean#L12) · [Reduced hypotheses](P21481/GrowthBrunn.lean) |
+| [1.2 · Growth and rigidity](ANALYSIS.md#which-growth-rates-are-possible) | Entire solutions obey a radial estimate or grow faster along a limiting plane. The profile convergence statement concerns the exact equation. | [Alternatives](P21481/NormalizedAlternatives.lean#L12) · [Reduced hypotheses](P21481/GrowthSpherical.lean) |
 | [1.3 · The median and its scale](CORRESPONDENCE.md#main-theorems) | Local density control transfers the estimate to transport. The median is unique and central regions have diameter of order $r^{1/d}$. | [Statement](P21481/MedianScale.lean#L9) · [Scale](P21481/MedianRates.lean#L12) · [Full support](P21481/FullSupportClosed.lean#L10) |
 | [1.4 · Range of the distribution function](GUIDE.md#a-short-proof-tour) | At a boundary median, the missing ranks are the intersection of the open unit ball and the outer normal cone. | [Topology](P21481/RangeTopology.lean#L14) · [Given transport](P21481/RangeClosed.lean#L22) |
 
@@ -50,7 +50,7 @@ Start with the [new statement](P21481/RangeClosed.lean#L22). The convex potentia
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, six increments](PHASE2.md) | 58 new modules and root against verified phase 1 objects | [2,961](verification/phase2-axioms.txt) | [71 unchanged and 126 new signatures](verification/phase2-types.txt) |
+| [Phase 2, seven increments](PHASE2.md) | 73 new modules and root against verified phase 1 objects | [3,002](verification/phase2-axioms.txt) | [71 unchanged and 167 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 

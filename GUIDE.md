@@ -131,7 +131,7 @@ Let $B$ be the open unit ball, $Q$ the quantile map, $X$ the open convex support
 
 | Question | Result | Where to read |
 |---|---|---|
-| Can a linearized solution grow at the radial rate at both ends? | Only the zero solution satisfies the bound on the punctured space. The critical exponent is excluded for every spherical harmonic degree. | [Modes lemma](P21481/ModesLemma.lean) · [Euler equation](P21481/HarmonicModeVanish.lean) |
+| Can a linearized solution grow at the radial rate at both ends? | Only the zero solution satisfies the bound on the punctured space. The critical exponent is excluded for every spherical harmonic degree. | [Modes lemma](P21481/ModesSpherical.lean) · [Separation proof](PHASE2.md#spherical-harmonic-separation) · [Euler equation](P21481/HarmonicModeVanish.lean) |
 | How close is the local replacement? | On a smaller ball the error after removing an affine term is at most $Cεr^2$. The scaled sum of the first three sup norms of $V-W$ is bounded by $C(E+εr^2)$. | [Full lemma](P21481/ReplacementSupremum.lean) · [Pointwise version](P21481/ReplacementLemma.lean) · [Proof guide](Claims.md#derivative-estimates) |
 | How does a linear value bound control all slopes? | On the unit sphere, iteratively subtract affine functions until the radius is at most $ε$. Homogeneity transfers the bound to each nonzero point. | [All slopes](P21481/LinearSlopesOfValue.lean) · [Sphere estimate](P21481/SphereSlopesOfValue.lean) |
 | What would failure of the value estimate imply? | The normalized errors stay above $1/2$ somewhere on the unit sphere. No locally uniform subsequential limit can solve the linearized equation. | [Contradiction argument](Claims.md#normalized-errors) · [Lean theorem](P21481/FailureWithoutLinearLimit.lean) |

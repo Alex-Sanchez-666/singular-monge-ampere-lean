@@ -155,22 +155,24 @@ def render(paper):
     require(newer.read_text().startswith(types.read_text()), "changed baseline signatures")
     updated = {}
     for i, line in enumerate(new_lines, 1):
-        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded|brunn)\b", line)
+        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded|brunn|spherical)\b", line)
         if m and m[1] in dict(lines):
             updated[m[1]] = (m[1] + "_" + m[2], i)
-    require(len(updated) == 30, "missing strengthened signature")
+    require(len(updated) == 32, "missing strengthened signature")
     for name in updated:
-        for suffix in ("_brunn", "_expanded", "_intrinsic", "_proved"):
+        for suffix in ("_spherical", "_brunn", "_expanded", "_intrinsic", "_proved"):
             if "P21481." + name + suffix in decl:
                 require(updated[name][0] == name + suffix, "missing latest reduction")
                 break
-    require(sum(n.endswith(("_expanded", "_brunn")) for n, _ in updated.values()) == 18,
-            "missing expansion applications")
-    require(sum(n.endswith("_brunn") for n, _ in updated.values()) == 17,
-            "missing Brunn–Minkowski applications")
+    require(sum(n.endswith("_spherical") for n, _ in updated.values()) == 13,
+            "missing spherical applications")
+    for suffix, count in (("_expanded", 18), ("_brunn", 17)):
+        require(sum(any(line.startswith("@P21481." + name + suffix + " ") for line in new_lines)
+                    for name in updated) == count,
+                "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 197 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 238 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     starts = dict(lines)
     out = ["# From the paper to Lean", "",
