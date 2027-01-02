@@ -9536,3 +9536,155 @@ P21481.interior_schauder_proved : ∀ (E : Type u_1) [inst : NormedAddCommGroup 
                                           have S := {y | y ∈ D ∧ u y - u x - inner ℝ p (y - x) < h};
                                           have d := ↑(Module.finrank ℝ E);
                                           c * h ^ (d / 2) ≤ μ.real S ∧ μ.real S ≤ C * h ^ (d / 2)
+@P21481.section_minimum_contraction : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      ∃ θ,
+        0 < θ ∧
+          θ < 1 ∧
+            ∀ (D : Set E) (u f : E → ℝ),
+              IsOpen D →
+                Bornology.IsBounded D →
+                  P21481.ZeroBoundaryConvex D u →
+                    (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                      (∀ A ⊆ D,
+                          MeasurableSet A → μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                        ∀ x ∈ D,
+                          (∀ y ∈ D, u x ≤ u y) →
+                            ∀ (r : ℝ), D ⊆ Metric.ball x r → ∀ y ∈ D, u y - u x < θ * -u x → y ∈ Metric.ball x (r / 2)
+@P21481.interiorCut_minimum : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {D : Set E} {u : E → ℝ} {x p : E},
+  p ∈ P21481.slopes D u x →
+    ∀ (h : ℝ),
+      have V := P21481.sectionTilt u p (u x - inner ℝ p x + h);
+      V x = -h ∧ (∀ y ∈ D, V x ≤ V y) ∧ ∀ (y : E), V y - V x = u y - u x - inner ℝ p (y - x)
+@P21481.interiorCut_mono : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {D : Set E}
+  {u : E → ℝ} {x p : E} {h l : ℝ}, h ≤ l → P21481.interiorCut D u x p h ⊆ P21481.interiorCut D u x p l
+@P21481.section_geometric_decay : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {s R a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      0 < s →
+        0 < R →
+          ∃ θ δ,
+            0 < θ ∧
+              θ < 1 ∧
+                0 < δ ∧
+                  ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                    IsOpen D →
+                      Metric.ball z s ⊆ D →
+                        D ⊆ Metric.ball z R →
+                          P21481.ZeroBoundaryConvex D u →
+                            (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                              (∀ A ⊆ D,
+                                  MeasurableSet A →
+                                    μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                ∀ x ∈ Metric.ball z (s / 2),
+                                  ∀ p ∈ P21481.slopes D u x,
+                                    ∀ (h : ℝ),
+                                      0 < h →
+                                        h ≤ δ →
+                                          ∀ (n : ℕ),
+                                            P21481.interiorCut D u x p (h * θ ^ n) ⊆ Metric.ball x (s / 4 * (1 / 2) ^ n)
+@P21481.section_freeze_density : ∀ {E : Type u_1} {S : ℕ → Set E} {F : ℕ → E → ℝ} {c : ℝ} {r : ℕ → ℝ} {H : ℝ},
+  Filter.Tendsto r Filter.atTop (nhds 0) →
+    (∀ (i : ℕ), ∀ y ∈ S i, |F i y - c| ≤ H * √(r i)) →
+      ∀ (ε : ℝ), 0 < ε → ∀ᶠ (i : ℕ) in Filter.atTop, ∀ y ∈ S i, |F i y - c| ≤ ε
+@P21481.section_minimum_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {S : ℕ → Set E} {v : ℕ → E → ℝ}
+  {G : E → ℝ},
+  TendstoLocallyUniformly (fun i y => -(S i).indicator (v i) y) G Filter.atTop →
+    (∀ (i : ℕ), 0 ∈ S i) → (∀ (i : ℕ), ∀ y ∈ S i, v i 0 ≤ v i y) → (∀ (i : ℕ), v i 0 ≤ 0) → ∀ (y : E), G y ≤ G 0
+@P21481.section_chart_at_minimum : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {D : Set E} {x : E} {s R : ℝ} (L : E ≃ₗ[ℝ] E) (c : E),
+  x ∈ D →
+    Metric.ball ((P21481.cutChart L c) x) s ⊆ ⇑(P21481.cutChart L c) '' D →
+      ⇑(P21481.cutChart L c) '' D ⊆ Metric.closedBall 0 R →
+        have T := P21481.cutChart L (-L x);
+        T x = 0 ∧ Metric.ball 0 s ⊆ ⇑T '' D ∧ ⇑T '' D ⊆ Metric.ball 0 (2 * R + 1)
+@P21481.section_centered_normalization : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {a : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    ∀ (b : ℝ),
+      ∃ δ > 0,
+        ∀ (D : Set E) (u f : E → ℝ),
+          IsOpen D →
+            Bornology.IsBounded D →
+              P21481.ZeroBoundaryConvex D u →
+                (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                  (∀ A ⊆ D, MeasurableSet A → μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                    ∀ x ∈ D,
+                      (∀ y ∈ D, u x ≤ u y) →
+                        ∃ L,
+                          have T := P21481.cutChart L (-L x);
+                          have d := ↑(Module.finrank ℝ E);
+                          have V := fun y => P21481.volumeFactor L ^ (2 / d) * u (T.symm y);
+                          have S := ⇑T '' D;
+                          IsOpen S ∧
+                            Metric.ball 0 δ ⊆ S ∧
+                              S ⊆ Metric.ball 0 (2 * d + 1) ∧
+                                (∀ y ∈ S, V 0 ≤ V y) ∧
+                                  V 0 ≤ 0 ∧
+                                    P21481.ZeroBoundaryConvex S V ∧
+                                      (∀ y ∈ S, a ≤ f (T.symm y) ∧ f (T.symm y) ≤ b) ∧
+                                        ∀ A ⊆ S,
+                                          MeasurableSet A →
+                                            μ (P21481.slopeImage S V A) =
+                                              ∫⁻ (y : E) in A, ENNReal.ofReal (f (T.symm y)) ∂μ
+@P21481.section_blowup_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      ∃ δ > 0,
+        ∀ (D : ℕ → Set E) (v : ℕ → E → ℝ) (x : E) (f : E → ℝ) (r : ℕ → ℝ) (H : ℝ),
+          0 ≤ H →
+            Filter.Tendsto r Filter.atTop (nhds 0) →
+              (∀ (i : ℕ), IsOpen (D i)) →
+                (∀ (i : ℕ), D i ⊆ Metric.ball x (r i)) →
+                  (∀ (i : ℕ), P21481.ZeroBoundaryConvex (D i) (v i)) →
+                    (∀ (i : ℕ), ∀ y ∈ D i, a ≤ f y ∧ f y ≤ b) →
+                      (∀ (i : ℕ),
+                          ∀ A ⊆ D i,
+                            MeasurableSet A →
+                              μ (P21481.slopeImage (D i) (v i) A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                        (∀ (i : ℕ), x ∈ D i) →
+                          (∀ (i : ℕ), ∀ y ∈ D i, v i x ≤ v i y) →
+                            (∀ (i : ℕ), ∀ y ∈ D i, |f y - f x| ≤ H * √‖y - x‖) →
+                              P21481.SectionConstantBlowup μ D v x (f x) δ
+@P21481.section_constant_blowup : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {s R a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      0 < s →
+        0 < R →
+          ∃ θ δ ρ,
+            0 < ρ ∧
+              0 < θ ∧
+                θ < 1 ∧
+                  0 < δ ∧
+                    ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                      IsOpen D →
+                        Metric.ball z s ⊆ D →
+                          D ⊆ Metric.ball z R →
+                            P21481.ZeroBoundaryConvex D u →
+                              (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                                (∀ A ⊆ D,
+                                    MeasurableSet A →
+                                      μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                  ∀ (H : ℝ),
+                                    0 ≤ H →
+                                      (∀ y ∈ D, ∀ x ∈ D, |f y - f x| ≤ H * √‖y - x‖) →
+                                        ∀ x ∈ Metric.ball z (s / 2),
+                                          ∀ p ∈ P21481.slopes D u x,
+                                            ∀ (h : ℝ),
+                                              0 < h →
+                                                h ≤ δ →
+                                                  P21481.SectionConstantBlowup μ
+                                                    (fun i => P21481.interiorCut D u x p (h * θ ^ i))
+                                                    (fun i => P21481.sectionTilt u p (u x - inner ℝ p x + h * θ ^ i)) x
+                                                    (f x) ρ

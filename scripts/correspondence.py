@@ -233,7 +233,7 @@ def render(paper):
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 628 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 638 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     laws = law_versions(decl, new_lines)
     starts = dict(lines)
@@ -275,6 +275,10 @@ def render(paper):
             path, line = decl[key]
             idx = next(i for i, t in enumerate(new_lines, 1) if t.lstrip("@").startswith(key + " "))
             old += f"<br>[Section volume]({path}#L{line}) · [type]({newer}#L{idx})"
+            key = "P21481.section_constant_blowup"
+            path, line = decl[key]
+            idx = next(i for i, t in enumerate(new_lines, 1) if t.lstrip("@").startswith(key + " "))
+            old += f"<br>[Blow-up limit]({path}#L{line}) · [type]({newer}#L{idx})"
         if name == "replacement_supremum":
             key = "P21481.interior_schauder_proved"
             path, line = decl[key]

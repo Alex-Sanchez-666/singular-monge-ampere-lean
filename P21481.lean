@@ -2406,3 +2406,11 @@ import P21481.SectionVolumeDepth
 import P21481.SectionChartContraction
 import P21481.SectionChartHolder
 import P21481.SectionUniformVolume
+import P21481.SectionMinimumContraction
+import P21481.InteriorCut
+import P21481.SectionGeometricDecay
+import P21481.SectionFreezeDensity
+import P21481.SectionChartAtMinimum
+import P21481.SectionCenteredNormalization
+import P21481.SectionBlowupLimit
+import P21481.SectionConstantBlowup

@@ -95,6 +95,14 @@ $$
 c_0 h^{d/2}\le \mu(S_h)\le C_0 h^{d/2}.
 $$
 
+**Blow-up at an interior point.** Fix any supporting slope at $x$ in the inner half-ball. For a uniform $0<\theta<1$ and every sufficiently small starting height $h$, the [sections shrink geometrically](P21481/SectionGeometricDecay.lean).
+
+$$
+S_{h\theta^n}(x,p)\subset B_{s 2^{-n}/4}(x).
+$$
+
+[Recenter each chart](P21481/SectionCenteredNormalization.lean) at $x$. The transformed densities approach $f(x)$ uniformly on the varying domains. The [blow-up theorem](P21481/SectionConstantBlowup.lean) gives a subsequence whose zero-extended depths converge locally uniformly. The negative of the limiting depth is strictly convex on its negative set, has minimum at the origin and satisfies the Alexandrov equation with density $f(x)$ on every Borel subset there. The [precise conclusion](P21481/SectionBlowupLimit.lean) records the charts and the subsequence explicitly. Interior second derivative estimates for these limits remain open.
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).
