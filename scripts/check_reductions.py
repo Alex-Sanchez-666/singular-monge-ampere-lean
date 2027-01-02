@@ -1,4 +1,4 @@
-"""Compare the 25 phase 2 declarations with their phase 1 sources."""
+"""Compare the 30 phase 2 declarations with their phase 1 sources."""
 from pathlib import Path
 import re
 import sys
@@ -11,6 +11,11 @@ REMOVED = {
     'EntireAlexandrovMeasure': ['(ma : EntireAlexandrovMeasure μ)'],
     'AlexandrovWeakContinuity': ['(hw : AlexandrovWeakContinuity (volume : Measure E))'],
     'BallAlexandrovStability': ['(hst : BallAlexandrovStability (volume : Measure E))'],
+    'AlexandrovExpansion': [
+        '(alex : AlexandrovExpansion μ)',
+        '(alex : ∀ W : Submodule ℝ E, AlexandrovExpansion (Measure.addHaar : Measure W))',
+        '(ae : ∀ W : Submodule ℝ E, AlexandrovExpansion (Measure.addHaar : Measure W))',
+        '(alex : ∀ W : Submodule ℝ E, ∀ V : Submodule ℝ W, AlexandrovExpansion (Measure.addHaar : Measure V))'],
     'OffOrigin': ['(figalli : ∀ x ∈ ball (0:E) 1, x ≠ 0 → DifferentiableAt ℝ u x)']
 }
 
@@ -26,23 +31,31 @@ def check(directory):
     assert len(rows) == 71
     counts = dict.fromkeys(REMOVED, 0)
     changed = 0
+    if directory:
+        by_name.update(declarations(Path(directory).glob("*.lean")))
     for name, deps in rows:
         keys = set(deps.split(', ')).intersection(REMOVED)
         if not keys:
             continue
         original = by_name[name]
         for key in keys:
-            pattern, = [s for s in REMOVED[key] if s in original]
-            assert original.count(pattern) == 1
-            original = original.replace(pattern, '')
+            patterns = [s for s in REMOVED[key] if s in original]
+            assert patterns and (len(patterns) == 1 or key == 'AlexandrovExpansion'), name
+            for pattern in patterns:
+                assert original.count(pattern) == 1
+                original = original.replace(pattern, '')
+            assert key not in original, name
             counts[key] += 1
-        target = name + ('_intrinsic' if name in ('median_contrast', 'cylinder_of_liouville', 'realize_fast', 'realize_fast_density') else '_proved')
+        suffix = '_proved'
+        if name in ('median_contrast', 'cylinder_of_liouville', 'realize_fast', 'realize_fast_density'):
+            suffix = '_intrinsic'
+        if 'AlexandrovExpansion' in keys:
+            suffix = '_expanded'
+        target = name + suffix
         new = by_name.get(target)
-        if directory:
-            new = dict(declarations(Path(directory).glob("*.lean")))[target]
         assert original.split() == new.split(), name
         changed += 1
-    assert changed == 25 and list(counts.values()) == [13, 14, 1, 3, 2, 1]
+    assert changed == 30 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 1]
     print(f'{changed} explicit declarations matched after removing {counts}')
 
 if __name__ == "__main__":

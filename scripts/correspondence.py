@@ -155,12 +155,17 @@ def render(paper):
     require(newer.read_text().startswith(types.read_text()), "changed baseline signatures")
     updated = {}
     for i, line in enumerate(new_lines, 1):
-        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic)\b", line)
+        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded)\b", line)
         if m and m[1] in dict(lines):
             updated[m[1]] = (m[1] + "_" + m[2], i)
-    require(len(updated) == 25, "missing strengthened signature")
-    for name in ("median_contrast", "cylinder_of_liouville", "realize_fast", "realize_fast_density"):
-        require(updated[name][0] == name + "_intrinsic", "missing latest reduction")
+    require(len(updated) == 30, "missing strengthened signature")
+    for name in updated:
+        for suffix in ("_expanded", "_intrinsic", "_proved"):
+            if "P21481." + name + suffix in decl:
+                require(updated[name][0] == name + suffix, "missing latest reduction")
+                break
+    require(sum(n.endswith("_expanded") for n, _ in updated.values()) == 18,
+            "missing expansion applications")
     starts = dict(lines)
     out = ["# From the paper to Lean", "",
            "[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Detailed notes](Claims.md)", "",

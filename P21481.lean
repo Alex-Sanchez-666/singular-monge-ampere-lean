@@ -2155,3 +2155,17 @@ import P21481.EntireWeakLimit
 import P21481.BallStabilityProof
 import P21481.CylinderIntrinsic
 import P21481.FastIntrinsic
+import P21481.MintyGraph
+import P21481.ContractionNull
+import P21481.RegularPreimages
+import P21481.InverseLinearError
+import P21481.AeSlopeExpansion
+import P21481.MeshSecantError
+import P21481.QuadraticOfSlopes
+import P21481.ExpansionProof
+import P21481.GrowthExpansion
+import P21481.PlaneExpansion
+import P21481.FastExpansion
+import P21481.MedianExpansion
+import P21481.ProjectionExpansion
+import P21481.DimensionExpansion
