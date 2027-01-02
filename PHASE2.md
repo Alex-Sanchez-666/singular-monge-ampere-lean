@@ -126,6 +126,16 @@ $$
 
 The map may depend on the pair. Both [transformed solutions](P21481/SectionPairTransport.lean) have the same constant density, and the normalized errors after restoring heights admit a uniform summable bound $E_i$. The [centered second differences](P21481/SectionPairSecondTest.lean) then differ by at most $4E_i$ throughout the common ball. If each second difference at step $q$ admits a quadratic approximation with remainder at most $Bq^3$, its directional coefficient differs from the other by at most $4E_i/q^2+2Bq$. Proving such remainder bounds for the constant-density solutions remains open.
 
+**From differences to quotients.** The [normalized error](P21481/SectionNormalizedRate.lean) is bounded by $C2^{-i/2}$. In a common ball of radius $\rho$ use [steps](P21481/SectionStep.lean) $q_i=(\rho/2)(9/10)^i$. The centered second quotient in direction $y$ is
+
+$$
+Q_q(U,y)=\frac{U(qy)+U(-qy)-2U(0)}{q^2}.
+$$
+
+For the two solutions in each chart, [Lean proves](P21481/SectionSummableQuotients.lean) that the difference of their quotients is bounded in every unit direction by $e_i=4C2^{-i/2}/q_i^2$. The series converges because its ratio is $1/(\sqrt{2}(9/10)^2)<1$.
+
+[Comparison of Hessians](P21481/SectionHessianTest.lean) is conditional. If both solutions are twice continuously differentiable on the closed ball of radius $q_i$ and each Hessian differs from its central value there by at most $Bq_i$, then their Hessians at zero differ in operator norm by at most $e_i+4Bq_i$. The proof uses a [cubic Taylor bound](P21481/SectionCubicError.lean) and the [Rayleigh quotient](P21481/SectionQuadraticControl.lean). A uniform regularity bound for the constant-density solutions and control of the changes of coordinates are still needed.
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).
