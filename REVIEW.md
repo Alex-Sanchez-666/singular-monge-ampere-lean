@@ -113,4 +113,14 @@ The [integral computation](P21481/ThinAxial.lean) gives at least logarithmic div
 
 ### Continuation of the potential
 
-The numbered remark rem:extension in range.tex (line 149) remains open. It concerns exterior mass after modifying the potential and the normalization of cuts at the new exposed point.
+Why does a small upper bound on the mass of a section fail to control its normalized mass? Write $A(x)=Lx+b$ and $J=|\det L|$. For $\tilde w=J^{2/d} w\circ A^{-1}$ the [change of variables](P21481/CutNormalization.lean) gives
+
+$$
+\mathrm{MA}_{\tilde w}(AS)=J\,\mathrm{MA}_w(S).
+$$
+
+The slope map is $J^{2/d}L^{-T}$, whose absolute determinant is $J$. This works for singular measures too. If $|AS|=1$, the normalized mass is the average mass per unit volume on $S$.
+
+The [cut theorem](P21481/CutGrowth.lean) fixes an exposed endpoint of a zero segment and a single tilt parameter $\delta$. Under local lower mass bounds around interior anchors, for every $M>0$ all sufficiently shallow cuts have normalized mass above $M$ for every chart with $|AS|\ge 1$. Packing more disjoint polar patches forces the average mass to grow.
+
+The remaining step in the continuation remark is to verify the hypotheses for the modified ray example and compare its exterior measure with that of the original potential.

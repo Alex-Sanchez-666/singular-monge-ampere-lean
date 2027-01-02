@@ -1,6 +1,8 @@
 # Rebuild and statement review
 
-**Thin-cylinder update.** Six new modules were compiled against the verified build below. After rechecking the original source and object hashes, the extended root passed with 2,129 modules and [2,823 axiom reports](thin-axioms.txt). See the [current checksums](thin.sha256) and [proof outline](../REVIEW.md#why-does-doubling-fail). The remaining item is the continuation remark.
+**Continuation update.** Two further modules bring the count to 2,131. The extended root and [2,827 declaration reports](remark-axioms.txt) passed. See the [checksums](remark.sha256) and [mathematical argument](../REVIEW.md#continuation-of-the-potential).
+
+**Thin-cylinder update.** Six new modules were compiled against the verified build below. After rechecking the original source and object hashes, the extended root passed with 2,129 modules and [2,823 axiom reports](thin-axioms.txt). See the [then-current checksums](thin.sha256) and [proof outline](../REVIEW.md#why-does-doubling-fail). The remaining item is the continuation remark.
 
 [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Mathematical comparison](../REVIEW.md) · [Statement index](../CORRESPONDENCE.md)
 

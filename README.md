@@ -4,7 +4,7 @@
 
 [Main results](#follow-the-argument) · [Proof guide](GUIDE.md) · [39 results](CORRESPONDENCE.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Verification](#checking-the-proofs)
 
-**Lean 4 progress.** Steps 1–11 of the [12-step plan](PROOF_PLAN.md) cover all 39 theorems, propositions, lemmas and corollaries, assuming the cited literature. The [thin-cylinder example](REVIEW.md#additional-arguments) is proved. The numbered remark on continuation remains open. See the [mathematical comparison](REVIEW.md) and [proof notes](Claims.md).
+**Lean 4 progress.** Steps 1–11 of the [12-step plan](PROOF_PLAN.md) cover all 39 theorems, propositions, lemmas and corollaries, assuming the cited literature. The [thin-cylinder example](REVIEW.md#additional-arguments) is proved. The [normalization and divergence of cuts](REVIEW.md#continuation-of-the-potential) are proved. Applying them to the modified ray example remains open. See the [mathematical comparison](REVIEW.md) and [proof notes](Claims.md).
 
 ## Why is the median a single point?
 
@@ -49,7 +49,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/thin-axioms.txt) · [Source checksums](verification/thin.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/remark-axioms.txt) · [Source checksums](verification/remark.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 
