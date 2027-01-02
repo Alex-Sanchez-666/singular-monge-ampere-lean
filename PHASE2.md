@@ -2,10 +2,24 @@
 
 [Paper](https://arxiv.org/abs/2612.45031) · [Phase 1 snapshot](https://github.com/Alex-Sanchez-666/singular-monge-ampere-lean/tree/79338906d356f9d7daca672b9a42eac2ddced0f4) · [Statement index](CORRESPONDENCE.md) · [Sources of assumptions](GUIDE.md#what-is-assumed)
 
+## What has changed?
+
+[Results by paper number](CORRESPONDENCE.md) · [Checked signatures](verification/phase2-types.txt) · [Original hypotheses by result](#signature-map)
+
+| Input removed | Reason | Where the stronger statement is used |
+|---|---|---|
+| [Supporting slope decomposition](P21481/ContactSumProof.lean) | Separate the strict epigraph from an affine graph. The separating functional splits the restricted slope into a global slope and an outer normal. | 13 entries, including the [range theorem](P21481/RangeClosed.lean#L22) and [continuation along a ray](P21481/RayClosed.lean#L10) |
+| [Zero-boundary comparison](P21481/ZeroComparisonProof.lean#L81) | Strictly enlarge the comparison function on a region compactly contained in the domain. Its slope image would have both greater mass and smaller or equal mass. The argument uses positive dimension. | 14 entries, including [growth](P21481/GrowthReduced.lean#L15), [rigidity](P21481/RigidityReduced.lean), [fast solutions](P21481/FastReduced.lean) and [planar asymptotics](P21481/PlaneReduced.lean) |
+| [Differentiability away from zero](P21481/FullSupportClosed.lean#L10) | On the whole space the normal can be taken to be zero. Singleton subgradients give differentiability directly. | Full-support homeomorphism for a given convex transport |
+
+Four [median results](P21481/MedianReduced.lean) use both new proofs. Thus 28 removed occurrences give **24 stronger statements**. The suffix `_proved` records this reduction. Read the remaining hypotheses in each signature. In particular the existence of a suitable transport and its uniqueness are separate questions.
+
+The [source comparison](scripts/check_reductions.py) checks that deleting just the listed hypotheses gives the new explicit declarations, up to whitespace. Lean also checked their proofs and printed their types. The first 71 types match phase 1 byte for byte. The last 29 entries contain five supporting results and the 24 applications.
+
 ## Work order
 
-1. **Convex analysis and transport.** Prove the decomposition of a supporting slope on a closed convex set by separation of a strict epigraph from an affine graph. Apply it to the dual potential. Recover the range theorem for a given transport. Try to derive the off-origin regularity in the full-support theorem from the singleton result. Separately construct a transport from an admissible probability law and address uniqueness in the required sense.
-2. **Comparison and measures.** Start with zero-boundary comparison by strict perturbation. Establish the Alexandrov measure on the whole space, weak continuity and stability on balls. Track local finiteness and the precise test sets separately.
+1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Next construct a transport from an admissible probability law and address uniqueness in the required sense.
+2. **Comparison and measures.** Zero-boundary comparison is proved. Next establish the Alexandrov measure on the whole space, weak continuity and stability on balls. Track local finiteness and the precise test sets separately.
 3. **Projected equation.** Work on open-set Brunn–Minkowski, scalar Brascamp–Lieb and almost-everywhere second expansion, including on subspaces. Reuse the existing vector and regularization results.
 4. **Regularity and growth.** Develop Dirichlet existence, interior estimates, both Schauder inputs and the spherical separation lemma. Check the planar regularity input separately. Preserve the threshold before the solution and the density scale.
 5. **Integration.** For each entry, compare the stronger type with its phase 1 counterpart, check its concrete objects, compile the affected closure and inspect axiom dependencies. Finish with an isolated build and manuscript review.

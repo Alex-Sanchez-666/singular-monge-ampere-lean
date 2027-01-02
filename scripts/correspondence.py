@@ -107,6 +107,27 @@ def extract(sections):
     return found
 
 
+def paper_numbers(paper):
+    """Follow the shared theorem counter and appendix reset in this manuscript."""
+    main = (paper / "main.tex").read_text()
+    require(r"\newtheorem{theorem}{Theorem}[section]" in main, "review numbering")
+    numbers = {}
+    for appendix, part in enumerate(main.split(r"\appendix")):
+        section = index = 0
+        for stem in re.findall(r"\\input\{sections/([^}]+)\}", part):
+            path = paper / "sections" / (stem + ".tex")
+            for line_no, line in enumerate(path.read_text().splitlines(), 1):
+                if line.startswith(r"\section{"):
+                    section += 1
+                    index = 0
+                if BEGIN.match(line) or line.startswith(r"\begin{remark}"):
+                    index += 1
+                    prefix = chr(64 + section) if appendix else str(section)
+                    numbers[f"{path.name} {line_no}"] = f"{prefix}.{index}"
+    require(len(numbers) == 40, "review numbered statements")
+    return numbers
+
+
 def render(paper):
     paths = [Path("P21481.lean"), *sorted(Path("P21481").rglob("*.lean"))]
     _, decl = inventory(paths)
@@ -128,15 +149,27 @@ def render(paper):
              if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
     require([name for name, _ in lines] == [n for r in ENTRIES for n in r.split()[1:]] + EXTRAS,
             "unexpected Lean type report")
+    numbers = paper_numbers(paper)
+    newer = Path("verification/phase2-types.txt")
+    new_lines = newer.read_text().splitlines()
+    require(newer.read_text().startswith(types.read_text()), "changed baseline signatures")
+    updated = {m[1]: i for i, line in enumerate(new_lines, 1)
+               if (m := re.match(r"^@P21481\.([\w.]+)_proved\b", line)) and m[1] in dict(lines)}
+    require(len(updated) == 24, "missing strengthened signature")
     starts = dict(lines)
     out = ["# From the paper to Lean", "",
            "[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Detailed notes](Claims.md)", "",
            " · ".join(f"[{g}](#{g.lower().replace(' ', '-')})" for g in GROUPS.values()), "",
-           "Each row gives a topic, its manuscript label and the source line. Follow **proof** to the declaration or **type** to its full Lean signature. Multiple entries in a row cover different parts of one result.",
+           "Numbers follow the shared theorem counter in the arXiv source. **Stronger proof** links to a [phase 2 reduction](PHASE2.md). Follow **proof** to the declaration or **type** to its full Lean signature. Multiple entries in a row cover different parts of one result.",
            "", "[Continuation remark and thin cylinders](#beyond-the-39-results) · [How to verify this index](#reproducing-the-index)"]
     def pair(name):
         path, line = decl["P21481." + name]
-        return f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
+        old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
+        if name not in updated:
+            return old
+        src, row = decl["P21481." + name + "_proved"]
+        return (f"**[stronger proof]({src}#L{row})** · [type]({newer}#L{updated[name]})"
+                f" · original {old}")
     hashes = [f"{sha256(manifest.encode()).hexdigest()}  Lean source manifest ({len(paths)} files)"]
     for row, entry, topic in zip(rows, ENTRIES, TOPICS):
         _, loc, kind, label, prefix, *_ = map(str.strip, row.split("|"))
@@ -153,11 +186,11 @@ def render(paper):
             path, line = decl["P21481." + name]
             links.append(f"`{name}` · {pair(name)}")
             hashes.append(f"{sha256(path.read_bytes()).hexdigest()}  {path}:{line}")
-        out.append(f"| **{topic}**<br>`{label}` | {loc} | {'<br>'.join(links)} |")
+        out.append(f"| **{kind.title()} {numbers[loc]} · {topic}**<br>`{label}` | {loc} | {'<br>'.join(links)} |")
     require(not found, "unlisted statements")
     hashes.extend(f"{sha256(p.read_bytes()).hexdigest()}  sections/{p.name}" for p in files)
     out += ["", "## Beyond the 39 results", "",
-            "The [continuation remark](REVIEW.md#continuation-of-the-potential) appears in `range.tex` at line 149 (`rem:extension`).", "",
+            f"[Remark {numbers['range.tex 149']} · Continuation of the potential](REVIEW.md#continuation-of-the-potential) appears in `range.tex` at line 149 (`rem:extension`).", "",
             *[f"- `{name}` · {pair(name)}" for name in EXTRAS], "",
             "The [thin-cylinder example](REVIEW.md#why-does-doubling-fail) in `scale.tex` is proved in [ThinExample](P21481/ThinExample.lean#L12).", "",
             "## Reproducing the index", "",

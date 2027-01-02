@@ -1,6 +1,6 @@
 # Verification log · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031)
 
-[Current verification](verification/STEP12.md) · [Statement index](CORRESPONDENCE.md) · [Proof plan](PROOF_PLAN.md)
+[Phase 1 verification](verification/STEP12.md) · [Statement index](CORRESPONDENCE.md) · [Proof plan](PROOF_PLAN.md)
 
 Earlier entries record progress in chronological order.
 
@@ -361,3 +361,5 @@ Earlier entries record progress in chronological order.
 2027-01-02. Phase 1 complete under the stated literature hypotheses. Verified the original and modified ray, exterior Hessian and normalized mass divergence. The independent build covers 2136 modules plus root, 2835 axiom reports and 71 signatures. See verification/STEP12.md and verification/phase1.sha256.
 2027-01-02. Three scoped reviews of 5ca797f found no blocking discrepancy in the sampled statements. Root rebuilt against verified objects. All 2835 dependency reports and 71 signatures matched byte for byte. The index now links to the final report and 14 rejection tests passed.
 2027-01-02. Phase 2 planned. The baseline maps 71 signatures to 14 named literature inputs, differentiability away from zero and the transport construction question. See PHASE2.md.
+
+2027-01-02. Phase 2, first increment. Ten modules and root checked against the verified phase 1 objects. All 2864 axiom reports accepted. The 71 baseline signatures were preserved and 24 declarations strengthened. See PHASE2.md and verification/phase2.sha256. Full independent phase 2 replay remains open.

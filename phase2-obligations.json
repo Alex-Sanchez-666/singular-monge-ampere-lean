@@ -22,7 +22,7 @@
     },
     {
       "id": "AlexandrovZeroComparison",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": []
     },
     {
@@ -62,14 +62,12 @@
     },
     {
       "id": "OffOrigin",
-      "status": "pending",
-      "dependencies": [
-        "ContactSum"
-      ]
+      "status": "resolved",
+      "dependencies": []
     },
     {
       "id": "ContactSum",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": []
     },
     {
@@ -476,7 +474,7 @@
     },
     {
       "id": "apply.ray_continuation",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum"
       ]

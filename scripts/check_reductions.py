@@ -1,0 +1,45 @@
+"""Compare the 24 phase 2 declarations with their phase 1 sources."""
+from pathlib import Path
+import re
+import sys
+
+REMOVED = {
+    'ContactSum': ['(rock : ContactSum X u)', 'ContactSum X u →',
+        '(rock : ContactSum (rayDomain e a) (supportConjugate (rayDomain e a) (rayH e a)))'],
+    'AlexandrovZeroComparison': ['(cmp : AlexandrovZeroComparison μ)',
+        '(hcmp : AlexandrovZeroComparison (volume : Measure E))'],
+    'OffOrigin': ['(figalli : ∀ x ∈ ball (0:E) 1, x ≠ 0 → DifferentiableAt ℝ u x)']
+}
+
+def declarations(paths):
+    for path in paths:
+        for name, body in re.findall(r'^theorem ([\w.]+)\b(.*?):= by', path.read_text(), re.M | re.S):
+            yield name, body
+
+def check(directory):
+    by_name = dict(declarations(Path("P21481").glob("*.lean")))
+    rows = re.findall(r'^\| \[([\w.]+)\]\(verification/phase1-types.txt#L\d+\) \| (.*?) \|',
+                      Path('PHASE2.md').read_text(), re.M)
+    assert len(rows) == 71
+    counts = dict.fromkeys(REMOVED, 0)
+    changed = 0
+    for name, deps in rows:
+        keys = set(deps.split(', ')).intersection(REMOVED)
+        if not keys:
+            continue
+        original = by_name[name]
+        for key in keys:
+            pattern, = [s for s in REMOVED[key] if s in original]
+            assert original.count(pattern) == 1
+            original = original.replace(pattern, '')
+            counts[key] += 1
+        new = by_name.get(name + '_proved')
+        if directory:
+            new = dict(declarations(Path(directory).glob("*.lean")))[name + '_proved']
+        assert original.split() == new.split(), name
+        changed += 1
+    assert changed == 24 and list(counts.values()) == [13, 14, 1]
+    print(f'{changed} explicit declarations matched after removing {counts}')
+
+if __name__ == "__main__":
+    check(sys.argv[1] if len(sys.argv) > 1 else None)

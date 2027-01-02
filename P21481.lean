@@ -2134,3 +2134,13 @@ import P21481.ModifiedMass
 import P21481.OriginalRayData
 import P21481.RayContinuation
 import P21481.ExteriorHessian
+import P21481.ContactSumProof
+import P21481.FullSupportClosed
+import P21481.ZeroComparisonProof
+import P21481.RangeClosed
+import P21481.RayClosed
+import P21481.MedianReduced
+import P21481.GrowthReduced
+import P21481.FastReduced
+import P21481.RigidityReduced
+import P21481.PlaneReduced

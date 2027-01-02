@@ -4,7 +4,7 @@
 
 [Main theorems](#main-theorems) · [Local geometry](#local-geometry) · [Limits and projection](#limits-and-projection) · [Rigidity and growth](#rigidity-and-growth) · [Transport and the median](#transport-and-the-median) · [Cones and the plane](#cones-and-the-plane)
 
-Each row gives a topic, its manuscript label and the source line. Follow **proof** to the declaration or **type** to its full Lean signature. Multiple entries in a row cover different parts of one result.
+Numbers follow the shared theorem counter in the arXiv source. **Stronger proof** links to a [phase 2 reduction](PHASE2.md). Follow **proof** to the declaration or **type** to its full Lean signature. Multiple entries in a row cover different parts of one result.
 
 [Continuation remark and thin cylinders](#beyond-the-39-results) · [How to verify this index](#reproducing-the-index)
 
@@ -12,80 +12,80 @@ Each row gives a topic, its manuscript label and the source line. Follow **proof
 
 | Result | Source | Lean |
 |---|---|---|
-| **Local regularity**<br>`th:local` | introduction.tex 70 | `local_regularity` · [proof](P21481/LongAxes.lean#L71) · [type](verification/phase1-types.txt#L1) |
-| **Growth and rigidity**<br>`th:liouville` | introduction.tex 159 | `liouville` · [proof](P21481/Liouville.lean#L17) · [type](verification/phase1-types.txt#L4)<br>`realize_radial` · [proof](P21481/ExactDensity.lean#L27) · [type](verification/phase1-types.txt#L42)<br>`realize_fast_density` · [proof](P21481/RealizeFastDensity.lean#L14) · [type](verification/phase1-types.txt#L50)<br>`growth_in_dimension_three` · [proof](P21481/GrowthThree.lean#L14) · [type](verification/phase1-types.txt#L73) |
-| **The median and its scale**<br>`th:unique` | introduction.tex 364 | `median_scale_local_density` · [proof](P21481/MedianRates.lean#L12) · [type](verification/phase1-types.txt#L115)<br>`median_scale_convex_support` · [proof](P21481/MedianRates.lean#L26) · [type](verification/phase1-types.txt#L130)<br>`full_support_homeomorphism` · [proof](P21481/FullSupport.lean#L31) · [type](verification/phase1-types.txt#L146) |
-| **Range of the distribution function**<br>`th:range` | introduction.tex 405 | `distribution_range` · [proof](P21481/DistributionRange.lean#L15) · [type](verification/phase1-types.txt#L159)<br>`low_dimension_full_range` · [proof](P21481/RangeDimension.lean#L35) · [type](verification/phase1-types.txt#L191)<br>`realize_normal_dimension` · [proof](P21481/RealizeNormalDimension.lean#L15) · [type](verification/phase1-types.txt#L207) |
+| **Theorem 1.1 · Local regularity**<br>`th:local` | introduction.tex 70 | `local_regularity` · [proof](P21481/LongAxes.lean#L71) · [type](verification/phase1-types.txt#L1) |
+| **Theorem 1.2 · Growth and rigidity**<br>`th:liouville` | introduction.tex 159 | `liouville` · **[stronger proof](P21481/GrowthReduced.lean#L15)** · [type](verification/phase2-types.txt#L2090) · original [proof](P21481/Liouville.lean#L17) · [type](verification/phase1-types.txt#L4)<br>`realize_radial` · [proof](P21481/ExactDensity.lean#L27) · [type](verification/phase1-types.txt#L42)<br>`realize_fast_density` · **[stronger proof](P21481/FastReduced.lean#L36)** · [type](verification/phase2-types.txt#L2193) · original [proof](P21481/RealizeFastDensity.lean#L14) · [type](verification/phase1-types.txt#L50)<br>`growth_in_dimension_three` · **[stronger proof](P21481/GrowthReduced.lean#L40)** · [type](verification/phase2-types.txt#L2126) · original [proof](P21481/GrowthThree.lean#L14) · [type](verification/phase1-types.txt#L73) |
+| **Theorem 1.3 · The median and its scale**<br>`th:unique` | introduction.tex 364 | `median_scale_local_density` · [proof](P21481/MedianRates.lean#L12) · [type](verification/phase1-types.txt#L115)<br>`median_scale_convex_support` · [proof](P21481/MedianRates.lean#L26) · [type](verification/phase1-types.txt#L130)<br>`full_support_homeomorphism` · **[stronger proof](P21481/FullSupportClosed.lean#L10)** · [type](verification/phase2-types.txt#L1667) · original [proof](P21481/FullSupport.lean#L31) · [type](verification/phase1-types.txt#L146) |
+| **Theorem 1.4 · Range of the distribution function**<br>`th:range` | introduction.tex 405 | `distribution_range` · **[stronger proof](P21481/RangeClosed.lean#L22)** · [type](verification/phase2-types.txt#L1696) · original [proof](P21481/DistributionRange.lean#L15) · [type](verification/phase1-types.txt#L159)<br>`low_dimension_full_range` · **[stronger proof](P21481/RangeClosed.lean#L39)** · [type](verification/phase2-types.txt#L1727) · original [proof](P21481/RangeDimension.lean#L35) · [type](verification/phase1-types.txt#L191)<br>`realize_normal_dimension` · [proof](P21481/RealizeNormalDimension.lean#L15) · [type](verification/phase1-types.txt#L207) |
 
 ## Local geometry
 
 | Result | Source | Lean |
 |---|---|---|
-| **Central regions and their laws**<br>`lem:regions` | uniqueness.tex 13 | `unitBall_regions` · [proof](P21481/ConvexRegions.lean#L95) · [type](verification/phase1-types.txt#L224)<br>`unitBall_regions_inter` · [proof](P21481/ConvexRegions.lean#L113) · [type](verification/phase1-types.txt#L236)<br>`gradient_region_inverse` · [proof](P21481/GradientRegions.lean#L9) · [type](verification/phase1-types.txt#L240)<br>`gradient_region_law` · [proof](P21481/GradientRegions.lean#L17) · [type](verification/phase1-types.txt#L249)<br>`median_null` · [proof](P21481/GradientRegions.lean#L33) · [type](verification/phase1-types.txt#L264) |
-| **Localization from one side**<br>`lem:exposed` | scale.tex 50 | `one_sided_localization` · [proof](P21481/OneSided.lean#L14) · [type](verification/phase1-types.txt#L271) |
-| **Mass and width in John coordinates**<br>`lem:normal-mass` | scale.tex 172 | `john_mass_and_width` · [proof](P21481/JohnMass.lean#L15) · [type](verification/phase1-types.txt#L294) |
-| **Blow-up and compression of sections**<br>`lem:compression` | compression.tex 3 | `section_blowup` · [proof](P21481/SectionBlowup.lean#L13) · [type](verification/phase1-types.txt#L331)<br>`compression` · [proof](P21481/Compression.lean#L104) · [type](verification/phase1-types.txt#L343) |
-| **Counting long axes**<br>`lem:long` | long-axes.tex 3 | `long_axis_count` · [proof](P21481/LongAxes.lean#L63) · [type](verification/phase1-types.txt#L353) |
-| **Dimension of the contact set**<br>`th:dimension` | contact.tex 15 | `contact_dimension` · [proof](P21481/ContactDimension.lean#L17) · [type](verification/phase1-types.txt#L360) |
+| **Lemma 2.1 · Central regions and their laws**<br>`lem:regions` | uniqueness.tex 13 | `unitBall_regions` · [proof](P21481/ConvexRegions.lean#L95) · [type](verification/phase1-types.txt#L224)<br>`unitBall_regions_inter` · [proof](P21481/ConvexRegions.lean#L113) · [type](verification/phase1-types.txt#L236)<br>`gradient_region_inverse` · [proof](P21481/GradientRegions.lean#L9) · [type](verification/phase1-types.txt#L240)<br>`gradient_region_law` · [proof](P21481/GradientRegions.lean#L17) · [type](verification/phase1-types.txt#L249)<br>`median_null` · [proof](P21481/GradientRegions.lean#L33) · [type](verification/phase1-types.txt#L264) |
+| **Lemma 3.1 · Localization from one side**<br>`lem:exposed` | scale.tex 50 | `one_sided_localization` · [proof](P21481/OneSided.lean#L14) · [type](verification/phase1-types.txt#L271) |
+| **Lemma 3.2 · Mass and width in John coordinates**<br>`lem:normal-mass` | scale.tex 172 | `john_mass_and_width` · [proof](P21481/JohnMass.lean#L15) · [type](verification/phase1-types.txt#L294) |
+| **Lemma 3.3 · Blow-up and compression of sections**<br>`lem:compression` | compression.tex 3 | `section_blowup` · [proof](P21481/SectionBlowup.lean#L13) · [type](verification/phase1-types.txt#L331)<br>`compression` · [proof](P21481/Compression.lean#L104) · [type](verification/phase1-types.txt#L343) |
+| **Lemma 3.4 · Counting long axes**<br>`lem:long` | long-axes.tex 3 | `long_axis_count` · [proof](P21481/LongAxes.lean#L63) · [type](verification/phase1-types.txt#L353) |
+| **Theorem 3.5 · Dimension of the contact set**<br>`th:dimension` | contact.tex 15 | `contact_dimension` · [proof](P21481/ContactDimension.lean#L17) · [type](verification/phase1-types.txt#L360) |
 
 ## Limits and projection
 
 | Result | Source | Lean |
 |---|---|---|
-| **Affine views of a solution**<br>`lem:views` | monotonicity.tex 59 | `affine_views` · [proof](P21481/Views.lean#L16) · [type](verification/phase1-types.txt#L371)<br>`ProjectedViewLaw.principal` · [proof](P21481/PrincipalViewLaw.lean#L11) · [type](verification/phase1-types.txt#L420) |
-| **Monotonicity in the limit**<br>`pr:height-limit` | monotonicity.tex 109 | `original_functional_limit` · [proof](P21481/OriginalFunctionalLimit.lean#L11) · [type](verification/phase1-types.txt#L431)<br>`limit_functional_bounds` · [proof](P21481/LimitFunctionalBounds.lean#L10) · [type](verification/phase1-types.txt#L462)<br>`limit_functional_ac` · [proof](P21481/LimitFunctionalAC.lean#L16) · [type](verification/phase1-types.txt#L485)<br>`height_dissipation_ae` · [proof](P21481/HeightDissipationAE.lean#L14) · [type](verification/phase1-types.txt#L502)<br>`height_limit` · [proof](P21481/HeightLimit.lean#L13) · [type](verification/phase1-types.txt#L528) |
-| **Cutoff estimates**<br>`lem:cutoff` | height-limit.tex 34 | `cutoff_lemma` · [proof](P21481/CutoffLemma.lean#L15) · [type](verification/phase1-types.txt#L559) |
-| **The projected equation**<br>`pr:project` | projected-law.tex 17 | `physical_limit` · [proof](P21481/PhysicalLimit.lean#L12) · [type](verification/phase1-types.txt#L586)<br>`projected_equation` · [proof](P21481/ProjectedEquation.lean#L18) · [type](verification/phase1-types.txt#L609) |
-| **Plateaus of the height functional**<br>`lem:plateau` | projection.tex 18 | `plateau_lemma` · [proof](P21481/PlateauLemma.lean#L20) · [type](verification/phase1-types.txt#L647) |
-| **Vector variance**<br>`lem:bl` | variance.tex 13 | `vector_variance_lemma` · [proof](P21481/VectorVarianceLemma.lean#L15) · [type](verification/phase1-types.txt#L692) |
-| **The ball estimate**<br>`lem:ball` | variance.tex 53 | `ball_lemma` · [proof](P21481/BallLemma.lean#L16) · [type](verification/phase1-types.txt#L719) |
-| **Propagation in height**<br>`lem:propagation` | gap.tex 18 | `propagation_in_height` · [proof](P21481/PropagationInHeight.lean#L12) · [type](verification/phase1-types.txt#L740) |
+| **Lemma 4.1 · Affine views of a solution**<br>`lem:views` | monotonicity.tex 59 | `affine_views` · [proof](P21481/Views.lean#L16) · [type](verification/phase1-types.txt#L371)<br>`ProjectedViewLaw.principal` · [proof](P21481/PrincipalViewLaw.lean#L11) · [type](verification/phase1-types.txt#L420) |
+| **Proposition 4.2 · Monotonicity in the limit**<br>`pr:height-limit` | monotonicity.tex 109 | `original_functional_limit` · [proof](P21481/OriginalFunctionalLimit.lean#L11) · [type](verification/phase1-types.txt#L431)<br>`limit_functional_bounds` · [proof](P21481/LimitFunctionalBounds.lean#L10) · [type](verification/phase1-types.txt#L462)<br>`limit_functional_ac` · [proof](P21481/LimitFunctionalAC.lean#L16) · [type](verification/phase1-types.txt#L485)<br>`height_dissipation_ae` · [proof](P21481/HeightDissipationAE.lean#L14) · [type](verification/phase1-types.txt#L502)<br>`height_limit` · [proof](P21481/HeightLimit.lean#L13) · [type](verification/phase1-types.txt#L528) |
+| **Lemma 4.3 · Cutoff estimates**<br>`lem:cutoff` | height-limit.tex 34 | `cutoff_lemma` · [proof](P21481/CutoffLemma.lean#L15) · [type](verification/phase1-types.txt#L559) |
+| **Proposition 4.4 · The projected equation**<br>`pr:project` | projected-law.tex 17 | `physical_limit` · [proof](P21481/PhysicalLimit.lean#L12) · [type](verification/phase1-types.txt#L586)<br>`projected_equation` · [proof](P21481/ProjectedEquation.lean#L18) · [type](verification/phase1-types.txt#L609) |
+| **Lemma 5.1 · Plateaus of the height functional**<br>`lem:plateau` | projection.tex 18 | `plateau_lemma` · [proof](P21481/PlateauLemma.lean#L20) · [type](verification/phase1-types.txt#L647) |
+| **Lemma 5.2 · Vector variance**<br>`lem:bl` | variance.tex 13 | `vector_variance_lemma` · [proof](P21481/VectorVarianceLemma.lean#L15) · [type](verification/phase1-types.txt#L692) |
+| **Lemma 5.3 · The ball estimate**<br>`lem:ball` | variance.tex 53 | `ball_lemma` · [proof](P21481/BallLemma.lean#L16) · [type](verification/phase1-types.txt#L719) |
+| **Lemma 5.4 · Propagation in height**<br>`lem:propagation` | gap.tex 18 | `propagation_in_height` · [proof](P21481/PropagationInHeight.lean#L12) · [type](verification/phase1-types.txt#L740) |
 
 ## Rigidity and growth
 
 | Result | Source | Lean |
 |---|---|---|
-| **Replacement by a supremum**<br>`lem:replacement` | linear-stability.tex 8 | `replacement_supremum` · [proof](P21481/ReplacementSupremum.lean#L11) · [type](verification/phase1-types.txt#L759) |
-| **Spherical modes**<br>`lem:modes` | linear-stability.tex 63 | `modes_global` · [proof](P21481/ModesGlobal.lean#L8) · [type](verification/phase1-types.txt#L800)<br>`modes_lemma` · [proof](P21481/ModesLemma.lean#L9) · [type](verification/phase1-types.txt#L807) |
-| **Preliminary rigidity**<br>`cor:preliminary` | linear-stability.tex 130 | `preliminary_rigidity` · [proof](P21481/PreliminaryRigidity.lean#L13) · [type](verification/phase1-types.txt#L814)<br>`exact_critical_rigidity` · [proof](P21481/PreliminaryRigidity.lean#L51) · [type](verification/phase1-types.txt#L851) |
-| **Reflection of cones**<br>`lem:reflection` | cone-reflection.tex 24 | `cone_reflection` · [proof](P21481/ConeReflection.lean#L14) · [type](verification/phase1-types.txt#L872) |
-| **The least dimension**<br>`lem:least` | spectrum.tex 43 | `least_dimension` · [proof](P21481/LeastDimension.lean#L15) · [type](verification/phase1-types.txt#L899) |
-| **Splitting the axes**<br>`pr:split` | spectrum.tex 117 | `axis_splitting` · [proof](P21481/AxisSplitting.lean#L17) · [type](verification/phase1-types.txt#L938) |
-| **The short plane**<br>`lem:short-plane` | short-plane.tex 10 | `short_plane` · [proof](P21481/ShortPlane.lean#L15) · [type](verification/phase1-types.txt#L957) |
-| **Two scales at infinity**<br>`cor:cylinder` | profiles.tex 28 | `cylinder_of_liouville` · [proof](P21481/CylinderOfLiouville.lean#L15) · [type](verification/phase1-types.txt#L983) |
-| **Realizing fast growth**<br>`pr:fast` | fast.tex 10 | `realize_fast` · [proof](P21481/RealizeFast.lean#L14) · [type](verification/phase1-types.txt#L1011) |
+| **Lemma 5.5 · Replacement by a supremum**<br>`lem:replacement` | linear-stability.tex 8 | `replacement_supremum` · **[stronger proof](P21481/RigidityReduced.lean#L11)** · [type](verification/phase2-types.txt#L2215) · original [proof](P21481/ReplacementSupremum.lean#L11) · [type](verification/phase1-types.txt#L759) |
+| **Lemma 5.6 · Spherical modes**<br>`lem:modes` | linear-stability.tex 63 | `modes_global` · [proof](P21481/ModesGlobal.lean#L8) · [type](verification/phase1-types.txt#L800)<br>`modes_lemma` · [proof](P21481/ModesLemma.lean#L9) · [type](verification/phase1-types.txt#L807) |
+| **Corollary 5.7 · Preliminary rigidity**<br>`cor:preliminary` | linear-stability.tex 130 | `preliminary_rigidity` · **[stronger proof](P21481/RigidityReduced.lean#L38)** · [type](verification/phase2-types.txt#L2254) · original [proof](P21481/PreliminaryRigidity.lean#L13) · [type](verification/phase1-types.txt#L814)<br>`exact_critical_rigidity` · **[stronger proof](P21481/RigidityReduced.lean#L61)** · [type](verification/phase2-types.txt#L2289) · original [proof](P21481/PreliminaryRigidity.lean#L51) · [type](verification/phase1-types.txt#L851) |
+| **Lemma 6.1 · Reflection of cones**<br>`lem:reflection` | cone-reflection.tex 24 | `cone_reflection` · [proof](P21481/ConeReflection.lean#L14) · [type](verification/phase1-types.txt#L872) |
+| **Lemma 6.2 · The least dimension**<br>`lem:least` | spectrum.tex 43 | `least_dimension` · [proof](P21481/LeastDimension.lean#L15) · [type](verification/phase1-types.txt#L899) |
+| **Proposition 6.3 · Splitting the axes**<br>`pr:split` | spectrum.tex 117 | `axis_splitting` · [proof](P21481/AxisSplitting.lean#L17) · [type](verification/phase1-types.txt#L938) |
+| **Lemma 6.4 · The short plane**<br>`lem:short-plane` | short-plane.tex 10 | `short_plane` · [proof](P21481/ShortPlane.lean#L15) · [type](verification/phase1-types.txt#L957) |
+| **Corollary 6.5 · Two scales at infinity**<br>`cor:cylinder` | profiles.tex 28 | `cylinder_of_liouville` · [proof](P21481/CylinderOfLiouville.lean#L15) · [type](verification/phase1-types.txt#L983) |
+| **Proposition 6.6 · Realizing fast growth**<br>`pr:fast` | fast.tex 10 | `realize_fast` · **[stronger proof](P21481/FastReduced.lean#L14)** · [type](verification/phase2-types.txt#L2166) · original [proof](P21481/RealizeFast.lean#L14) · [type](verification/phase1-types.txt#L1011) |
 
 ## Transport and the median
 
 | Result | Source | Lean |
 |---|---|---|
-| **A bounded example with a missing ray**<br>`pr:ray` | ray.tex 16 | `ray_realization` · [proof](P21481/RayRealization.lean#L17) · [type](verification/phase1-types.txt#L1039)<br>`rayDomain_frontier` · [proof](P21481/RayFrontier.lean#L22) · [type](verification/phase1-types.txt#L1058) |
-| **Rigidity of the contact set**<br>`lem:contact` | range.tex 94 | `contact_rigidity` · [proof](P21481/ContactRigidity.lean#L20) · [type](verification/phase1-types.txt#L1060) |
-| **Two families of contours**<br>`cor:contours` | contours.tex 7 | `quantile_contour_properties` · [proof](P21481/ContourProperties.lean#L12) · [type](verification/phase1-types.txt#L1077)<br>`boundary_contours` · [proof](P21481/BoundaryContours.lean#L14) · [type](verification/phase1-types.txt#L1101) |
-| **The inverse scale**<br>`cor:inverse` | inverse-scale.tex 11 | `inverse_slope_scale` · [proof](P21481/InverseSlopeScale.lean#L11) · [type](verification/phase1-types.txt#L1128)<br>`inverse_rank_scale` · [proof](P21481/InverseRankScale.lean#L13) · [type](verification/phase1-types.txt#L1145) |
-| **Flatness of the support**<br>`pr:flat` | inverse-scale.tex 36 | `support_flatness` · [proof](P21481/SupportFlatness.lean#L15) · [type](verification/phase1-types.txt#L1164)<br>`flat_optimal` · [proof](P21481/FlatOptimal.lean#L14) · [type](verification/phase1-types.txt#L1184)<br>`no_stronger_flatness` · [proof](P21481/FlatStrict.lean#L10) · [type](verification/phase1-types.txt#L1204)<br>`quadratic_separation_interior` · [proof](P21481/QuadraticSeparation.lean#L11) · [type](verification/phase1-types.txt#L1209) |
-| **The tangent at the median**<br>`th:tangent` | tangent.tex 13 | `median_tangent` · [proof](P21481/MedianTangent.lean#L13) · [type](verification/phase1-types.txt#L1226)<br>`median_tangent_relative` · [proof](P21481/MedianTangent.lean#L63) · [type](verification/phase1-types.txt#L1278) |
-| **Small density contrast**<br>`th:contrast` | tangent.tex 41 | `median_contrast` · [proof](P21481/MedianContrast.lean#L33) · [type](verification/phase1-types.txt#L1337) |
-| **Vanishing lower mean oscillation**<br>`cor:oscillation` | tangent.tex 119 | `median_oscillation` · [proof](P21481/MedianOscillation.lean#L14) · [type](verification/phase1-types.txt#L1387) |
+| **Proposition 7.1 · A bounded example with a missing ray**<br>`pr:ray` | ray.tex 16 | `ray_realization` · [proof](P21481/RayRealization.lean#L17) · [type](verification/phase1-types.txt#L1039)<br>`rayDomain_frontier` · [proof](P21481/RayFrontier.lean#L22) · [type](verification/phase1-types.txt#L1058) |
+| **Lemma 7.2 · Rigidity of the contact set**<br>`lem:contact` | range.tex 94 | `contact_rigidity` · **[stronger proof](P21481/RangeClosed.lean#L50)** · [type](verification/phase2-types.txt#L1743) · original [proof](P21481/ContactRigidity.lean#L20) · [type](verification/phase1-types.txt#L1060) |
+| **Corollary 7.4 · Two families of contours**<br>`cor:contours` | contours.tex 7 | `quantile_contour_properties` · **[stronger proof](P21481/RangeClosed.lean#L63)** · [type](verification/phase2-types.txt#L1759) · original [proof](P21481/ContourProperties.lean#L12) · [type](verification/phase1-types.txt#L1077)<br>`boundary_contours` · **[stronger proof](P21481/RangeClosed.lean#L80)** · [type](verification/phase2-types.txt#L1783) · original [proof](P21481/BoundaryContours.lean#L14) · [type](verification/phase1-types.txt#L1101) |
+| **Corollary 7.5 · The inverse scale**<br>`cor:inverse` | inverse-scale.tex 11 | `inverse_slope_scale` · [proof](P21481/InverseSlopeScale.lean#L11) · [type](verification/phase1-types.txt#L1128)<br>`inverse_rank_scale` · **[stronger proof](P21481/RangeClosed.lean#L97)** · [type](verification/phase2-types.txt#L1809) · original [proof](P21481/InverseRankScale.lean#L13) · [type](verification/phase1-types.txt#L1145) |
+| **Proposition 7.6 · Flatness of the support**<br>`pr:flat` | inverse-scale.tex 36 | `support_flatness` · **[stronger proof](P21481/RangeClosed.lean#L109)** · [type](verification/phase2-types.txt#L1827) · original [proof](P21481/SupportFlatness.lean#L15) · [type](verification/phase1-types.txt#L1164)<br>`flat_optimal` · [proof](P21481/FlatOptimal.lean#L14) · [type](verification/phase1-types.txt#L1184)<br>`no_stronger_flatness` · [proof](P21481/FlatStrict.lean#L10) · [type](verification/phase1-types.txt#L1204)<br>`quadratic_separation_interior` · **[stronger proof](P21481/RangeClosed.lean#L122)** · [type](verification/phase2-types.txt#L1846) · original [proof](P21481/QuadraticSeparation.lean#L11) · [type](verification/phase1-types.txt#L1209) |
+| **Theorem 8.1 · The tangent at the median**<br>`th:tangent` | tangent.tex 13 | `median_tangent` · **[stronger proof](P21481/MedianReduced.lean#L13)** · [type](verification/phase2-types.txt#L1894) · original [proof](P21481/MedianTangent.lean#L13) · [type](verification/phase1-types.txt#L1226)<br>`median_tangent_relative` · **[stronger proof](P21481/MedianReduced.lean#L49)** · [type](verification/phase2-types.txt#L1943) · original [proof](P21481/MedianTangent.lean#L63) · [type](verification/phase1-types.txt#L1278) |
+| **Theorem 8.2 · Small density contrast**<br>`th:contrast` | tangent.tex 41 | `median_contrast` · **[stronger proof](P21481/MedianReduced.lean#L106)** · [type](verification/phase2-types.txt#L2042) · original [proof](P21481/MedianContrast.lean#L33) · [type](verification/phase1-types.txt#L1337) |
+| **Corollary 8.3 · Vanishing lower mean oscillation**<br>`cor:oscillation` | tangent.tex 119 | `median_oscillation` · **[stronger proof](P21481/MedianReduced.lean#L82)** · [type](verification/phase2-types.txt#L2002) · original [proof](P21481/MedianOscillation.lean#L14) · [type](verification/phase1-types.txt#L1387) |
 
 ## Cones and the plane
 
 | Result | Source | Lean |
 |---|---|---|
-| **Shape of the cone**<br>`th:cone-shape` | cones.tex 7 | `cone_shape` · [proof](P21481/PrescribedCone.lean#L14) · [type](verification/phase1-types.txt#L1431) |
-| **Planar logarithmic asymptotics**<br>`th:planar` | planar.tex 10 | `plane_log_asymptotic` · [proof](P21481/PlaneLogAsymptotic.lean#L12) · [type](verification/phase1-types.txt#L1461) |
-| **The planar Green identity**<br>`lem:plane-green` | planar.tex 128 | `plane_green` · [proof](P21481/PlaneGreen.lean#L12) · [type](verification/phase1-types.txt#L1490) |
-| **Transverse growth in the plane**<br>`cor:planar-transverse` | log-balance.tex 133 | `plane_transverse_corollary` · [proof](P21481/PlaneTransverseCorollary.lean#L19) · [type](verification/phase1-types.txt#L1530) |
+| **Theorem A.1 · Shape of the cone**<br>`th:cone-shape` | cones.tex 7 | `cone_shape` · [proof](P21481/PrescribedCone.lean#L14) · [type](verification/phase1-types.txt#L1431) |
+| **Theorem B.1 · Planar logarithmic asymptotics**<br>`th:planar` | planar.tex 10 | `plane_log_asymptotic` · **[stronger proof](P21481/PlaneReduced.lean#L41)** · [type](verification/phase2-types.txt#L2348) · original [proof](P21481/PlaneLogAsymptotic.lean#L12) · [type](verification/phase1-types.txt#L1461) |
+| **Lemma B.2 · The planar Green identity**<br>`lem:plane-green` | planar.tex 128 | `plane_green` · **[stronger proof](P21481/PlaneReduced.lean#L15)** · [type](verification/phase2-types.txt#L2309) · original [proof](P21481/PlaneGreen.lean#L12) · [type](verification/phase1-types.txt#L1490) |
+| **Corollary B.3 · Transverse growth in the plane**<br>`cor:planar-transverse` | log-balance.tex 133 | `plane_transverse_corollary` · **[stronger proof](P21481/PlaneReduced.lean#L62)** · [type](verification/phase2-types.txt#L2376) · original [proof](P21481/PlaneTransverseCorollary.lean#L19) · [type](verification/phase1-types.txt#L1530) |
 
 ## Beyond the 39 results
 
-The [continuation remark](REVIEW.md#continuation-of-the-potential) appears in `range.tex` at line 149 (`rem:extension`).
+[Remark 7.3 · Continuation of the potential](REVIEW.md#continuation-of-the-potential) appears in `range.tex` at line 149 (`rem:extension`).
 
 - `normalized_cut_mass` · [proof](P21481/CutNormalization.lean#L44) · [type](verification/phase1-types.txt#L1574)
 - `cut_density_mass` · [proof](P21481/CutNormalization.lean#L28) · [type](verification/phase1-types.txt#L1581)
 - `exposed_cut_growth` · [proof](P21481/CutGrowth.lean#L13) · [type](verification/phase1-types.txt#L1589)
 - `exterior_hessian` · [proof](P21481/ExteriorHessian.lean#L29) · [type](verification/phase1-types.txt#L1622)
-- `ray_continuation` · [proof](P21481/RayContinuation.lean#L11) · [type](verification/phase1-types.txt#L1625)
+- `ray_continuation` · **[stronger proof](P21481/RayClosed.lean#L10)** · [type](verification/phase2-types.txt#L1862) · original [proof](P21481/RayContinuation.lean#L11) · [type](verification/phase1-types.txt#L1625)
 
 The [thin-cylinder example](REVIEW.md#why-does-doubling-fail) in `scale.tex` is proved in [ThinExample](P21481/ThinExample.lean#L12).
 
@@ -97,7 +97,7 @@ From the project root run `python3 scripts/correspondence.py /path/to/unpacked-p
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
-de1c14540e2e333fb0cfee81e2de1df7363941f5037babecad326ec269c7e786  Lean source manifest (2137 files)
+65728bef2358a21c9749cf7147dd38529667891f6a79fcae9198427fb6d8f87d  Lean source manifest (2147 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville

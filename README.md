@@ -1,12 +1,12 @@
 # A singular Monge–Ampère equation and the center-outward median
 
 **Qihang Wang and Weiye Li** · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [arXiv PDF](https://arxiv.org/pdf/2612.45031)
-[Phase 2 plan and dependency map](PHASE2.md) · [Phase 1 proof guide](GUIDE.md)
 
+[Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 1 complete under [explicit literature assumptions](GUIDE.md#what-is-assumed).** The Lean 4 formalization covers the paper’s 39 theorems, propositions, lemmas and corollaries, the [thin-cylinder example](REVIEW.md#why-does-doubling-fail) and the [continuation remark](REVIEW.md#continuation-of-the-potential).
+**Phase 2 is in progress.** We proved the [supporting slope decomposition](P21481/ContactSumProof.lean#L73) and [zero-boundary comparison](P21481/ZeroComparisonProof.lean#L81). In the full-support case, the [homeomorphism theorem](P21481/FullSupportClosed.lean#L10) now follows without assuming differentiability away from zero. These changes strengthen 24 Lean statements.
 
-[Browse all 39 results](CORRESPONDENCE.md) · [Read the proof guide](GUIDE.md) · [Compare the statements](REVIEW.md) · [Check the proofs](#verification)
+The [phase 1 snapshot](https://github.com/Alex-Sanchez-666/singular-monge-ampere-lean/tree/79338906d356f9d7daca672b9a42eac2ddced0f4) covers all 39 numbered theorems, propositions, lemmas and corollaries under [explicit hypotheses](GUIDE.md#what-is-assumed), along with the [thin-cylinder example](REVIEW.md#why-does-doubling-fail) and [Remark 7.3](P21481/RayClosed.lean#L10).
 
 ## Why is the median a single point?
 
@@ -24,10 +24,14 @@ Every slope at zero belongs to every one of these sets. The upper bound forces a
 
 | Result | What to look for | Lean |
 |---|---|---|
-| [Local regularity](REVIEW.md#the-four-theorems-in-the-introduction) | Counting the long axes of sections gives the sharp diameter estimate. | [Statement](P21481/Reduction.lean#L20) · [Proof](P21481/LongAxes.lean#L71) |
-| [Growth and rigidity](ANALYSIS.md#which-growth-rates-are-possible) | Entire solutions obey a radial estimate or grow faster along a limiting plane. The profile convergence statement concerns the exact equation. | [Alternatives](P21481/NormalizedAlternatives.lean#L12) · [Proof](P21481/Liouville.lean#L17) |
-| [The median and its scale](CORRESPONDENCE.md#main-theorems) | Local density control transfers the estimate to transport. The median is unique and central regions have diameter of order $r^{1/d}$. | [Statement](P21481/MedianScale.lean#L9) · [Proof](P21481/MedianRates.lean#L12) |
-| [Range of the distribution function](GUIDE.md#a-short-proof-tour) | At a boundary median, the missing ranks are the intersection of the open unit ball and the outer normal cone. | [Topology](P21481/RangeTopology.lean#L14) · [Proof](P21481/DistributionRange.lean#L15) |
+| [1.1 · Local regularity](REVIEW.md#the-four-theorems-in-the-introduction) | Counting the long axes of sections gives the sharp diameter estimate. | [Statement](P21481/Reduction.lean#L20) · [Proof](P21481/LongAxes.lean#L71) |
+| [1.2 · Growth and rigidity](ANALYSIS.md#which-growth-rates-are-possible) | Entire solutions obey a radial estimate or grow faster along a limiting plane. The profile convergence statement concerns the exact equation. | [Alternatives](P21481/NormalizedAlternatives.lean#L12) · [Reduced hypotheses](P21481/GrowthReduced.lean#L15) |
+| [1.3 · The median and its scale](CORRESPONDENCE.md#main-theorems) | Local density control transfers the estimate to transport. The median is unique and central regions have diameter of order $r^{1/d}$. | [Statement](P21481/MedianScale.lean#L9) · [Scale](P21481/MedianRates.lean#L12) · [Full support](P21481/FullSupportClosed.lean#L10) |
+| [1.4 · Range of the distribution function](GUIDE.md#a-short-proof-tour) | At a boundary median, the missing ranks are the intersection of the open unit ball and the outer normal cone. | [Topology](P21481/RangeTopology.lean#L14) · [Given transport](P21481/RangeClosed.lean#L22) |
+
+### How to read Theorem 1.4
+
+Start with the [new statement](P21481/RangeClosed.lean#L22). The convex potential and its gradient pushforward law are given. The [original argument](P21481/DistributionRange.lean#L15) needs a way to split a supporting slope at a boundary point. The [separation proof](P21481/ContactSumProof.lean) now supplies that step. Constructing the transport from the law alone remains a separate task.
 
 ## Further reading
 
@@ -37,19 +41,19 @@ Every slope at zero belongs to every one of these sets. The upper bound forces a
 
 ## Verification
 
-| Check | Result |
-|---|---|
-| [Build](verification/STEP12.md) | 2,136 modules plus the root import |
-| [Axiom dependencies](verification/phase1-axioms.txt) | 2,835 theorem and lemma reports, each using only `propext`, `Classical.choice` and `Quot.sound` |
-| [Lean signatures](verification/phase1-types.txt) | 66 entries for the 39 results and 5 for the continuation remark |
+| Snapshot | Scope | Axiom reports | Lean signatures |
+|---|---|---|---|
+| [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
+| [Phase 2, first increment](PHASE2.md) | 10 new modules and root against verified phase 1 objects | [2,864](verification/phase2-axioms.txt) | [71 unchanged, 5 supporting results, 24 applications](verification/phase2-types.txt) |
 
-Literature inputs appear as hypotheses in theorem statements. The axiom report checks proof dependencies. The [scope of the independent checks](verification/STEP12.md#independent-checks) explains how we compared those statements with the manuscript.
+All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 
 With [Lean 4.34.1](lean-toolchain) and Python 3 installed, run from the repository root
 
 ```sh
 lake exe cache get
 python3 scripts/audit.py
+python3 scripts/check_reductions.py
 ```
 
-[Reproduction instructions](verification/STEP12.md#reproduction) · [Checksums](verification/phase1.sha256) · [Proof notes](Claims.md) · [12-step plan](PROOF_PLAN.md) · [History](ROADMAP.md)
+[Phase 1 reproduction](verification/STEP12.md#reproduction) · [Current checksums](verification/phase2.sha256) · [Proof notes](Claims.md) · [12-step plan](PROOF_PLAN.md) · [History](ROADMAP.md)
