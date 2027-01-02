@@ -8883,3 +8883,62 @@ P21481.interior_schauder_proved : ∀ (E : Type u_1) [inst : NormedAddCommGroup 
 @P21481.section_to_strict : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E) [BorelSpace E]
   [μ.IsAddHaarMeasure], P21481.SectionInteriorEstimate μ → P21481.StrictInteriorTwo μ
+@P21481.section_depth_contacts : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u : E → ℝ} {D : Set E} {x z : E} {R : ℝ} [FiniteDimensional ℝ E],
+  P21481.ZeroBoundaryConvex D u →
+    D ⊆ Metric.ball z R → x ∈ D → ∀ {L : ℝ}, 0 < L → u x < -(2 * R * L) → Metric.ball 0 L ⊆ P21481.slopeImage D u D
+@P21481.section_slope_depth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u : E → ℝ} {D : Set E} {x p : E} {r : ℝ},
+  (∀ y ∈ D, u y ≤ 0) → 0 < r → Metric.closedBall x r ⊆ D → p ∈ P21481.slopes D u x → r * ‖p‖ ≤ -u x
+@P21481.section_nearby_depth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u : E → ℝ} {D : Set E} {x : E} {r : ℝ},
+  ConvexOn ℝ D u → (∀ y ∈ D, u y ≤ 0) → Metric.ball x r ⊆ D → ∀ {y : E}, y ∈ Metric.ball x r → 2 * u x ≤ u y
+@P21481.section_uniform_depth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {R : ℝ}
+  [FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure],
+  0 < R →
+    ∀ (b : ℝ),
+      ∃ M > 0,
+        ∀ (z : E) (D : Set E) (u ρ : E → ℝ),
+          IsOpen D →
+            D ⊆ Metric.ball z R →
+              P21481.ZeroBoundaryConvex D u →
+                (∀ y ∈ D, ρ y ≤ b) →
+                  μ (P21481.slopeImage D u D) = ∫⁻ (y : E) in D, ENNReal.ofReal (ρ y) ∂μ → ∀ x ∈ D, -M ≤ u x ∧ u x ≤ 0
+@P21481.section_small_mass : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {r : ℝ}
+  [FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {a : ℝ}, 0 < a → 0 < r → ∃ L > 0, μ (Metric.ball 0 L) < ENNReal.ofReal a * μ (Metric.ball 0 r)
+@P21481.section_interior_gap : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {r : ℝ}
+  [FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {a : ℝ},
+  0 < a →
+    0 < r →
+      ∃ δ > 0,
+        ∀ (x : E) (D : Set E) (u ρ : E → ℝ),
+          Metric.ball x (2 * r) ⊆ D →
+            ConvexOn ℝ D u →
+              (∀ y ∈ D, u y ≤ 0) →
+                (∀ y ∈ D, a ≤ ρ y) →
+                  μ (P21481.slopeImage D u (Metric.ball x r)) = ∫⁻ (y : E) in Metric.ball x r, ENNReal.ofReal (ρ y) ∂μ →
+                    u x ≤ -δ
+@P21481.section_uniform_bounds : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {r R : ℝ} [FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {a : ℝ},
+  0 < a →
+    ∀ (b : ℝ),
+      0 < r →
+        0 < R →
+          ∃ M δ K,
+            0 < M ∧
+              0 < δ ∧
+                0 < K ∧
+                  ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                    IsOpen D →
+                      D ⊆ Metric.ball z R →
+                        P21481.ZeroBoundaryConvex D u →
+                          (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                            (∀ A ⊆ D,
+                                MeasurableSet A →
+                                  μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                              (∀ y ∈ D, -M ≤ u y ∧ u y ≤ 0) ∧
+                                ∀ (x : E), Metric.ball x (2 * r) ⊆ D → u x ≤ -δ ∧ ∀ p ∈ P21481.slopes D u x, ‖p‖ ≤ K

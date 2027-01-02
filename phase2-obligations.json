@@ -47,9 +47,18 @@
       ]
     },
     {
+      "id": "SectionUniformBounds",
+      "status": "resolved",
+      "dependencies": [
+        "AlexandrovZeroComparison"
+      ]
+    },
+    {
       "id": "AlexandrovInteriorHalf",
       "status": "pending",
-      "dependencies": []
+      "dependencies": [
+        "SectionUniformBounds"
+      ]
     },
     {
       "id": "SchauderHalfFromModulus",
@@ -171,7 +180,8 @@
       "id": "StrictInteriorTwo",
       "status": "pending",
       "dependencies": [
-        "StrictLocalSection"
+        "StrictLocalSection",
+        "SectionUniformBounds"
       ]
     },
     {

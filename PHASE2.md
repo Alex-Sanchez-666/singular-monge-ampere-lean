@@ -49,6 +49,14 @@ For a convex Alexandrov solution with zero boundary values, density between $a$ 
 
 The section contains a ball about the prescribed point, but its ratio of outer to inner radius need not satisfy the original dimension bound. Allowing independent radii avoids assuming that a normalization places the prescribed point in the central half-ball. Both original inputs remain open.
 
+**Proved depth and slope bounds.** In positive dimension, fix the density bounds, the outer radius and $r>0$. There are [uniform positive constants](P21481/SectionUniformBounds.lean) $M,\delta,K$ such that $-M\le u\le 0$ throughout $D$. At every point with $B_{2r}(x)\subseteq D$ we have
+
+$$
+u(x)\le -\delta,\qquad \|p\|\le K\quad (p\in\partial u(x)).
+$$
+
+If the solution were too deep, [minimizing its affine tilts](P21481/SectionDepthContacts.lean) would force more slope mass than the upper density bound allows. If it were too close to zero at an interior point, [reflection and convexity](P21481/SectionSlopeDepth.lean) would confine nearby slopes to a ball of [insufficient mass](P21481/SectionInteriorGap.lean). These bounds require no continuity of the density. The second derivative estimate remains open.
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).

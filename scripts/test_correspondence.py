@@ -116,6 +116,8 @@ def run(paper):
            "@P21481.strict_local_section", "@P21481.missing", "incomplete phase 2 signature report")
     reject("missing strict reduction", Path("verification/phase2-types.txt"),
            "@P21481.section_to_strict", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing interior bounds", Path("verification/phase2-types.txt"),
+           "@P21481.section_uniform_bounds", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

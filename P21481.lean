@@ -2363,3 +2363,9 @@ import P21481.InteriorSectionDensity
 import P21481.InteriorSectionDomain
 import P21481.InteriorSectionLocal
 import P21481.InteriorSectionReduction
+import P21481.SectionDepthContacts
+import P21481.SectionSlopeDepth
+import P21481.SectionUniformDepth
+import P21481.SectionSmallMass
+import P21481.SectionInteriorGap
+import P21481.SectionUniformBounds
