@@ -7,9 +7,9 @@ The links open the principal declarations. Some statements use several proofs. T
 | Paper label | Source and line | Lean entry points |
 |---|---|---|
 | th:local | introduction.tex 70 | [local_regularity](P21481/LongAxes.lean#L71) |
-| th:liouville | introduction.tex 159 | [liouville](P21481/Liouville.lean#L17) |
+| th:liouville | introduction.tex 159 | [liouville](P21481/Liouville.lean#L17) · [realize_radial](P21481/ExactDensity.lean#L27) · [realize_fast_density](P21481/RealizeFastDensity.lean#L14) |
 | th:unique | introduction.tex 364 | [median_scale_local_density](P21481/MedianRates.lean#L12) · [median_scale_convex_support](P21481/MedianRates.lean#L26) · [full_support_homeomorphism](P21481/FullSupport.lean#L31) |
-| th:range | introduction.tex 405 | [distribution_range](P21481/DistributionRange.lean#L15) |
+| th:range | introduction.tex 405 | [distribution_range](P21481/DistributionRange.lean#L15) · [low_dimension_full_range](P21481/RangeDimension.lean#L35) · [realize_normal_dimension](P21481/RealizeNormalDimension.lean#L15) |
 | lem:regions | uniqueness.tex 13 | [unitBall_regions](P21481/ConvexRegions.lean#L95) · [unitBall_regions_inter](P21481/ConvexRegions.lean#L113) · [gradient_region_inverse](P21481/GradientRegions.lean#L9) · [gradient_region_law](P21481/GradientRegions.lean#L17) · [median_null](P21481/GradientRegions.lean#L33) |
 | lem:exposed | scale.tex 50 | [one_sided_localization](P21481/OneSided.lean#L14) |
 | lem:normal-mass | scale.tex 172 | [john_mass_and_width](P21481/JohnMass.lean#L15) |
@@ -58,12 +58,16 @@ fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville
 71f10d977f90bbd99c559902ef7a00974c96f74a6cf6dda61c86ad0dba744222  P21481/Liouville.lean:17
+733ca54e3719b2cad5ae648d39cf8d6f1617ce2e9a8a24255c2543d3868dee19  P21481/ExactDensity.lean:27
+cea41b388a81f9877febefd7ba4feaac44648efbaa8631dc672800ceb2c1885f  P21481/RealizeFastDensity.lean:14
 e2092f1ea79e7462e911293f93df53eec007efd6b177963beadaffa62e3e0ed2  th:unique
 4b81118fcd457b6c9fcb5951a19bf329dce20b31047b1008f873f49ac20b3454  P21481/MedianRates.lean:12
 4b81118fcd457b6c9fcb5951a19bf329dce20b31047b1008f873f49ac20b3454  P21481/MedianRates.lean:26
 92fbeb4eef998e060434af0adb568e7c38ce91ce787d3ee5d24b1b1a28aa4938  P21481/FullSupport.lean:31
 af61360fcd38406f3a41ee8c4b10f12cd149b54cce18ea365c813d7e0e065951  th:range
 eba7d885f8e0c23937295e529b36497baeeb7c7e770ffd04df788ffcd01d1bcf  P21481/DistributionRange.lean:15
+13b93bf3195124d04050c225abf9ef82014f81cc9238628810f3e3d29e3a4bb7  P21481/RangeDimension.lean:35
+318857f0547ed3718e580dd039efc6d7d3d92e34d260c7139be1fb22ba22189b  P21481/RealizeNormalDimension.lean:15
 d5ce8eab6136ab24f2520d965585f30f244134409368a072be281aeb535f2456  lem:regions
 ca73ab8dde194246aa70eb2d9d612cb982ae9f63ba88892327ab1177c07e4300  P21481/ConvexRegions.lean:95
 ca73ab8dde194246aa70eb2d9d612cb982ae9f63ba88892327ab1177c07e4300  P21481/ConvexRegions.lean:113

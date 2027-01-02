@@ -6,9 +6,9 @@ import re
 from audit import inventory, require
 
 ENTRIES = """th:local local_regularity
-th:liouville liouville
+th:liouville liouville realize_radial realize_fast_density
 th:unique median_scale_local_density median_scale_convex_support full_support_homeomorphism
-th:range distribution_range
+th:range distribution_range low_dimension_full_range realize_normal_dimension
 lem:regions unitBall_regions unitBall_regions_inter gradient_region_inverse gradient_region_law median_null
 lem:exposed one_sided_localization
 lem:normal-mass john_mass_and_width
