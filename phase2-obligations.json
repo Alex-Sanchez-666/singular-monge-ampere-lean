@@ -120,6 +120,16 @@
       ]
     },
     {
+      "id": "SectionRelativeConvergence",
+      "status": "resolved",
+      "dependencies": []
+    },
+    {
+      "id": "FrozenHessianBounds",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
       "id": "AlexandrovInteriorHalf",
       "status": "pending",
       "dependencies": [
@@ -132,7 +142,9 @@
         "SectionConstantBlowup",
         "SectionFrozenDifferences",
         "SectionNormalizedReplacements",
-        "SectionSummableQuotients"
+        "SectionSummableQuotients",
+        "SectionRelativeConvergence",
+        "FrozenHessianBounds"
       ]
     },
     {
@@ -265,7 +277,9 @@
         "SectionConstantBlowup",
         "SectionFrozenDifferences",
         "SectionNormalizedReplacements",
-        "SectionSummableQuotients"
+        "SectionSummableQuotients",
+        "SectionRelativeConvergence",
+        "FrozenHessianBounds"
       ]
     },
     {

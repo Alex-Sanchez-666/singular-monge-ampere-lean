@@ -2434,3 +2434,11 @@ import P21481.SectionQuotientPair
 import P21481.SectionSummableQuotients
 import P21481.SectionCubicError
 import P21481.SectionHessianTest
+import P21481.SectionAffineHessian
+import P21481.SectionRelativeHessian
+import P21481.SectionRelativeConvergence
+import P21481.SectionPullHessian
+import P21481.SectionOriginalIncrement
+import P21481.SectionRelativeTail
+import P21481.SectionOriginalModel
+import P21481.SectionReplacementLimit

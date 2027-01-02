@@ -134,7 +134,15 @@ $$
 
 For the two solutions in each chart, [Lean proves](P21481/SectionSummableQuotients.lean) that the difference of their quotients is bounded in every unit direction by $e_i=4C2^{-i/2}/q_i^2$. The series converges because its ratio is $1/(\sqrt{2}(9/10)^2)<1$.
 
-[Comparison of Hessians](P21481/SectionHessianTest.lean) is conditional. If both solutions are twice continuously differentiable on the closed ball of radius $q_i$ and each Hessian differs from its central value there by at most $Bq_i$, then their Hessians at zero differ in operator norm by at most $e_i+4Bq_i$. The proof uses a [cubic Taylor bound](P21481/SectionCubicError.lean) and the [Rayleigh quotient](P21481/SectionQuadraticControl.lean). A uniform regularity bound for the constant-density solutions and control of the changes of coordinates are still needed.
+[Comparison of Hessians](P21481/SectionHessianTest.lean) is conditional. If both solutions are twice continuously differentiable on the closed ball of radius $q_i$ and each Hessian differs from its central value there by at most $Bq_i$, then their Hessians at zero differ in operator norm by at most $e_i+4Bq_i$. The proof uses a [cubic Taylor bound](P21481/SectionCubicError.lean) and the [Rayleigh quotient](P21481/SectionQuadraticControl.lean).
+
+**Back in the original coordinates.** Let $J_i$ denote the Hessian of the $i$-th replacement at the base point. The [affine chain rule](P21481/SectionPullHessian.lean) gives a useful cancellation. If the normalized outer Hessian is bounded below by $\kappa I$ with $\kappa>0$, then the same quadratic form controls the distortion of both Hessians in the pair. The [relative estimate](P21481/SectionOriginalIncrement.lean) is
+
+$$
+\|J_{i+1}-J_i\|\le \frac{e_i+4Bq_i}{\kappa}\|J_i\|.
+$$
+
+[Summable relative errors](P21481/SectionRelativeConvergence.lean) give convergence with an explicit tail bound. The [application to replacements](P21481/SectionReplacementLimit.lean) remains conditional on the uniform oscillation and positivity bounds in [FrozenHessianBounds](P21481/SectionOriginalIncrement.lean). Both are needed only for normalized constant-density solutions. Proving those bounds and identifying the limit with the Hessian of the original solution remain open.
 
 ## Schauder estimates
 
