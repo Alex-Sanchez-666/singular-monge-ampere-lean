@@ -2369,3 +2369,10 @@ import P21481.SectionUniformDepth
 import P21481.SectionSmallMass
 import P21481.SectionInteriorGap
 import P21481.SectionUniformBounds
+import P21481.SectionPolarRadius
+import P21481.SectionDepthRadius
+import P21481.SectionExtensionStep
+import P21481.SectionExtensionAscoli
+import P21481.SectionLimitDomain
+import P21481.SectionCompactness
+import P21481.SectionLimitCompact

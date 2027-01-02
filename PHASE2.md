@@ -57,6 +57,10 @@ $$
 
 If the solution were too deep, [minimizing its affine tilts](P21481/SectionDepthContacts.lean) would force more slope mass than the upper density bound allows. If it were too close to zero at an interior point, [reflection and convexity](P21481/SectionSlopeDepth.lean) would confine nearby slopes to a ball of [insufficient mass](P21481/SectionInteriorGap.lean). These bounds require no continuity of the density. The second derivative estimate remains open.
 
+**Compactness on varying domains.** With a common center and fixed inner and outer radii, [a subsequence of the depths](P21481/SectionCompactness.lean) extended by zero converges locally uniformly to a continuous function $G$. Its positive set is an open convex domain with the same ball inclusions. On that domain $-G$ is convex with zero boundary values.
+
+The key boundary estimate is [a uniform interior radius](P21481/SectionDepthRadius.lean) wherever the depth exceeds a fixed positive threshold. The polar set contains a ball, and a long radius would force excessive slope mass. This gives [equicontinuity across the moving boundary](P21481/SectionExtensionAscoli.lean). Every [compact subset of the limit domain](P21481/SectionLimitCompact.lean) eventually lies in all domains along the subsequence, with uniform convergence of the original solutions there. Passing the density equation to the limit is a separate step.
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).

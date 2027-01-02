@@ -74,7 +74,7 @@ Numbers follow the shared theorem counter in the arXiv source. **From the law** 
 |---|---|---|
 | **Theorem A.1 · Shape of the cone**<br>`th:cone-shape` | cones.tex 7 | `cone_shape` · [proof](P21481/PrescribedCone.lean#L14) · [type](verification/phase1-types.txt#L1431) |
 | **Theorem B.1 · Planar logarithmic asymptotics**<br>`th:planar` | planar.tex 10 | `plane_log_asymptotic` · **[stronger proof](P21481/PlaneLinearEstimates.lean#L38)** · [type](verification/phase2-types.txt#L8586) · original [proof](P21481/PlaneLogAsymptotic.lean#L12) · [type](verification/phase1-types.txt#L1461) |
-| **Lemma B.2 · The planar Green identity**<br>`lem:plane-green` | planar.tex 128 | `plane_green` · **[stronger proof](P21481/PlaneLinearEstimates.lean#L15)** · [type](verification/phase2-types.txt#L8561) · original [proof](P21481/PlaneGreen.lean#L12) · [type](verification/phase1-types.txt#L1490)<br>[Local section](P21481/InteriorSectionLocal.lean#L18) · [type](verification/phase2-types.txt#L8855) · [open estimate](PHASE2.md#nonlinear-interior-regularity)<br>[Depth and slopes](P21481/SectionUniformBounds.lean#L12) · [type](verification/phase2-types.txt#L8924) |
+| **Lemma B.2 · The planar Green identity**<br>`lem:plane-green` | planar.tex 128 | `plane_green` · **[stronger proof](P21481/PlaneLinearEstimates.lean#L15)** · [type](verification/phase2-types.txt#L8561) · original [proof](P21481/PlaneGreen.lean#L12) · [type](verification/phase1-types.txt#L1490)<br>[Local section](P21481/InteriorSectionLocal.lean#L18) · [type](verification/phase2-types.txt#L8855) · [open estimate](PHASE2.md#nonlinear-interior-regularity)<br>[Depth and slopes](P21481/SectionUniformBounds.lean#L12) · [type](verification/phase2-types.txt#L8924)<br>[Compactness](P21481/SectionCompactness.lean#L12) · [type](verification/phase2-types.txt#L9002) |
 | **Corollary B.3 · Transverse growth in the plane**<br>`cor:planar-transverse` | log-balance.tex 133 | `plane_transverse_corollary` · **[stronger proof](P21481/PlaneLinearEstimates.lean#L56)** · [type](verification/phase2-types.txt#L8601) · original [proof](P21481/PlaneTransverseCorollary.lean#L19) · [type](verification/phase1-types.txt#L1530) |
 
 ## Beyond the 39 results
@@ -101,7 +101,7 @@ From the project root run `python3 scripts/correspondence.py /path/to/unpacked-p
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
-4037f76cd9f15cab7dc2d548e436472c1481adb54d6637d90ff48f0ce568aa43  Lean source manifest (2372 files)
+d18864d2979fc0017842ec3ae589e71d0f450f03619d2aea481e45dd40480fde  Lean source manifest (2379 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville

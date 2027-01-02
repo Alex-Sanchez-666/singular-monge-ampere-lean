@@ -8942,3 +8942,92 @@ P21481.interior_schauder_proved : ∀ (E : Type u_1) [inst : NormedAddCommGroup 
                                   μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
                               (∀ y ∈ D, -M ≤ u y ∧ u y ≤ 0) ∧
                                 ∀ (x : E), Metric.ball x (2 * r) ⊆ D → u x ≤ -δ ∧ ∀ p ∈ P21481.slopes D u x, ‖p‖ ≤ K
+@P21481.section_polar_ball : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {D : Set E}
+  {x z : E} {r R : ℝ},
+  D ⊆ Metric.ball z R → x ∈ D → 0 < r → Metric.ball 0 r ⊆ {q | ∀ y ∈ D, inner ℝ q (y - x) ≤ r * (2 * R)}
+@P21481.section_polar_convex : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  (D : Set E) (x : E) (t : ℝ), Convex ℝ {q | ∀ y ∈ D, inner ℝ q (y - x) ≤ t}
+@P21481.section_polar_inradius : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {D : Set E} {x : E} [FiniteDimensional ℝ E],
+  IsOpen D →
+    Convex ℝ D →
+      x ∈ D → ∀ {t L : ℝ}, 0 < L → (∀ (q : E), (∀ y ∈ D, inner ℝ q (y - x) ≤ t) → ‖q‖ < L) → Metric.ball x (t / L) ⊆ D
+@P21481.section_depth_inradius : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {R : ℝ}
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure],
+  0 < R →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∀ {B : ENNReal},
+          B ≠ ⊤ →
+            ∃ δ > 0,
+              ∀ (z : E) (D : Set E) (u : E → ℝ),
+                IsOpen D →
+                  D ⊆ Metric.ball z R →
+                    P21481.ZeroBoundaryConvex D u →
+                      μ (P21481.slopeImage D u D) ≤ B → ∀ x ∈ D, u x ≤ -ε → Metric.ball x δ ⊆ D
+@P21481.section_extension_step : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u : E → ℝ} {D : Set E} [FiniteDimensional ℝ E] {M δ ε : ℝ},
+  0 < M →
+    0 < δ →
+      0 < ε →
+        IsOpen D →
+          ConvexOn ℝ D u →
+            (∀ x ∈ D, -M ≤ u x ∧ u x ≤ 0) →
+              (∀ x ∈ D, u x ≤ -ε → Metric.ball x δ ⊆ D) →
+                ∀ {x y : E}, dist x y < min (δ / 2) (ε / (M / (δ / 2))) → D.indicator u y - D.indicator u x < ε
+@P21481.section_extension_ascoli : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {R : ℝ} [FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < R →
+    ∀ (b : ℝ) (Z : ℕ → E) (S : ℕ → Set E) (v f : ℕ → E → ℝ),
+      (∀ (i : ℕ), IsOpen (S i)) →
+        (∀ (i : ℕ), S i ⊆ Metric.ball (Z i) R) →
+          (∀ (i : ℕ), P21481.ZeroBoundaryConvex (S i) (v i)) →
+            (∀ (i : ℕ), ∀ y ∈ S i, f i y ≤ b) →
+              (∀ (i : ℕ), μ (P21481.slopeImage (S i) (v i) (S i)) = ∫⁻ (y : E) in S i, ENNReal.ofReal (f i y) ∂μ) →
+                ∃ φ,
+                  StrictMono φ ∧
+                    ∃ G,
+                      Continuous G ∧
+                        TendstoLocallyUniformly (fun i x => -(S (φ i)).indicator (v (φ i)) x) G Filter.atTop
+@P21481.section_limit_domain : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {S : ℕ → Set E} {v : ℕ → E → ℝ} {G : E → ℝ},
+  (∀ (i : ℕ), ConvexOn ℝ (S i) (v i)) →
+    Continuous G →
+      (∀ (x : E), Filter.Tendsto (fun i => -(S i).indicator (v i) x) Filter.atTop (nhds (G x))) →
+        IsOpen {x | 0 < G x} ∧
+          (P21481.ZeroBoundaryConvex {x | 0 < G x} fun x => -G x) ∧
+            ∀ (x : E), 0 < G x → ∀ᶠ (i : ℕ) in Filter.atTop, x ∈ S i
+@P21481.section_compactness : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {r R : ℝ}
+  [FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {a b : ℝ},
+  0 < a →
+    0 < R →
+      ∀ (z : E) (S : ℕ → Set E) (v f : ℕ → E → ℝ),
+        (∀ (i : ℕ), IsOpen (S i)) →
+          (∀ (i : ℕ), Metric.ball z r ⊆ S i) →
+            (∀ (i : ℕ), S i ⊆ Metric.ball z R) →
+              (∀ (i : ℕ), P21481.ZeroBoundaryConvex (S i) (v i)) →
+                (∀ (i : ℕ), ∀ y ∈ S i, a ≤ f i y ∧ f i y ≤ b) →
+                  (∀ (i : ℕ),
+                      ∀ A ⊆ S i,
+                        MeasurableSet A →
+                          μ (P21481.slopeImage (S i) (v i) A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f i y) ∂μ) →
+                    ∃ φ,
+                      StrictMono φ ∧
+                        ∃ G,
+                          Continuous G ∧
+                            TendstoLocallyUniformly (fun i x => -(S (φ i)).indicator (v (φ i)) x) G Filter.atTop ∧
+                              IsOpen {x | 0 < G x} ∧
+                                Metric.ball z r ⊆ {x | 0 < G x} ∧
+                                  {x | 0 < G x} ⊆ Metric.ball z R ∧
+                                    P21481.ZeroBoundaryConvex {x | 0 < G x} fun x => -G x
+@P21481.section_limit_compact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {S : ℕ → Set E} {v : ℕ → E → ℝ}
+  {G : E → ℝ},
+  Continuous G →
+    TendstoLocallyUniformly (fun i x => -(S i).indicator (v i) x) G Filter.atTop →
+      ∀ {K : Set E},
+        IsCompact K →
+          K ⊆ {x | 0 < G x} →
+            (∀ᶠ (i : ℕ) in Filter.atTop, K ⊆ S i) ∧ TendstoUniformlyOn v (fun x => -G x) Filter.atTop K
