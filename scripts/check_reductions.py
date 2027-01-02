@@ -28,7 +28,8 @@ REMOVED = {
         '(bl : ∀ W : Submodule ℝ E, ∀ V : Submodule ℝ W, ScalarBrascampLieb (Measure.addHaar : Measure V))'],
     'AlexandrovDirichlet': [
         '(dir : AlexandrovDirichlet μ)',
-        '(hdir : AlexandrovDirichlet (volume : Measure E))']
+        '(hdir : AlexandrovDirichlet (volume : Measure E))'],
+    'InteriorSchauderHalf': ['(sch : InteriorSchauderHalf E)']
 }
 
 def declarations(paths):
@@ -47,6 +48,9 @@ def check(directory):
         by_name.update(declarations(Path(directory).glob("*.lean")))
     for name, deps in rows:
         keys = set(deps.split(', ')).intersection(REMOVED)
+        # This implication uses the modulus already present in the signature.
+        if 'InteriorSchauderModulus' not in deps.split(', '):
+            keys.discard('InteriorSchauderHalf')
         if not keys:
             continue
         original = by_name[name]
@@ -71,11 +75,13 @@ def check(directory):
             suffix = '_variance'
         if 'AlexandrovDirichlet' in keys:
             suffix = '_dirichlet'
+        if 'InteriorSchauderHalf' in keys:
+            suffix = '_schauder'
         target = name + suffix
         new = by_name.get(target)
         assert original.split() == new.split(), name
         changed += 1
-    assert changed == 33 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 17, 13, 1, 19, 14]
+    assert changed == 33 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 17, 13, 1, 19, 14, 11]
     print(f'{changed} explicit declarations matched after removing {counts}')
 
 if __name__ == "__main__":
