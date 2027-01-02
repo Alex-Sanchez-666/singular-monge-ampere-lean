@@ -2442,3 +2442,12 @@ import P21481.SectionOriginalIncrement
 import P21481.SectionRelativeTail
 import P21481.SectionOriginalModel
 import P21481.SectionReplacementLimit
+import P21481.SectionPointElliptic
+import P21481.SectionHessianUpper
+import P21481.SectionEllipticityOfOscillation
+import P21481.SectionLimitElliptic
+import P21481.SectionFrozenAccuracy
+import P21481.SectionEllipticLimit
+import P21481.SectionChartDistortion
+import P21481.SectionSquareRootInner
+import P21481.SectionScaledLimit

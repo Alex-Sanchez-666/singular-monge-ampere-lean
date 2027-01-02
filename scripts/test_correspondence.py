@@ -138,6 +138,8 @@ def run(paper):
            "@P21481.section_summable_quotients", "@P21481.missing", "incomplete phase 2 signature report")
     reject("missing conditional Hessian limit", Path("verification/phase2-types.txt"),
            "@P21481.section_replacement_limit", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing scaled limit", Path("verification/phase2-types.txt"),
+           "@P21481.section_scaled_limit", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

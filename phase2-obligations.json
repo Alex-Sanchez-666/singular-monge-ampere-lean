@@ -125,9 +125,16 @@
       "dependencies": []
     },
     {
-      "id": "FrozenHessianBounds",
+      "id": "FrozenOscillation",
       "status": "pending",
       "dependencies": []
+    },
+    {
+      "id": "FrozenHessianBounds",
+      "status": "pending",
+      "dependencies": [
+        "FrozenOscillation"
+      ]
     },
     {
       "id": "AlexandrovInteriorHalf",

@@ -10263,3 +10263,179 @@ P21481.section_quotient_summable : ∀ (C r : ℝ), Summable fun i => 4 * (C * �
                                                               ∃ w P,
                                                                 have J := fun i => ⋯;
                                                                 ⋯ ∧ ⋯
+@P21481.section_point_elliptic : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ} {x : E} {a : ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {k K : ℝ},
+  P21481.FrozenSectionModel μ D u k →
+    x ∈ D →
+      ContDiffAt ℝ 2 u x →
+        0 < a →
+          a ≤ k →
+            0 < K →
+              ‖fderiv ℝ (gradient u) x‖ ≤ K →
+                have J := fderiv ℝ (gradient u) x;
+                J.det = k ∧
+                  (↑J).IsSymmetric ∧
+                    ∀ (y : E),
+                      a / K ^ (Module.finrank ℝ E - 1) * ‖y‖ ^ 2 ≤ inner ℝ (J y) y ∧ inner ℝ (J y) y ≤ K * ‖y‖ ^ 2
+@P21481.section_hessian_upper : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {u : E → ℝ} {B M q : ℝ},
+  0 < q →
+    0 ≤ B →
+      0 < M →
+        P21481.SectionHessianControl u B q →
+          (∀ y ∈ Metric.closedBall 0 q, -M ≤ u y ∧ u y ≤ 0) →
+            ‖fderiv ℝ (gradient u) 0‖ ≤ (2 * M + 2 * B * q ^ 3) / q ^ 2
+@P21481.section_ellipticity_of_oscillation : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {r a : ℝ} [Nontrivial E]
+  [inst_4 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {B : ℝ},
+  0 < a →
+    ∀ (b : ℝ), 0 < r → 0 ≤ B → ∃ κ > 0, P21481.FrozenOscillation μ a b r B → P21481.FrozenHessianBounds μ a b r B κ
+@P21481.section_limit_elliptic : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {x : E} [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {S : ℕ → Set E} {w : ℕ → E → ℝ} {P : E →L[ℝ] E} {k : ℝ},
+  0 < k →
+    (∀ᶠ (i : ℕ) in Filter.atTop, P21481.FrozenSectionModel μ (S i) (w i) k ∧ x ∈ S i ∧ ContDiffAt ℝ 2 (w i) x) →
+      Filter.Tendsto (fun i => fderiv ℝ (gradient (w i)) x) Filter.atTop (nhds P) →
+        P.det = k ∧ (↑P).IsSymmetric ∧ ∀ (y : E), k / (‖P‖ + 1) ^ (Module.finrank ℝ E - 1) * ‖y‖ ^ 2 ≤ inner ℝ (P y) y
+@P21481.section_frozen_accuracy : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {s R a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      0 < s →
+        0 < R →
+          ∀ {H ε : ℝ},
+            0 ≤ H →
+              0 < ε →
+                ∃ δ > 0,
+                  ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                    IsOpen D →
+                      Metric.ball z s ⊆ D →
+                        D ⊆ Metric.ball z R →
+                          P21481.ZeroBoundaryConvex D u →
+                            (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                              (∀ A ⊆ D,
+                                  MeasurableSet A →
+                                    μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                (∀ y ∈ D, ∀ x ∈ D, |f y - f x| ≤ H * √‖y - x‖) →
+                                  ∀ x ∈ Metric.ball z (s / 2),
+                                    ∀ p ∈ P21481.slopes D u x,
+                                      ∀ (h : ℝ),
+                                        0 < h →
+                                          h ≤ δ →
+                                            ∀ (v : E → ℝ),
+                                              P21481.FrozenSectionModel μ (P21481.interiorCut D u x p h) v (f x) →
+                                                ∀ y ∈ P21481.interiorCut D u x p h,
+                                                  |P21481.sectionTilt u p (u x - inner ℝ p x + h) y - v y| ≤ ε * h
+@P21481.section_elliptic_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {s R a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      0 < s →
+        0 < R →
+          ∃ θ δ ρ,
+            0 < θ ∧
+              θ < 1 ∧
+                0 < δ ∧
+                  0 < ρ ∧
+                    ∀ (B : ℝ),
+                      0 ≤ B →
+                        P21481.FrozenOscillation μ a b ρ B →
+                          ∀ (H : ℝ),
+                            0 ≤ H →
+                              ∃ N e,
+                                Summable e ∧
+                                  ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                                    IsOpen D →
+                                      Metric.ball z s ⊆ D →
+                                        D ⊆ Metric.ball z R →
+                                          P21481.ZeroBoundaryConvex D u →
+                                            (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                                              (∀ A ⊆ D,
+                                                  MeasurableSet A →
+                                                    μ (P21481.slopeImage D u A) =
+                                                      ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                                (∀ y ∈ D, ∀ x ∈ D, |f y - f x| ≤ H * √‖y - x‖) →
+                                                  ∀ x ∈ Metric.ball z (s / 2),
+                                                    ∀ p ∈ P21481.slopes D u x,
+                                                      ∀ (h : ℝ),
+                                                        0 < h →
+                                                          h ≤ δ →
+                                                            ∃ w P,
+                                                              have J := fun i => fderiv ℝ (gradient (w i)) x;
+                                                              (∀ (i : ℕ), ⋯) ∧ P.det = f x ∧ ⋯
+@P21481.section_chart_distortion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {h : ℝ} {P U : E →L[ℝ] E} {κ t M K : ℝ} (L : E → E),
+  0 < t →
+    0 < h →
+      t * h ≤ M →
+        (∀ (y : E), inner ℝ (P y) y = t⁻¹ * inner ℝ (U (L y)) (L y)) →
+          (∀ (z : E), κ * ‖z‖ ^ 2 ≤ inner ℝ (U z) z) → ‖P‖ ≤ K → ∀ (y : E), κ * ‖L y‖ ^ 2 * h ≤ M * K * ‖y‖ ^ 2
+@P21481.section_distortion_radius : ∀ {r κ M K : ℝ},
+  0 < κ →
+    0 < M → 0 < K → 0 < r → ∃ c > 0, ∀ (h y z : ℝ), 0 < h → 0 ≤ y → y < c * √h → κ * z ^ 2 * h ≤ M * K * y ^ 2 → z < r
+@P21481.section_square_root_inner : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {a : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    ∀ (b : ℝ),
+      ∃ r > 0,
+        ∀ (B : ℝ),
+          0 ≤ B →
+            P21481.FrozenOscillation μ a b r B →
+              ∀ (K : ℝ),
+                0 < K →
+                  ∃ c > 0,
+                    ∀ (D : Set E) (u f : E → ℝ) (x p : E) (h : ℝ),
+                      p ∈ P21481.slopes D u x →
+                        0 < h →
+                          have S := P21481.interiorCut D u x p h;
+                          have V := P21481.sectionTilt u p (u x - inner ℝ p x + h);
+                          IsOpen S →
+                            Bornology.IsBounded S →
+                              x ∈ S →
+                                P21481.ZeroBoundaryConvex S V →
+                                  (∀ y ∈ S, a ≤ f y ∧ f y ≤ b) →
+                                    (∀ A ⊆ S,
+                                        MeasurableSet A →
+                                          μ (P21481.slopeImage S V A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                      ∀ (w : E → ℝ),
+                                        P21481.FrozenSectionModel μ S w (f x) →
+                                          ‖fderiv ℝ (gradient w) x‖ ≤ K → Metric.ball x (c * √h) ⊆ S
+@P21481.section_scaled_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {s R a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      0 < s →
+        0 < R →
+          ∃ θ δ ρ r,
+            0 < θ ∧
+              θ < 1 ∧
+                0 < δ ∧
+                  0 < ρ ∧
+                    0 < r ∧
+                      ∀ (B C : ℝ),
+                        0 ≤ B →
+                          0 ≤ C →
+                            P21481.FrozenOscillation μ a b ρ B →
+                              P21481.FrozenOscillation μ a b r C →
+                                ∀ (H : ℝ),
+                                  0 ≤ H →
+                                    ∃ N e,
+                                      Summable e ∧
+                                        ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                                          IsOpen D →
+                                            Metric.ball z s ⊆ D →
+                                              D ⊆ Metric.ball z R →
+                                                P21481.ZeroBoundaryConvex D u →
+                                                  (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                                                    (∀ A ⊆ D,
+                                                        MeasurableSet A →
+                                                          μ (P21481.slopeImage D u A) =
+                                                            ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                                      (∀ y ∈ D, ∀ x ∈ D, |f y - f x| ≤ H * √‖y - x‖) →
+                                                        ∀ x ∈ Metric.ball z (s / 2),
+                                                          ∀ p ∈ P21481.slopes D u x, ∀ (h : ℝ), 0 < h → h ≤ δ → ∃ w, ⋯

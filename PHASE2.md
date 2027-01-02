@@ -142,7 +142,17 @@ $$
 \|J_{i+1}-J_i\|\le \frac{e_i+4Bq_i}{\kappa}\|J_i\|.
 $$
 
-[Summable relative errors](P21481/SectionRelativeConvergence.lean) give convergence with an explicit tail bound. The [application to replacements](P21481/SectionReplacementLimit.lean) remains conditional on the uniform oscillation and positivity bounds in [FrozenHessianBounds](P21481/SectionOriginalIncrement.lean). Both are needed only for normalized constant-density solutions. Proving those bounds and identifying the limit with the Hessian of the original solution remain open.
+[Summable relative errors](P21481/SectionRelativeConvergence.lean) give convergence with an explicit tail bound. The [application to replacements](P21481/SectionReplacementLimit.lean) remains conditional on the uniform oscillation and positivity bounds in [FrozenHessianBounds](P21481/SectionOriginalIncrement.lean). The next step removes the separate positivity assumption.
+
+**Why a lower eigenvalue bound follows.** The remaining condition [FrozenOscillation](P21481/SectionEllipticityOfOscillation.lean) asks for local twice continuous differentiability and a uniform linear bound on the variation of the Hessian about the center for normalized constant-density solutions. The depth bound and the second difference at half the inner radius give a [uniform upper bound](P21481/SectionHessianUpper.lean) $K$ on the central Hessian. The [local determinant identity](P21481/SectionPointElliptic.lean) and convexity bound its smallest eigenvalue below by $a/K^{d-1}$.
+
+For every small section, the [replacement error divided by height](P21481/SectionFrozenAccuracy.lean) tends uniformly to zero without any extra regularity assumption. Under the oscillation condition at the two normalization radii, the [limit theorem](P21481/SectionScaledLimit.lean) yields a symmetric positive definite matrix $P$ with $\det P=f(x)$. For the same sequence of heights, the [inner ball estimate](P21481/SectionSquareRootInner.lean) gives
+
+$$
+B_{c\sqrt{h_i}}(x)\subset S_{h_i}(x,p)
+$$
+
+for all sufficiently large $i$. Here $c>0$ may depend on the sequence. The oscillation condition and identification of $P$ with the Hessian of the original solution remain open.
 
 ## Schauder estimates
 
