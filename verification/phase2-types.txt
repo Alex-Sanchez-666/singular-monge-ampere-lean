@@ -9142,3 +9142,104 @@ P21481.interior_schauder_proved : ∀ (E : Type u_1) [inst : NormedAddCommGroup 
                                               μ (P21481.slopeImage {x | 0 < G x} (fun x => -G x) A) ∧
                                             μ (P21481.slopeImage {x | 0 < G x} (fun x => -G x) A) ≤
                                               ENNReal.ofReal b * μ A
+@P21481.section_strict_of_support : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ},
+  IsOpen D →
+    ConvexOn ℝ D u →
+      (∀ x ∈ D, ∀ p ∈ P21481.slopes D u x, ∀ y ∈ D, y ≠ x → u x + inner ℝ p (y - x) < u y) → StrictConvexOn ℝ D u
+@P21481.section_strict_support : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ} {x y p : E} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {a b : ℝ},
+  IsOpen D →
+    Bornology.IsBounded D →
+      P21481.ZeroBoundaryConvex D u →
+        0 < a →
+          0 < b →
+            (∀ A ⊆ D,
+                MeasurableSet A →
+                  ENNReal.ofReal a * μ A ≤ μ (P21481.slopeImage D u A) ∧
+                    μ (P21481.slopeImage D u A) ≤ ENNReal.ofReal b * μ A) →
+              x ∈ D → u x < 0 → p ∈ P21481.slopes D u x → y ∈ D → y ≠ x → u x + inner ℝ p (y - x) < u y
+@P21481.section_exact_squeeze : ∀ {m X : ENNReal},
+  m ≠ ⊤ →
+    ∀ {c : ℝ},
+      (∀ (ε : ℝ), 0 < ε → ENNReal.ofReal (c - ε) * m ≤ X ∧ X ≤ ENNReal.ofReal (c + ε) * m) → X = ENNReal.ofReal c * m
+@P21481.section_constant_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {D A : Set E} {u : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {S : ℕ → Set E} {v f : ℕ → E → ℝ} {c : ℝ},
+  IsOpen D →
+    Bornology.IsBounded D →
+      ConvexOn ℝ D u →
+        (∀ (i : ℕ), IsOpen (S i)) →
+          (∀ (i : ℕ), ConvexOn ℝ (S i) (v i)) →
+            (∀ L ⊆ D, IsCompact L → (∀ᶠ (i : ℕ) in Filter.atTop, L ⊆ S i) ∧ TendstoUniformlyOn v u Filter.atTop L) →
+              (∀ (ε : ℝ), 0 < ε → ∀ᶠ (i : ℕ) in Filter.atTop, ∀ x ∈ S i, |f i x - c| ≤ ε) →
+                (∀ (i : ℕ),
+                    ∀ B ⊆ S i,
+                      MeasurableSet B →
+                        μ (P21481.slopeImage (S i) (v i) B) = ∫⁻ (y : E) in B, ENNReal.ofReal (f i y) ∂μ) →
+                  A ⊆ D → MeasurableSet A → μ (P21481.slopeImage D u A) = ENNReal.ofReal c * μ A
+@P21481.section_strict_negative : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {a b : ℝ},
+  IsOpen D →
+    Bornology.IsBounded D →
+      P21481.ZeroBoundaryConvex D u →
+        0 < a →
+          0 < b →
+            (∀ A ⊆ D,
+                MeasurableSet A →
+                  ENNReal.ofReal a * μ A ≤ μ (P21481.slopeImage D u A) ∧
+                    μ (P21481.slopeImage D u A) ≤ ENNReal.ofReal b * μ A) →
+              (∀ z ∈ D, u z < 0) → StrictConvexOn ℝ D u
+@P21481.section_strict_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {a b : ℝ} [Nontrivial E],
+  IsOpen D →
+    Bornology.IsBounded D →
+      P21481.ZeroBoundaryConvex D u →
+        0 < a →
+          0 < b →
+            ∀ {f : E → ℝ},
+              (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                (∀ A ⊆ D, MeasurableSet A → μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                  StrictConvexOn ℝ D u
+@P21481.section_strict_compactness : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {r R : ℝ} [FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {a b : ℝ},
+  0 < a →
+    0 < b →
+      0 < R →
+        ∀ (z : E) (S : ℕ → Set E) (v f : ℕ → E → ℝ),
+          (∀ (i : ℕ), IsOpen (S i)) →
+            (∀ (i : ℕ), Metric.ball z r ⊆ S i) →
+              (∀ (i : ℕ), S i ⊆ Metric.ball z R) →
+                (∀ (i : ℕ), P21481.ZeroBoundaryConvex (S i) (v i)) →
+                  (∀ (i : ℕ), ∀ y ∈ S i, a ≤ f i y ∧ f i y ≤ b) →
+                    (∀ (i : ℕ),
+                        ∀ A ⊆ S i,
+                          MeasurableSet A →
+                            μ (P21481.slopeImage (S i) (v i) A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f i y) ∂μ) →
+                      ∃ φ,
+                        StrictMono φ ∧
+                          ∃ G,
+                            Continuous G ∧
+                              TendstoLocallyUniformly (fun i x => -(S (φ i)).indicator (v (φ i)) x) G Filter.atTop ∧
+                                IsOpen {x | 0 < G x} ∧
+                                  Metric.ball z r ⊆ {x | 0 < G x} ∧
+                                    {x | 0 < G x} ⊆ Metric.ball z R ∧
+                                      (P21481.ZeroBoundaryConvex {x | 0 < G x} fun x => -G x) ∧
+                                        (StrictConvexOn ℝ {x | 0 < G x} fun x => -G x) ∧
+                                          (∀ (c : ℝ),
+                                              (∀ (ε : ℝ),
+                                                  0 < ε → ∀ᶠ (i : ℕ) in Filter.atTop, ∀ x ∈ S i, |f i x - c| ≤ ε) →
+                                                ∀ A ⊆ {x | 0 < G x},
+                                                  MeasurableSet A →
+                                                    μ (P21481.slopeImage {x | 0 < G x} (fun x => -G x) A) =
+                                                      ENNReal.ofReal c * μ A) ∧
+                                            ∀ A ⊆ {x | 0 < G x},
+                                              MeasurableSet A →
+                                                ENNReal.ofReal a * μ A ≤
+                                                    μ (P21481.slopeImage {x | 0 < G x} (fun x => -G x) A) ∧
+                                                  μ (P21481.slopeImage {x | 0 < G x} (fun x => -G x) A) ≤
+                                                    ENNReal.ofReal b * μ A

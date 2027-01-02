@@ -68,12 +68,20 @@
       ]
     },
     {
+      "id": "SectionStrictCompactness",
+      "status": "resolved",
+      "dependencies": [
+        "SectionCompactnessMass"
+      ]
+    },
+    {
       "id": "AlexandrovInteriorHalf",
       "status": "pending",
       "dependencies": [
         "SectionUniformBounds",
         "SectionCompactness",
-        "SectionCompactnessMass"
+        "SectionCompactnessMass",
+        "SectionStrictCompactness"
       ]
     },
     {
@@ -199,7 +207,8 @@
         "StrictLocalSection",
         "SectionUniformBounds",
         "SectionCompactness",
-        "SectionCompactnessMass"
+        "SectionCompactnessMass",
+        "SectionStrictCompactness"
       ]
     },
     {

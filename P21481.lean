@@ -2383,3 +2383,8 @@ import P21481.SectionLimitLocalOrder
 import P21481.SectionLimitOrder
 import P21481.SectionDensityOrder
 import P21481.SectionCompactnessMass
+import P21481.SectionStrictSupport
+import P21481.SectionExactSqueeze
+import P21481.SectionConstantLimit
+import P21481.SectionStrictSolution
+import P21481.SectionStrictCompactness

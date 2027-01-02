@@ -67,7 +67,11 @@ $$
 a\,\mu(A)\le \mu\left(\bigcup_{x\in A}\partial u(x)\right)\le b\,\mu(A).
 $$
 
-On an interior compact set, [gradients of conjugates](P21481/SectionPushLimit.lean) represent the slope measures using a common bounded set of slopes. [Testing with continuous functions](P21481/SectionTestOrder.lean) preserves both inequalities. [Exhausting the domain](P21481/SectionLimitOrder.lean) then gives the bounds for arbitrary Borel subsets. Identifying a specific limiting density requires further information about the densities in the sequence.
+On an interior compact set, [gradients of conjugates](P21481/SectionPushLimit.lean) represent the slope measures using a common bounded set of slopes. [Testing with continuous functions](P21481/SectionTestOrder.lean) preserves both inequalities. [Exhausting the domain](P21481/SectionLimitOrder.lean) then gives the bounds for arbitrary Borel subsets.
+
+**Strict convexity.** Each [zero boundary solution](P21481/SectionStrictSolution.lean) and the [subsequential limit](P21481/SectionStrictCompactness.lean) are strictly convex. Suppose a supporting plane touches at two interior points. [One-sided localization](P21481/OneSided.lean) forces every exposed point of the closed contact set onto the boundary. The supporting plane vanishes there. [Testing the negative of its slope](P21481/SectionStrictSupport.lean) shows that its value at the original contact point must be nonnegative, contradicting the interior depth bound.
+
+**Constant limit equation.** If the densities converge uniformly to $c$ on their respective domains, then the [limiting slope mass](P21481/SectionConstantLimit.lean) equals $c\,\mu(A)$ on every Borel subset $A$ of the limit domain. The proof applies the two-sided bounds to tails of the sequence and lets the error decrease to zero. Strict convexity and the constant equation still leave the second derivative estimates to prove.
 
 ## Schauder estimates
 
