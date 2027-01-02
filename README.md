@@ -2,57 +2,52 @@
 
 **Qihang Wang and Weiye Li** · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [arXiv PDF](https://arxiv.org/pdf/2612.45031)
 
-[Main results](#follow-the-argument) · [Proof guide](GUIDE.md) · [39 results](CORRESPONDENCE.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Verification](#checking-the-proofs)
+**Phase 1 complete under [explicit literature assumptions](GUIDE.md#what-is-assumed).** The Lean 4 formalization covers the paper’s 39 theorems, propositions, lemmas and corollaries, the [thin-cylinder example](REVIEW.md#why-does-doubling-fail) and the [continuation remark](REVIEW.md#continuation-of-the-potential).
 
-**Phase 1 complete.** Lean checks the paper’s new arguments with [earlier results stated as hypotheses](GUIDE.md#what-is-assumed). The [statement index](CORRESPONDENCE.md) links all 39 theorems, propositions, lemmas and corollaries to their proofs. The [mathematical review](REVIEW.md) also covers the [thin-cylinder example](REVIEW.md#why-does-doubling-fail) and the [continuation remark](REVIEW.md#continuation-of-the-potential).
+[Browse all 39 results](CORRESPONDENCE.md) · [Read the proof guide](GUIDE.md) · [Compare the statements](REVIEW.md) · [Check the proofs](#verification)
 
 ## Why is the median a single point?
 
-The center-outward median is the set of supporting slopes of a convex transport potential $u$ at the origin. Even for a distribution with convex support, this set can meet the boundary of the support. What prevents it from containing a whole segment?
+The center-outward median consists of the supporting slopes of a convex transport potential at the origin. Even for a distribution with convex support, the median can meet the boundary of that support. What prevents it from containing a whole segment?
 
-The answer is a sharp local estimate. In dimension $d\ge 2$, when the Monge–Ampère measure of $u$ is comparable to $|x|^{1-d}\,dx$ near zero, the slopes over small balls satisfy
+The key is the rate at which the set of slopes shrinks. In dimension $d\ge 2$, suppose the Monge–Ampère measure of $u$ is comparable to $|x|^{1-d}\,dx$ near the origin. For all sufficiently small $r>0$,
 
 $$
 c\,r^{1/d} \leq \operatorname{diam}\!\left(\bigcup_{x\in \overline B_r(0)} \partial u(x)\right) \leq C\,r^{1/d}.
 $$
 
-The upper bound forces a unique slope at zero. The lower bound shows that the exponent is sharp.
+Every slope at zero belongs to every one of these sets. The upper bound forces all such slopes to coincide. The lower bound shows the exponent is sharp.
 
-## Follow the argument
+## Four main theorems
 
-| Question | Mathematical conclusion | Lean proof |
+| Result | What to look for | Lean |
 |---|---|---|
-| Where does $1/d$ come from? | Counting the long axes of sections yields both bounds. | [Local regularity](P21481/LongAxes.lean#L71) |
-| How does this apply to transport? | Under the density hypotheses, the transport equation gives the required measure comparison and a unique median $m$. | [Median estimates](P21481/MedianRates.lean#L26) |
-| Which ranks are missing? | At a boundary median the missing ranks are precisely the unit ball intersected with the outer normal cone at $m$. | [Range theorem](P21481/DistributionRange.lean#L15) |
-| What happens to the contours? | A single homeomorphism sends all boundary-case contours to spheres tangent at the origin. | [Boundary contours](P21481/BoundaryContours.lean#L14) |
+| [Local regularity](REVIEW.md#the-four-theorems-in-the-introduction) | Counting the long axes of sections gives the sharp diameter estimate. | [Statement](P21481/Reduction.lean#L20) · [Proof](P21481/LongAxes.lean#L71) |
+| [Growth and rigidity](ANALYSIS.md#which-growth-rates-are-possible) | Entire solutions obey a radial estimate or grow faster along a limiting plane. The profile convergence statement concerns the exact equation. | [Alternatives](P21481/NormalizedAlternatives.lean#L12) · [Proof](P21481/Liouville.lean#L17) |
+| [The median and its scale](CORRESPONDENCE.md#main-theorems) | Local density control transfers the estimate to transport. The median is unique and central regions have diameter of order $r^{1/d}$. | [Statement](P21481/MedianScale.lean#L9) · [Proof](P21481/MedianRates.lean#L12) |
+| [Range of the distribution function](GUIDE.md#a-short-proof-tour) | At a boundary median, the missing ranks are the intersection of the open unit ball and the outer normal cone. | [Topology](P21481/RangeTopology.lean#L14) · [Proof](P21481/DistributionRange.lean#L15) |
 
-[Read the geometric proof](GUIDE.md#a-short-proof-tour) · [Explore the analytic lemmas](GUIDE.md#a-guide-to-the-mathematics) · [See a worked example](RAY.md)
+## Further reading
 
-## Beyond uniqueness
+- **A boundary median in dimension four and above.** [Work through the ray example](RAY.md), then see [why changing the potential outside the ball changes the measure](REVIEW.md#continuation-of-the-potential).
+- **Entire solutions.** Follow the [projected equation](CORRESPONDENCE.md#limits-and-projection), the [splitting of the axes](CORRESPONDENCE.md#rigidity-and-growth) and the [logarithm in dimension two](ANALYSIS.md#why-is-the-planar-case-special).
+- **Density at the median.** Compare the [tangent theorem](ANALYSIS.md#what-does-the-quantile-limit-say-about-density) with the [oscillation criteria](ANALYSIS.md#what-if-the-density-keeps-oscillating).
 
-The paper also studies entire solutions and asks what the quantile map reveals about the density near the median.
+## Verification
 
-| Question | Where to start | Lean proof |
-|---|---|---|
-| Which growth exponents occur? | [The radial case and faster growth on a limiting plane](ANALYSIS.md#which-growth-rates-are-possible) | [Liouville theorem](P21481/Liouville.lean) |
-| Why does a logarithm appear in dimension two? | [From the Green identity to the transverse scale](ANALYSIS.md#why-is-the-planar-case-special) | [Planar asymptotics](P21481/PlaneLogAsymptotic.lean) |
-| When is the rescaled quantile map radial? | [Equivalent limits for the density and the map](ANALYSIS.md#what-does-the-quantile-limit-say-about-density) | [Tangent theorem](P21481/MedianTangent.lean) |
-| How much can the density vary? | [Small contrast and vanishing lower mean oscillation](ANALYSIS.md#what-if-the-density-keeps-oscillating) | [Contrast](P21481/MedianContrast.lean) · [Oscillation](P21481/MedianOscillation.lean) |
+| Check | Result |
+|---|---|
+| [Build](verification/STEP12.md) | 2,136 modules plus the root import |
+| [Axiom dependencies](verification/phase1-axioms.txt) | 2,835 theorem and lemma reports, each using only `propext`, `Classical.choice` and `Quot.sound` |
+| [Lean signatures](verification/phase1-types.txt) | 66 entries for the 39 results and 5 for the continuation remark |
 
-## Checking the proofs
+Literature inputs appear as hypotheses in theorem statements. The axiom report checks proof dependencies. The [scope of the independent checks](verification/STEP12.md#independent-checks) explains how we compared those statements with the manuscript.
 
-[Verification report](verification/STEP12.md) · [12-step plan](PROOF_PLAN.md) · [Proof notes](Claims.md)
-
-The project pins [Lean 4.34.1](lean-toolchain) and [Mathlib](lakefile.toml). With Lean installed, run the following in the repository root.
+With [Lean 4.34.1](lean-toolchain) and Python 3 installed, run from the repository root
 
 ```sh
 lake exe cache get
-lake build
+python3 scripts/audit.py
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/phase1-axioms.txt) · [Source checksums](verification/phase1.sha256) · [Verification history](ROADMAP.md)
-
-The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
-
-[Development history](HISTORY.md) · [Proof guide](GUIDE.md#a-guide-to-the-mathematics)
+[Reproduction instructions](verification/STEP12.md#reproduction) · [Checksums](verification/phase1.sha256) · [Proof notes](Claims.md) · [12-step plan](PROOF_PLAN.md) · [History](ROADMAP.md)

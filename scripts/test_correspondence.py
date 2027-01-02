@@ -43,6 +43,10 @@ def run(paper):
     reject("duplicate label", paper / "sections/introduction.tex", "th:local}", "th:unique}", "duplicate label")
     reject("omitted module", Path("P21481.lean"), "import P21481.LongAxes\n", "", "root import mismatch")
     reject("import cycle", Path("P21481/LongAxes.lean"), "import ", "import P21481\nimport ", "cycle")
+    reject("missing continuation signature", Path("verification/phase1-types.txt"),
+           "@P21481.ray_continuation", "@P21481.missing", "unexpected Lean type report")
+    reject("altered continuation remark", paper / "sections/range.tex",
+           "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"
     good = f"'{name}' depends on axioms: [propext]"
     check_report([name], good)

@@ -1,6 +1,6 @@
 # Reading the ray example
 
-[Paper](https://arxiv.org/abs/2612.45031) · [Complete Lean statement](P21481/RayRealization.lean#L17) · [Theorem guide](README.md)
+[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Complete Lean statement](P21481/RayRealization.lean#L17) · [Overview](README.md) · [What changes outside the ball?](REVIEW.md#continuation-of-the-potential)
 
 The proposition in `ray.tex` gives a bounded strictly convex support whose median lies on its boundary. It realizes a one-dimensional cone of missing ranks in every dimension $d\ge4$.
 

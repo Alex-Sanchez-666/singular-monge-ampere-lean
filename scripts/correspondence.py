@@ -44,6 +44,50 @@ th:cone-shape cone_shape
 th:planar plane_log_asymptotic
 lem:plane-green plane_green
 cor:planar-transverse plane_transverse_corollary""".splitlines()
+TOPICS = """Local regularity
+Growth and rigidity
+The median and its scale
+Range of the distribution function
+Central regions and their laws
+Localization from one side
+Mass and width in John coordinates
+Blow-up and compression of sections
+Counting long axes
+Dimension of the contact set
+Affine views of a solution
+Monotonicity in the limit
+Cutoff estimates
+The projected equation
+Plateaus of the height functional
+Vector variance
+The ball estimate
+Propagation in height
+Replacement by a supremum
+Spherical modes
+Preliminary rigidity
+Reflection of cones
+The least dimension
+Splitting the axes
+The short plane
+Two scales at infinity
+Realizing fast growth
+A bounded example with a missing ray
+Rigidity of the contact set
+Two families of contours
+The inverse scale
+Flatness of the support
+The tangent at the median
+Small density contrast
+Vanishing lower mean oscillation
+Shape of the cone
+Planar logarithmic asymptotics
+The planar Green identity
+Transverse growth in the plane""".splitlines()
+GROUPS = {"th:local": "Main theorems", "lem:regions": "Local geometry",
+          "lem:views": "Limits and projection", "lem:replacement": "Rigidity and growth",
+          "pr:ray": "Transport and the median", "th:cone-shape": "Cones and the plane"}
+EXTRAS = ["normalized_cut_mass", "cut_density_mass", "exposed_cut_growth",
+          "exterior_hessian", "ray_continuation"]
 REPORT = Path("CORRESPONDENCE.md")
 BEGIN = re.compile(r"^\\begin\{(theorem|lemma|proposition|corollary)\}", re.M)
 
@@ -78,38 +122,44 @@ def render(paper):
     found = extract(sections)
     rows = [line for line in Path("Claims.md").read_text().splitlines()
             if re.match(r"^\| [^ |]+\.tex \d+ \|", line)]
-    require(len(rows) == len(found) == len(ENTRIES) == 39, "statement count changed")
-    types = Path("verification/step12-types.txt")
+    require(len(rows) == len(found) == len(ENTRIES) == len(TOPICS) == 39, "statement count changed")
+    types = Path("verification/phase1-types.txt")
     lines = [(m[1], i) for i, line in enumerate(types.read_text().splitlines(), 1)
              if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require([name for name, _ in lines] == [n for r in ENTRIES for n in r.split()[1:]],
+    require([name for name, _ in lines] == [n for r in ENTRIES for n in r.split()[1:]] + EXTRAS,
             "unexpected Lean type report")
     starts = dict(lines)
     out = ["# From the paper to Lean", "",
            "[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Detailed notes](Claims.md)", "",
-           "Click a theorem name to open the proof or **type** to read its full Lean signature. Some statements use several proofs. "
-           "The detailed notes cover intermediate results and choices of coordinates.", "",
-           "| Paper label | Source and line | Lean entry points |", "|---|---|---|"]
+           " · ".join(f"[{g}](#{g.lower().replace(' ', '-')})" for g in GROUPS.values()), "",
+           "Each row gives a topic, its manuscript label and the source line. Follow **proof** to the declaration or **type** to its full Lean signature. Multiple entries in a row cover different parts of one result.",
+           "", "[Continuation remark and thin cylinders](#beyond-the-39-results) · [How to verify this index](#reproducing-the-index)"]
+    def pair(name):
+        path, line = decl["P21481." + name]
+        return f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
     hashes = [f"{sha256(manifest.encode()).hexdigest()}  Lean source manifest ({len(paths)} files)"]
-    for row, entry in zip(rows, ENTRIES):
+    for row, entry, topic in zip(rows, ENTRIES, TOPICS):
         _, loc, kind, label, prefix, *_ = map(str.strip, row.split("|"))
         key, *names = entry.split()
         require(label == key and label in found and names, entry)
         place, env, digest = found.pop(label)
         require((place, env, digest[:16]) == (loc, kind, prefix), label)
+        if key in GROUPS:
+            out += ["", "## " + GROUPS[key], "",
+                    "| Result | Source | Lean |", "|---|---|---|"]
         links = []
         hashes.append(f"{digest}  {label}")
         for name in names:
             path, line = decl["P21481." + name]
-            links.append(f"[{name}]({path}#L{line}) ([type]({types}#L{starts[name]}))")
+            links.append(f"`{name}` · {pair(name)}")
             hashes.append(f"{sha256(path.read_bytes()).hexdigest()}  {path}:{line}")
-        out.append(f"| {label} | {loc} | {' · '.join(links)} |")
+        out.append(f"| **{topic}**<br>`{label}` | {loc} | {'<br>'.join(links)} |")
     require(not found, "unlisted statements")
     hashes.extend(f"{sha256(p.read_bytes()).hexdigest()}  sections/{p.name}" for p in files)
     out += ["", "## Beyond the 39 results", "",
-            "The paper also numbers a remark on the continuation of the potential "
-            "(`rem:extension` in `range.tex`, line 149). "
-            "See [additional arguments](REVIEW.md#additional-arguments) for its status and the thin-cylinder example.", "",
+            "The [continuation remark](REVIEW.md#continuation-of-the-potential) appears in `range.tex` at line 149 (`rem:extension`).", "",
+            *[f"- `{name}` · {pair(name)}" for name in EXTRAS], "",
+            "The [thin-cylinder example](REVIEW.md#why-does-doubling-fail) in `scale.tex` is proved in [ThinExample](P21481/ThinExample.lean#L12).", "",
             "## Reproducing the index", "",
             "From the project root run `python3 scripts/correspondence.py /path/to/unpacked-paper` "
             "with the source tree containing `main.tex` and `sections/`. "

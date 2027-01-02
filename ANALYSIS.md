@@ -1,6 +1,6 @@
 # Growth, planar asymptotics and density at the median
 
-[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Proof guide](GUIDE.md) · [Statement index](Claims.md)
+[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Proof guide](GUIDE.md) · [Statement index](CORRESPONDENCE.md)
 
 [Growth rates](#which-growth-rates-are-possible) · [Planar case](#why-is-the-planar-case-special) · [Density limits](#what-does-the-quantile-limit-say-about-density) · [Oscillating density](#what-if-the-density-keeps-oscillating)
 
