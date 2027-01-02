@@ -97,7 +97,7 @@
     },
     {
       "id": "InteriorSchauderHalf",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "SchauderKernelReduction",
         "SchauderFrozenMetric",
@@ -109,7 +109,7 @@
     },
     {
       "id": "InteriorSchauderModulus",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "SchauderKernelReduction",
         "SchauderFrozenMetric",
@@ -178,7 +178,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus"
       ]
     },
@@ -206,7 +206,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus"
       ]
     },
@@ -337,7 +337,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus"
       ]
     },
@@ -352,7 +352,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus"
       ]
     },
@@ -454,7 +454,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus",
         "TransportData"
       ]
@@ -471,7 +471,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus",
         "TransportData"
       ]
@@ -488,7 +488,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus",
         "EntireAlexandrovMeasure",
         "TransportData"
@@ -506,7 +506,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus",
         "TransportData"
       ]
@@ -522,7 +522,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus",
         "StrictInteriorTwo"
       ]
@@ -538,7 +538,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus",
         "StrictInteriorTwo"
       ]
@@ -554,7 +554,7 @@
         "AlexandrovZeroComparison",
         "AlexandrovDirichlet",
         "AlexandrovInteriorHalf",
-        "SchauderHalfFromModulus",
+        "InteriorSchauderHalf",
         "InteriorSchauderModulus",
         "StrictInteriorTwo"
       ]

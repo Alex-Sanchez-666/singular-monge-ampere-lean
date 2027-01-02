@@ -155,6 +155,9 @@ def law_versions(decl, report):
         if base.endswith("_schauder"):
             prev = base
             base = base.removesuffix("_schauder")
+        if base.endswith("_linear"):
+            prev = base
+            base = base.removesuffix("_linear")
         old = signature(prev)
         if base == "median_contrast":
             old = old.replace("∀ (u p : E → ℝ) (X : Set E),\n      ConvexOn ℝ (ball (0:E) 1) u →",
@@ -166,16 +169,16 @@ def law_versions(decl, report):
         expected = re.sub(r"\bu\b", "(rankPotential μ P)", old)
         require(expected.split() == signature(n).split(), "changed law application " + n)
         def priority(key):
-            for i, suffix in enumerate(("_schauder", "_dirichlet", "_variance")):
+            for i, suffix in enumerate(("_linear", "_schauder", "_dirichlet", "_variance")):
                 if key.endswith(suffix + "_from_law"):
                     return i
-            return 3
+            return 4
         if base not in result or priority(n) < priority(result[base]):
             result[base] = n
-    for suffix in ("_variance", "_dirichlet", "_schauder"):
+    for suffix in ("_variance", "_dirichlet", "_schauder", "_linear"):
         require(sum(n.endswith(suffix + "_from_law") for n in types) == 4,
                 "missing earlier law versions")
-    require(sum(n.endswith("_schauder_from_law") for n in result.values()) == 4,
+    require(sum(n.endswith("_linear_from_law") for n in result.values()) == 4,
             "missing Schauder law versions")
     inventory_rows = Path("PHASE2.md").read_text().splitlines()
     expected_names = {line.split("]")[0][3:] for line in inventory_rows
@@ -213,24 +216,24 @@ def render(paper):
     require(newer.read_text().startswith(types.read_text()), "changed baseline signatures")
     updated = {}
     for i, line in enumerate(new_lines, 1):
-        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded|brunn|spherical|variance|dirichlet|schauder)\b", line)
+        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded|brunn|spherical|variance|dirichlet|schauder|linear)\b", line)
         if m and m[1] in dict(lines):
             updated[m[1]] = (m[1] + "_" + m[2], i)
     require(len(updated) == 33, "missing strengthened signature")
     for name in updated:
-        for suffix in ("_schauder", "_dirichlet", "_variance", "_spherical", "_brunn", "_expanded", "_intrinsic", "_proved"):
+        for suffix in ("_linear", "_schauder", "_dirichlet", "_variance", "_spherical", "_brunn", "_expanded", "_intrinsic", "_proved"):
             if "P21481." + name + suffix in decl:
                 require(updated[name][0] == name + suffix, "missing latest reduction")
                 break
-    require(sum(n.endswith("_schauder") for n, _ in updated.values()) == 11,
+    require(sum(n.endswith("_linear") for n, _ in updated.values()) == 12,
             "missing Schauder applications")
-    for suffix, count in (("_expanded", 18), ("_brunn", 17), ("_spherical", 13), ("_variance", 19), ("_dirichlet", 14)):
+    for suffix, count in (("_expanded", 18), ("_brunn", 17), ("_spherical", 13), ("_variance", 19), ("_dirichlet", 14), ("_schauder", 11)):
         require(sum(any(line.startswith("@P21481." + name + suffix + " ") for line in new_lines)
                     for name in updated) == count,
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 540 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 563 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     laws = law_versions(decl, new_lines)
     starts = dict(lines)
@@ -243,41 +246,11 @@ def render(paper):
         path, line = decl["P21481." + name]
         old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
         if name == "replacement_supremum":
-            key = "P21481.schauder_half_of_modulus"
+            key = "P21481.interior_schauder_proved"
             path, line = decl[key]
-            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Relation between estimates]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [scope](PHASE2.md#schauder-estimates)")
-            key = "P21481.schauder_estimates_of_kernel"
-            path, line = decl[key]
-            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Reduction to averages]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [remaining estimates](PHASE2.md#averaging-the-hessian)")
-            key = "P21481.schMetric_exists"
-            path, line = decl[key]
-            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Frozen metric]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [construction](PHASE2.md#the-frozen-metric)")
-            key = "P21481.schKernel_family"
-            path, line = decl[key]
-            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Normalized kernel]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [construction](PHASE2.md#normalizing-the-kernel)")
-            key = "P21481.schKernel_pair"
-            path, line = decl[key]
-            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Two-center estimate]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [construction](PHASE2.md#comparing-nearby-centers)")
-            key = "P21481.schFrozen_average"
-            path, line = decl[key]
-            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Hessian average]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [construction](PHASE2.md#bounding-the-average-hessian)")
-            key = "P21481.schRadius_bound"
-            path, line = decl[key]
-            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Differentiated kernel]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [construction](PHASE2.md#differentiating-the-kernel)")
+            idx = next(i for i, t in enumerate(new_lines, 1) if t.lstrip("@").startswith(key + " "))
+            old += (f"<br>[Both Schauder estimates]({path}#L{line}) · [type]({newer}#L{idx})"
+                    " · [proof outline](PHASE2.md#schauder-estimates)")
         if name == "realize_fast":
             key = "P21481.alexandrov_dirichlet_proved"
             path, line = decl[key]

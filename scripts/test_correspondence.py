@@ -46,7 +46,7 @@ def run(paper):
     reject("missing continuation signature", Path("verification/phase1-types.txt"),
            "@P21481.ray_continuation", "@P21481.missing", "unexpected Lean type report")
     reject("stale growth application", Path("verification/phase2-types.txt"),
-           "@P21481.liouville_schauder", "@P21481.missing", "missing latest reduction")
+           "@P21481.liouville_linear", "@P21481.missing", "missing latest reduction")
     reject("missing first ball reduction", Path("verification/phase2-types.txt"),
            "@P21481.ball_lemma_expanded", "@P21481.missing", "missing earlier applications")
     reject("missing spherical modes", Path("verification/phase2-types.txt"),
@@ -105,6 +105,13 @@ def run(paper):
            "@P21481.schRadius_bound", "@P21481.missing", "incomplete phase 2 signature report")
     reject("missing Hessian exchange", Path("verification/phase2-types.txt"),
            "@P21481.schCross_transfer", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing Schauder proof", Path("verification/phase2-types.txt"),
+           "P21481.interior_schauder_proved", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing integral derivative", Path("verification/phase2-types.txt"),
+           "@P21481.schRadius_diff", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("weakened linear estimate application", Path("P21481/TangentLinearEstimates.lean"),
+           "∃ e > (0:ℝ), ∃ C > (0:ℝ)", "∃ e ≥ (0:ℝ), ∃ C > (0:ℝ)",
+           "changed law application median_contrast_linear_from_law")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

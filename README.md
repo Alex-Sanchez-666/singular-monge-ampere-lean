@@ -4,7 +4,9 @@
 
 [Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 2 is in progress.** [Existence and uniqueness](P21481/RankTransportExistence.lean) of the normalized transport potential now hold for every target probability law, without moment assumptions. The [paper index](CORRESPONDENCE.md) links all 18 applications to proofs starting from the law. The [remaining assumptions](PHASE2.md#work-order) concern interior regularity. Both Schauder estimates now reduce to [bounds on weighted averages of the Hessian](PHASE2.md#averaging-the-hessian). [Dirichlet existence](PHASE2.md#dirichlet-existence) is proved for arbitrary bounded open convex domains. The [scalar Brascamp–Lieb inequality](PHASE2.md#scalar-variance) is now proved and applied in all 19 statements that used it.
+**Phase 2 is in progress.** Both [linear Schauder estimates](PHASE2.md#schauder-estimates) are proved and applied. Two nonlinear regularity inputs remain open, the [Alexandrov interior estimate](P21481/AlexandrovInteriorHalf.lean) and [interior C² regularity for strictly convex solutions](P21481/StrictInteriorTwo.lean). The [work plan](PHASE2.md#work-order) also tracks the final manuscript review and independent replay.
+
+The [normalized transport potential](P21481/RankTransportExistence.lean) exists and is unique for every target probability law, without moment assumptions. The [paper index](CORRESPONDENCE.md) links all 18 applications to proofs starting from the law. Other completed inputs include [Dirichlet existence](PHASE2.md#dirichlet-existence) and the [scalar Brascamp–Lieb inequality](PHASE2.md#scalar-variance).
 
 [What has been proved](PHASE2.md#what-has-changed) · [Second differentiability](P21481/ExpansionProof.lean) · [Weak continuity](P21481/EntireWeakLimit.lean) · [Stability on balls](P21481/BallStabilityProof.lean) · [Comparison](P21481/ZeroComparisonProof.lean#L81) · [Slope decomposition](P21481/ContactSumProof.lean#L73)
 
@@ -27,7 +29,7 @@ Every slope at zero belongs to every one of these sets. The upper bound forces a
 | Result | What to look for | Lean |
 |---|---|---|
 | [1.1 · Local regularity](REVIEW.md#the-four-theorems-in-the-introduction) | Counting the long axes of sections gives the sharp diameter estimate. | [Statement](P21481/Reduction.lean#L20) · [Proof](P21481/LongAxes.lean#L71) |
-| [1.2 · Growth and rigidity](ANALYSIS.md#which-growth-rates-are-possible) | Entire solutions obey a radial estimate or grow faster along a limiting plane. The profile convergence statement concerns the exact equation. | [Alternatives](P21481/NormalizedAlternatives.lean#L12) · [Reduced hypotheses](P21481/GrowthSchauder.lean) |
+| [1.2 · Growth and rigidity](ANALYSIS.md#which-growth-rates-are-possible) | Entire solutions obey a radial estimate or grow faster along a limiting plane. The profile convergence statement concerns the exact equation. | [Alternatives](P21481/NormalizedAlternatives.lean#L12) · [Reduced hypotheses](P21481/GrowthLinearEstimates.lean) |
 | [1.3 · The median and its scale](CORRESPONDENCE.md#main-theorems) | Local density control transfers the estimate to transport. The median is unique and central regions have diameter of order $r^{1/d}$. | [Statement](P21481/MedianScale.lean#L9) · [Scale](P21481/MedianFromLaw.lean#L11) · [Full support](P21481/FullSupportFromLaw.lean#L11) |
 | [1.4 · Range of the distribution function](GUIDE.md#a-short-proof-tour) | At a boundary median, the missing ranks are the intersection of the open unit ball and the outer normal cone. | [Topology](P21481/RangeTopology.lean#L14) · [From the law](P21481/RangeFromLaw.lean#L13) |
 
@@ -50,7 +52,7 @@ Start with the [probability law and density](P21481/RangeFromLaw.lean#L13). The 
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, twenty-one increments](PHASE2.md) | 216 new modules and root against verified phase 1 objects | [3,304](verification/phase2-axioms.txt) | [71 unchanged and 469 new signatures](verification/phase2-types.txt) |
+| [Phase 2, twenty-two increments](PHASE2.md) | 224 new modules and root against verified phase 1 objects | [3,327](verification/phase2-axioms.txt) | [71 unchanged and 492 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 

@@ -19,7 +19,7 @@
 | [Spherical harmonic separation](P21481/SphericalSeparationProof.lean) | [Test the angular Laplacian on powers](P21481/PowerAngularPair.lean) and correct the first nonzero moment to obtain an eigenfunctional. | 13 statements across [modes](P21481/ModesSpherical.lean), [growth](P21481/GrowthSpherical.lean), [median](P21481/MedianSpherical.lean) and [planar asymptotics](P21481/PlaneSpherical.lean) |
 | [Scalar Brascamp–Lieb](P21481/ScalarBLProof.lean) | Bound the variance by a midpoint cost and [compute its limit](#scalar-variance). | 19 statements including [vector variance](P21481/VectorBL.lean), [the ball lemma](P21481/BallBL.lean) and [growth](P21481/GrowthBL.lean) |
 | [Zero-boundary Dirichlet existence](P21481/DirichletProof.lean) | [Minimize a functional on slope space](#dirichlet-existence) and identify the slope image measure by testing both signs of each variation. | 14 statements, including [fast growth](P21481/FastDirichlet.lean), [replacement](P21481/ReplacementDirichlet.lean) and [rigidity](P21481/GrowthDirichlet.lean) |
-| [Redundant half-ball estimate](P21481/SchauderReduction.lean) | [Rescaling](#schauder-estimates) derives the half-ball bound from the modulus estimate where both were assumed. | 11 statements across [growth](P21481/GrowthSchauder.lean), [median estimates](P21481/MedianSchauder.lean) and [planar asymptotics](P21481/PlaneSchauder.lean) |
+| [Both linear Schauder estimates](P21481/SchauderProof.lean) | [Freeze the coefficients](#schauder-estimates) and compare averages at different scales and centers. | 12 statements across [replacement](P21481/ReplacementLinearEstimates.lean), [growth](P21481/GrowthLinearEstimates.lean), [median estimates](P21481/MedianLinearEstimates.lean) and [planar asymptotics](P21481/PlaneLinearEstimates.lean) |
 
 Four [median results](P21481/MedianExpansion.lean) use both the slope decomposition and zero-boundary comparison. The contrast result also uses the measure construction. The two fast growth statements each use both continuity results. The twelve rows account for **33 stronger statements**. A single statement may use several inputs. Expansion on subspaces and on their subspaces counts once per statement. Read the remaining hypotheses in each signature. In particular the existence of a suitable transport and its uniqueness are separate questions.
 
@@ -30,24 +30,24 @@ The [source comparison](scripts/check_reductions.py) checks that deleting just t
 1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Existence and uniqueness are proved for arbitrary target probability laws. All 18 transport applications now have versions starting directly from the law.
 2. **Comparison and measures.** Zero-boundary comparison is proved. The whole-space measure is constructed. Weak continuity on the whole space and fixed-measure stability on balls are proved. The [Dirichlet problem](#dirichlet-existence) is solved for the prescribed neighborhood data.
 3. **Projected equation.** Second expansion is proved, including on subspaces. Open-set Brunn–Minkowski is proved for the stated containing set. The scalar inequality is proved and the vector variance lemma now follows without an external variance estimate.
-4. **Regularity and growth.** Prove the Alexandrov interior estimate and the [unit-ball Schauder estimate](#schauder-estimates). Spherical separation and Dirichlet existence are available. Check the planar regularity input separately. Preserve the threshold before the solution and the density scale.
+4. **Regularity and growth.** Both [linear Schauder estimates](#schauder-estimates) are proved. The remaining inputs are [Alexandrov interior regularity](P21481/AlexandrovInteriorHalf.lean) and [interior C² regularity for strictly convex solutions](P21481/StrictInteriorTwo.lean). Preserve the threshold before the solution and the density scale.
 5. **Integration.** For each entry, compare the stronger type with its phase 1 counterpart, check its concrete objects, compile the affected closure and inspect axiom dependencies. Finish with an isolated build and manuscript review.
 
 The order is a work plan. Independent inputs can proceed together. A new result counts only after its Lean proof and its application have been verified. Original theorem hypotheses on measures, dimensions and domains remain in force.
 
 ## Schauder estimates
 
-The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **Both estimates remain open.** We proved that the second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).
+The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).
 
 For a ball of center $x$ and radius $s>0$, put $v(p)=u(x+sp)$. The [chain rule](P21481/SchauderScale.lean) multiplies the gradient by $s$ and the Hessian by $s^2$. The equation is homogeneous, and the normalized distance in the coefficient bound becomes the distance between points in the unit ball. The [scaled estimate](P21481/SchauderScaledEstimate.lean) therefore uses one constant chosen at radius one, before choosing the ball or the solution. It controls both scaled derivatives and the half-Hölder oscillation of the scaled Hessian.
 
-Eleven statements and their four [versions starting from the law](P21481/TangentSchauder.lean) already included the modulus estimate. They now omit the half-ball hypothesis. The [replacement estimate](P21481/ReplacementDirichlet.lean) only assumed the half-ball bound, so it keeps that weaker hypothesis.
+Eleven statements and their four [versions starting from the law](P21481/TangentLinearEstimates.lean) now omit both Schauder inputs. The [replacement estimate](P21481/ReplacementLinearEstimates.lean) drops its sole Schauder input. The suffixes `_linear` and `_linear_from_law` identify these versions.
 
 ### Averaging the Hessian
 
-For the unit ball write $H=D^2u$ and $J$ for a bound on $|u|$. The [new implication](P21481/SchauderKernelReduction.lean) reduces both Schauder estimates to [three bounds for a family of nonnegative averaging kernels](P21481/SchauderKernel.lean). Each kernel has mass one and is supported within distance $r$ of its center. Constants must be uniform over the solutions and coefficient fields in the unit estimate.
+For the unit ball write $H=D^2u$ and $J$ for a bound on $|u|$. The [kernel reduction](P21481/SchauderKernelReduction.lean) reduces both Schauder estimates to [three bounds for a family of nonnegative averaging kernels](P21481/SchauderKernel.lean). Each kernel has mass one and is supported within distance $r$ of its center. Constants must be uniform over the solutions and coefficient fields in the unit estimate.
 
-**Still open.** Construct the kernels and check the following estimates. Write $A(x,r)$ for the weighted average of $H$ and let $M$ bound the norm of $H$ pointwise on the ball of integration.
+**Three estimates used in the proof.** Write $A(x,r)$ for the weighted average of $H$ and let $M$ bound the norm of $H$ pointwise on the ball of integration.
 
 1. Bound $r^2 ‖A(x,r)‖$ by a constant times $J$.
 2. Bound the norm of the radius derivative of $A(x,r)$ by a constant times $M/\sqrt r$.
@@ -131,7 +131,9 @@ $$
 \left\|\int (\partial_r k_{x,r})D^2u\,d\mu\right\|\leq \frac{CM}{2\sqrt r}.
 $$
 
-To finish the [radius derivative estimate](P21481/SchauderFrozenAverage.lean), it remains to justify moving the derivative through the integral with only local regularity of $u$.
+### Passing the derivative through the integral
+
+The Hessian is continuous on a [slightly larger closed ball](P21481/SchauderCompactDiff.lean) because the solution is locally twice continuously differentiable at every point of the original compact ball. For radii near $r$, the kernel and its radius derivative vanish outside this larger ball. [Joint continuity](P21481/SchauderRadiusContinuous.lean) gives a uniform bound on the product of a compact radius interval and this ball. A constant times the indicator of the ball is therefore an integrable majorant. [Differentiation under the integral](P21481/SchauderProof.lean) gives the required estimate on the derivative of the average and completes both Schauder proofs.
 
 ## Dirichlet existence
 
@@ -206,7 +208,7 @@ Suppose two convex potentials $u,v$ vanish at zero and their gradients push the 
 
 Normalization at zero and [local Lipschitz estimates](P21481/RankLocalLipschitz.lean) now give [a convergent subsequence](P21481/RankSubsequence.lean) on the open ball. At almost every rank, [every cluster point of the gradients](P21481/RankGradientLimit.lean) must equal the gradient of the limiting potential. [Bounded continuous tests](P21481/RankLimitLaw.lean) identify the pushforward without a moment bound. The [combined theorem](P21481/RankTransportExistence.lean) includes uniqueness on the open ball.
 
-**Applications.** For absolutely continuous targets, the [two gradient maps](P21481/RankPotentialLaw.lean) are inverse almost everywhere. This file also proves the three region and median laws. The 15 density applications start from a probability law and its density in [median estimates](P21481/MedianFromLaw.lean), [full support](P21481/FullSupportFromLaw.lean), [range and contours](P21481/RangeFromLaw.lean) and [tangent laws](P21481/TangentSchauder.lean). The last four retain their analytic assumptions. In the small oscillation theorem both constants precede the choice of probability law. The [index checker](scripts/correspondence.py) compares the 15 statements with the earlier versions after substituting the constructed potential. These changes overlap the reductions above.
+**Applications.** For absolutely continuous targets, the [two gradient maps](P21481/RankPotentialLaw.lean) are inverse almost everywhere. This file also proves the three region and median laws. The 15 density applications start from a probability law and its density in [median estimates](P21481/MedianFromLaw.lean), [full support](P21481/FullSupportFromLaw.lean), [range and contours](P21481/RangeFromLaw.lean) and [tangent laws](P21481/TangentLinearEstimates.lean). The last four still require the Alexandrov interior estimate. In the small oscillation theorem both constants precede the choice of probability law. The [index checker](scripts/correspondence.py) compares the 15 statements with the earlier versions after substituting the constructed potential. These changes overlap the reductions above.
 
 ## Baseline inventory
 

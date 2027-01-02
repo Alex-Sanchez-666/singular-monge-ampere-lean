@@ -2350,3 +2350,11 @@ import P21481.SchauderCrossTransfer
 import P21481.SchauderRadiusArithmetic
 import P21481.SchauderRadiusTransfer
 import P21481.SchauderRadiusBound
+import P21481.SchauderCompactDiff
+import P21481.SchauderRadiusContinuous
+import P21481.SchauderProof
+import P21481.GrowthLinearEstimates
+import P21481.MedianLinearEstimates
+import P21481.PlaneLinearEstimates
+import P21481.TangentLinearEstimates
+import P21481.ReplacementLinearEstimates
