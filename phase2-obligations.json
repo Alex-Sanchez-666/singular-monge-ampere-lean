@@ -105,6 +105,14 @@
       ]
     },
     {
+      "id": "SectionNormalizedReplacements",
+      "status": "resolved",
+      "dependencies": [
+        "SectionNormalization",
+        "SectionFrozenDifferences"
+      ]
+    },
+    {
       "id": "AlexandrovInteriorHalf",
       "status": "pending",
       "dependencies": [
@@ -115,7 +123,8 @@
         "SectionUniformCut",
         "SectionNormalization",
         "SectionConstantBlowup",
-        "SectionFrozenDifferences"
+        "SectionFrozenDifferences",
+        "SectionNormalizedReplacements"
       ]
     },
     {
@@ -246,7 +255,8 @@
         "SectionUniformCut",
         "SectionNormalization",
         "SectionConstantBlowup",
-        "SectionFrozenDifferences"
+        "SectionFrozenDifferences",
+        "SectionNormalizedReplacements"
       ]
     },
     {

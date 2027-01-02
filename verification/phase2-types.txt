@@ -9818,3 +9818,164 @@ P21481.interior_schauder_proved : ∀ (E : Type u_1) [inst : NormedAddCommGroup 
                                                                     ENNReal.ofReal (f x) * μ A) ∧
                                                               (N ≤ i →
                                                                 ∀ y ∈ P21481.interiorCut D u x p (h * θ ^ (i + 1)), ⋯)
+@P21481.section_nested_ball : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ} {x p : E} {h r : ℝ} (L : E ≃ₗ[ℝ] E) {θ : ℝ},
+  0 < θ →
+    θ ≤ 1 →
+      x ∈ P21481.interiorCut D u x p h →
+        p ∈ P21481.slopes D u x →
+          ConvexOn ℝ (P21481.interiorCut D u x p h) (P21481.sectionTilt u p (u x - inner ℝ p x + h)) →
+            Metric.ball 0 r ⊆ ⇑(P21481.cutChart L (-L x)) '' P21481.interiorCut D u x p h →
+              Metric.ball 0 (θ * r) ⊆ ⇑(P21481.cutChart L (-L x)) '' P21481.interiorCut D u x p (h * θ)
+@P21481.section_frozen_chart : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (L : E ≃ₗ[ℝ] E) (c : E) {k : ℝ},
+  0 < k →
+    IsOpen D →
+      P21481.ZeroBoundaryConvex D u →
+        Bornology.IsBounded (⇑(P21481.cutChart L c) '' D) →
+          (∀ A ⊆ D, MeasurableSet A → μ (P21481.slopeImage D u A) = ENNReal.ofReal k * μ A) →
+            have T := P21481.cutChart L c;
+            have t := P21481.volumeFactor L ^ (2 / ↑(Module.finrank ℝ E));
+            have V := fun y => t * u (T.symm y);
+            IsOpen (⇑T '' D) ∧
+              P21481.ZeroBoundaryConvex (⇑T '' D) V ∧
+                StrictConvexOn ℝ (⇑T '' D) V ∧
+                  ∀ A ⊆ ⇑T '' D, MeasurableSet A → μ (P21481.slopeImage (⇑T '' D) V A) = ENNReal.ofReal k * μ A
+@P21481.section_pair_geometry : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {a : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    ∀ (b : ℝ),
+      ∃ m M δ,
+        0 < m ∧
+          0 < M ∧
+            0 < δ ∧
+              ∀ (D : Set E) (u f : E → ℝ) (x p : E) (h θ : ℝ),
+                p ∈ P21481.slopes D u x →
+                  0 < h →
+                    0 < θ →
+                      θ ≤ 1 →
+                        have S := P21481.interiorCut D u x p h;
+                        have V := P21481.sectionTilt u p (u x - inner ℝ p x + h);
+                        IsOpen S →
+                          Bornology.IsBounded S →
+                            x ∈ S →
+                              P21481.ZeroBoundaryConvex S V →
+                                (∀ y ∈ S, a ≤ f y ∧ f y ≤ b) →
+                                  (∀ A ⊆ S,
+                                      MeasurableSet A →
+                                        μ (P21481.slopeImage S V A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                    ∃ L,
+                                      have T := P21481.cutChart L (-L x);
+                                      have d := ↑(Module.finrank ℝ E);
+                                      have t := P21481.volumeFactor L ^ (2 / d);
+                                      have U := ⇑T '' P21481.interiorCut D u x p (h * θ);
+                                      T x = 0 ∧
+                                        Metric.ball 0 (θ * δ) ⊆ U ∧
+                                          U ⊆ ⇑T '' S ∧ ⇑T '' S ⊆ Metric.ball 0 (2 * d + 1) ∧ m ≤ t * h ∧ t * h ≤ M
+@P21481.section_chart_error : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {D : Set E} {u : E → ℝ} {h : ℝ}
+  (T : E ≃ₜ E) {v : E → ℝ} {t l M e : ℝ},
+  0 ≤ h →
+    0 < t →
+      t * h ≤ M →
+        (∀ y ∈ D, |u y + h - (v y + l)| ≤ e * h) →
+          ∀ z ∈ ⇑T '' D, |t * u (T.symm z) + t * h - (t * v (T.symm z) + t * l)| ≤ |e| * M
+@P21481.section_pair_transport : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {D A : Set E} {u : E → ℝ} {x : E} {h r : ℝ} [Nontrivial E]
+  [inst_4 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {v : E → ℝ}
+  {k l m M e : ℝ},
+  0 < h →
+    0 < k →
+      IsOpen D →
+        IsOpen A →
+          P21481.ZeroBoundaryConvex D u →
+            P21481.ZeroBoundaryConvex A v →
+              (∀ B ⊆ D, MeasurableSet B → μ (P21481.slopeImage D u B) = ENNReal.ofReal k * μ B) →
+                (∀ B ⊆ A, MeasurableSet B → μ (P21481.slopeImage A v B) = ENNReal.ofReal k * μ B) →
+                  (∀ y ∈ A, |u y + h - (v y + l)| ≤ e * h) →
+                    (∃ L,
+                        have T := P21481.cutChart L (-L x);
+                        have d := ↑(Module.finrank ℝ E);
+                        have t := P21481.volumeFactor L ^ (2 / d);
+                        T x = 0 ∧
+                          Metric.ball 0 r ⊆ ⇑T '' A ∧
+                            ⇑T '' A ⊆ ⇑T '' D ∧ ⇑T '' D ⊆ Metric.ball 0 (2 * d + 1) ∧ m ≤ t * h ∧ t * h ≤ M) →
+                      P21481.FrozenSectionPair μ x D A u v k h l r m M (|e| * M)
+@P21481.section_normalized_replacements : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {s R a b : ℝ} [Nontrivial E]
+  [inst_4 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      0 < s →
+        0 < R →
+          ∃ θ δ ρ m M,
+            0 < θ ∧
+              θ < 1 ∧
+                0 < δ ∧
+                  0 < ρ ∧
+                    0 < m ∧
+                      0 < M ∧
+                        ∀ (H : ℝ),
+                          0 ≤ H →
+                            ∃ N e,
+                              Summable e ∧
+                                ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                                  IsOpen D →
+                                    Metric.ball z s ⊆ D →
+                                      D ⊆ Metric.ball z R →
+                                        P21481.ZeroBoundaryConvex D u →
+                                          (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                                            (∀ A ⊆ D,
+                                                MeasurableSet A →
+                                                  μ (P21481.slopeImage D u A) =
+                                                    ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                              (∀ y ∈ D, ∀ x ∈ D, |f y - f x| ≤ H * √‖y - x‖) →
+                                                ∀ x ∈ Metric.ball z (s / 2),
+                                                  ∀ p ∈ P21481.slopes D u x,
+                                                    ∀ (h : ℝ),
+                                                      0 < h →
+                                                        h ≤ δ →
+                                                          ∃ w,
+                                                            ∀ (i : ℕ),
+                                                              N ≤ i →
+                                                                P21481.FrozenSectionPair μ x
+                                                                  (P21481.interiorCut D u x p (h * θ ^ i))
+                                                                  (P21481.interiorCut D u x p (h * θ ^ (i + 1))) (w i)
+                                                                  (w (i + 1)) (f x) (h * θ ^ i) (h * θ ^ (i + 1)) ρ m M
+                                                                  (e i)
+@P21481.section_symmetric_error : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {u : E → ℝ} {x : E} {r : ℝ} {v : E → ℝ}
+  {c d e : ℝ},
+  (∀ y ∈ Metric.ball 0 r, |u y + c - (v y + d)| ≤ e) →
+    x ∈ Metric.ball 0 r → |u x + u (-x) - 2 * u 0 - (v x + v (-x) - 2 * v 0)| ≤ 4 * e
+@P21481.section_directional_comparison : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {u : E → ℝ} {x : E} {r : ℝ}
+  {v : E → ℝ} {c d e B t α β : ℝ},
+  (∀ y ∈ Metric.ball 0 r, |u y + c - (v y + d)| ≤ e) →
+    x ∈ Metric.ball 0 r →
+      0 < t →
+        |u x + u (-x) - 2 * u 0 - α * t ^ 2| ≤ B * t ^ 3 →
+          |v x + v (-x) - 2 * v 0 - β * t ^ 2| ≤ B * t ^ 3 → |α - β| ≤ 4 * e / t ^ 2 + 2 * B * t
+@P21481.section_pair_second_test : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {D A : Set E} {u : E → ℝ} {x : E} {h r : ℝ} [inst_3 : MeasurableSpace E]
+  (μ : MeasureTheory.Measure E) {v : E → ℝ} {k l m M e : ℝ},
+  P21481.FrozenSectionPair μ x D A u v k h l r m M e →
+    ∃ L,
+      have T := P21481.cutChart L (-L x);
+      have d := ↑(Module.finrank ℝ E);
+      have t := P21481.volumeFactor L ^ (2 / d);
+      have U := fun y => t * u (T.symm y);
+      have V := fun y => t * v (T.symm y);
+      T x = 0 ∧
+        Metric.ball 0 r ⊆ ⇑T '' A ∧
+          ⇑T '' A ⊆ ⇑T '' D ∧
+            ⇑T '' D ⊆ Metric.ball 0 (2 * d + 1) ∧
+              m ≤ t * h ∧
+                t * h ≤ M ∧
+                  P21481.FrozenSectionModel μ (⇑T '' D) U k ∧
+                    P21481.FrozenSectionModel μ (⇑T '' A) V k ∧
+                      ∀ y ∈ Metric.ball 0 r,
+                        |U y + U (-y) - 2 * U 0 - (V y + V (-y) - 2 * V 0)| ≤ 4 * e ∧
+                          ∀ (q B α β : ℝ),
+                            0 < q →
+                              |U y + U (-y) - 2 * U 0 - α * q ^ 2| ≤ B * q ^ 3 →
+                                |V y + V (-y) - 2 * V 0 - β * q ^ 2| ≤ B * q ^ 3 → |α - β| ≤ 4 * e / q ^ 2 + 2 * B * q

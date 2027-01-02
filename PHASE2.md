@@ -118,6 +118,14 @@ $$
 
 The starting index and the sequence of bounds are uniform in the domain, solution, base point, supporting slope and starting height. Passing from this function estimate to estimates on Hessians remains open.
 
+**Two successive sections in one chart.** For every sufficiently large $i$, [one affine map](P21481/SectionNormalizedReplacements.lean) sends the base point to zero and both sections into a fixed ball. If the normalized outer section contains the ball of radius $\delta$, convexity gives a [common inner ball](P21481/SectionNestedBall.lean).
+
+$$
+B_{\theta\delta}(0)\subset T_i(S_{i+1})\subset T_i(S_i)\subset B_{2d+1}(0).
+$$
+
+The map may depend on the pair. Both [transformed solutions](P21481/SectionPairTransport.lean) have the same constant density, and the normalized errors after restoring heights admit a uniform summable bound $E_i$. The [centered second differences](P21481/SectionPairSecondTest.lean) then differ by at most $4E_i$ throughout the common ball. If each second difference at step $q$ admits a quadratic approximation with remainder at most $Bq^3$, its directional coefficient differs from the other by at most $4E_i/q^2+2Bq$. Proving such remainder bounds for the constant-density solutions remains open.
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).
