@@ -74,7 +74,19 @@ $$
 \leq \frac{K^2}{a^2}\|v\|^2.
 $$
 
-Thus the region $q(v)<1$ lies inside the unit ball and contains the ball of radius $a/K$. Changing the coefficient by $\delta$ in operator norm changes the inverse by at most $\delta/a^2$. Normalization, comparison of the resulting averages and the integration by parts estimates remain open.
+Thus the region $q(v)<1$ lies inside the unit ball and contains the ball of radius $a/K$. Changing the coefficient by $\delta$ in operator norm changes the inverse by at most $\delta/a^2$.
+
+### Normalizing the kernel
+
+Choose a [smooth cutoff](P21481/SchauderProfile.lean) $f$ equal to one on $[0,1/2]$ and zero on $[1,\infty)$. Write $F_x(v)=f(q_x(v))$. The [mass](P21481/SchauderMass.lean) $Z_x$ of $F_x$ is at least the volume of the ball of radius $a/(2K)$, independently of the center. For every $r>0$ define
+
+$$
+k_{x,r}(w)=\frac{F_x((w-x)/r)}{r^d Z_x}.
+$$
+
+[Translation and dilation](P21481/SchauderDilation.lean) give integral one. The [same family](P21481/SchauderKernelFamily.lean) works at every radius. Each kernel is nonnegative and vanishes outside the closed ball of radius $r$ about $x$. Its product with the Hessian is [integrable](P21481/SchauderDilationLocal.lean) using only continuity on that ball.
+
+Three estimates remain here. Compare kernels at nearby centers, bound the averaged Hessian by integrating twice by parts, and control its derivative with respect to the radius.
 
 ## Dirichlet existence
 

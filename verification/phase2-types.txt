@@ -7817,3 +7817,83 @@ P21481.pl_power_limit : ∀ (x : ℝ), Filter.Tendsto (fun n => P21481.plPower n
                       ∀ (v : E),
                         L (P21481.schRank (B v) (B v)) = inner ℝ (B v) v ∧
                           ‖v‖ ^ 2 ≤ K ^ 2 / a * inner ℝ (B v) v ∧ inner ℝ (B v) v ≤ ‖v‖ ^ 2 / a
+@P21481.schProfile_smooth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (c : ℝ)
+  (B : E →L[ℝ] E), ContDiff ℝ 2 (P21481.schProfile c B)
+@P21481.schProfile_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {c : ℝ}
+  {B : E →L[ℝ] E}, (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad c B v) → ∀ {v : E}, 1 ≤ ‖v‖ → P21481.schProfile c B v = 0
+@P21481.schProfile_one : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {a K : ℝ}
+  {B : E →L[ℝ] E},
+  0 < a →
+    0 < K →
+      (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad (K ^ 2 / a) B v) →
+        (∀ (v : E), inner ℝ (B v) v ≤ ‖v‖ ^ 2 / a) →
+          ∀ {v : E}, ‖v‖ ≤ a / (2 * K) → P21481.schProfile (K ^ 2 / a) B v = 1
+@P21481.schProfile_integrable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {c : ℝ} {B : E →L[ℝ] E},
+  (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad c B v) → MeasureTheory.Integrable (P21481.schProfile c B) μ
+@P21481.schProfile_mass : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {a K : ℝ} {B : E →L[ℝ] E},
+  0 < a →
+    0 < K →
+      (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad (K ^ 2 / a) B v) →
+        (∀ (v : E), inner ℝ (B v) v ≤ ‖v‖ ^ 2 / a) →
+          0 < μ.real (Metric.ball 0 (a / (2 * K))) ∧
+            μ.real (Metric.ball 0 (a / (2 * K))) ≤ ∫ (v : E), P21481.schProfile (K ^ 2 / a) B v ∂μ
+@P21481.schDilation_mass : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {r : ℝ} {f : E → ℝ}, 0 < ∫ (v : E), f v ∂μ → ∀ (x : E), 0 < r → ∫ (w : E), P21481.schDilation μ f x r w ∂μ = 1
+@P21481.schDilation_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : MeasurableSpace E] (μ : MeasureTheory.Measure E) {c r : ℝ} {B : E →L[ℝ] E},
+  (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad c B v) →
+    0 < r → ∀ {x w : E}, w ∉ Metric.closedBall x r → P21481.schDilation μ (P21481.schProfile c B) x r w = 0
+@P21481.schDilation_smooth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : MeasurableSpace E] (μ : MeasureTheory.Measure E) (c : ℝ) (B : E →L[ℝ] E) (x : E) (r : ℝ),
+  ContDiff ℝ 2 (P21481.schDilation μ (P21481.schProfile c B) x r)
+@P21481.schSupported_integrable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {r : ℝ} {F : Type u_2} [inst_6 : NormedAddCommGroup F] {f : E → F} {x : E},
+  ContinuousOn f (Metric.closedBall x r) → (∀ w ∉ Metric.closedBall x r, f w = 0) → MeasureTheory.Integrable f μ
+@P21481.schDilation_local : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {a K r : ℝ} {B : E →L[ℝ] E},
+  0 < a →
+    0 < K →
+      (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad (K ^ 2 / a) B v) →
+        (∀ (v : E), inner ℝ (B v) v ≤ ‖v‖ ^ 2 / a) →
+          0 < r →
+            ∀ {x : E} {H : E → E →L[ℝ] E},
+              ContinuousOn H (Metric.closedBall x r) →
+                have k := P21481.schDilation μ (P21481.schProfile (K ^ 2 / a) B) x r;
+                MeasureTheory.Integrable k μ ∧
+                  ∫ (w : E), k w ∂μ = 1 ∧
+                    (∀ (w : E), 0 ≤ k w) ∧
+                      (∀ w ∉ Metric.closedBall x r, k w = 0) ∧ MeasureTheory.Integrable (fun w => k w • H w) μ
+@P21481.schKernel_family : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {a K : ℝ},
+  0 < a →
+    0 < K →
+      ∀ {L : E → (E →L[ℝ] E) →L[ℝ] ℝ},
+        (∀ x ∈ Metric.ball 0 1, ‖L x‖ ≤ K ∧ ∀ (v : E), a * ‖v‖ ^ 2 ≤ (L x) (((innerSL ℝ) v).smulRight v)) →
+          ∃ B,
+            ∀ x ∈ Metric.ball 0 1,
+              (∀ (v : E), (P21481.schMatrix (L x)) ((B x) v) = v) ∧
+                (∀ (v : E), (B x) ((P21481.schMatrix (L x)) v) = v) ∧
+                  (∀ (v w : E), inner ℝ ((B x) v) w = inner ℝ v ((B x) w)) ∧
+                    (∀ (v : E), ‖(B x) v‖ ≤ ‖v‖ / a) ∧
+                      (L x) (B x) = ↑(Module.finrank ℝ E) ∧
+                        (∀ (v : E),
+                            (L x) (P21481.schRank ((B x) v) ((B x) v)) = inner ℝ ((B x) v) v ∧
+                              ‖v‖ ^ 2 ≤ P21481.schQuad (K ^ 2 / a) (B x) v ∧ inner ℝ ((B x) v) v ≤ ‖v‖ ^ 2 / a) ∧
+                          ∀ (r : ℝ),
+                            0 < r →
+                              ∀ (H : E → E →L[ℝ] E),
+                                ContinuousOn H (Metric.closedBall x r) →
+                                  have k := P21481.schDilation μ (P21481.schProfile (K ^ 2 / a) (B x)) x r;
+                                  MeasureTheory.Integrable k μ ∧
+                                    ∫ (w : E), k w ∂μ = 1 ∧
+                                      (∀ (w : E), 0 ≤ k w) ∧
+                                        (∀ w ∉ Metric.closedBall x r, k w = 0) ∧
+                                          MeasureTheory.Integrable (fun w => k w • H w) μ

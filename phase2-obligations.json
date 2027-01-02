@@ -67,11 +67,19 @@
       "dependencies": []
     },
     {
+      "id": "SchauderKernelMass",
+      "status": "resolved",
+      "dependencies": [
+        "SchauderFrozenMetric"
+      ]
+    },
+    {
       "id": "InteriorSchauderHalf",
       "status": "pending",
       "dependencies": [
         "SchauderKernelReduction",
-        "SchauderFrozenMetric"
+        "SchauderFrozenMetric",
+        "SchauderKernelMass"
       ]
     },
     {
@@ -79,7 +87,8 @@
       "status": "pending",
       "dependencies": [
         "SchauderKernelReduction",
-        "SchauderFrozenMetric"
+        "SchauderFrozenMetric",
+        "SchauderKernelMass"
       ]
     },
     {
