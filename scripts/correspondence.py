@@ -79,9 +79,15 @@ def render(paper):
     rows = [line for line in Path("Claims.md").read_text().splitlines()
             if re.match(r"^\| [^ |]+\.tex \d+ \|", line)]
     require(len(rows) == len(found) == len(ENTRIES) == 39, "statement count changed")
+    types = Path("verification/step12-types.txt")
+    lines = [(m[1], i) for i, line in enumerate(types.read_text().splitlines(), 1)
+             if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
+    require([name for name, _ in lines] == [n for r in ENTRIES for n in r.split()[1:]],
+            "unexpected Lean type report")
+    starts = dict(lines)
     out = ["# From the paper to Lean", "",
            "[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Detailed notes](Claims.md)", "",
-           "The links open the principal declarations. Some statements use several proofs. "
+           "Click a theorem name to open the proof or **type** to read its full Lean signature. Some statements use several proofs. "
            "The detailed notes cover intermediate results and choices of coordinates.", "",
            "| Paper label | Source and line | Lean entry points |", "|---|---|---|"]
     hashes = [f"{sha256(manifest.encode()).hexdigest()}  Lean source manifest ({len(paths)} files)"]
@@ -95,7 +101,7 @@ def render(paper):
         hashes.append(f"{digest}  {label}")
         for name in names:
             path, line = decl["P21481." + name]
-            links.append(f"[{name}]({path}#L{line})")
+            links.append(f"[{name}]({path}#L{line}) ([type]({types}#L{starts[name]}))")
             hashes.append(f"{sha256(path.read_bytes()).hexdigest()}  {path}:{line}")
         out.append(f"| {label} | {loc} | {' · '.join(links)} |")
     require(not found, "unlisted statements")
