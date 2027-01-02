@@ -2,7 +2,7 @@
   "obligations": [
     {
       "id": "OpenBrunnMinkowski",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": []
     },
     {

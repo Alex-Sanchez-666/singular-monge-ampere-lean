@@ -46,9 +46,11 @@ def run(paper):
     reject("missing continuation signature", Path("verification/phase1-types.txt"),
            "@P21481.ray_continuation", "@P21481.missing", "unexpected Lean type report")
     reject("stale growth application", Path("verification/phase2-types.txt"),
-           "@P21481.liouville_expanded", "@P21481.missing", "missing latest reduction")
+           "@P21481.liouville_brunn", "@P21481.missing", "missing latest reduction")
     reject("missing first ball reduction", Path("verification/phase2-types.txt"),
            "@P21481.ball_lemma_expanded", "@P21481.missing", "missing strengthened signature")
+    reject("missing explicit scalar signature", Path("verification/phase2-types.txt"),
+           "P21481.bm_combine :", "P21481.missing :", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

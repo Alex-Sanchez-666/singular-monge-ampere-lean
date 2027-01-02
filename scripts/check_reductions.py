@@ -16,6 +16,9 @@ REMOVED = {
         '(alex : ∀ W : Submodule ℝ E, AlexandrovExpansion (Measure.addHaar : Measure W))',
         '(ae : ∀ W : Submodule ℝ E, AlexandrovExpansion (Measure.addHaar : Measure W))',
         '(alex : ∀ W : Submodule ℝ E, ∀ V : Submodule ℝ W, AlexandrovExpansion (Measure.addHaar : Measure V))'],
+    'OpenBrunnMinkowski': [
+        "(bm' : ∀ W : Submodule ℝ E, ∀ V : Submodule ℝ W, OpenBrunnMinkowski (Measure.addHaar : Measure V))",
+        "(bm : ∀ W : Submodule ℝ E, OpenBrunnMinkowski (Measure.addHaar : Measure W))"],
     'OffOrigin': ['(figalli : ∀ x ∈ ball (0:E) 1, x ≠ 0 → DifferentiableAt ℝ u x)']
 }
 
@@ -40,7 +43,7 @@ def check(directory):
         original = by_name[name]
         for key in keys:
             patterns = [s for s in REMOVED[key] if s in original]
-            assert patterns and (len(patterns) == 1 or key == 'AlexandrovExpansion'), name
+            assert patterns and (len(patterns) == 1 or key in ('AlexandrovExpansion', 'OpenBrunnMinkowski')), name
             for pattern in patterns:
                 assert original.count(pattern) == 1
                 original = original.replace(pattern, '')
@@ -51,11 +54,13 @@ def check(directory):
             suffix = '_intrinsic'
         if 'AlexandrovExpansion' in keys:
             suffix = '_expanded'
+        if 'OpenBrunnMinkowski' in keys:
+            suffix = '_brunn'
         target = name + suffix
         new = by_name.get(target)
         assert original.split() == new.split(), name
         changed += 1
-    assert changed == 30 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 1]
+    assert changed == 30 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 17, 1]
     print(f'{changed} explicit declarations matched after removing {counts}')
 
 if __name__ == "__main__":
