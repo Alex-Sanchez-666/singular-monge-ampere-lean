@@ -1,4 +1,4 @@
-"""Compare the 24 phase 2 declarations with their phase 1 sources."""
+"""Compare the 25 phase 2 declarations with their phase 1 sources."""
 from pathlib import Path
 import re
 import sys
@@ -9,6 +9,8 @@ REMOVED = {
     'AlexandrovZeroComparison': ['(cmp : AlexandrovZeroComparison μ)',
         '(hcmp : AlexandrovZeroComparison (volume : Measure E))'],
     'EntireAlexandrovMeasure': ['(ma : EntireAlexandrovMeasure μ)'],
+    'AlexandrovWeakContinuity': ['(hw : AlexandrovWeakContinuity (volume : Measure E))'],
+    'BallAlexandrovStability': ['(hst : BallAlexandrovStability (volume : Measure E))'],
     'OffOrigin': ['(figalli : ∀ x ∈ ball (0:E) 1, x ≠ 0 → DifferentiableAt ℝ u x)']
 }
 
@@ -34,13 +36,13 @@ def check(directory):
             assert original.count(pattern) == 1
             original = original.replace(pattern, '')
             counts[key] += 1
-        target = name + ('_intrinsic' if name == 'median_contrast' else '_proved')
+        target = name + ('_intrinsic' if name in ('median_contrast', 'cylinder_of_liouville', 'realize_fast', 'realize_fast_density') else '_proved')
         new = by_name.get(target)
         if directory:
             new = dict(declarations(Path(directory).glob("*.lean")))[target]
         assert original.split() == new.split(), name
         changed += 1
-    assert changed == 24 and list(counts.values()) == [13, 14, 1, 1]
+    assert changed == 25 and list(counts.values()) == [13, 14, 1, 3, 2, 1]
     print(f'{changed} explicit declarations matched after removing {counts}')
 
 if __name__ == "__main__":

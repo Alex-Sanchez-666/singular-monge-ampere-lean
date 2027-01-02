@@ -4,7 +4,7 @@
 
 [Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 2 is in progress.** We proved the [supporting slope decomposition](P21481/ContactSumProof.lean#L73) and [zero-boundary comparison](P21481/ZeroComparisonProof.lean#L81). In the full-support case, the [homeomorphism theorem](P21481/FullSupportClosed.lean#L10) now follows without assuming differentiability away from zero. The [Alexandrov measure construction](P21481/EntireMeasureProof.lean) also removes an assumption from [small density contrast](P21481/MedianIntrinsic.lean). Together these results strengthen 24 Lean statements.
+**Phase 2 is in progress.** We proved the [supporting slope decomposition](P21481/ContactSumProof.lean#L73) and [zero-boundary comparison](P21481/ZeroComparisonProof.lean#L81). In the full-support case, the [homeomorphism theorem](P21481/FullSupportClosed.lean#L10) now follows without assuming differentiability away from zero. The [Alexandrov measure construction](P21481/EntireMeasureProof.lean) also removes an assumption from [small density contrast](P21481/MedianIntrinsic.lean). We now prove [weak continuity](P21481/EntireWeakLimit.lean) and [stability on balls](P21481/BallStabilityProof.lean). Together these results strengthen 25 Lean statements.
 
 The [phase 1 snapshot](https://github.com/Alex-Sanchez-666/singular-monge-ampere-lean/tree/79338906d356f9d7daca672b9a42eac2ddced0f4) covers all 39 numbered theorems, propositions, lemmas and corollaries under [explicit hypotheses](GUIDE.md#what-is-assumed), along with the [thin-cylinder example](REVIEW.md#why-does-doubling-fail) and [Remark 7.3](P21481/RayClosed.lean#L10).
 
@@ -33,6 +33,10 @@ Every slope at zero belongs to every one of these sets. The upper bound forces a
 
 Start with the [new statement](P21481/RangeClosed.lean#L22). The convex potential and its gradient pushforward law are given. The [original argument](P21481/DistributionRange.lean#L15) needs a way to split a supporting slope at a boundary point. The [separation proof](P21481/ContactSumProof.lean) now supplies that step. Constructing the transport from the law alone remains a separate task.
 
+### Two scales at infinity
+
+[Corollary 6.5](P21481/CylinderIntrinsic.lean) starts with a solution, its growth estimates, limiting plane and slope image. The [proof](P21481/CylinderOfLiouville.lean) passes to a cylindrical limit. Weak continuity is now proved internally. The [existence of fast growing solutions](P21481/FastIntrinsic.lean) still depends on Dirichlet existence, second-order expansion, Brascamp–Lieb and Brunn–Minkowski.
+
 ## Further reading
 
 - **A boundary median in dimension four and above.** [Work through the ray example](RAY.md), then see [why changing the potential outside the ball changes the measure](REVIEW.md#continuation-of-the-potential).
@@ -44,7 +48,7 @@ Start with the [new statement](P21481/RangeClosed.lean#L22). The convex potentia
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, two increments](PHASE2.md) | 14 new modules and root against verified phase 1 objects | [2,869](verification/phase2-axioms.txt) | [71 unchanged and 34 new signatures](verification/phase2-types.txt) |
+| [Phase 2, three increments](PHASE2.md) | 21 new modules and root against verified phase 1 objects | [2,882](verification/phase2-axioms.txt) | [71 unchanged and 47 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 

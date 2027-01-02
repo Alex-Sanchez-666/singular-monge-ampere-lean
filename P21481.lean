@@ -2148,3 +2148,10 @@ import P21481.EntireInverseSelector
 import P21481.EntireMassOfInverse
 import P21481.EntireMeasureProof
 import P21481.MedianIntrinsic
+import P21481.CompactPushLimit
+import P21481.SharedSlopeBound
+import P21481.LocalAlexandrovLimit
+import P21481.EntireWeakLimit
+import P21481.BallStabilityProof
+import P21481.CylinderIntrinsic
+import P21481.FastIntrinsic

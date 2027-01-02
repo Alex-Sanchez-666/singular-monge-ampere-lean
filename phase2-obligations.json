@@ -47,12 +47,12 @@
     },
     {
       "id": "BallAlexandrovStability",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": []
     },
     {
       "id": "AlexandrovWeakContinuity",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": []
     },
     {
@@ -289,7 +289,7 @@
     },
     {
       "id": "apply.cylinder_of_liouville",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "AlexandrovWeakContinuity"
       ]

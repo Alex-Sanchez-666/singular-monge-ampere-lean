@@ -153,9 +153,14 @@ def render(paper):
     newer = Path("verification/phase2-types.txt")
     new_lines = newer.read_text().splitlines()
     require(newer.read_text().startswith(types.read_text()), "changed baseline signatures")
-    updated = {m[1]: i for i, line in enumerate(new_lines, 1)
-               if (m := re.match(r"^@P21481\.([\w.]+)_proved\b", line)) and m[1] in dict(lines)}
-    require(len(updated) == 24, "missing strengthened signature")
+    updated = {}
+    for i, line in enumerate(new_lines, 1):
+        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic)\b", line)
+        if m and m[1] in dict(lines):
+            updated[m[1]] = (m[1] + "_" + m[2], i)
+    require(len(updated) == 25, "missing strengthened signature")
+    for name in ("median_contrast", "cylinder_of_liouville", "realize_fast", "realize_fast_density"):
+        require(updated[name][0] == name + "_intrinsic", "missing latest reduction")
     starts = dict(lines)
     out = ["# From the paper to Lean", "",
            "[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Detailed notes](Claims.md)", "",
@@ -167,12 +172,9 @@ def render(paper):
         old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
         if name not in updated:
             return old
-        suffix = "_intrinsic" if name == "median_contrast" else "_proved"
-        if name == "median_contrast":
-            updated[name], = [i for i, line in enumerate(new_lines, 1)
-                              if line.startswith("@P21481.median_contrast_intrinsic ")]
-        src, row = decl["P21481." + name + suffix]
-        return (f"**[stronger proof]({src}#L{row})** · [type]({newer}#L{updated[name]})"
+        current, start = updated[name]
+        src, row = decl["P21481." + current]
+        return (f"**[stronger proof]({src}#L{row})** · [type]({newer}#L{start})"
                 f" · original {old}")
     hashes = [f"{sha256(manifest.encode()).hexdigest()}  Lean source manifest ({len(paths)} files)"]
     for row, entry, topic in zip(rows, ENTRIES, TOPICS):

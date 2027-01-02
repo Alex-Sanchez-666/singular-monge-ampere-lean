@@ -13,7 +13,7 @@ Numbers follow the shared theorem counter in the arXiv source. **Stronger proof*
 | Result | Source | Lean |
 |---|---|---|
 | **Theorem 1.1 · Local regularity**<br>`th:local` | introduction.tex 70 | `local_regularity` · [proof](P21481/LongAxes.lean#L71) · [type](verification/phase1-types.txt#L1) |
-| **Theorem 1.2 · Growth and rigidity**<br>`th:liouville` | introduction.tex 159 | `liouville` · **[stronger proof](P21481/GrowthReduced.lean#L15)** · [type](verification/phase2-types.txt#L2090) · original [proof](P21481/Liouville.lean#L17) · [type](verification/phase1-types.txt#L4)<br>`realize_radial` · [proof](P21481/ExactDensity.lean#L27) · [type](verification/phase1-types.txt#L42)<br>`realize_fast_density` · **[stronger proof](P21481/FastReduced.lean#L36)** · [type](verification/phase2-types.txt#L2193) · original [proof](P21481/RealizeFastDensity.lean#L14) · [type](verification/phase1-types.txt#L50)<br>`growth_in_dimension_three` · **[stronger proof](P21481/GrowthReduced.lean#L40)** · [type](verification/phase2-types.txt#L2126) · original [proof](P21481/GrowthThree.lean#L14) · [type](verification/phase1-types.txt#L73) |
+| **Theorem 1.2 · Growth and rigidity**<br>`th:liouville` | introduction.tex 159 | `liouville` · **[stronger proof](P21481/GrowthReduced.lean#L15)** · [type](verification/phase2-types.txt#L2090) · original [proof](P21481/Liouville.lean#L17) · [type](verification/phase1-types.txt#L4)<br>`realize_radial` · [proof](P21481/ExactDensity.lean#L27) · [type](verification/phase1-types.txt#L42)<br>`realize_fast_density` · **[stronger proof](P21481/FastIntrinsic.lean#L34)** · [type](verification/phase2-types.txt#L2640) · original [proof](P21481/RealizeFastDensity.lean#L14) · [type](verification/phase1-types.txt#L50)<br>`growth_in_dimension_three` · **[stronger proof](P21481/GrowthReduced.lean#L40)** · [type](verification/phase2-types.txt#L2126) · original [proof](P21481/GrowthThree.lean#L14) · [type](verification/phase1-types.txt#L73) |
 | **Theorem 1.3 · The median and its scale**<br>`th:unique` | introduction.tex 364 | `median_scale_local_density` · [proof](P21481/MedianRates.lean#L12) · [type](verification/phase1-types.txt#L115)<br>`median_scale_convex_support` · [proof](P21481/MedianRates.lean#L26) · [type](verification/phase1-types.txt#L130)<br>`full_support_homeomorphism` · **[stronger proof](P21481/FullSupportClosed.lean#L10)** · [type](verification/phase2-types.txt#L1667) · original [proof](P21481/FullSupport.lean#L31) · [type](verification/phase1-types.txt#L146) |
 | **Theorem 1.4 · Range of the distribution function**<br>`th:range` | introduction.tex 405 | `distribution_range` · **[stronger proof](P21481/RangeClosed.lean#L22)** · [type](verification/phase2-types.txt#L1696) · original [proof](P21481/DistributionRange.lean#L15) · [type](verification/phase1-types.txt#L159)<br>`low_dimension_full_range` · **[stronger proof](P21481/RangeClosed.lean#L39)** · [type](verification/phase2-types.txt#L1727) · original [proof](P21481/RangeDimension.lean#L35) · [type](verification/phase1-types.txt#L191)<br>`realize_normal_dimension` · [proof](P21481/RealizeNormalDimension.lean#L15) · [type](verification/phase1-types.txt#L207) |
 
@@ -52,8 +52,8 @@ Numbers follow the shared theorem counter in the arXiv source. **Stronger proof*
 | **Lemma 6.2 · The least dimension**<br>`lem:least` | spectrum.tex 43 | `least_dimension` · [proof](P21481/LeastDimension.lean#L15) · [type](verification/phase1-types.txt#L899) |
 | **Proposition 6.3 · Splitting the axes**<br>`pr:split` | spectrum.tex 117 | `axis_splitting` · [proof](P21481/AxisSplitting.lean#L17) · [type](verification/phase1-types.txt#L938) |
 | **Lemma 6.4 · The short plane**<br>`lem:short-plane` | short-plane.tex 10 | `short_plane` · [proof](P21481/ShortPlane.lean#L15) · [type](verification/phase1-types.txt#L957) |
-| **Corollary 6.5 · Two scales at infinity**<br>`cor:cylinder` | profiles.tex 28 | `cylinder_of_liouville` · [proof](P21481/CylinderOfLiouville.lean#L15) · [type](verification/phase1-types.txt#L983) |
-| **Proposition 6.6 · Realizing fast growth**<br>`pr:fast` | fast.tex 10 | `realize_fast` · **[stronger proof](P21481/FastReduced.lean#L14)** · [type](verification/phase2-types.txt#L2166) · original [proof](P21481/RealizeFast.lean#L14) · [type](verification/phase1-types.txt#L1011) |
+| **Corollary 6.5 · Two scales at infinity**<br>`cor:cylinder` | profiles.tex 28 | `cylinder_of_liouville` · **[stronger proof](P21481/CylinderIntrinsic.lean#L12)** · [type](verification/phase2-types.txt#L2588) · original [proof](P21481/CylinderOfLiouville.lean#L15) · [type](verification/phase1-types.txt#L983) |
+| **Proposition 6.6 · Realizing fast growth**<br>`pr:fast` | fast.tex 10 | `realize_fast` · **[stronger proof](P21481/FastIntrinsic.lean#L13)** · [type](verification/phase2-types.txt#L2615) · original [proof](P21481/RealizeFast.lean#L14) · [type](verification/phase1-types.txt#L1011) |
 
 ## Transport and the median
 
@@ -97,7 +97,7 @@ From the project root run `python3 scripts/correspondence.py /path/to/unpacked-p
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
-19d0261ad76d86f2c73bced43b0b393da293dbc204684b742d4312b385487452  Lean source manifest (2151 files)
+5314298efc699abb4e3c19bb179528d5d6d9479931b734be833d96d91160133d  Lean source manifest (2158 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville
