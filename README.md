@@ -2,13 +2,13 @@
 
 **Qihang Wang and Weiye Li** · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [arXiv PDF](https://arxiv.org/pdf/2612.45031)
 
-**Lean 4 · Phase 1** &nbsp; 37 of 39 numbered statements covered under explicit literature hypotheses.
+**Lean 4 · Phase 1** &nbsp; 38 of 39 numbered statements covered under explicit literature hypotheses.
 
 | Start here | What you will find |
 |---|---|
 | [Mathematical overview](GUIDE.md#a-short-proof-tour) | The argument from section geometry to a unique median |
 | [Statement index](Claims.md) | Individual results and links to their Lean proofs |
-| [Remaining work](#how-far-is-the-lean-formalization) | The two open statements and the [12-step plan](PROOF_PLAN.md) |
+| [Remaining work](#how-far-is-the-lean-formalization) | The remaining corollary and the [12-step plan](PROOF_PLAN.md) |
 | [Verification](#checking-the-proofs) | Build instructions, sources and axiom dependencies |
 
 ## Why is the median a single point?
@@ -36,14 +36,14 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 
 ## How far is the Lean formalization?
 
-**37 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The two open statements concern density contrast and oscillation.
+**38 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The remaining numbered statement is the oscillation corollary.
 
 | Steps | Status | Scope |
 |---|---|---|
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
 | 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
 | 10 | Proved in phase 1 | [Planar logarithmic asymptotic](P21481/PlaneLogAsymptotic.lean) and [transverse sections](P21481/PlaneTransverseCorollary.lean) |
-| 11 | In progress | [Tangent theorem](#what-does-the-quantile-limit-say-about-density) proved in phase 1. Density contrast and oscillation remain open. |
+| 11 | In progress | [Tangent theorem](#what-does-the-quantile-limit-say-about-density) proved in phase 1. [Small density contrast](#what-if-the-density-keeps-oscillating) proved. The oscillation corollary remains open. |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
 ## Which growth rates are possible?
@@ -180,6 +180,18 @@ If the average of $|p-b|$ on $X\cap B_r(m)$ tends to zero, [the conclusions hold
 
 [Density to quantiles](P21481/MedianTangentForward.lean) · [Quantiles to density](P21481/MedianTangentConverse.lean) · [Why image volumes converge](Claims.md#why-the-subgradient-image-volumes-converge)
 
+## What if the density keeps oscillating?
+
+Suppose $1-\delta\le p/b\le 1+\delta$ almost everywhere on the support near the median. For sufficiently small $\delta$, the median lies inside the support, every rank in the open unit ball is attained, and
+
+$$
+\limsup_{a\downarrow0}\ \sup_{\|\theta\|=1}
+\left\|\left(\frac{b\omega_d}{a}\right)^{1/d}
+(Q(a\theta)-m)-\theta\right\|\le C_d\delta.
+$$
+
+The [proof](Claims.md#small-density-contrast) allows oscillation at every scale. The size of the neighbourhood does not enter the bound.
+
 ## Checking the proofs
 
 The project pins [Lean 4.34.1](lean-toolchain) and [Mathlib](lakefile.toml). With Lean installed, run the following in the repository root.
@@ -189,7 +201,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/median-tangent-axioms.txt) · [Source checksums](verification/median-tangent.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/median-contrast-axioms.txt) · [Source checksums](verification/median-contrast.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

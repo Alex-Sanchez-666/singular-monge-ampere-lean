@@ -37,7 +37,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | inverse-scale.tex 11 | corollary | cor:inverse | 09b043600f6163c3 | phase 1 proved by inverse_slope_scale and inverse_rank_scale, with ContactSum only for the distribution function |
 | inverse-scale.tex 36 | proposition | pr:flat | 7842970d5f33b811 | phase 1 proved by [support_flatness](P21481/SupportFlatness.lean), [flat_optimal](P21481/FlatOptimal.lean), [no_stronger_flatness](P21481/FlatStrict.lean) and [quadratic_separation_interior](P21481/QuadraticSeparation.lean). Upper bound and interior criterion use ContactSum |
 | tangent.tex 13 | theorem | th:tangent | c1c11c892af8921e | [phase 1 proved](#the-tangent-at-the-median) · [Lean statement](P21481/MedianTangent.lean) |
-| tangent.tex 41 | theorem | th:contrast | 8486fbc7aed5270a | open |
+| tangent.tex 41 | theorem | th:contrast | 8486fbc7aed5270a | [phase 1 proved](#small-density-contrast) · [Lean statement](P21481/MedianContrast.lean) |
 | tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | open |
 | cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | proved by cone_shape in PrescribedCone.lean for j ≥ 2 and 2j < d-1, including all intervals and positive-curvature sections. ConeJacobianBounds discharges the determinant premise in ConeDetReduction |
 | planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | [proved in phase 1](#the-planar-logarithmic-asymptotic) · [Lean](P21481/PlaneLogAsymptotic.lean) |
@@ -2055,3 +2055,12 @@ The two statements [median_tangent and median_tangent_relative](P21481/MedianTan
 * **Quantiles to density.** The [converse](P21481/MedianTangentConverse.lean) gives the interior conclusion and convergence against all compactly supported integrable tests. The combined statement also includes the range, rescaled sets and bounded continuous tests of the conditional laws.
 
 The transport input is the gradient pushforward on the unit ball. The proof uses the same contact sum rule as the range theorem and the explicit literature hypotheses of [Liouville](P21481/Liouville.lean). The relative Lebesgue hypothesis is only needed for the full-scale corollary.
+
+### Small density contrast
+
+[The theorem](P21481/MedianContrast.lean) fixes the Euclidean space and volume, then chooses the threshold and the error constant before the transport data, the neighbourhood, $b$ and $\delta$. It uses the range and Liouville inputs and [existence of the Alexandrov measure](GUIDE.md#what-is-assumed).
+
+1. [Local integration](P21481/ContrastLocalMass.lean) bounds the mass on rescaled slope images between $(1-\delta)b$ and $(1+\delta)b$ times their volume. The support boundary is null.
+2. [Compactness and volume convergence](P21481/MedianTangentCompactness.lean) give these inequalities for [each limiting potential](P21481/ContrastTangent.lean). For $\delta\le 1/2$, [regularity of measures and inversion of the bounds](P21481/ContrastPinched.lean) give the Liouville hypotheses with $D=1/b$ and error $2\delta$ on every Borel set.
+3. [Growth excludes the fast alternative](P21481/MedianCriticalGrowth.lean). The [radial estimate](P21481/ContrastModel.lean) on the unit sphere passes to the original scales by [compactness of directions and slopes](P21481/ContrastGraph.lean). The statement uses the limsup of the supremum over the entire sphere.
+4. Choosing the threshold so that $C_d\delta<1$ excludes a stationary normal ray. The [range criterion](P21481/MedianEscape.lean) yields interiority and the full open rank ball.

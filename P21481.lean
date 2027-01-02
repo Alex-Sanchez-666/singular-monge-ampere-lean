@@ -2107,3 +2107,10 @@ import P21481.MedianRigidity
 import P21481.MedianZoomBound
 import P21481.MedianTangentForward
 import P21481.MedianTangent
+import P21481.ContrastLocalMass
+import P21481.ContrastPinched
+import P21481.MedianTangentCompactness
+import P21481.ContrastTangent
+import P21481.ContrastGraph
+import P21481.ContrastModel
+import P21481.MedianContrast
