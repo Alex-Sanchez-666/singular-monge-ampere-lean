@@ -2114,3 +2114,8 @@ import P21481.ContrastTangent
 import P21481.ContrastGraph
 import P21481.ContrastModel
 import P21481.MedianContrast
+import P21481.OscillationLocal
+import P21481.OscillationZoom
+import P21481.OscillationSelect
+import P21481.OscillationTests
+import P21481.MedianOscillation

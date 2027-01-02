@@ -38,7 +38,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | inverse-scale.tex 36 | proposition | pr:flat | 7842970d5f33b811 | phase 1 proved by [support_flatness](P21481/SupportFlatness.lean), [flat_optimal](P21481/FlatOptimal.lean), [no_stronger_flatness](P21481/FlatStrict.lean) and [quadratic_separation_interior](P21481/QuadraticSeparation.lean). Upper bound and interior criterion use ContactSum |
 | tangent.tex 13 | theorem | th:tangent | c1c11c892af8921e | [phase 1 proved](#the-tangent-at-the-median) · [Lean statement](P21481/MedianTangent.lean) |
 | tangent.tex 41 | theorem | th:contrast | 8486fbc7aed5270a | [phase 1 proved](#small-density-contrast) · [Lean statement](P21481/MedianContrast.lean) |
-| tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | open |
+| tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | [phase 1 proved](#vanishing-lower-mean-oscillation) · [Lean statement](P21481/MedianOscillation.lean) |
 | cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | proved by cone_shape in PrescribedCone.lean for j ≥ 2 and 2j < d-1, including all intervals and positive-curvature sections. ConeJacobianBounds discharges the determinant premise in ConeDetReduction |
 | planar.tex 10 | theorem | th:planar | ad511d1aae5da392 | [proved in phase 1](#the-planar-logarithmic-asymptotic) · [Lean](P21481/PlaneLogAsymptotic.lean) |
 | planar.tex 128 | lemma | lem:plane-green | 12943408078f536d | [proved in phase 1](#the-planar-green-identity) · [Lean](P21481/PlaneGreen.lean) |
@@ -2064,3 +2064,13 @@ The transport input is the gradient pushforward on the unit ball. The proof uses
 2. [Compactness and volume convergence](P21481/MedianTangentCompactness.lean) give these inequalities for [each limiting potential](P21481/ContrastTangent.lean). For $\delta\le 1/2$, [regularity of measures and inversion of the bounds](P21481/ContrastPinched.lean) give the Liouville hypotheses with $D=1/b$ and error $2\delta$ on every Borel set.
 3. [Growth excludes the fast alternative](P21481/MedianCriticalGrowth.lean). The [radial estimate](P21481/ContrastModel.lean) on the unit sphere passes to the original scales by [compactness of directions and slopes](P21481/ContrastGraph.lean). The statement uses the limsup of the supremum over the entire sphere.
 4. Choosing the threshold so that $C_d\delta<1$ excludes a stationary normal ray. The [range criterion](P21481/MedianEscape.lean) yields interiority and the full open rank ball.
+
+### Vanishing lower mean oscillation
+
+The [oscillation corollary](P21481/MedianOscillation.lean) uses the lower limit of the infimum over **all real constants** at each radius. It requires neither a fixed minimizing constant nor convergence at every scale.
+
+1. On small balls the density lies almost everywhere in a fixed interval $[c,C]$ with $c>0$. [Projecting each candidate onto this interval](P21481/OscillationLocal.lean) can only improve its error. [Compactness](P21481/OscillationSelect.lean) gives one $b\in[c,C]$ with arbitrarily small mean errors.
+2. For $T=n+1$, choose $0<r_n<1$ with mean error below $T^{-(d+1)}$. Set $s_n=r_n/T$. Then $s_n\to0$, and for each fixed $R\le T$ the [rescaled integral error](P21481/OscillationZoom.lean) on $B_R(0)$ is bounded by $\omega_d/T$.
+3. [Local boundedness and approximation](P21481/OscillationTests.lean) give convergence against compactly supported integrable tests. Apply the [tangent theorem](P21481/MedianTangent.lean) with $a_n=s_n^d$ to conclude that $F(X)=B$.
+
+Here $p$ is the zero extension off the open support, as in the tangent section of the paper. The proof uses the same explicit literature inputs as the tangent theorem.
