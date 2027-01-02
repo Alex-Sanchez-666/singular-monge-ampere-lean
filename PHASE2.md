@@ -1,0 +1,114 @@
+# Phase 2 · Removing literature assumptions
+
+[Paper](https://arxiv.org/abs/2612.45031) · [Phase 1 snapshot](https://github.com/Alex-Sanchez-666/singular-monge-ampere-lean/tree/79338906d356f9d7daca672b9a42eac2ddced0f4) · [Statement index](CORRESPONDENCE.md) · [Sources of assumptions](GUIDE.md#what-is-assumed)
+
+## Work order
+
+1. **Convex analysis and transport.** Prove the decomposition of a supporting slope on a closed convex set by separation of a strict epigraph from an affine graph. Apply it to the dual potential. Recover the range theorem for a given transport. Try to derive the off-origin regularity in the full-support theorem from the singleton result. Separately construct a transport from an admissible probability law and address uniqueness in the required sense.
+2. **Comparison and measures.** Start with zero-boundary comparison by strict perturbation. Establish the Alexandrov measure on the whole space, weak continuity and stability on balls. Track local finiteness and the precise test sets separately.
+3. **Projected equation.** Work on open-set Brunn–Minkowski, scalar Brascamp–Lieb and almost-everywhere second expansion, including on subspaces. Reuse the existing vector and regularization results.
+4. **Regularity and growth.** Develop Dirichlet existence, interior estimates, both Schauder inputs and the spherical separation lemma. Check the planar regularity input separately. Preserve the threshold before the solution and the density scale.
+5. **Integration.** For each entry, compare the stronger type with its phase 1 counterpart, check its concrete objects, compile the affected closure and inspect axiom dependencies. Finish with an isolated build and manuscript review.
+
+The order is a work plan. Independent inputs can proceed together. A new result counts only after its Lean proof and its application have been verified. Original theorem hypotheses on measures, dimensions and domains remain in force.
+
+## Baseline inventory
+
+The table counts distinct signatures among the [71 phase 1 entries](verification/phase1-types.txt). The counts overlap. They measure direct mentions, not transitive dependencies or proof difficulty. The [task file](phase2-obligations.json) records planned work and the first integration targets.
+
+| Input | Signatures |
+|---|---:|
+| [ContactSum](P21481/ContactRigidity.lean#L16) | 13 |
+| [OpenBrunnMinkowski](P21481/OpenBrunnMinkowski.lean#L21) | 17 |
+| [ScalarBrascampLieb](P21481/ScalarBrascampLieb.lean#L13) | 19 |
+| [AlexandrovExpansion](P21481/AlexandrovExpansion.lean#L15) | 18 |
+| [SphericalHarmonicSeparation](P21481/AngularLaplacianPair.lean#L17) | 13 |
+| [AlexandrovZeroComparison](P21481/ZeroBoundaryConvex.lean#L23) | 14 |
+| [AlexandrovDirichlet](P21481/ZeroBoundaryConvex.lean#L31) | 14 |
+| [AlexandrovInteriorHalf](P21481/AlexandrovInteriorHalf.lean#L16) | 12 |
+| [InteriorSchauderHalf](P21481/InteriorSchauderHalf.lean#L11) | 12 |
+| [InteriorSchauderModulus](P21481/NormalizedSchauder.lean#L11) | 11 |
+| [BallAlexandrovStability](P21481/BallAlexandrovStability.lean#L16) | 2 |
+| [AlexandrovWeakContinuity](P21481/AlexandrovWeakContinuity.lean#L17) | 3 |
+| [EntireAlexandrovMeasure](P21481/ContrastPinched.lean#L13) | 1 |
+| [StrictInteriorTwo](P21481/StrictInteriorTwo.lean#L12) | 3 |
+| [OffOrigin](P21481/FullSupport.lean#L31) · differentiability away from zero | 1 |
+| TransportData · signatures mentioning the rank pushforward | 18 |
+
+TransportData flags a construction or identification question. A pushforward hypothesis can itself be part of a theorem. Check the actual manuscript before replacing it. A dash below means no listed marker was found. It does not by itself certify completeness. For example, the [local theorem](P21481/LongAxes.lean#L71) has a separate proof with no literature input, while auxiliary arguments may have substantial mathematical premises.
+
+## Signature map
+
+| Entry | Markers |
+|---|---|
+| [local_regularity](verification/phase1-types.txt#L1) | — |
+| [liouville](verification/phase1-types.txt#L4) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus |
+| [realize_radial](verification/phase1-types.txt#L42) | — |
+| [realize_fast_density](verification/phase1-types.txt#L50) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, AlexandrovZeroComparison, AlexandrovDirichlet, BallAlexandrovStability, AlexandrovWeakContinuity |
+| [growth_in_dimension_three](verification/phase1-types.txt#L73) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus |
+| [median_scale_local_density](verification/phase1-types.txt#L115) | TransportData |
+| [median_scale_convex_support](verification/phase1-types.txt#L130) | TransportData |
+| [full_support_homeomorphism](verification/phase1-types.txt#L146) | OffOrigin, TransportData |
+| [distribution_range](verification/phase1-types.txt#L159) | ContactSum, TransportData |
+| [low_dimension_full_range](verification/phase1-types.txt#L191) | ContactSum, TransportData |
+| [realize_normal_dimension](verification/phase1-types.txt#L207) | — |
+| [unitBall_regions](verification/phase1-types.txt#L224) | — |
+| [unitBall_regions_inter](verification/phase1-types.txt#L236) | — |
+| [gradient_region_inverse](verification/phase1-types.txt#L240) | TransportData |
+| [gradient_region_law](verification/phase1-types.txt#L249) | TransportData |
+| [median_null](verification/phase1-types.txt#L264) | TransportData |
+| [one_sided_localization](verification/phase1-types.txt#L271) | — |
+| [john_mass_and_width](verification/phase1-types.txt#L294) | — |
+| [section_blowup](verification/phase1-types.txt#L331) | — |
+| [compression](verification/phase1-types.txt#L343) | — |
+| [long_axis_count](verification/phase1-types.txt#L353) | — |
+| [contact_dimension](verification/phase1-types.txt#L360) | — |
+| [affine_views](verification/phase1-types.txt#L371) | — |
+| [ProjectedViewLaw.principal](verification/phase1-types.txt#L420) | — |
+| [original_functional_limit](verification/phase1-types.txt#L431) | — |
+| [limit_functional_bounds](verification/phase1-types.txt#L462) | — |
+| [limit_functional_ac](verification/phase1-types.txt#L485) | — |
+| [height_dissipation_ae](verification/phase1-types.txt#L502) | — |
+| [height_limit](verification/phase1-types.txt#L528) | — |
+| [cutoff_lemma](verification/phase1-types.txt#L559) | — |
+| [physical_limit](verification/phase1-types.txt#L586) | — |
+| [projected_equation](verification/phase1-types.txt#L609) | — |
+| [plateau_lemma](verification/phase1-types.txt#L647) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion |
+| [vector_variance_lemma](verification/phase1-types.txt#L692) | ScalarBrascampLieb |
+| [ball_lemma](verification/phase1-types.txt#L719) | ScalarBrascampLieb, AlexandrovExpansion |
+| [propagation_in_height](verification/phase1-types.txt#L740) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion |
+| [replacement_supremum](verification/phase1-types.txt#L759) | AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf |
+| [modes_global](verification/phase1-types.txt#L800) | SphericalHarmonicSeparation |
+| [modes_lemma](verification/phase1-types.txt#L807) | SphericalHarmonicSeparation |
+| [preliminary_rigidity](verification/phase1-types.txt#L814) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus |
+| [exact_critical_rigidity](verification/phase1-types.txt#L851) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus |
+| [cone_reflection](verification/phase1-types.txt#L872) | — |
+| [least_dimension](verification/phase1-types.txt#L899) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion |
+| [axis_splitting](verification/phase1-types.txt#L938) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion |
+| [short_plane](verification/phase1-types.txt#L957) | — |
+| [cylinder_of_liouville](verification/phase1-types.txt#L983) | AlexandrovWeakContinuity |
+| [realize_fast](verification/phase1-types.txt#L1011) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, AlexandrovZeroComparison, AlexandrovDirichlet, BallAlexandrovStability, AlexandrovWeakContinuity |
+| [ray_realization](verification/phase1-types.txt#L1039) | — |
+| [rayDomain_frontier](verification/phase1-types.txt#L1058) | — |
+| [contact_rigidity](verification/phase1-types.txt#L1060) | ContactSum, TransportData |
+| [quantile_contour_properties](verification/phase1-types.txt#L1077) | ContactSum, TransportData |
+| [boundary_contours](verification/phase1-types.txt#L1101) | ContactSum, TransportData |
+| [inverse_slope_scale](verification/phase1-types.txt#L1128) | — |
+| [inverse_rank_scale](verification/phase1-types.txt#L1145) | ContactSum, TransportData |
+| [support_flatness](verification/phase1-types.txt#L1164) | ContactSum, TransportData |
+| [flat_optimal](verification/phase1-types.txt#L1184) | — |
+| [no_stronger_flatness](verification/phase1-types.txt#L1204) | — |
+| [quadratic_separation_interior](verification/phase1-types.txt#L1209) | ContactSum, TransportData |
+| [median_tangent](verification/phase1-types.txt#L1226) | ContactSum, OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus, TransportData |
+| [median_tangent_relative](verification/phase1-types.txt#L1278) | ContactSum, OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus, TransportData |
+| [median_contrast](verification/phase1-types.txt#L1337) | ContactSum, OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus, EntireAlexandrovMeasure, TransportData |
+| [median_oscillation](verification/phase1-types.txt#L1387) | ContactSum, OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus, TransportData |
+| [cone_shape](verification/phase1-types.txt#L1431) | — |
+| [plane_log_asymptotic](verification/phase1-types.txt#L1461) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus, StrictInteriorTwo |
+| [plane_green](verification/phase1-types.txt#L1490) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus, StrictInteriorTwo |
+| [plane_transverse_corollary](verification/phase1-types.txt#L1530) | OpenBrunnMinkowski, ScalarBrascampLieb, AlexandrovExpansion, SphericalHarmonicSeparation, AlexandrovZeroComparison, AlexandrovDirichlet, AlexandrovInteriorHalf, InteriorSchauderHalf, InteriorSchauderModulus, StrictInteriorTwo |
+| [normalized_cut_mass](verification/phase1-types.txt#L1574) | — |
+| [cut_density_mass](verification/phase1-types.txt#L1581) | — |
+| [exposed_cut_growth](verification/phase1-types.txt#L1589) | — |
+| [exterior_hessian](verification/phase1-types.txt#L1622) | — |
+| [ray_continuation](verification/phase1-types.txt#L1625) | ContactSum |

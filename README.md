@@ -1,6 +1,8 @@
 # A singular Monge–Ampère equation and the center-outward median
 
 **Qihang Wang and Weiye Li** · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [arXiv PDF](https://arxiv.org/pdf/2612.45031)
+[Phase 2 plan and dependency map](PHASE2.md) · [Phase 1 proof guide](GUIDE.md)
+
 
 **Phase 1 complete under [explicit literature assumptions](GUIDE.md#what-is-assumed).** The Lean 4 formalization covers the paper’s 39 theorems, propositions, lemmas and corollaries, the [thin-cylinder example](REVIEW.md#why-does-doubling-fail) and the [continuation remark](REVIEW.md#continuation-of-the-potential).
 

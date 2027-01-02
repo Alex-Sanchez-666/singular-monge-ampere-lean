@@ -1,0 +1,485 @@
+{
+  "obligations": [
+    {
+      "id": "OpenBrunnMinkowski",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "ScalarBrascampLieb",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "AlexandrovExpansion",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "SphericalHarmonicSeparation",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "AlexandrovZeroComparison",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "AlexandrovDirichlet",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "AlexandrovInteriorHalf",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "InteriorSchauderHalf",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "InteriorSchauderModulus",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "BallAlexandrovStability",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "AlexandrovWeakContinuity",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "TransportData",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "OffOrigin",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum"
+      ]
+    },
+    {
+      "id": "ContactSum",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "EntireAlexandrovMeasure",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "StrictInteriorTwo",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "apply.liouville",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus"
+      ]
+    },
+    {
+      "id": "apply.realize_fast_density",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "BallAlexandrovStability",
+        "AlexandrovWeakContinuity"
+      ]
+    },
+    {
+      "id": "apply.growth_in_dimension_three",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus"
+      ]
+    },
+    {
+      "id": "apply.median_scale_local_density",
+      "status": "pending",
+      "dependencies": [
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.median_scale_convex_support",
+      "status": "pending",
+      "dependencies": [
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.full_support_homeomorphism",
+      "status": "pending",
+      "dependencies": [
+        "OffOrigin",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.distribution_range",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.low_dimension_full_range",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.gradient_region_inverse",
+      "status": "pending",
+      "dependencies": [
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.gradient_region_law",
+      "status": "pending",
+      "dependencies": [
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.median_null",
+      "status": "pending",
+      "dependencies": [
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.plateau_lemma",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion"
+      ]
+    },
+    {
+      "id": "apply.vector_variance_lemma",
+      "status": "pending",
+      "dependencies": [
+        "ScalarBrascampLieb"
+      ]
+    },
+    {
+      "id": "apply.ball_lemma",
+      "status": "pending",
+      "dependencies": [
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion"
+      ]
+    },
+    {
+      "id": "apply.propagation_in_height",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion"
+      ]
+    },
+    {
+      "id": "apply.replacement_supremum",
+      "status": "pending",
+      "dependencies": [
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf"
+      ]
+    },
+    {
+      "id": "apply.modes_global",
+      "status": "pending",
+      "dependencies": [
+        "SphericalHarmonicSeparation"
+      ]
+    },
+    {
+      "id": "apply.modes_lemma",
+      "status": "pending",
+      "dependencies": [
+        "SphericalHarmonicSeparation"
+      ]
+    },
+    {
+      "id": "apply.preliminary_rigidity",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus"
+      ]
+    },
+    {
+      "id": "apply.exact_critical_rigidity",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus"
+      ]
+    },
+    {
+      "id": "apply.least_dimension",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion"
+      ]
+    },
+    {
+      "id": "apply.axis_splitting",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion"
+      ]
+    },
+    {
+      "id": "apply.cylinder_of_liouville",
+      "status": "pending",
+      "dependencies": [
+        "AlexandrovWeakContinuity"
+      ]
+    },
+    {
+      "id": "apply.realize_fast",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "BallAlexandrovStability",
+        "AlexandrovWeakContinuity"
+      ]
+    },
+    {
+      "id": "apply.contact_rigidity",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.quantile_contour_properties",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.boundary_contours",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.inverse_rank_scale",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.support_flatness",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.quadratic_separation_interior",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.median_tangent",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.median_tangent_relative",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.median_contrast",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus",
+        "EntireAlexandrovMeasure",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.median_oscillation",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum",
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus",
+        "TransportData"
+      ]
+    },
+    {
+      "id": "apply.plane_log_asymptotic",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus",
+        "StrictInteriorTwo"
+      ]
+    },
+    {
+      "id": "apply.plane_green",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus",
+        "StrictInteriorTwo"
+      ]
+    },
+    {
+      "id": "apply.plane_transverse_corollary",
+      "status": "pending",
+      "dependencies": [
+        "OpenBrunnMinkowski",
+        "ScalarBrascampLieb",
+        "AlexandrovExpansion",
+        "SphericalHarmonicSeparation",
+        "AlexandrovZeroComparison",
+        "AlexandrovDirichlet",
+        "AlexandrovInteriorHalf",
+        "InteriorSchauderHalf",
+        "InteriorSchauderModulus",
+        "StrictInteriorTwo"
+      ]
+    },
+    {
+      "id": "apply.ray_continuation",
+      "status": "pending",
+      "dependencies": [
+        "ContactSum"
+      ]
+    }
+  ]
+}
