@@ -93,6 +93,10 @@ def run(paper):
            "@P21481.schKernel_family", "@P21481.missing", "incomplete phase 2 signature report")
     reject("missing mass bound", Path("verification/phase2-types.txt"),
            "@P21481.schProfile_mass", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing kernel comparison", Path("verification/phase2-types.txt"),
+           "@P21481.schKernel_pair", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing frozen reduction", Path("verification/phase2-types.txt"),
+           "@P21481.schKernel_of_frozen", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

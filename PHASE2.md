@@ -86,7 +86,18 @@ $$
 
 [Translation and dilation](P21481/SchauderDilation.lean) give integral one. The [same family](P21481/SchauderKernelFamily.lean) works at every radius. Each kernel is nonnegative and vanishes outside the closed ball of radius $r$ about $x$. Its product with the Hessian is [integrable](P21481/SchauderDilationLocal.lean) using only continuity on that ball.
 
-Three estimates remain here. Compare kernels at nearby centers, bound the averaged Hessian by integrating twice by parts, and control its derivative with respect to the radius.
+### Comparing nearby centers
+
+For $p$ in the half ball, $0<r\leq 1/8$ and $‖z-p‖\leq r/2$, the [two-center estimate](P21481/SchauderKernelPair.lean) gives
+
+$$
+\int |k_{z,r}-k_{p,r}|\,d\mu
+\leq D\left(\frac{‖z-p‖}{r}+\sqrt r\right).
+$$
+
+The constant is chosen before the coefficient field. [Rescale around $p$](P21481/SchauderScaledIntegral.lean). Both profiles vanish outside the ball of radius two. The first term measures the [translation](P21481/SchauderShiftDelta.lean) and the second bounds the [change of the quadratic form](P21481/SchauderQuadDelta.lean) by the coefficient modulus. [Normalization](P21481/SchauderNormalized.lean) costs at most a factor of two divided by the lower mass bound.
+
+The [reduction to a single frozen operator](P21481/SchauderFrozen.lean) leaves two estimates open. Bound the average of the Hessian in terms of the size of the solution, then bound the radius derivative of this average in terms of the frozen equation error.
 
 ## Dirichlet existence
 

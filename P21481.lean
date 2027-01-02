@@ -2326,3 +2326,10 @@ import P21481.SchauderMass
 import P21481.SchauderDilation
 import P21481.SchauderDilationLocal
 import P21481.SchauderKernelFamily
+import P21481.SchauderNormalized
+import P21481.SchauderQuadDelta
+import P21481.SchauderScaledIntegral
+import P21481.SchauderShiftDelta
+import P21481.SchauderDilationDelta
+import P21481.SchauderKernelPair
+import P21481.SchauderFrozen
