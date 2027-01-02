@@ -111,7 +111,27 @@ $$
 r^2\left\|\int k_{x,r} D^2u\,d\mu\right\|\leq C J.
 $$
 
-The [remaining step for both Schauder estimates](P21481/SchauderFrozenAverage.lean) is to bound the radius derivative of this average in terms of the frozen equation error. This step is open.
+### Differentiating the kernel
+
+Put $c=K^2/a$ and take the [primitive](P21481/SchauderPotential.lean) of the cutoff from $1$ to $s$. Composing it with the scaled quadratic form gives a compactly supported test function $P$. The [pointwise radius derivative](P21481/SchauderRadiusIdentity.lean) is
+
+$$
+\partial_r k_{x,r}=-\frac{r}{2c\,r^d Z_x}L_x(D^2P).
+$$
+
+[Exchanging mixed derivatives](P21481/SchauderMixed.lean) twice gives the [operator identity](P21481/SchauderCrossTransfer.lean)
+
+$$
+\int L_x(D^2P)D^2u\,d\mu=\int L_x(D^2u)D^2P\,d\mu.
+$$
+
+Only $P$ needs third derivatives. The frozen equation error now gives the [bound](P21481/SchauderRadiusBound.lean)
+
+$$
+\left\|\int (\partial_r k_{x,r})D^2u\,d\mu\right\|\leq \frac{CM}{2\sqrt r}.
+$$
+
+To finish the [radius derivative estimate](P21481/SchauderFrozenAverage.lean), it remains to justify moving the derivative through the integral with only local regularity of $u$.
 
 ## Dirichlet existence
 

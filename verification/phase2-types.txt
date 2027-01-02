@@ -8108,3 +8108,169 @@ P21481.schCut_lip : ∃ T, 0 ≤ T ∧ ∀ (u v : ℝ), |↑P21481.schCut u - �
   [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
   [μ.IsAddHaarMeasure],
   P21481.SchauderFrozenDerivative μ → P21481.InteriorSchauderHalf E ∧ P21481.InteriorSchauderModulus E
+P21481.schPrimitive_deriv : ∀ (s : ℝ), HasDerivAt P21481.schPrimitive (↑P21481.schCut s) s
+P21481.schPrimitive_smooth : ContDiff ℝ (↑⊤) P21481.schPrimitive
+@P21481.schPotential_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {c : ℝ}
+  {B : E →L[ℝ] E}, (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad c B v) → ∀ (v : E), 1 ≤ ‖v‖ → P21481.schPotential c B v = 0
+@P21481.schPotential_smooth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (c : ℝ)
+  (B : E →L[ℝ] E), ContDiff ℝ (↑⊤) (P21481.schPotential c B)
+@P21481.schPotential_uniform : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (c R : ℝ),
+  ∃ M, 0 < M ∧ ∀ (B : E →L[ℝ] E), ‖B‖ ≤ R → ∀ (v : E), ‖v‖ ≤ 1 → ‖fderiv ℝ (gradient (P21481.schPotential c B)) v‖ ≤ M
+P21481.schRadius_pow : ∀ (d : ℕ) {r : ℝ}, 0 < r → HasDerivAt (fun t => t ^ d) (↑d * r ^ d / r) r
+@P21481.schRadius_quad : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (c : ℝ)
+  (B : E →L[ℝ] E) (y : E) {r : ℝ},
+  0 < r → HasDerivAt (fun t => P21481.schQuad c B (t⁻¹ • y)) (-2 * P21481.schQuad c B (r⁻¹ • y) / r) r
+@P21481.schRadius_raw : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (d : ℕ) (c : ℝ)
+  (B : E →L[ℝ] E) (y : E) {r Z : ℝ},
+  0 < r →
+    0 < Z →
+      have q := P21481.schQuad c B (r⁻¹ • y);
+      HasDerivAt (fun t => P21481.schProfile c B (t⁻¹ • y) / (t ^ d * Z))
+        (-(↑d * ↑P21481.schCut q + 2 * q * deriv (↑P21481.schCut) q) / (r * (r ^ d * Z))) r
+@P21481.schQuad_fderiv : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {B : E →L[ℝ] E}
+  (c : ℝ),
+  (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) →
+    ∀ (v : E), HasFDerivAt (P21481.schQuad c B) ((2 * c) • (innerSL ℝ) (B v)) v
+@P21481.schPotential_gradient : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {B : E →L[ℝ] E} (c : ℝ),
+  (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) →
+    ∀ [inst_2 : FiniteDimensional ℝ E] (v : E),
+      gradient (P21481.schPotential c B) v = (↑P21481.schCut (P21481.schQuad c B v) * (2 * c)) • B v
+@P21481.schPotential_hessian : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {B : E →L[ℝ] E} (c : ℝ),
+  (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) →
+    ∀ [inst_2 : FiniteDimensional ℝ E] (v : E),
+      fderiv ℝ (gradient (P21481.schPotential c B)) v =
+        (↑P21481.schCut (P21481.schQuad c B v) * (2 * c)) • B +
+          (deriv (↑P21481.schCut) (P21481.schQuad c B v) * (2 * c) ^ 2) • P21481.schRank (B v) (B v)
+@P21481.schMixed_symm : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {x : E} {f : E → ℝ},
+  ContDiffAt ℝ 2 f x → ∀ (a b : E), P21481.kernelD a (P21481.kernelD b f) x = P21481.kernelD b (P21481.kernelD a f) x
+@P21481.schMixed_smooth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {f : E → ℝ},
+  ContDiff ℝ 3 f → ∀ (a : E), ContDiff ℝ 2 (P21481.kernelD a f)
+@P21481.schMixed_exchange : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {x : E} {r : ℝ} {f g : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ContDiff ℝ 2 f →
+    tsupport f ⊆ Metric.closedBall x r →
+      (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 1 g w) →
+        ∀ (a b : E),
+          ∫ (w : E), P21481.kernelD a f w * P21481.kernelD b g w ∂μ =
+            ∫ (w : E), P21481.kernelD b f w * P21481.kernelD a g w ∂μ
+@P21481.schMixed_twice : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {x : E} {r : ℝ} {f g : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ContDiff ℝ 3 f →
+    tsupport f ⊆ Metric.closedBall x r →
+      (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 g w) →
+        ∀ (a b i j : E),
+          ∫ (w : E), P21481.kernelD j (P21481.kernelD i f) w * P21481.kernelD b (P21481.kernelD a g) w ∂μ =
+            ∫ (w : E), P21481.kernelD b (P21481.kernelD a f) w * P21481.kernelD j (P21481.kernelD i g) w ∂μ
+@P21481.schPotential_trace : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {B : E →L[ℝ] E} {L : (E →L[ℝ] E) →L[ℝ] ℝ} (c : ℝ),
+  (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) →
+    L B = ↑(Module.finrank ℝ E) →
+      (∀ (v : E), L (P21481.schRank (B v) (B v)) = inner ℝ (B v) v) →
+        ∀ (v : E),
+          have q := P21481.schQuad c B v;
+          L (fderiv ℝ (gradient (P21481.schPotential c B)) v) =
+            2 * c * (↑(Module.finrank ℝ E) * ↑P21481.schCut q + 2 * q * deriv (↑P21481.schCut) q)
+@P21481.schRadius_identity : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {B : E →L[ℝ] E} {L : (E →L[ℝ] E) →L[ℝ] ℝ} [inst_3 : MeasurableSpace E]
+  (μ : MeasureTheory.Measure E) {c r : ℝ},
+  0 < c →
+    0 < r →
+      (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) →
+        L B = ↑(Module.finrank ℝ E) →
+          (∀ (v : E), L (P21481.schRank (B v) (B v)) = inner ℝ (B v) v) →
+            0 < ∫ (v : E), P21481.schProfile c B v ∂μ →
+              ∀ (x w : E),
+                have k := fun z => P21481.schPotential c B (r⁻¹ • (z - x));
+                have A := -r / (2 * c * (r ^ Module.finrank ℝ E * ∫ (v : E), P21481.schProfile c B v ∂μ));
+                HasDerivAt (fun t => P21481.schDilation μ (P21481.schProfile c B) x t w)
+                  (A * L (fderiv ℝ (gradient k) w)) r
+@P21481.schCross_integrable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {x : E} {r : ℝ} {f g : E → ℝ},
+  ContDiff ℝ 2 f →
+    tsupport f ⊆ Metric.closedBall x r →
+      (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 g w) →
+        ∀ (L : (E →L[ℝ] E) →L[ℝ] ℝ),
+          MeasureTheory.Integrable (fun w => L (fderiv ℝ (gradient f) w) • fderiv ℝ (gradient g) w) μ ∧
+            MeasureTheory.Integrable (fun w => L (fderiv ℝ (gradient g) w) • fderiv ℝ (gradient f) w) μ
+@P21481.schCross_entry : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {x : E} {r : ℝ} {f g : E → ℝ},
+  ContDiff ℝ 3 f →
+    tsupport f ⊆ Metric.closedBall x r →
+      (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 g w) →
+        ∀ (a b : E),
+          ∫ (w : E), inner ℝ a ((fderiv ℝ (gradient f) w) b) • fderiv ℝ (gradient g) w ∂μ =
+            ∫ (w : E), inner ℝ a ((fderiv ℝ (gradient g) w) b) • fderiv ℝ (gradient f) w ∂μ
+@P21481.schCross_transfer : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {x : E} {r : ℝ} {f g : E → ℝ},
+  ContDiff ℝ 3 f →
+    tsupport f ⊆ Metric.closedBall x r →
+      (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 g w) →
+        ∀ (L : (E →L[ℝ] E) →L[ℝ] ℝ),
+          ∫ (w : E), L (fderiv ℝ (gradient f) w) • fderiv ℝ (gradient g) w ∂μ =
+            ∫ (w : E), L (fderiv ℝ (gradient g) w) • fderiv ℝ (gradient f) w ∂μ
+@P21481.schRadius_arithmetic : ∀ {r c Z W T N M V : ℝ} (d : ℕ),
+  0 < r →
+    0 < c →
+      0 < W →
+        W ≤ Z →
+          0 ≤ T →
+            0 ≤ N →
+              0 ≤ M →
+                0 ≤ V →
+                  |-r / (2 * c * (r ^ d * Z))| * (r ^ d * (N * √r * M * (r⁻¹ ^ 2 * T) * V)) ≤
+                    T * V * N / (c * W) * M / 2 / √r
+@P21481.schRadius_transfer : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {B : E →L[ℝ] E} {L : (E →L[ℝ] E) →L[ℝ] ℝ} {c r : ℝ},
+  0 < c →
+    0 < r →
+      (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) →
+        L B = ↑(Module.finrank ℝ E) →
+          (∀ (v : E), L (P21481.schRank (B v) (B v)) = inner ℝ (B v) v) →
+            (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad c B v) →
+              0 < ∫ (v : E), P21481.schProfile c B v ∂μ →
+                ∀ {x : E} {u : E → ℝ},
+                  (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 u w) →
+                    have k := fun z => P21481.schPotential c B (r⁻¹ • (z - x));
+                    have A := -r / (2 * c * (r ^ Module.finrank ℝ E * ∫ (v : E), P21481.schProfile c B v ∂μ));
+                    ∫ (w : E),
+                        deriv (fun t => P21481.schDilation μ (P21481.schProfile c B) x t w) r •
+                          fderiv ℝ (gradient u) w ∂μ =
+                      A • ∫ (w : E), L (fderiv ℝ (gradient u) w) • fderiv ℝ (gradient k) w ∂μ
+@P21481.schRadius_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] (a K N : ℝ),
+  0 < a →
+    0 < K →
+      0 < N →
+        ∃ C > 0,
+          ∀ (L : (E →L[ℝ] E) →L[ℝ] ℝ) (B : E →L[ℝ] E),
+            ‖L‖ ≤ K →
+              (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) →
+                (∀ (v : E), ‖B v‖ ≤ ‖v‖ / a) →
+                  L B = ↑(Module.finrank ℝ E) →
+                    (∀ (v : E),
+                        L (P21481.schRank (B v) (B v)) = inner ℝ (B v) v ∧
+                          ‖v‖ ^ 2 ≤ P21481.schQuad (K ^ 2 / a) B v ∧ inner ℝ (B v) v ≤ ‖v‖ ^ 2 / a) →
+                      ∀ (x : E) (r : ℝ),
+                        0 < r →
+                          ∀ (u : E → ℝ) (J : ℝ),
+                            0 ≤ J →
+                              (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 u w ∧ |u w| ≤ J) →
+                                have H := fderiv ℝ (gradient u);
+                                ∀ M ≥ 0,
+                                  (∀ w ∈ Metric.closedBall x r, |L (H w)| ≤ N * √r * M) →
+                                    ‖∫ (w : E),
+                                          deriv (fun t => P21481.schDilation μ (P21481.schProfile (K ^ 2 / a) B) x t w)
+                                              r •
+                                            H w ∂μ‖ ≤
+                                      C * M / 2 / √r

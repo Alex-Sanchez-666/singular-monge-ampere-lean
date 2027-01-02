@@ -101,6 +101,10 @@ def run(paper):
            "@P21481.schFrozen_average", "@P21481.missing", "incomplete phase 2 signature report")
     reject("missing derivative reduction", Path("verification/phase2-types.txt"),
            "@P21481.schEstimates_of_derivative", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing differentiated kernel bound", Path("verification/phase2-types.txt"),
+           "@P21481.schRadius_bound", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing Hessian exchange", Path("verification/phase2-types.txt"),
+           "@P21481.schCross_transfer", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"
