@@ -21,3 +21,38 @@ This review is in progress. It records where to inspect quantifiers that are eas
 ## Which normal cones occur?
 
 In the [ray example](RAY.md), $a=d-3>0$ covers every $d\ge4$. For the [prescribed cone](P21481/PrescribedCone.lean), $j=1+\dim V\ge2$. In dimension one the section in $V$ is an interval. In higher dimensions the [curvature condition](P21481/SectionGeometry.lean#L11) uses a smooth local defining function with positive second derivative in every nonzero tangent direction. The [polar](P21481/SectionCone.lean#L17) has coordinates $te+\xi$ with $t+\langle\xi,w\rangle\le0$ for every $w\in W$. In both constructions [RealizedTransport](P21481/InverseConstruction.lean#L18) includes the probability law, the singleton median at zero and the inverse map on the support.
+
+## Why the two axis counts contradict each other
+
+[One-sided localization](P21481/OneSided.lean) represents an extended-valued function by its finite values on its effective domain. Only open test sets are needed for the measure bounds. The point need only lie in the closure of the region with a lower bound. The upper bound is local at that point.
+
+The [mass estimate](P21481/JohnMass.lean) retains fixed ball volumes and uses $B=L^*/l$ in the angular integral. The [sequence construction](P21481/SectionBlowup.lean#L13) selects one radius and one sequence of heights if the section estimate fails. Both [compression](P21481/Compression.lean) and the [long-axis bound](P21481/LongAxes.lean#L63) use the same data $q$ and therefore the same $k$. Together they give $d+3\le 2k\le d+1$. No second choice of axes is needed.
+
+The [contact dimension](P21481/ContactDimension.lean) uses the span of the zero set. Its dimension agrees with the affine dimension since the normalized function vanishes at the origin. The [measure comparison](P21481/Comparison.lean#L11) is needed only on a ball about zero.
+
+## What survives the change of coordinates?
+
+[Affine views](P21481/Views.lean#L16) permit arbitrary positive heights. A single strictly increasing subsequence gives convergence of the operators, the normalizing factors, the bodies locally uniformly at positive heights, and the measures against compactly supported tests. The [angular support condition](P21481/AngularRepresentation.lean#L10) tests every open set meeting the unit sphere in the limiting image. The [principal image formula](P21481/PrincipalViewLaw.lean#L11) separates the two poles in rank one from the radial measure in higher rank.
+
+For the height limit, reindex by that subsequence and take the bodies at positive heights. Here is how the clauses fit together.
+
+| Clause | What Lean checks |
+|---|---|
+| [Cutoff](P21481/CutoffLemma.lean) | Every nonnegative measurable test, including extended-valued tests, the mass identity and a finite second-moment bound |
+| [Original coordinates](P21481/OriginalFunctionalLimit.lean#L11) | The denominator is $V_i/t_i^\gamma$ at each fixed $v>0$ |
+| [Comparison](P21481/LimitFunctionalBounds.lean#L10) | Both bounds keep the factor $v^{-\gamma}\lvert B(v)\rvert$ |
+| [Absolute continuity](P21481/LimitFunctionalAC.lean#L16) | Every compact interval with positive left endpoint |
+| [Derivative](P21481/HeightDissipationAE.lean#L14) | The dissipation formula holds for almost every positive height |
+| [Monotonicity and rigidity](P21481/HeightLimit.lean#L13) | On each constant interval the scaled projections at its endpoints agree |
+
+The exponent conditions $\gamma=1-\beta$ and $(1+2d)\beta=1+\gamma$ give $\beta=1/(d+1)$ and $\gamma=d/(d+1)$. The comparison concerns the limit of the normalized functionals. It makes no monotonicity claim for each member of the sequence.
+
+## Transport, contours and the inverse scale
+
+[Compactness and Hausdorff convergence](P21481/ConvexRegions.lean) use convexity alone. [The inverse identity](P21481/GradientRegions.lean) adds the pushforward and absolute continuity and ranges over all Borel subsets of the open ball. Conditioning uses the **closed** rank ball of radius $0<a<1$. The [two density hypotheses](P21481/MedianRates.lean) each give the local measure comparison.
+
+[Contact rigidity](P21481/ContactRigidity.lean) requires both a contact inside the rank ball and a nontrivial contact set. It identifies that whole set with the outer normal cone. For [boundary contours](P21481/BoundaryContours.lean) the vector and the homeomorphism are chosen before the radius. Thus every sphere in the image has the same point of tangency. The [interior case](P21481/ContourProperties.lean) uses the inverse transport itself.
+
+In dimensions two and three the [slope bounds](P21481/InverseSlopeScale.lean) are uniform over all slopes at each nearby point. [Inverting the map](P21481/InverseRankScale.lean) changes the exponent from $1/d$ to $d$.
+
+For [flatness](P21481/SupportFlatness.lean) a single constant works at **every sufficiently small radius**. The point may depend on the radius. For each admissible $j\ge1$ the [sharp example](P21481/FlatOptimal.lean) gives the reverse inequality at every point of the support with exponent $2(d-j)/(d-2j)$. This [excludes every larger exponent](P21481/FlatStrict.lean). In the [quadratic separation criterion](P21481/QuadraticSeparation.lean), the unit normal, constant and neighbourhood can all depend on the boundary point.

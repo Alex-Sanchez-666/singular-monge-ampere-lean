@@ -13,11 +13,11 @@ The links open the principal declarations. Some statements use several proofs. T
 | lem:regions | uniqueness.tex 13 | [unitBall_regions](P21481/ConvexRegions.lean#L95) · [unitBall_regions_inter](P21481/ConvexRegions.lean#L113) · [gradient_region_inverse](P21481/GradientRegions.lean#L9) · [gradient_region_law](P21481/GradientRegions.lean#L17) · [median_null](P21481/GradientRegions.lean#L33) |
 | lem:exposed | scale.tex 50 | [one_sided_localization](P21481/OneSided.lean#L14) |
 | lem:normal-mass | scale.tex 172 | [john_mass_and_width](P21481/JohnMass.lean#L15) |
-| lem:compression | compression.tex 3 | [compression](P21481/Compression.lean#L104) |
+| lem:compression | compression.tex 3 | [section_blowup](P21481/SectionBlowup.lean#L13) · [compression](P21481/Compression.lean#L104) |
 | lem:long | long-axes.tex 3 | [long_axis_count](P21481/LongAxes.lean#L63) |
 | th:dimension | contact.tex 15 | [contact_dimension](P21481/ContactDimension.lean#L17) |
-| lem:views | monotonicity.tex 59 | [affine_views](P21481/Views.lean#L16) |
-| pr:height-limit | monotonicity.tex 109 | [original_functional_limit](P21481/OriginalFunctionalLimit.lean#L11) · [height_limit](P21481/HeightLimit.lean#L13) |
+| lem:views | monotonicity.tex 59 | [affine_views](P21481/Views.lean#L16) · [ProjectedViewLaw.principal](P21481/PrincipalViewLaw.lean#L11) |
+| pr:height-limit | monotonicity.tex 109 | [original_functional_limit](P21481/OriginalFunctionalLimit.lean#L11) · [limit_functional_bounds](P21481/LimitFunctionalBounds.lean#L10) · [limit_functional_ac](P21481/LimitFunctionalAC.lean#L16) · [height_dissipation_ae](P21481/HeightDissipationAE.lean#L14) · [height_limit](P21481/HeightLimit.lean#L13) |
 | lem:cutoff | height-limit.tex 34 | [cutoff_lemma](P21481/CutoffLemma.lean#L15) |
 | pr:project | projected-law.tex 17 | [projected_equation](P21481/ProjectedEquation.lean#L18) |
 | lem:plateau | projection.tex 18 | [plateau_lemma](P21481/PlateauLemma.lean#L20) |
@@ -79,6 +79,7 @@ d071bc86d9dcd854862b27977c205f531ff6c3b1d27594ee23159da595e87129  P21481/OneSide
 f0e630c74410d686658b971e5d7f0b37baaefab0ce8efe93740b28d3c541cd4f  lem:normal-mass
 b05c46a92acdd2acb9431500bc623399a21fc9b9d78ce189b490c4e1578271f2  P21481/JohnMass.lean:15
 06a0339f2565dcf018d08058c869b9d7b813df16229af82ed0f3f811c4b24942  lem:compression
+724ca0528f7411c44b506205a8b24ed609ab10509c699e8b6970cb6f5bf991dd  P21481/SectionBlowup.lean:13
 314870b2c7187df60e5cbd69fde32b3296e4a1e9de4e271faf5650ca419539b8  P21481/Compression.lean:104
 49239a9def5d07cd76e46c3e1aaa6d6549dcb85164caaafa16184ccf7becb72b  lem:long
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:63
@@ -86,8 +87,12 @@ b05c46a92acdd2acb9431500bc623399a21fc9b9d78ce189b490c4e1578271f2  P21481/JohnMas
 15490065612b1be83fd561f54966f672d2ef170a827ae2475f88609e1d1ef6c9  P21481/ContactDimension.lean:17
 ef4b855a6a582022b6c5eee073c4a601526c29cff6501aeca0497dd60b69dbfe  lem:views
 e6d1ee28976a4e9704731e652f7c3d269589e04eb2f9a3a48d0600a79fd54811  P21481/Views.lean:16
+87f94d43eec004350ec8d471e3c2527d7c0bca5e38b74f90e77ce215499e2ef3  P21481/PrincipalViewLaw.lean:11
 341b31f01af245ea5e97bca351869c889f0bafe9911855c2e08b14a973f218e0  pr:height-limit
 0c889ae1ac5f56548cad6920a4c719bf0a1145ebde0f77b33a222f0a56976883  P21481/OriginalFunctionalLimit.lean:11
+463aade5f409985bdfe774e8f980f929c3201c3e4166a18266d5e0039e34166a  P21481/LimitFunctionalBounds.lean:10
+a032f92142f774b92ba170c5046d3ac7f2da061c9bc2249a6f8ecbda9419f5b6  P21481/LimitFunctionalAC.lean:16
+8373bdc9c75bbf03192ca4335305077d7a224cb8475959f69e51894ac4b86be7  P21481/HeightDissipationAE.lean:14
 d764f089af67de43ec270d192541ac064cd433c791bee9c7e54ee34727ffd203  P21481/HeightLimit.lean:13
 4f309623a1a269e87f267240a72476daf2292f583843dc31e9916540e1dc4f73  lem:cutoff
 f59ab5cdd035b66bcaaaa9a185a0461a712c6fca9ec001eb1a88240a7829e97d  P21481/CutoffLemma.lean:15

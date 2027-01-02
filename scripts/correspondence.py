@@ -12,11 +12,11 @@ th:range distribution_range low_dimension_full_range realize_normal_dimension
 lem:regions unitBall_regions unitBall_regions_inter gradient_region_inverse gradient_region_law median_null
 lem:exposed one_sided_localization
 lem:normal-mass john_mass_and_width
-lem:compression compression
+lem:compression section_blowup compression
 lem:long long_axis_count
 th:dimension contact_dimension
-lem:views affine_views
-pr:height-limit original_functional_limit height_limit
+lem:views affine_views ProjectedViewLaw.principal
+pr:height-limit original_functional_limit limit_functional_bounds limit_functional_ac height_dissipation_ae height_limit
 lem:cutoff cutoff_lemma
 pr:project projected_equation
 lem:plateau plateau_lemma
