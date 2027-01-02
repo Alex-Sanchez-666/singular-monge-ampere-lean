@@ -4,7 +4,7 @@
 
 [Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 2 is in progress.** [32 statements](CORRESPONDENCE.md) have proofs with fewer assumptions. The [spherical harmonic separation proof](PHASE2.md#spherical-harmonic-separation) now supplies the eigenfunctional used in all 13 applications, including [both mode lemmas](P21481/ModesSpherical.lean).
+**Phase 2 is in progress.** [32 statements](CORRESPONDENCE.md) have proofs with fewer assumptions. We also proved [uniqueness of the normalized transport potential](PHASE2.md#transport-uniqueness) on the open unit ball for any target probability law, without moment assumptions. Constructing the potential remains open.
 
 [What has been proved](PHASE2.md#what-has-changed) · [Second differentiability](P21481/ExpansionProof.lean) · [Weak continuity](P21481/EntireWeakLimit.lean) · [Stability on balls](P21481/BallStabilityProof.lean) · [Comparison](P21481/ZeroComparisonProof.lean#L81) · [Slope decomposition](P21481/ContactSumProof.lean#L73)
 
@@ -50,7 +50,7 @@ Start with the [new statement](P21481/RangeClosed.lean#L22). The convex potentia
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, seven increments](PHASE2.md) | 73 new modules and root against verified phase 1 objects | [3,002](verification/phase2-axioms.txt) | [71 unchanged and 167 new signatures](verification/phase2-types.txt) |
+| [Phase 2, eight increments](PHASE2.md) | 79 new modules and root against verified phase 1 objects | [3,011](verification/phase2-axioms.txt) | [71 unchanged and 176 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 

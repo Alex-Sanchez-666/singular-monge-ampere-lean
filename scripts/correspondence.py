@@ -172,7 +172,7 @@ def render(paper):
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 238 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 247 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     starts = dict(lines)
     out = ["# From the paper to Lean", "",
@@ -208,7 +208,13 @@ def render(paper):
         out.append(f"| **{kind.title()} {numbers[loc]} · {topic}**<br>`{label}` | {loc} | {'<br>'.join(links)} |")
     require(not found, "unlisted statements")
     hashes.extend(f"{sha256(p.read_bytes()).hexdigest()}  sections/{p.name}" for p in files)
+    intro = " ".join((sections / "introduction.tex").read_text().splitlines()[318:323])
+    require(all(t in intro for t in ("moment-free form", "unique on", "Lebesgue almost everywhere")),
+            "changed transport statement")
+    proof, num = decl["P21481.rank_data_unique"]
+    typ = next(i for i, line in enumerate(new_lines, 1) if line.startswith("@P21481.rank_data_unique "))
     out += ["", "## Beyond the 39 results", "",
+            f"**Transport uniqueness** · `introduction.tex` lines 319–323 · [Proof]({proof}#L{num}) · [Type](verification/phase2-types.txt#L{typ}) · [Argument](PHASE2.md#transport-uniqueness). Existence remains open.", "",
             f"[Remark {numbers['range.tex 149']} · Continuation of the potential](REVIEW.md#continuation-of-the-potential) appears in `range.tex` at line 149 (`rem:extension`).", "",
             *[f"- `{name}` · {pair(name)}" for name in EXTRAS], "",
             "The [thin-cylinder example](REVIEW.md#why-does-doubling-fail) in `scale.tex` is proved in [ThinExample](P21481/ThinExample.lean#L12).", "",

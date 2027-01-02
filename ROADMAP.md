@@ -375,3 +375,5 @@ Earlier entries record progress in chronological order.
 2027-01-02. Phase 2, sixth increment. Reduced spherical harmonic separation to power tests. Five modules and root passed, 189 prior signatures unchanged, eight new lemmas and 2961 axiom reports checked. All 17 rejection tests passed. Strict positivity and the integral recurrence remain to be established.
 
 2027-01-02. Phase 2, seventh increment. Proved spherical harmonic separation via annular integration and spherical power tests. Both modes lemmas and all eleven other affected signatures now omit this assumption. Fifteen modules and root passed, 197 prior signatures unchanged, 41 new declarations, 3002 standard axiom reports and 18 rejection tests checked. Next address transport uniqueness on the rank ball.
+
+2027-01-02. Phase 2, eighth increment. Proved moment-free uniqueness of normalized rank potentials, all their slopes on the open ball, restricted conjugates and almost-everywhere gradients. Six modules and root verified, 238 unchanged signatures, nine new statements and 3011 axiom reports. Transport existence and isolated replay remain open.

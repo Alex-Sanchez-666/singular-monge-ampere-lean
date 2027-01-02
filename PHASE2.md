@@ -24,7 +24,7 @@ The [source comparison](scripts/check_reductions.py) checks that deleting just t
 
 ## Work order
 
-1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Next construct a transport from an admissible probability law and address uniqueness in the required sense.
+1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Uniqueness is proved. Next construct a transport for each probability law.
 2. **Comparison and measures.** Zero-boundary comparison is proved. The whole-space measure is constructed. Weak continuity on the whole space and fixed-measure stability on balls are proved. The Dirichlet existence input is still open.
 3. **Projected equation.** Second expansion is proved, including on subspaces. Open-set Brunn–Minkowski is proved for the stated containing set. Scalar Brascamp–Lieb remains. Reuse the existing vector and regularization results.
 4. **Regularity and growth.** Develop Dirichlet existence, interior estimates, both Schauder inputs and apply the proved spherical separation lemma. Check the planar regularity input separately. Preserve the threshold before the solution and the density scale.
@@ -42,9 +42,15 @@ For a nonzero continuous function on the unit sphere we need one bounded linear 
 
 **The seventh increment closes the analytic step.** [Integrate against a radial weight](P21481/AnnularFunctional.lean) supported in an annulus and strictly positive near the unit sphere. Multiply the two radially constant extensions by the same smooth cutoff. [Two integrations by parts](P21481/CompactTraceIBP.lean) and [cancellation of the radial terms](P21481/AnnulusCancel.lean) give the adjoint identity. For degree $j$ the [trace calculation](P21481/PowerTrace.lean) gives the eigenvalue $-j(j+d-2)$ and a lower term with coefficient $j(j-1)$. The [final proof](P21481/SphericalSeparationProof.lean) works for every finite-dimensional real inner product space.
 
-## Next step · transport uniqueness
+## Transport uniqueness
 
-Compare two potentials with the same gradient pushforward using the difference of their [restricted conjugates](P21481/Conjugate.lean). Evaluate that difference at both gradients and compare the values through the two supporting inequalities. A bounded strictly increasing test should force equality almost everywhere without a target moment hypothesis. Check separately how far uniqueness extends from gradients to normalized potentials. Construction of a potential from the law remains open.
+Suppose two convex potentials $u,v$ vanish at zero and their gradients push the rank law to the same target. [The uniqueness theorem](P21481/RankDataUnique.lean) identifies the potentials and their full subdifferentials everywhere on the open unit ball, their restricted conjugates everywhere, and their gradients almost everywhere on the ball. In particular the set of median slopes at zero is independent of the choice of potential.
+
+1. Write $D=v^*-u^*$ for the difference of the restricted conjugates. The supporting inequalities give $D(∇v) ≤ u-v ≤ D(∇u)$ almost everywhere. Applying [a bounded increasing test](P21481/OrderedPushforwardTest.lean) gives equal integrals even when the target has no moments. Equality in the supporting inequalities yields [equal gradients](P21481/RankGradientUnique.lean).
+2. On each smaller closed ball, [compactness of bounded slopes](P21481/CommonSlopeClosure.lean) extends the common slope property from a dense set to every point.
+3. [Divide the segment](P21481/CommonSlopeMesh.lean) from zero to $x$ into $n$ equal parts. Supporting inequalities bound $n|u(x)-v(x)|$ by the difference of the endpoint slopes paired with $x$. Letting $n$ grow gives [pointwise equality](P21481/RankPotentialUnique.lean).
+
+**Next step.** Construct potentials for finitely supported targets, then pass to general probability laws. The limit must remain finite on the entire open ball and realize the prescribed gradient law. The transport hypothesis remains in the applications until existence is proved.
 
 ## Baseline inventory
 

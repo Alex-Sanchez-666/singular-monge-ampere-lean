@@ -4441,3 +4441,74 @@ P21481.ring_bump_one : ↑P21481.ringBump 1 = 1
                                                             Metric.sphere 0 1))
                                                       (nhdsWithin 0 (Set.Ioi 0)) ≤
                                                     C * δ
+@P21481.ordered_pushforward_test : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E]
+  [BorelSpace E] {ν : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure ν] {Q R : E → E},
+  Measurable Q →
+    Measurable R →
+      MeasureTheory.Measure.map Q ν = MeasureTheory.Measure.map R ν →
+        ∀ {D : E → ℝ}, Continuous D → (∀ᵐ (x : E) ∂ν, D (Q x) ≤ D (R x)) → ∀ᵐ (x : E) ∂ν, D (Q x) = D (R x)
+@P21481.common_slope_mesh : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u v : E → ℝ} {x : E} (p : E → E),
+  (∀ y ∈ Metric.ball 0 1, p y ∈ P21481.slopes (Metric.ball 0 1) u y) →
+    (∀ y ∈ Metric.ball 0 1, p y ∈ P21481.slopes (Metric.ball 0 1) v y) →
+      x ∈ Metric.ball 0 1 → ∀ (n : ℕ), 0 < n → ↑n * (u x - u 0 - (v x - v 0)) ≤ inner ℝ (p x) x - inner ℝ (p 0) x
+@P21481.common_slope_closure : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {u v : E → ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ConvexOn ℝ (Metric.ball 0 1) u →
+    ConvexOn ℝ (Metric.ball 0 1) v →
+      gradient u =ᵐ[P21481.rankLaw μ] gradient v →
+        ∀ {x : E},
+          x ∈ Metric.ball 0 1 → ∃ y ∈ P21481.slopes (Metric.ball 0 1) u x, y ∈ P21481.slopes (Metric.ball 0 1) v x
+@P21481.dual_difference_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {u v : E → ℝ},
+  ConvexOn ℝ (Metric.ball 0 1) u →
+    ConvexOn ℝ (Metric.ball 0 1) v →
+      ∀ {x p : E},
+        x ∈ Metric.ball 0 1 →
+          p ∈ P21481.slopes (Metric.ball 0 1) u x → u x - v x ≤ P21481.dualBall v p - P21481.dualBall u p
+@P21481.rank_gradient_unique : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {u v : E → ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ConvexOn ℝ (Metric.ball 0 1) u →
+    ConvexOn ℝ (Metric.ball 0 1) v →
+      MeasureTheory.Measure.map (gradient u) (P21481.rankLaw μ) =
+          MeasureTheory.Measure.map (gradient v) (P21481.rankLaw μ) →
+        gradient u =ᵐ[P21481.rankLaw μ] gradient v
+@P21481.common_slope_value_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u v : E → ℝ} (p : E → E),
+  (∀ y ∈ Metric.ball 0 1, p y ∈ P21481.slopes (Metric.ball 0 1) u y) →
+    (∀ y ∈ Metric.ball 0 1, p y ∈ P21481.slopes (Metric.ball 0 1) v y) →
+      ∀ {x : E}, x ∈ Metric.ball 0 1 → u x - u 0 ≤ v x - v 0
+@P21481.rank_potential_difference : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {u v : E → ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ConvexOn ℝ (Metric.ball 0 1) u →
+    ConvexOn ℝ (Metric.ball 0 1) v →
+      MeasureTheory.Measure.map (gradient u) (P21481.rankLaw μ) =
+          MeasureTheory.Measure.map (gradient v) (P21481.rankLaw μ) →
+        ∀ x ∈ Metric.ball 0 1, u x - u 0 = v x - v 0
+@P21481.rank_potential_unique : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {u v : E → ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ConvexOn ℝ (Metric.ball 0 1) u →
+    ConvexOn ℝ (Metric.ball 0 1) v →
+      u 0 = 0 →
+        v 0 = 0 →
+          ∀ {P : MeasureTheory.Measure E},
+            MeasureTheory.Measure.map (gradient u) (P21481.rankLaw μ) = P →
+              MeasureTheory.Measure.map (gradient v) (P21481.rankLaw μ) = P → Set.EqOn u v (Metric.ball 0 1)
+@P21481.rank_data_unique : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {u v : E → ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  ConvexOn ℝ (Metric.ball 0 1) u →
+    ConvexOn ℝ (Metric.ball 0 1) v →
+      u 0 = 0 →
+        v 0 = 0 →
+          ∀ {P : MeasureTheory.Measure E},
+            MeasureTheory.Measure.map (gradient u) (P21481.rankLaw μ) = P →
+              MeasureTheory.Measure.map (gradient v) (P21481.rankLaw μ) = P →
+                Set.EqOn u v (Metric.ball 0 1) ∧
+                  Set.EqOn (P21481.slopes (Metric.ball 0 1) u) (P21481.slopes (Metric.ball 0 1) v) (Metric.ball 0 1) ∧
+                    P21481.dualBall u = P21481.dualBall v ∧
+                      ∀ᵐ (x : E) ∂μ, x ∈ Metric.ball 0 1 → gradient u x = gradient v x

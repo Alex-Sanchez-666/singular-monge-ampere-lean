@@ -2207,3 +2207,9 @@ import P21481.ModesSpherical
 import P21481.GrowthSpherical
 import P21481.PlaneSpherical
 import P21481.MedianSpherical
+import P21481.OrderedPushforwardTest
+import P21481.CommonSlopeMesh
+import P21481.CommonSlopeClosure
+import P21481.RankGradientUnique
+import P21481.RankPotentialUnique
+import P21481.RankDataUnique

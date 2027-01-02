@@ -56,6 +56,11 @@
       "dependencies": []
     },
     {
+      "id": "TransportUniqueness",
+      "status": "resolved",
+      "dependencies": []
+    },
+    {
       "id": "TransportData",
       "status": "pending",
       "dependencies": []
