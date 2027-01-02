@@ -73,6 +73,20 @@ On an interior compact set, [gradients of conjugates](P21481/SectionPushLimit.le
 
 **Constant limit equation.** If the densities converge uniformly to $c$ on their respective domains, then the [limiting slope mass](P21481/SectionConstantLimit.lean) equals $c\,\mu(A)$ on every Borel subset $A$ of the limit domain. The proof applies the two-sided bounds to tails of the sequence and lets the error decrease to zero. Strict convexity and the constant equation still leave the second derivative estimates to prove.
 
+**Uniform separation and small sections.** Fix $0<r<s/2$. For every $x$ in the inner half-ball and every supporting slope $p$ at $x$, consider the section
+
+$$
+S_h=\{y\in D : u(y)-u(x)-\langle p,y-x\rangle<h\}.
+$$
+
+There are constants $K,\delta>0$, independent of the solution, center and slope, such that for $0<h\le\delta$,
+
+$$
+B_{\min(s/4,h/K)}(x)\subseteq S_h,\qquad \overline{S_h}\subseteq B_r(x).
+$$
+
+The [inner inclusion](P21481/SectionUniformInner.lean) uses bounds on the slopes at both endpoints. For the outer inclusion, [translate the contact point](P21481/SectionRecenter.lean) to zero and use compactness. A vanishing [midpoint gap](P21481/SectionUniformMidpoint.lean) on the sphere would contradict strict convexity of the limit. Convexity [extends the separation](P21481/SectionUniformSeparation.lean) beyond the sphere. The [tilted solution](P21481/SectionUniformCut.lean) has zero boundary values on the section and preserves the equation on every Borel subset.
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).
