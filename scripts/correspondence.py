@@ -149,6 +149,9 @@ def law_versions(decl, report):
         if base.endswith("_variance"):
             prev = base
             base = base.removesuffix("_variance")
+        if base.endswith("_dirichlet"):
+            prev = base
+            base = base.removesuffix("_dirichlet")
         old = signature(prev)
         if base == "median_contrast":
             old = old.replace("∀ (u p : E → ℝ) (X : Set E),\n      ConvexOn ℝ (ball (0:E) 1) u →",
@@ -159,10 +162,13 @@ def law_versions(decl, report):
         old = old.replace("(rankLaw μ).map (gradient u)", "P")
         expected = re.sub(r"\bu\b", "(rankPotential μ P)", old)
         require(expected.split() == signature(n).split(), "changed law application " + n)
-        if base not in result or n.endswith("_variance_from_law"):
+        if (base not in result or n.endswith("_dirichlet_from_law") or
+                (n.endswith("_variance_from_law") and not result[base].endswith("_dirichlet_from_law"))):
             result[base] = n
-    require(sum(n.endswith("_variance_from_law") for n in result.values()) == 4,
+    require(sum(n.endswith("_variance_from_law") for n in types) == 4,
             "missing variance law versions")
+    require(sum(n.endswith("_dirichlet_from_law") for n in result.values()) == 4,
+            "missing Dirichlet law versions")
     inventory_rows = Path("PHASE2.md").read_text().splitlines()
     expected_names = {line.split("]")[0][3:] for line in inventory_rows
                       if line.startswith("| [") and "verification/phase1-types.txt" in line
@@ -199,24 +205,24 @@ def render(paper):
     require(newer.read_text().startswith(types.read_text()), "changed baseline signatures")
     updated = {}
     for i, line in enumerate(new_lines, 1):
-        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded|brunn|spherical|variance)\b", line)
+        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded|brunn|spherical|variance|dirichlet)\b", line)
         if m and m[1] in dict(lines):
             updated[m[1]] = (m[1] + "_" + m[2], i)
     require(len(updated) == 33, "missing strengthened signature")
     for name in updated:
-        for suffix in ("_variance", "_spherical", "_brunn", "_expanded", "_intrinsic", "_proved"):
+        for suffix in ("_dirichlet", "_variance", "_spherical", "_brunn", "_expanded", "_intrinsic", "_proved"):
             if "P21481." + name + suffix in decl:
                 require(updated[name][0] == name + suffix, "missing latest reduction")
                 break
-    require(sum(n.endswith("_variance") for n, _ in updated.values()) == 19,
-            "missing variance applications")
-    for suffix, count in (("_expanded", 18), ("_brunn", 17), ("_spherical", 13)):
+    require(sum(n.endswith("_dirichlet") for n, _ in updated.values()) == 14,
+            "missing Dirichlet applications")
+    for suffix, count in (("_expanded", 18), ("_brunn", 17), ("_spherical", 13), ("_variance", 19)):
         require(sum(any(line.startswith("@P21481." + name + suffix + " ") for line in new_lines)
                     for name in updated) == count,
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 378 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 423 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     laws = law_versions(decl, new_lines)
     starts = dict(lines)
@@ -229,11 +235,11 @@ def render(paper):
         path, line = decl["P21481." + name]
         old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
         if name == "realize_fast":
-            key = "P21481.dirichlet_of_variational_existence"
+            key = "P21481.alexandrov_dirichlet_proved"
             path, line = decl[key]
             idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Dirichlet reduction]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [open step](PHASE2.md#dirichlet-existence)")
+            old += (f"<br>[Dirichlet proof]({path}#L{line}) · [type]({newer}#L{idx})"
+                    " · [proof outline](PHASE2.md#dirichlet-existence)")
         if name == "vector_variance_lemma":
             key = "P21481.scalar_brascamp_lieb_proved"
             path, line = decl[key]

@@ -46,7 +46,7 @@ def run(paper):
     reject("missing continuation signature", Path("verification/phase1-types.txt"),
            "@P21481.ray_continuation", "@P21481.missing", "unexpected Lean type report")
     reject("stale growth application", Path("verification/phase2-types.txt"),
-           "@P21481.liouville_variance", "@P21481.missing", "missing latest reduction")
+           "@P21481.liouville_dirichlet", "@P21481.missing", "missing latest reduction")
     reject("missing first ball reduction", Path("verification/phase2-types.txt"),
            "@P21481.ball_lemma_expanded", "@P21481.missing", "missing earlier applications")
     reject("missing spherical modes", Path("verification/phase2-types.txt"),
@@ -71,6 +71,11 @@ def run(paper):
            "changed law application median_contrast_variance_from_law")
     reject("missing Euler equation", Path("verification/phase2-types.txt"),
            "@P21481.dir_euler_measure", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing Dirichlet proof", Path("verification/phase2-types.txt"),
+           "@P21481.alexandrov_dirichlet_proved", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("weakened Dirichlet threshold", Path("P21481/TangentDirichlet.lean"),
+           "∃ e > (0:ℝ), ∃ C > (0:ℝ)", "∃ e ≥ (0:ℝ), ∃ C > (0:ℝ)",
+           "changed law application median_contrast_dirichlet_from_law")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

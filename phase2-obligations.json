@@ -41,7 +41,7 @@
     },
     {
       "id": "AlexandrovDirichlet",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "DirichletEulerReduction"
       ]
@@ -126,7 +126,7 @@
     },
     {
       "id": "apply.realize_fast_density",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "OpenBrunnMinkowski",
         "ScalarBrascampLieb",
@@ -325,7 +325,7 @@
     },
     {
       "id": "apply.realize_fast",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "OpenBrunnMinkowski",
         "ScalarBrascampLieb",
