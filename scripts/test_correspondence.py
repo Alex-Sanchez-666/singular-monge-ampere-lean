@@ -62,6 +62,8 @@ def run(paper):
     reject("weakened contrast threshold", Path("P21481/TangentFromLaw.lean"),
            "∃ e > (0:ℝ), ∃ C > (0:ℝ)", "∃ e ≥ (0:ℝ), ∃ C > (0:ℝ)",
            "changed law application median_contrast_from_law")
+    reject("missing local variance step", Path("verification/phase2-types.txt"),
+           "@P21481.bl_variance_of_gap_limit", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

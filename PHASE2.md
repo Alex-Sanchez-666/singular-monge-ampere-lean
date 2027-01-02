@@ -32,6 +32,22 @@ The [source comparison](scripts/check_reductions.py) checks that deleting just t
 
 The order is a work plan. Independent inputs can proceed together. A new result counts only after its Lean proof and its application have been verified. Original theorem hypotheses on measures, dimensions and domains remain in force.
 
+## Scalar variance
+
+The [scalar inequality](P21481/ScalarBrascampLieb.lean) is still an input to the vector variance lemma in `variance.tex`. We have proved a [local reduction](P21481/BLVarianceGap.lean) on each ball. It does not yet remove this input from the 19 signatures in the baseline inventory.
+
+**Integral comparison.** For three continuous functions on an open convex domain, assume $f(x)+g(y) ≤ 2h((x+y)/2)$. Then [the integral of the exponential of $h$](P21481/PLCompare.lean) dominates the smaller of the two exponential integrals. To see this, [lift the domain](P21481/PLLift.lean) by attaching an auxiliary ball of dimension $n$ and radius $1+f(x)/n$, empty when this radius is nonpositive. Midpoints of the two lifts belong to the third. The [fiber volume formula](P21481/PLVolume.lean) and Brunn–Minkowski give the comparison for powers. [Dominated convergence](P21481/PLPower.lean) gives the exponential limit.
+
+**Second variation.** Center the test function on the ball with respect to the weight $e^{-F}$. [Tilt the exponent in opposite directions](P21481/BLTiltCompare.lean). Both integrals have vanishing linear term and the same quadratic lower bound. At midpoint $x$ take the maximum over displacements $v$ of length at most the ball radius of
+
+$$
+t(g(x+v)-g(x-v)) - F(x+v) - F(x-v) + 2F(x).
+$$
+
+Divide by $t^2$ to obtain the [midpoint cost](P21481/BLCost.lean). A quadratic lower bound on the second difference of $F$ forces [maximizing displacements](P21481/BLCostBound.lean) to have length at most a constant times $t$. The [variance estimate](P21481/BLVarianceCost.lean) has coefficient one when the cost converges almost everywhere.
+
+**Remaining steps.** Derive the local quadratic bound from positive definiteness of the continuous Hessian. Identify the limiting cost at differentiability points of the Lipschitz test as the inverse Hessian form. Exhaust the space by balls and justify the limit of the centers.
+
 ## Spherical harmonic separation
 
 [Exact statement](P21481/AngularLaplacianPair.lean#L17) · [Polar Laplacian](P21481/PolarLaplacian.lean) · [Integration by parts](P21481/KernelDirectionalDerivative.lean)

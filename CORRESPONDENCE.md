@@ -37,7 +37,7 @@ Numbers follow the shared theorem counter in the arXiv source. **From the law** 
 | **Lemma 4.3 · Cutoff estimates**<br>`lem:cutoff` | height-limit.tex 34 | `cutoff_lemma` · [proof](P21481/CutoffLemma.lean#L15) · [type](verification/phase1-types.txt#L559) |
 | **Proposition 4.4 · The projected equation**<br>`pr:project` | projected-law.tex 17 | `physical_limit` · [proof](P21481/PhysicalLimit.lean#L12) · [type](verification/phase1-types.txt#L586)<br>`projected_equation` · [proof](P21481/ProjectedEquation.lean#L18) · [type](verification/phase1-types.txt#L609) |
 | **Lemma 5.1 · Plateaus of the height functional**<br>`lem:plateau` | projection.tex 18 | `plateau_lemma` · **[stronger proof](P21481/ProjectionBrunn.lean#L14)** · [type](verification/phase2-types.txt#L3779) · original [proof](P21481/PlateauLemma.lean#L20) · [type](verification/phase1-types.txt#L647) |
-| **Lemma 5.2 · Vector variance**<br>`lem:bl` | variance.tex 13 | `vector_variance_lemma` · [proof](P21481/VectorVarianceLemma.lean#L15) · [type](verification/phase1-types.txt#L692) |
+| **Lemma 5.2 · Vector variance**<br>`lem:bl` | variance.tex 13 | `vector_variance_lemma` · [proof](P21481/VectorVarianceLemma.lean#L15) · [type](verification/phase1-types.txt#L692)<br>[Local scalar step](P21481/BLVarianceGap.lean#L14) · [type](verification/phase2-types.txt#L5311) · [remaining steps](PHASE2.md#scalar-variance) |
 | **Lemma 5.3 · The ball estimate**<br>`lem:ball` | variance.tex 53 | `ball_lemma` · **[stronger proof](P21481/ProjectionExpansion.lean#L14)** · [type](verification/phase2-types.txt#L3133) · original [proof](P21481/BallLemma.lean#L16) · [type](verification/phase1-types.txt#L719) |
 | **Lemma 5.4 · Propagation in height**<br>`lem:propagation` | gap.tex 18 | `propagation_in_height` · **[stronger proof](P21481/ProjectionBrunn.lean#L53)** · [type](verification/phase2-types.txt#L3820) · original [proof](P21481/PropagationInHeight.lean#L12) · [type](verification/phase1-types.txt#L740) |
 
@@ -101,7 +101,7 @@ From the project root run `python3 scripts/correspondence.py /path/to/unpacked-p
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
-d491b8938a17c4651678c5176c5e4c0a870313b7c4b2fb09bd0124778afa8de2  Lean source manifest (2240 files)
+89e5a420ac726628f78811aed02807b6906bd64069a0f97238c2d9823af0df3d  Lean source manifest (2251 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville

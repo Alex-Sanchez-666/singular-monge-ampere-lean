@@ -5137,3 +5137,187 @@ P21481.ring_bump_one : ↑P21481.ringBump 1 = 1
                                                           Metric.sphere 0 1))
                                                     (nhdsWithin 0 (Set.Ioi 0)) ≤
                                                   C * δ
+@P21481.pl_power_bounds : ∀ {n : ℕ}, 0 < n → ∀ (x : ℝ), 0 ≤ P21481.plPower n x ∧ P21481.plPower n x ≤ Real.exp x
+P21481.pl_power_limit : ∀ (x : ℝ), Filter.Tendsto (fun n => P21481.plPower n x) Filter.atTop (nhds (Real.exp x))
+@P21481.pl_power_integrable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [BorelSpace E]
+  {μ : MeasureTheory.Measure E} {D : Set E} {f : E → ℝ},
+  Continuous f →
+    MeasureTheory.IntegrableOn (fun x => Real.exp (f x)) D μ →
+      ∀ {n : ℕ}, 0 < n → MeasureTheory.IntegrableOn (fun x => P21481.plPower n (f x)) D μ
+@P21481.pl_integral_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [BorelSpace E]
+  {μ : MeasureTheory.Measure E} {D : Set E} {f : E → ℝ},
+  Continuous f →
+    MeasureTheory.IntegrableOn (fun x => Real.exp (f x)) D μ →
+      Filter.Tendsto (fun n => ∫ (x : E) in D, P21481.plPower n (f x) ∂μ) Filter.atTop
+        (nhds (∫ (x : E) in D, Real.exp (f x) ∂μ))
+@P21481.pl_lift_open : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {D : Set E} {f : E → ℝ},
+  IsOpen D → Continuous f → ∀ (n : ℕ), IsOpen (P21481.plLift D n f)
+@P21481.pl_lift_midpoint : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {D : Set E}
+  {f g h : E → ℝ},
+  Convex ℝ D →
+    (∀ x ∈ D, ∀ y ∈ D, f x + g y ≤ 2 * h ((1 / 2) • x + (1 / 2) • y)) →
+      ∀ {n : ℕ},
+        0 < n → ∀ x ∈ P21481.plLift D n f, ∀ y ∈ P21481.plLift D n g, (1 / 2) • x + (1 / 2) • y ∈ P21481.plLift D n h
+@P21481.pl_lift_volume : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) {D : Set E} {f : E → ℝ},
+  IsOpen D →
+    Continuous f →
+      MeasureTheory.IntegrableOn (fun x => Real.exp (f x)) D μ →
+        ∀ {n : ℕ},
+          0 < n →
+            (μ.prod MeasureTheory.volume) (P21481.plLift D n f) =
+              ENNReal.ofReal (∫ (x : E) in D, P21481.plPower n (f x) ∂μ) * MeasureTheory.volume (Metric.ball 0 1)
+@P21481.pl_power_compare : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {D : Set E} {f g h : E → ℝ},
+  IsOpen D →
+    Convex ℝ D →
+      Continuous f →
+        Continuous g →
+          Continuous h →
+            MeasureTheory.IntegrableOn (fun x => Real.exp (f x)) D μ →
+              MeasureTheory.IntegrableOn (fun x => Real.exp (g x)) D μ →
+                MeasureTheory.IntegrableOn (fun x => Real.exp (h x)) D μ →
+                  (∀ x ∈ D, ∀ y ∈ D, f x + g y ≤ 2 * h ((1 / 2) • x + (1 / 2) • y)) →
+                    ∀ {n : ℕ},
+                      0 < n →
+                        min (∫ (x : E) in D, P21481.plPower n (f x) ∂μ) (∫ (x : E) in D, P21481.plPower n (g x) ∂μ) ≤
+                          ∫ (x : E) in D, P21481.plPower n (h x) ∂μ
+@P21481.pl_exp_min : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {D : Set E}
+  {f g h : E → ℝ},
+  IsOpen D →
+    Convex ℝ D →
+      Continuous f →
+        Continuous g →
+          Continuous h →
+            MeasureTheory.IntegrableOn (fun x => Real.exp (f x)) D μ →
+              MeasureTheory.IntegrableOn (fun x => Real.exp (g x)) D μ →
+                MeasureTheory.IntegrableOn (fun x => Real.exp (h x)) D μ →
+                  (∀ x ∈ D, ∀ y ∈ D, f x + g y ≤ 2 * h ((1 / 2) • x + (1 / 2) • y)) →
+                    min (∫ (x : E) in D, Real.exp (f x) ∂μ) (∫ (x : E) in D, Real.exp (g x) ∂μ) ≤
+                      ∫ (x : E) in D, Real.exp (h x) ∂μ
+@P21481.bl_exp_lower : ∀ {a : ℝ}, a < 1 / 2 → ∀ᶠ (x : ℝ) in nhds 0, 1 + x + a * x ^ 2 ≤ Real.exp x
+@P21481.bl_exp_upper : ∀ {x y : ℝ}, 0 ≤ x → x ≤ y → Real.exp x ≤ 1 + x * Real.exp y
+@P21481.bl_uniform_exp_lower : ∀ {a B : ℝ},
+  a < 1 / 2 → ∀ᶠ (t : ℝ) in nhds 0, ∀ (u : ℝ), |u| ≤ B → 1 + t * u + a * t ^ 2 * u ^ 2 ≤ Real.exp (t * u)
+@P21481.bl_ball_integrable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {F : E → ℝ} (R : ℝ), Continuous F → MeasureTheory.IntegrableOn F (Metric.ball 0 R) μ
+@P21481.bl_lower_integral : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {R : ℝ} {F g : E → ℝ},
+  Continuous F →
+    Continuous g →
+      ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * g x ∂μ = 0 →
+        ∀ {a t : ℝ},
+          (∀ x ∈ Metric.ball 0 R, 1 + t * g x + a * t ^ 2 * g x ^ 2 ≤ Real.exp (t * g x)) →
+            ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) ∂μ +
+                a * t ^ 2 * ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * g x ^ 2 ∂μ ≤
+              ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x + t * g x) ∂μ
+@P21481.bl_upper_integral : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {R : ℝ} {F A : E → ℝ},
+  Continuous F →
+    Continuous A →
+      ∀ {b M : ℝ},
+        0 ≤ b →
+          (∀ x ∈ Metric.ball 0 R, 0 ≤ A x ∧ A x ≤ M) →
+            ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x + b * A x) ∂μ ≤
+              ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) ∂μ +
+                b * Real.exp (b * M) * ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * A x ∂μ
+@P21481.bl_tilt_compare : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {R : ℝ} {F g : E → ℝ},
+  Continuous F →
+    Continuous g →
+      ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * g x ∂μ = 0 →
+        ∀ {a B : ℝ},
+          a < 1 / 2 →
+            (∀ x ∈ Metric.ball 0 R, |g x| ≤ B) →
+              ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                ∀ (A : E → ℝ) (M : ℝ),
+                  Continuous A →
+                    (∀ x ∈ Metric.ball 0 R, 0 ≤ A x ∧ A x ≤ M) →
+                      (∀ x ∈ Metric.ball 0 R,
+                          ∀ y ∈ Metric.ball 0 R,
+                            have z := (1 / 2) • x + (1 / 2) • y;
+                            t * (g x - g y) - (F x + F y - 2 * F z) ≤ t ^ 2 * A z) →
+                        2 * a * ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * g x ^ 2 ∂μ ≤
+                          Real.exp (t ^ 2 / 2 * M) * ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * A x ∂μ
+@P21481.bl_variance_of_cost : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {R : ℝ} {F g A : E → ℝ},
+  Continuous F →
+    Continuous g →
+      ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * g x ∂μ = 0 →
+        0 < R →
+          ∀ (C : ℝ → E → ℝ) {M : ℝ},
+            (∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                Continuous (C t) ∧
+                  (∀ x ∈ Metric.ball 0 R, 0 ≤ C t x ∧ C t x ≤ M) ∧
+                    ∀ x ∈ Metric.ball 0 R,
+                      ∀ y ∈ Metric.ball 0 R,
+                        have z := (1 / 2) • x + (1 / 2) • y;
+                        t * (g x - g y) - (F x + F y - 2 * F z) ≤ t ^ 2 * C t z) →
+              (∀ᵐ (x : E) ∂μ.restrict (Metric.ball 0 R),
+                  Filter.Tendsto (fun t => C t x) (nhdsWithin 0 (Set.Ioi 0)) (nhds (A x))) →
+                ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * g x ^ 2 ∂μ ≤
+                  ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * A x ∂μ
+@P21481.bl_cost_continuous : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {F g : E → ℝ}, Continuous F → Continuous g → ∀ (R t : ℝ), Continuous (P21481.blCost F g R t)
+@P21481.bl_cost_max : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {R : ℝ} {F g : E → ℝ},
+  Continuous F →
+    Continuous g →
+      0 < R →
+        ∀ (t : ℝ) (x : E),
+          ∃ v,
+            ‖v‖ ≤ R ∧
+              P21481.blCost F g R t x = P21481.blGap F g t x v / t ^ 2 ∧
+                0 ≤ P21481.blGap F g t x v ∧ ∀ (w : E), ‖w‖ ≤ R → P21481.blGap F g t x w ≤ P21481.blGap F g t x v
+@P21481.bl_cost_midpoint : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {R t : ℝ} {F g : E → ℝ},
+  Continuous F →
+    Continuous g →
+      0 < R →
+        0 < t →
+          ∀ x ∈ Metric.ball 0 R,
+            ∀ y ∈ Metric.ball 0 R,
+              have z := (1 / 2) • x + (1 / 2) • y;
+              t * (g x - g y) - (F x + F y - 2 * F z) ≤ t ^ 2 * P21481.blCost F g R t z
+@P21481.bl_gap_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [NormedSpace ℝ E] {t m : ℝ} {F g : E → ℝ}
+  {K : NNReal},
+  LipschitzWith K g →
+    0 < t →
+      ∀ {x v : E},
+        m * ‖v‖ ^ 2 ≤ F (x + v) + F (x - v) - 2 * F x → P21481.blGap F g t x v ≤ t * (2 * ↑K) * ‖v‖ - m * ‖v‖ ^ 2
+@P21481.bl_maximizer_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [NormedSpace ℝ E] {t m : ℝ} {F g : E → ℝ}
+  {K : NNReal},
+  LipschitzWith K g →
+    0 < t →
+      ∀ {x v : E},
+        0 < m → m * ‖v‖ ^ 2 ≤ F (x + v) + F (x - v) - 2 * F x → 0 ≤ P21481.blGap F g t x v → ‖v‖ ≤ t * (2 * ↑K / m)
+@P21481.bl_cost_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {R t m : ℝ}
+  {F g : E → ℝ} {K : NNReal} [FiniteDimensional ℝ E],
+  Continuous F →
+    LipschitzWith K g →
+      0 < R →
+        0 < m →
+          0 < t →
+            ∀ {x : E},
+              (∀ (v : E), ‖v‖ ≤ R → m * ‖v‖ ^ 2 ≤ F (x + v) + F (x - v) - 2 * F x) →
+                0 ≤ P21481.blCost F g R t x ∧ P21481.blCost F g R t x ≤ 2 * ↑K * (2 * ↑K / m)
+@P21481.bl_variance_of_gap_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {R : ℝ} {F g A : E → ℝ} {K : NNReal} {m c : ℝ},
+  Continuous F →
+    LipschitzWith K g →
+      0 < R →
+        ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * (g x - c) ∂μ = 0 →
+          0 < m →
+            (∀ x ∈ Metric.ball 0 R, ∀ (v : E), ‖v‖ ≤ R → m * ‖v‖ ^ 2 ≤ F (x + v) + F (x - v) - 2 * F x) →
+              (∀ᵐ (x : E) ∂μ.restrict (Metric.ball 0 R),
+                  Filter.Tendsto (fun t => P21481.blCost F g R t x) (nhdsWithin 0 (Set.Ioi 0)) (nhds (A x))) →
+                ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * (g x - c) ^ 2 ∂μ ≤
+                  ∫ (x : E) in Metric.ball 0 R, Real.exp (-F x) * A x ∂μ

@@ -6,9 +6,18 @@
       "dependencies": []
     },
     {
+      "id": "LocalVarianceFromGap",
+      "status": "resolved",
+      "dependencies": [
+        "OpenBrunnMinkowski"
+      ]
+    },
+    {
       "id": "ScalarBrascampLieb",
       "status": "pending",
-      "dependencies": []
+      "dependencies": [
+        "LocalVarianceFromGap"
+      ]
     },
     {
       "id": "AlexandrovExpansion",

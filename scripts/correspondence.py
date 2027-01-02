@@ -210,7 +210,7 @@ def render(paper):
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 296 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 320 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     laws = law_versions(decl, new_lines)
     starts = dict(lines)
@@ -222,6 +222,12 @@ def render(paper):
     def pair(name):
         path, line = decl["P21481." + name]
         old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
+        if name == "vector_variance_lemma":
+            key = "P21481.bl_variance_of_gap_limit"
+            path, line = decl[key]
+            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
+            old += (f"<br>[Local scalar step]({path}#L{line}) · [type]({newer}#L{idx})"
+                    " · [remaining steps](PHASE2.md#scalar-variance)")
         if name in laws:
             n, idx = laws[name]
             file, loc = decl["P21481." + n]

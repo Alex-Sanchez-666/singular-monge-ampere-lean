@@ -2237,3 +2237,14 @@ import P21481.MedianFromLaw
 import P21481.FullSupportFromLaw
 import P21481.RangeFromLaw
 import P21481.TangentFromLaw
+import P21481.PLPower
+import P21481.PLLift
+import P21481.PLVolume
+import P21481.PLCompare
+import P21481.BLExponential
+import P21481.BLIntegralBounds
+import P21481.BLTiltCompare
+import P21481.BLVarianceCost
+import P21481.BLCost
+import P21481.BLCostBound
+import P21481.BLVarianceGap

@@ -4,7 +4,7 @@
 
 [Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 2 is in progress.** [Existence and uniqueness](P21481/RankTransportExistence.lean) of the normalized transport potential now hold for every target probability law, without moment assumptions. The [paper index](CORRESPONDENCE.md) links all 18 applications to proofs starting from the law. The [remaining assumptions](PHASE2.md#work-order) concern regularity, Dirichlet existence and the scalar Brascamp–Lieb inequality.
+**Phase 2 is in progress.** [Existence and uniqueness](P21481/RankTransportExistence.lean) of the normalized transport potential now hold for every target probability law, without moment assumptions. The [paper index](CORRESPONDENCE.md) links all 18 applications to proofs starting from the law. The [remaining assumptions](PHASE2.md#work-order) concern regularity, Dirichlet existence and the [scalar Brascamp–Lieb inequality](PHASE2.md#scalar-variance).
 
 [What has been proved](PHASE2.md#what-has-changed) · [Second differentiability](P21481/ExpansionProof.lean) · [Weak continuity](P21481/EntireWeakLimit.lean) · [Stability on balls](P21481/BallStabilityProof.lean) · [Comparison](P21481/ZeroComparisonProof.lean#L81) · [Slope decomposition](P21481/ContactSumProof.lean#L73)
 
@@ -50,7 +50,7 @@ Start with the [probability law and density](P21481/RangeFromLaw.lean#L13). The 
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, ten increments](PHASE2.md) | 103 new modules and root against verified phase 1 objects | [3,060](verification/phase2-axioms.txt) | [71 unchanged and 225 new signatures](verification/phase2-types.txt) |
+| [Phase 2, eleven increments](PHASE2.md) | 114 new modules and root against verified phase 1 objects | [3,084](verification/phase2-axioms.txt) | [71 unchanged and 249 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 
