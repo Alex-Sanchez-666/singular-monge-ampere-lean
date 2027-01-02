@@ -146,6 +146,9 @@ def law_versions(decl, report):
             continue
         base = n.removesuffix("_from_law")
         prev = next(base+s for s in ("_spherical", "_proved", "") if base+s in types)
+        if base.endswith("_variance"):
+            prev = base
+            base = base.removesuffix("_variance")
         old = signature(prev)
         if base == "median_contrast":
             old = old.replace("∀ (u p : E → ℝ) (X : Set E),\n      ConvexOn ℝ (ball (0:E) 1) u →",
@@ -156,7 +159,10 @@ def law_versions(decl, report):
         old = old.replace("(rankLaw μ).map (gradient u)", "P")
         expected = re.sub(r"\bu\b", "(rankPotential μ P)", old)
         require(expected.split() == signature(n).split(), "changed law application " + n)
-        result[base] = n
+        if base not in result or n.endswith("_variance_from_law"):
+            result[base] = n
+    require(sum(n.endswith("_variance_from_law") for n in result.values()) == 4,
+            "missing variance law versions")
     inventory_rows = Path("PHASE2.md").read_text().splitlines()
     expected_names = {line.split("]")[0][3:] for line in inventory_rows
                       if line.startswith("| [") and "verification/phase1-types.txt" in line
@@ -193,24 +199,24 @@ def render(paper):
     require(newer.read_text().startswith(types.read_text()), "changed baseline signatures")
     updated = {}
     for i, line in enumerate(new_lines, 1):
-        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded|brunn|spherical)\b", line)
+        m = re.match(r"^@P21481\.([\w.]+)_(proved|intrinsic|expanded|brunn|spherical|variance)\b", line)
         if m and m[1] in dict(lines):
             updated[m[1]] = (m[1] + "_" + m[2], i)
-    require(len(updated) == 32, "missing strengthened signature")
+    require(len(updated) == 33, "missing strengthened signature")
     for name in updated:
-        for suffix in ("_spherical", "_brunn", "_expanded", "_intrinsic", "_proved"):
+        for suffix in ("_variance", "_spherical", "_brunn", "_expanded", "_intrinsic", "_proved"):
             if "P21481." + name + suffix in decl:
                 require(updated[name][0] == name + suffix, "missing latest reduction")
                 break
-    require(sum(n.endswith("_spherical") for n, _ in updated.values()) == 13,
-            "missing spherical applications")
-    for suffix, count in (("_expanded", 18), ("_brunn", 17)):
+    require(sum(n.endswith("_variance") for n, _ in updated.values()) == 19,
+            "missing variance applications")
+    for suffix, count in (("_expanded", 18), ("_brunn", 17), ("_spherical", 13)):
         require(sum(any(line.startswith("@P21481." + name + suffix + " ") for line in new_lines)
                     for name in updated) == count,
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 320 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 360 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     laws = law_versions(decl, new_lines)
     starts = dict(lines)
@@ -223,11 +229,11 @@ def render(paper):
         path, line = decl["P21481." + name]
         old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
         if name == "vector_variance_lemma":
-            key = "P21481.bl_variance_of_gap_limit"
+            key = "P21481.scalar_brascamp_lieb_proved"
             path, line = decl[key]
             idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
-            old += (f"<br>[Local scalar step]({path}#L{line}) · [type]({newer}#L{idx})"
-                    " · [remaining steps](PHASE2.md#scalar-variance)")
+            old += (f"<br>[Scalar inequality]({path}#L{line}) · [type]({newer}#L{idx})"
+                    " · [proof outline](PHASE2.md#scalar-variance)")
         if name in laws:
             n, idx = laws[name]
             file, loc = decl["P21481." + n]

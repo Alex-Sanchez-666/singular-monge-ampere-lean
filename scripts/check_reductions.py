@@ -1,4 +1,4 @@
-"""Compare the 32 phase 2 declarations with their phase 1 sources."""
+"""Compare the 33 phase 2 declarations with their phase 1 sources."""
 from pathlib import Path
 import re
 import sys
@@ -20,7 +20,12 @@ REMOVED = {
         "(bm' : ∀ W : Submodule ℝ E, ∀ V : Submodule ℝ W, OpenBrunnMinkowski (Measure.addHaar : Measure V))",
         "(bm : ∀ W : Submodule ℝ E, OpenBrunnMinkowski (Measure.addHaar : Measure W))"],
     'SphericalHarmonicSeparation': ['(spec : SphericalHarmonicSeparation E)'],
-    'OffOrigin': ['(figalli : ∀ x ∈ ball (0:E) 1, x ≠ 0 → DifferentiableAt ℝ u x)']
+    'OffOrigin': ['(figalli : ∀ x ∈ ball (0:E) 1, x ≠ 0 → DifferentiableAt ℝ u x)'],
+    'ScalarBrascampLieb': [
+        '(bl : ScalarBrascampLieb μ)',
+        '(be : ∀ W : Submodule ℝ E, ScalarBrascampLieb (Measure.addHaar : Measure W))',
+        '(bl : ∀ W : Submodule ℝ E, ScalarBrascampLieb (Measure.addHaar : Measure W))',
+        '(bl : ∀ W : Submodule ℝ E, ∀ V : Submodule ℝ W, ScalarBrascampLieb (Measure.addHaar : Measure V))']
 }
 
 def declarations(paths):
@@ -44,7 +49,7 @@ def check(directory):
         original = by_name[name]
         for key in keys:
             patterns = [s for s in REMOVED[key] if s in original]
-            assert patterns and (len(patterns) == 1 or key in ('AlexandrovExpansion', 'OpenBrunnMinkowski')), name
+            assert patterns and (len(patterns) == 1 or key in ('AlexandrovExpansion', 'OpenBrunnMinkowski', 'ScalarBrascampLieb')), name
             for pattern in patterns:
                 assert original.count(pattern) == 1
                 original = original.replace(pattern, '')
@@ -59,11 +64,13 @@ def check(directory):
             suffix = '_brunn'
         if 'SphericalHarmonicSeparation' in keys:
             suffix = '_spherical'
+        if 'ScalarBrascampLieb' in keys:
+            suffix = '_variance'
         target = name + suffix
         new = by_name.get(target)
         assert original.split() == new.split(), name
         changed += 1
-    assert changed == 32 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 17, 13, 1]
+    assert changed == 33 and list(counts.values()) == [13, 14, 1, 3, 2, 18, 17, 13, 1, 19]
     print(f'{changed} explicit declarations matched after removing {counts}')
 
 if __name__ == "__main__":

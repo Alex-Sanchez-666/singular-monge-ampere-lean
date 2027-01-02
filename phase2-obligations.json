@@ -14,7 +14,7 @@
     },
     {
       "id": "ScalarBrascampLieb",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "LocalVarianceFromGap"
       ]
@@ -206,7 +206,7 @@
     },
     {
       "id": "apply.plateau_lemma",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "OpenBrunnMinkowski",
         "ScalarBrascampLieb",
@@ -215,14 +215,14 @@
     },
     {
       "id": "apply.vector_variance_lemma",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ScalarBrascampLieb"
       ]
     },
     {
       "id": "apply.ball_lemma",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ScalarBrascampLieb",
         "AlexandrovExpansion"
@@ -230,7 +230,7 @@
     },
     {
       "id": "apply.propagation_in_height",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "OpenBrunnMinkowski",
         "ScalarBrascampLieb",
@@ -293,7 +293,7 @@
     },
     {
       "id": "apply.least_dimension",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "OpenBrunnMinkowski",
         "ScalarBrascampLieb",
@@ -302,7 +302,7 @@
     },
     {
       "id": "apply.axis_splitting",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "OpenBrunnMinkowski",
         "ScalarBrascampLieb",
