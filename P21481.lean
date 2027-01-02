@@ -2187,3 +2187,8 @@ import P21481.MedianBrunn
 import P21481.FastBrunn
 import P21481.ProjectionBrunn
 import P21481.DimensionBrunn
+import P21481.LowerMomentInverse
+import P21481.MomentSeparation
+import P21481.PeakPowerPositive
+import P21481.SpherePowerMoment
+import P21481.SeparationPowerTests

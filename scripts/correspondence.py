@@ -170,7 +170,7 @@ def render(paper):
             "missing Brunn–Minkowski applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 189 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 197 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     starts = dict(lines)
     out = ["# From the paper to Lean", "",

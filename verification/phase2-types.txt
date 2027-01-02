@@ -3883,3 +3883,52 @@ P21481.bm_combine : ∀ (r t a b x y : ℝ), 0 ≤ a → 0 ≤ b → a + b = 1 �
                                           (∀ (v : ↑(Set.Ioi 0)),
                                               ↑(X v) = ⇑W.subtype '' Metric.closedBall 0 (1 / 2 * ↑v ^ (k + 1)⁻¹)) ∧
                                             ∀ v > 0, μ.real ↑(B v) / μ.real ↑(B 1) = v ^ (k / (k + 1))
+@P21481.mode_gap : ∀ {d n : ℕ}, 0 < d → 2 ≤ n → P21481.modeValue d n < P21481.modeValue d (n - 2)
+@P21481.lower_moment_inverse : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E],
+  0 < Module.finrank ℝ E →
+    ∀ (M : ℕ → C(↑(Metric.sphere 0 1), ℝ) →L[ℝ] ℝ) (a : ℕ → ℝ),
+      (∀ n < 2, a n = 0) →
+        (∀ (n : ℕ) (U V : C(↑(Metric.sphere 0 1), ℝ)),
+            P21481.AngularLaplacianPair U V →
+              (M n) V = P21481.modeValue (Module.finrank ℝ E) n * (M n) U + a n * (M (n - 2)) U) →
+          ∀ (F : C(↑(Metric.sphere 0 1), ℝ)) (z : ℝ) (n : ℕ),
+            z < P21481.modeValue (Module.finrank ℝ E) n →
+              (∀ k ≤ n, (M k) F = 0) →
+                ∃ L,
+                  L F = 0 ∧
+                    ∀ (U V : C(↑(Metric.sphere 0 1), ℝ)), P21481.AngularLaplacianPair U V → L V = z * L U + (M n) U
+@P21481.separation_of_moments : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E],
+  (∀ (F : C(↑(Metric.sphere 0 1), ℝ)),
+      F ≠ 0 →
+        ∃ M a,
+          (∃ n, (M n) F ≠ 0) ∧
+            (∀ n < 2, a n = 0) ∧
+              ∀ (n : ℕ) (U V : C(↑(Metric.sphere 0 1), ℝ)),
+                P21481.AngularLaplacianPair U V →
+                  (M n) V = P21481.modeValue (Module.finrank ℝ E) n * (M n) U + a n * (M (n - 2)) U) →
+    P21481.SphericalHarmonicSeparation E
+@P21481.peak_power_positive : ∀ {Y : Type u_1} [inst : TopologicalSpace Y] [CompactSpace Y] (J : C(Y, ℝ) →L[ℝ] ℝ),
+  (∀ (H : C(Y, ℝ)), (∀ (y : Y), 0 ≤ H y) → (∃ y, 0 < H y) → 0 < J H) →
+    ∀ (F G : C(Y, ℝ)) (p : Y),
+      0 < F p → G p = 2 → (∀ (y : Y), 0 ≤ G y ∧ G y ≤ 2) → (∀ (y : Y), G y = 2 → y = p) → ∃ n, 0 < J (G ^ n * F)
+@P21481.moment_unshift : ∀ {Y : Type u_1} [inst : TopologicalSpace Y] [CompactSpace Y] (J : C(Y, ℝ) →L[ℝ] ℝ)
+  (g F : C(Y, ℝ)) (n : ℕ), J ((1 + g) ^ n * F) ≠ 0 → ∃ k, J (g ^ k * F) ≠ 0
+@P21481.sphere_positive_moment : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (J : C(↑(Metric.sphere 0 1), ℝ) →L[ℝ] ℝ),
+  (∀ (H : C(↑(Metric.sphere 0 1), ℝ)), (∀ (y : ↑(Metric.sphere 0 1)), 0 ≤ H y) → (∃ y, 0 < H y) → 0 < J H) →
+    ∀ (F : C(↑(Metric.sphere 0 1), ℝ)) (p : ↑(Metric.sphere 0 1)), 0 < F p → ∃ k, J (P21481.sphereProbe p ^ k * F) ≠ 0
+@P21481.sphere_moment_nonzero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (J : C(↑(Metric.sphere 0 1), ℝ) →L[ℝ] ℝ),
+  (∀ (H : C(↑(Metric.sphere 0 1), ℝ)), (∀ (y : ↑(Metric.sphere 0 1)), 0 ≤ H y) → (∃ y, 0 < H y) → 0 < J H) →
+    ∀ (F : C(↑(Metric.sphere 0 1), ℝ)), F ≠ 0 → ∃ p k, J (P21481.sphereProbe p ^ k * F) ≠ 0
+@P21481.separation_of_power_tests : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (J : C(↑(Metric.sphere 0 1), ℝ) →L[ℝ] ℝ),
+  (∀ (H : C(↑(Metric.sphere 0 1), ℝ)), (∀ (y : ↑(Metric.sphere 0 1)), 0 ≤ H y) → (∃ y, 0 < H y) → 0 < J H) →
+    (∀ (p : ↑(Metric.sphere 0 1)) (n : ℕ) (U V : C(↑(Metric.sphere 0 1), ℝ)),
+        P21481.AngularLaplacianPair U V →
+          J (P21481.sphereProbe p ^ n * V) =
+            P21481.modeValue (Module.finrank ℝ E) n * J (P21481.sphereProbe p ^ n * U) +
+              ↑n * (↑n - 1) * J (P21481.sphereProbe p ^ (n - 2) * U)) →
+      P21481.SphericalHarmonicSeparation E

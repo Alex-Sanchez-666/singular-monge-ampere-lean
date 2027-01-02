@@ -31,16 +31,15 @@ The [source comparison](scripts/check_reductions.py) checks that deleting just t
 
 The order is a work plan. Independent inputs can proceed together. A new result counts only after its Lean proof and its application have been verified. Original theorem hypotheses on measures, dimensions and domains remain in force.
 
-## Next input · spherical harmonic separation
+## Spherical harmonic separation
 
 [Exact statement](P21481/AngularLaplacianPair.lean#L17) · [Polar Laplacian](P21481/PolarLaplacian.lean) · [Integration by parts](P21481/KernelDirectionalDerivative.lean)
 
-For a nonzero continuous function on the unit sphere we need one bounded linear functional. It must detect that function and satisfy the adjoint eigenvalue identity for **every** angular Laplacian pair. The following steps are planned.
+For a nonzero continuous function on the unit sphere we need one bounded linear functional. It must detect that function and satisfy the adjoint eigenvalue identity for **every** angular Laplacian pair. The sixth increment proves a [reduction to power tests](P21481/SeparationPowerTests.lean) in eight lemmas.
 
-1. Multiply the radially constant extensions of two test functions by the same smooth radial cutoff supported in an annulus. Apply integration by parts twice. The radial terms cancel because the radial derivatives vanish. This should give a symmetric pairing with weight equal to the squared cutoff divided by the squared radius.
-2. Test against powers of a linear functional on the sphere. The polar Laplacian formula gives the eigenvalue term of degree $j$ and a correction of degree $j-2$.
-3. Show that some moment detects the function by concentrating powers of a shifted linear functional near a point where the function has fixed sign. Choose the least such degree. Cancel the lower terms recursively, keeping the moment on the chosen function unchanged.
-4. Check dimensions zero and one separately wherever positivity of the dimension or distinct eigenvalues are used. Integrate the proof into all 13 affected signatures.
+**Proved.** For any strictly positive continuous linear functional on the sphere, some power of a linear form detects the given nonzero function. The proof [concentrates a shifted power](P21481/PeakPowerPositive.lean) where the function has fixed sign, then [removes the shift](P21481/SpherePowerMoment.lean). If the moments satisfy the angular Laplacian recurrence, the [least nonzero moment](P21481/MomentSeparation.lean) can be corrected to an eigenfunctional. The [recursion](P21481/LowerMomentInverse.lean) only compares degrees of the same parity. It also works in dimension one.
+
+**Open.** Construct the strictly positive functional and prove the recurrence. The proposed proof multiplies radial extensions by the same smooth cutoff supported in an annulus and integrates by parts twice. The angular Laplacian of a power of a linear form should give a term of degree $j$ and a correction of degree $j-2$. All 13 affected signatures still carry the separation assumption.
 
 ## Baseline inventory
 
