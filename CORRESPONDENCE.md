@@ -53,7 +53,7 @@ Numbers follow the shared theorem counter in the arXiv source. **From the law** 
 | **Proposition 6.3 · Splitting the axes**<br>`pr:split` | spectrum.tex 117 | `axis_splitting` · **[stronger proof](P21481/DimensionBL.lean#L17)** · [type](verification/phase2-types.txt#L5478) · original [proof](P21481/AxisSplitting.lean#L17) · [type](verification/phase1-types.txt#L938) |
 | **Lemma 6.4 · The short plane**<br>`lem:short-plane` | short-plane.tex 10 | `short_plane` · [proof](P21481/ShortPlane.lean#L15) · [type](verification/phase1-types.txt#L957) |
 | **Corollary 6.5 · Two scales at infinity**<br>`cor:cylinder` | profiles.tex 28 | `cylinder_of_liouville` · **[stronger proof](P21481/CylinderIntrinsic.lean#L12)** · [type](verification/phase2-types.txt#L2588) · original [proof](P21481/CylinderOfLiouville.lean#L15) · [type](verification/phase1-types.txt#L983) |
-| **Proposition 6.6 · Realizing fast growth**<br>`pr:fast` | fast.tex 10 | `realize_fast` · **[stronger proof](P21481/FastBL.lean#L18)** · [type](verification/phase2-types.txt#L5523) · original [proof](P21481/RealizeFast.lean#L14) · [type](verification/phase1-types.txt#L1011) |
+| **Proposition 6.6 · Realizing fast growth**<br>`pr:fast` | fast.tex 10 | `realize_fast` · **[stronger proof](P21481/FastBL.lean#L18)** · [type](verification/phase2-types.txt#L5523) · original [proof](P21481/RealizeFast.lean#L14) · [type](verification/phase1-types.txt#L1011)<br>[Dirichlet reduction](P21481/DirEulerEquation.lean#L46) · [type](verification/phase2-types.txt#L6315) · [open step](PHASE2.md#dirichlet-existence) |
 
 ## Transport and the median
 
@@ -101,7 +101,7 @@ From the project root run `python3 scripts/correspondence.py /path/to/unpacked-p
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
-c1de7eb59464ae682e47dfb01870775684dd34b9885c613ee51f132a787ab87a  Lean source manifest (2271 files)
+4d9804ae81e18b0afab101cc2e52b4f0c5ea35e98404b320f215716a7e9c8056  Lean source manifest (2281 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville

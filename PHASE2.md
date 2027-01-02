@@ -26,12 +26,26 @@ The [source comparison](scripts/check_reductions.py) checks that deleting just t
 ## Work order
 
 1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Existence and uniqueness are proved for arbitrary target probability laws. All 18 transport applications now have versions starting directly from the law.
-2. **Comparison and measures.** Zero-boundary comparison is proved. The whole-space measure is constructed. Weak continuity on the whole space and fixed-measure stability on balls are proved. The Dirichlet existence input is still open.
+2. **Comparison and measures.** Zero-boundary comparison is proved. The whole-space measure is constructed. Weak continuity on the whole space and fixed-measure stability on balls are proved. The [Euler equation](#dirichlet-existence) is proved. Existence of the required potential remains open.
 3. **Projected equation.** Second expansion is proved, including on subspaces. Open-set Brunn–Minkowski is proved for the stated containing set. The scalar inequality is proved and the vector variance lemma now follows without an external variance estimate.
 4. **Regularity and growth.** Develop Dirichlet existence, interior estimates, both Schauder inputs and apply the proved spherical separation lemma. Check the planar regularity input separately. Preserve the threshold before the solution and the density scale.
 5. **Integration.** For each entry, compare the stronger type with its phase 1 counterpart, check its concrete objects, compile the affected closure and inspect axiom dependencies. Finish with an isolated build and manuscript review.
 
 The order is a work plan. Independent inputs can proceed together. A new result counts only after its Lean proof and its application have been verified. Original theorem hypotheses on measures, dimensions and domains remain in force.
+
+## Dirichlet existence
+
+The [original statement](P21481/ZeroBoundaryConvex.lean#L31) prescribes the slope image measure of a convex function defined on a neighborhood of the closed domain. The [source measure](P21481/DirSourceMeasure.lean) is finite on the domain, even if the boundary has flat faces. The [reduction](P21481/DirEulerEquation.lean) keeps the same Haar measure and works on any nonempty bounded open convex domain $S$.
+
+**Proved.** Write $K$ for the closure of $S$ and $v^*$ for the conjugate taken over $K$. Let $v$ be continuous and convex on $K$, with zero boundary values. Suppose that for each continuous $g$ supported in a compact subset of the interior and each $0<t≤1$,
+
+$$
+t \int_S g\,d\nu ≤ \int \big((v-tg)^*(y)-v^*(y)\big)\,d\mu(y).
+$$
+
+At almost every slope, [the difference quotient](P21481/DirVariation.lean) tends to the value of $g$ at the unique maximizer. [Large slopes](P21481/DirLocalization.lean) are unaffected by the perturbation. This justifies [integration of the limit](P21481/DirIntegralVariation.lean) over the whole space. Testing both signs of $g$ gives [equality on test functions](P21481/DirStationarity.lean). [Local finiteness and compact exhaustion](P21481/DirPushMass.lean) extend it to every measurable subset of $S$. Thus the slope image measure of $v$ equals the prescribed measure there.
+
+**Open.** Construct such a $v$. The proposed functional integrates the excess of the conjugate over the support function of $K$ against $\mu$ and adds the integral of $v$ against $\nu$. The argument still needs attainment, continuity up to the boundary and comparison with the perturbed functions.
 
 ## Scalar variance
 

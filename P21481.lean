@@ -2268,3 +2268,13 @@ import P21481.GrowthBL
 import P21481.MedianBL
 import P21481.PlaneBL
 import P21481.TangentBL
+import P21481.DirDualBounds
+import P21481.DirVariation
+import P21481.DirIntegralVariation
+import P21481.DirMaximizer
+import P21481.DirLocalization
+import P21481.DirStationarity
+import P21481.DirCompactTests
+import P21481.DirPushMass
+import P21481.DirSourceMeasure
+import P21481.DirEulerEquation

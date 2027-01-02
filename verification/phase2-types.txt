@@ -6118,3 +6118,226 @@ P21481.pl_power_limit : ∀ (x : ℝ), Filter.Tendsto (fun n => P21481.plPower n
                                                       Metric.sphere 0 1))
                                                 (nhdsWithin 0 (Set.Ioi 0)) ≤
                                               C * δ
+@P21481.dir_finite : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {K : Set E}
+  {u : E → ℝ}, IsCompact K → ContinuousOn u K → P21481.FiniteConjugate K u
+@P21481.dir_dual_continuous : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : Set E} {u : E → ℝ},
+  IsCompact K → K.Nonempty → ContinuousOn u K → Continuous (P21481.openConjugate K u)
+@P21481.dir_diff_bounds : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {K : Set E}
+  {u f : E → ℝ},
+  IsCompact K →
+    ContinuousOn u K →
+      ContinuousOn f K →
+        ∀ {t : ℝ},
+          0 < t →
+            ∀ {x z y : E},
+              x ∈ K →
+                y ∈ P21481.slopes K u x →
+                  z ∈ K →
+                    y ∈ P21481.slopes K (fun a => u a - t * f a) z →
+                      f x ≤ (P21481.openConjugate K (fun a => u a - t * f a) y - P21481.openConjugate K u y) / t ∧
+                        (P21481.openConjugate K (fun a => u a - t * f a) y - P21481.openConjugate K u y) / t ≤ f z
+@P21481.dir_variation_ae : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {K : Set E} {u f : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K →
+        ContinuousOn f K →
+          ∀ {t : ℕ → ℝ},
+            (∀ (n : ℕ), 0 < t n) →
+              Filter.Tendsto t Filter.atTop (nhds 0) →
+                ∀ᵐ (y : E) ∂μ,
+                  Filter.Tendsto
+                    (fun n => (P21481.openConjugate K (fun a => u a - t n * f a) y - P21481.openConjugate K u y) / t n)
+                    Filter.atTop (nhds (f (gradient (P21481.openConjugate K u) y)))
+@P21481.dir_integral_variation : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {K : Set E} {u f : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K →
+        ContinuousOn f K →
+          ∀ {t : ℕ → ℝ},
+            (∀ (n : ℕ), 0 < t n) →
+              Filter.Tendsto t Filter.atTop (nhds 0) →
+                ∀ {B : Set E},
+                  MeasurableSet B →
+                    μ B ≠ ⊤ →
+                      (∀ (n : ℕ),
+                          ∀ y ∉ B, P21481.openConjugate K (fun a => u a - t n * f a) y = P21481.openConjugate K u y) →
+                        Filter.Tendsto
+                          (fun n =>
+                            ∫ (y : E),
+                              (P21481.openConjugate K (fun a => u a - t n * f a) y - P21481.openConjugate K u y) /
+                                t n ∂μ)
+                          Filter.atTop (nhds (∫ (y : E), f (gradient (P21481.openConjugate K u) y) ∂μ))
+@P21481.dir_maximizer : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {K : Set E}
+  {u : E → ℝ},
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K → ∀ (y : E), ∃ x ∈ K, y ∈ P21481.slopes K u x ∧ P21481.openConjugate K u y = inner ℝ x y - u x
+@P21481.dir_local_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {K A : Set E},
+  IsCompact A →
+    A ⊆ interior K →
+      ∀ {M : ℝ}, 0 ≤ M → ∃ R, ∀ (v : E → ℝ), (∀ x ∈ K, |v x| ≤ M) → ∀ x ∈ A, ∀ y ∈ P21481.slopes K v x, ‖y‖ ≤ R
+@P21481.dir_unchanged_outside : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {K : Set E} {u f : E → ℝ},
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K →
+        ContinuousOn f K →
+          ∀ {A : Set E},
+            IsCompact A →
+              A ⊆ interior K →
+                (∀ x ∈ K, x ∉ A → f x = 0) →
+                  ∃ R,
+                    ∀ (t : ℝ),
+                      |t| ≤ 1 →
+                        ∀ y ∉ Metric.closedBall 0 R,
+                          P21481.openConjugate K (fun x => u x - t * f x) y = P21481.openConjugate K u y
+@P21481.dir_test_lower : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {K : Set E} {u f : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K →
+        ContinuousOn f K →
+          ∀ {A : Set E},
+            IsCompact A →
+              A ⊆ interior K →
+                (∀ x ∈ K, x ∉ A → f x = 0) →
+                  ∀ {c : ℝ},
+                    (∀ (t : ℝ),
+                        0 < t →
+                          t ≤ 1 →
+                            c * t ≤
+                              ∫ (y : E),
+                                P21481.openConjugate K (fun x => u x - t * f x) y - P21481.openConjugate K u y ∂μ) →
+                      c ≤ ∫ (y : E), f (gradient (P21481.openConjugate K u) y) ∂μ
+@P21481.dir_stationarity : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {K : Set E} {u f : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (ν : MeasureTheory.Measure E),
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K →
+        (∀ (g : E → ℝ),
+            ContinuousOn g K →
+              ∀ (A : Set E),
+                IsCompact A →
+                  A ⊆ interior K →
+                    (∀ x ∈ K, x ∉ A → g x = 0) →
+                      ∀ (t : ℝ),
+                        0 < t →
+                          t ≤ 1 →
+                            (∫ (x : E), g x ∂ν) * t ≤
+                              ∫ (y : E),
+                                P21481.openConjugate K (fun x => u x - t * g x) y - P21481.openConjugate K u y ∂μ) →
+          ContinuousOn f K →
+            ∀ {A : Set E},
+              IsCompact A →
+                A ⊆ interior K →
+                  (∀ x ∈ K, x ∉ A → f x = 0) →
+                    ∫ (y : E), f (gradient (P21481.openConjugate K u) y) ∂μ = ∫ (x : E), f x ∂ν
+@P21481.dir_compact_cover : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {K S : Set E},
+  IsOpen S → S ⊆ K → IsCompact K → ∃ F, (∀ (n : ℕ), IsCompact (F n)) ∧ ⋃ n, F n = S
+@P21481.dir_finite_tests : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {S : Set E},
+  IsOpen S →
+    ∀ (σ ν : MeasureTheory.Measure E) [MeasureTheory.IsFiniteMeasure σ] [MeasureTheory.IsFiniteMeasure ν],
+      (∀ (g : E → ℝ),
+          Continuous g →
+            HasCompactSupport g → (∀ (x : E), 0 ≤ g x) → (∀ x ∉ S, g x = 0) → ∫ (x : E), g x ∂σ = ∫ (x : E), g x ∂ν) →
+        σ.restrict S = ν.restrict S
+@P21481.dir_push_mass : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {K : Set E} {u : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K →
+        ∀ {A : Set E},
+          MeasurableSet A →
+            (MeasureTheory.Measure.map (gradient (P21481.openConjugate K u)) μ) A = μ (P21481.slopeImage K u (A ∩ K))
+@P21481.dir_push_finite : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {K : Set E} {u : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K →
+        ∀ {A : Set E},
+          IsCompact A → A ⊆ interior K → (MeasureTheory.Measure.map (gradient (P21481.openConjugate K u)) μ) A ≠ ⊤
+@P21481.dir_measure_tests : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : Set E} [inst_3 : MeasurableSpace E] [BorelSpace E] {S : Set E},
+  IsOpen S →
+    S ⊆ K →
+      IsCompact K →
+        ∀ (σ ν : MeasureTheory.Measure E) [MeasureTheory.IsFiniteMeasure ν],
+          (∀ A ⊆ S, IsCompact A → σ A ≠ ⊤) →
+            (∀ (g : E → ℝ),
+                Continuous g →
+                  ∀ (A : Set E), IsCompact A → A ⊆ S → (∀ x ∉ A, g x = 0) → ∫ (x : E), g x ∂σ = ∫ (x : E), g x ∂ν) →
+              σ.restrict S = ν.restrict S
+@P21481.dir_source_measure : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {u : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {S D : Set E},
+  IsOpen S →
+    Bornology.IsBounded S →
+      S.Nonempty →
+        IsOpen D →
+          closure S ⊆ D →
+            ConvexOn ℝ D u →
+              ∃ ν,
+                MeasureTheory.IsFiniteMeasure ν ∧
+                  ν Sᶜ = 0 ∧ ∀ A ⊆ S, MeasurableSet A → ν A = μ (P21481.slopeImage D u A)
+@P21481.dir_euler_measure : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {u : E → ℝ} [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {S : Set E},
+  IsOpen S →
+    Bornology.IsBounded S →
+      S.Nonempty →
+        ∀ (ν : MeasureTheory.Measure E) [MeasureTheory.IsFiniteMeasure ν],
+          ContinuousOn u (closure S) →
+            ConvexOn ℝ (closure S) u →
+              (∀ (g : E → ℝ),
+                  ContinuousOn g (closure S) →
+                    ∀ (A : Set E),
+                      IsCompact A →
+                        A ⊆ interior (closure S) →
+                          (∀ x ∈ closure S, x ∉ A → g x = 0) →
+                            ∀ (t : ℝ),
+                              0 < t →
+                                t ≤ 1 →
+                                  (∫ (x : E), g x ∂ν) * t ≤
+                                    ∫ (y : E),
+                                      P21481.openConjugate (closure S) (fun x => u x - t * g x) y -
+                                        P21481.openConjugate (closure S) u y ∂μ) →
+                ∀ A ⊆ S, MeasurableSet A → μ (P21481.slopeImage S u A) = ν A
+@P21481.dirichlet_of_variational_existence : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  (∀ (S : Set E),
+      IsOpen S →
+        Bornology.IsBounded S →
+          S.Nonempty →
+            Convex ℝ S →
+              ∀ (ν : MeasureTheory.Measure E),
+                MeasureTheory.IsFiniteMeasure ν →
+                  ν Sᶜ = 0 →
+                    ∃ v,
+                      ConvexOn ℝ (closure S) v ∧
+                        ContinuousOn v (closure S) ∧
+                          (∀ x ∈ frontier S, v x = 0) ∧
+                            ∀ (g : E → ℝ),
+                              ContinuousOn g (closure S) →
+                                ∀ (A : Set E),
+                                  IsCompact A →
+                                    A ⊆ interior (closure S) →
+                                      (∀ x ∈ closure S, x ∉ A → g x = 0) →
+                                        ∀ (t : ℝ),
+                                          0 < t →
+                                            t ≤ 1 →
+                                              (∫ (x : E), g x ∂ν) * t ≤
+                                                ∫ (y : E),
+                                                  P21481.openConjugate (closure S) (fun x => v x - t * g x) y -
+                                                    P21481.openConjugate (closure S) v y ∂μ) →
+    P21481.AlexandrovDirichlet μ

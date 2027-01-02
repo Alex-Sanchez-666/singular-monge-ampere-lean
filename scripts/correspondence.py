@@ -216,7 +216,7 @@ def render(paper):
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 360 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 378 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     laws = law_versions(decl, new_lines)
     starts = dict(lines)
@@ -228,6 +228,12 @@ def render(paper):
     def pair(name):
         path, line = decl["P21481." + name]
         old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
+        if name == "realize_fast":
+            key = "P21481.dirichlet_of_variational_existence"
+            path, line = decl[key]
+            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
+            old += (f"<br>[Dirichlet reduction]({path}#L{line}) · [type]({newer}#L{idx})"
+                    " · [open step](PHASE2.md#dirichlet-existence)")
         if name == "vector_variance_lemma":
             key = "P21481.scalar_brascamp_lieb_proved"
             path, line = decl[key]

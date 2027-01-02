@@ -69,6 +69,8 @@ def run(paper):
     reject("weakened variance threshold", Path("P21481/TangentBL.lean"),
            "∃ e > (0:ℝ), ∃ C > (0:ℝ)", "∃ e ≥ (0:ℝ), ∃ C > (0:ℝ)",
            "changed law application median_contrast_variance_from_law")
+    reject("missing Euler equation", Path("verification/phase2-types.txt"),
+           "@P21481.dir_euler_measure", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"
