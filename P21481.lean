@@ -2100,3 +2100,10 @@ import P21481.MedianCompactVolume
 import P21481.MedianMassDomination
 import P21481.MedianBorelMass
 import P21481.MedianEntireTangent
+import P21481.MedianCriticalGrowth
+import P21481.MedianModelSlopes
+import P21481.MedianUniformSlopes
+import P21481.MedianRigidity
+import P21481.MedianZoomBound
+import P21481.MedianTangentForward
+import P21481.MedianTangent

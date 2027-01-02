@@ -2,13 +2,13 @@
 
 **Qihang Wang and Weiye Li** · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [arXiv PDF](https://arxiv.org/pdf/2612.45031)
 
-**Lean 4 · Phase 1** &nbsp; 36 of 39 numbered statements covered under explicit literature hypotheses.
+**Lean 4 · Phase 1** &nbsp; 37 of 39 numbered statements covered under explicit literature hypotheses.
 
 | Start here | What you will find |
 |---|---|
 | [Mathematical overview](GUIDE.md#a-short-proof-tour) | The argument from section geometry to a unique median |
 | [Statement index](Claims.md) | Individual results and links to their Lean proofs |
-| [Remaining work](#how-far-is-the-lean-formalization) | The three open statements and the [12-step plan](PROOF_PLAN.md) |
+| [Remaining work](#how-far-is-the-lean-formalization) | The two open statements and the [12-step plan](PROOF_PLAN.md) |
 | [Verification](#checking-the-proofs) | Build instructions, sources and axiom dependencies |
 
 ## Why is the median a single point?
@@ -36,14 +36,14 @@ The upper bound forces a unique slope at zero. The lower bound shows that the ex
 
 ## How far is the Lean formalization?
 
-**36 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The three open statements concern tangents, contrast and oscillation.
+**37 of 39 numbered statements** are covered in phase 1, including [growth and rigidity](P21481/Liouville.lean). Results from earlier literature enter as [explicit hypotheses](GUIDE.md#what-is-assumed). The two open statements concern density contrast and oscillation.
 
 | Steps | Status | Scope |
 |---|---|---|
 | 1–8 | Proved in phase 1 | Local estimates, transport, limiting sections, rigidity and [splitting](Claims.md#splitting-on-one-solution) |
 | 9 | Proved in phase 1 | [Liouville dichotomy](Claims.md#growth-and-rigidity-at-positive-density), [cylindrical profiles](Claims.md#the-liouville-branch-and-the-cylinder) and realization of every rank |
 | 10 | Proved in phase 1 | [Planar logarithmic asymptotic](P21481/PlaneLogAsymptotic.lean) and [transverse sections](P21481/PlaneTransverseCorollary.lean) |
-| 11 | In progress | [Tangent theorem](#what-does-the-quantile-limit-say-about-density) partly proved. Density contrast and oscillation remain open. |
+| 11 | In progress | [Tangent theorem](#what-does-the-quantile-limit-say-about-density) proved in phase 1. Density contrast and oscillation remain open. |
 | 12 | Pending | Compare every statement with the paper and rebuild from pinned sources |
 
 ## Which growth rates are possible?
@@ -160,19 +160,25 @@ One logarithm comes from [summing the radial mass of disjoint balls](Claims.md#t
 
 ## What does the quantile limit say about density?
 
-Let $m=Q(0)$, $s=a^{1/d}$, and let $\omega_d$ denote the volume of the unit ball. Suppose that as $a$ tends to zero along a sequence, the maps
+Let $m=Q(0)$, $s=a^{1/d}$ and $\omega_d$ be the volume of the unit ball. Extend $p$ by zero off its open convex support $X$. For $b>0$, the [tangent theorem](P21481/MedianTangent.lean) gives an equivalence along any sequence $a\downarrow0$.
+
+**Density.** Against every compactly supported $L^1$ test function,
 
 $$
-x\longmapsto \frac{Q(ax)-m}{s}
+p(m+s\,\cdot)-b\,\mathbf{1}_{(X-m)/s}\longrightarrow 0.
 $$
 
-converge locally uniformly to $(b\omega_d)^{-1/d}\|x\|^{1/d-1}x$ for some $b>0$, with value zero at the origin.
+**Quantiles.** Uniformly on compact sets, with value zero at the origin,
 
-The [converse direction](Claims.md#testing-the-density-against-integrable-functions) of the tangent theorem then gives $m\in X$ and local weak-star convergence of the rescaled density to $b$. We also obtain [Hausdorff convergence of the central regions](Claims.md#geometry-of-a-radial-tangent) and [weak convergence of their conditional laws](Claims.md#the-limiting-conditional-law) to the corresponding ball and its uniform distribution.
+$$
+\frac{Q(ax)-m}{s}\longrightarrow (b\omega_d)^{-1/d}\|x\|^{1/d-1}x.
+$$
 
-**When does the density condition hold?** If the average of $|p-b|$ on $X\cap B_r(m)$ tends to zero, [the weak-star condition holds at every scale](Claims.md#from-relative-lebesgue-values-to-weak-star-tests) as $a\downarrow0$. This step allows a boundary median.
+Either condition forces $m\in X$. The rescaled central regions [converge in Hausdorff distance](Claims.md#geometry-of-a-radial-tangent) to the closed ball of radius $(b\omega_d)^{-1/d}$, and their [conditional laws converge weakly](Claims.md#the-limiting-conditional-law) to uniform volume on it.
 
-The implication from density convergence to the radial quantile limit remains open. We have proved [the limiting Monge–Ampère equation](Claims.md#why-the-subgradient-image-volumes-converge) on all Borel sets. The next step is to apply rigidity and recover convergence of the quantile maps.
+If the average of $|p-b|$ on $X\cap B_r(m)$ tends to zero, [the conclusions hold along the full limit](Claims.md#the-tangent-at-the-median) as $a\downarrow0$.
+
+[Density to quantiles](P21481/MedianTangentForward.lean) · [Quantiles to density](P21481/MedianTangentConverse.lean) · [Why image volumes converge](Claims.md#why-the-subgradient-image-volumes-converge)
 
 ## Checking the proofs
 
@@ -183,7 +189,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/entire-tangent-axioms.txt) · [Source checksums](verification/entire-tangent.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/median-tangent-axioms.txt) · [Source checksums](verification/median-tangent.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

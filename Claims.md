@@ -36,7 +36,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | contours.tex 7 | corollary | cor:contours | d8a2cf74a579596c | phase 1 proved by quantile_contour_properties and boundary_contours with ContactSum. A single homeomorphism sends every boundary-case region and contour to the stated translated ball and sphere |
 | inverse-scale.tex 11 | corollary | cor:inverse | 09b043600f6163c3 | phase 1 proved by inverse_slope_scale and inverse_rank_scale, with ContactSum only for the distribution function |
 | inverse-scale.tex 36 | proposition | pr:flat | 7842970d5f33b811 | phase 1 proved by [support_flatness](P21481/SupportFlatness.lean), [flat_optimal](P21481/FlatOptimal.lean), [no_stronger_flatness](P21481/FlatStrict.lean) and [quadratic_separation_interior](P21481/QuadraticSeparation.lean). Upper bound and interior criterion use ContactSum |
-| tangent.tex 13 | theorem | th:tangent | c1c11c892af8921e | open |
+| tangent.tex 13 | theorem | th:tangent | c1c11c892af8921e | [phase 1 proved](#the-tangent-at-the-median) · [Lean statement](P21481/MedianTangent.lean) |
 | tangent.tex 41 | theorem | th:contrast | 8486fbc7aed5270a | open |
 | tangent.tex 119 | corollary | cor:oscillation | e21512f9ddf764c1 | open |
 | cones.tex 7 | theorem | th:cone-shape | a62a7179d3959d91 | proved by cone_shape in PrescribedCone.lean for j ≥ 2 and 2j < d-1, including all intervals and positive-curvature sections. ConeJacobianBounds discharges the determinant premise in ConeDetReduction |
@@ -2045,3 +2045,13 @@ This proves [volume convergence on compact sets](P21481/MedianCompactVolume.lean
 $$
 U(0)=0,\qquad 0\le U(z)\le L\|z\|^{1+1/d},\qquad \mathrm{MA}_U=b^{-1}\nu.
 $$
+
+### The tangent at the median
+
+The two statements [median_tangent and median_tangent_relative](P21481/MedianTangent.lean) cover the equivalence along a sequence, its consequences and the full limit at a relative Lebesgue value. The first uses a nontrivial countably generated filter, including the sequence filter. The second takes the positive neighbourhood filter at zero.
+
+* **Density to quantiles.** The [global growth bound excludes the fast branch](P21481/MedianCriticalGrowth.lean). The [Liouville theorem at zero error](P21481/MedianRigidity.lean) therefore fixes the limiting potential. Its [unique slope](P21481/MedianModelSlopes.lean) is the claimed radial map, including at zero.
+* **Uniformity.** The [local bound](P21481/MedianZoomBound.lean) controls slopes on compact sets. If uniform convergence failed, two distinct limiting slopes would occur at a common rank. [Compactness of the graphs](P21481/MedianUniformSlopes.lean) rules this out. [Passing from ultrafilters to the given scales](P21481/MedianTangentForward.lean) preserves the original sequence.
+* **Quantiles to density.** The [converse](P21481/MedianTangentConverse.lean) gives the interior conclusion and convergence against all compactly supported integrable tests. The combined statement also includes the range, rescaled sets and bounded continuous tests of the conditional laws.
+
+The transport input is the gradient pushforward on the unit ball. The proof uses the same contact sum rule as the range theorem and the explicit literature hypotheses of [Liouville](P21481/Liouville.lean). The relative Lebesgue hypothesis is only needed for the full-scale corollary.
