@@ -9031,3 +9031,114 @@ P21481.interior_schauder_proved : ∀ (E : Type u_1) [inst : NormedAddCommGroup 
         IsCompact K →
           K ⊆ {x | 0 < G x} →
             (∀ᶠ (i : ℕ) in Filter.atTop, K ⊆ S i) ∧ TendstoUniformlyOn v (fun x => -G x) Filter.atTop K
+@P21481.section_push_mass : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {K A : Set E} {u : E → ℝ}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  IsCompact K →
+    K.Nonempty →
+      ContinuousOn u K →
+        ∀ {M : ℝ},
+          P21481.slopeImage K u A ⊆ Metric.closedBall 0 M →
+            A ⊆ K →
+              MeasurableSet A →
+                (MeasureTheory.Measure.map (gradient (P21481.openConjugate K u)) (μ.restrict (Metric.closedBall 0 M)))
+                    A =
+                  μ (P21481.slopeImage K u A)
+@P21481.section_push_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {K A : Set E} {u : E → ℝ}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  IsCompact K →
+    K.Nonempty →
+      IsCompact A →
+        A ⊆ interior K →
+          ∀ {v : ℕ → E → ℝ},
+            (∀ (i : ℕ), ContinuousOn (v i) K) →
+              ContinuousOn u K →
+                TendstoUniformlyOn v u Filter.atTop K →
+                  ∃ σ ρ,
+                    P21481.CompactTestLimit σ ρ ∧
+                      MeasureTheory.IsFiniteMeasure ρ ∧
+                        (∀ B ⊆ A, MeasurableSet B → ρ B = μ (P21481.slopeImage K u B)) ∧
+                          ∀ᶠ (i : ℕ) in Filter.atTop,
+                            ∀ B ⊆ A, MeasurableSet B → (σ i) B = μ (P21481.slopeImage K (v i) B)
+@P21481.section_test_order : ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : MeasurableSpace X] [BorelSpace X]
+  [T2Space X] [LocallyCompactSpace X] {σ τ : ℕ → MeasureTheory.Measure X} {ρ ν : MeasureTheory.Measure X}
+  [ρ.InnerRegular] [ν.OuterRegular],
+  P21481.CompactTestLimit σ ρ →
+    P21481.CompactTestLimit τ ν →
+      ∀ {V : Set X},
+        IsOpen V →
+          (∀ᶠ (i : ℕ) in Filter.atTop, ∀ B ⊆ V, MeasurableSet B → (σ i) B ≤ (τ i) B) →
+            ∀ {B : Set X}, B ⊆ V → MeasurableSet B → ρ B ≤ ν B
+@P21481.section_exhaust_order : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {D A : Set E} {F H : Set E → ENNReal},
+  IsOpen D →
+    (∀ (B : ℕ → Set E), Monotone B → F (⋃ i, B i) = ⨆ i, F (B i)) →
+      Monotone H → (∀ K ⊆ D, IsCompact K → ∀ B ⊆ K, MeasurableSet B → F B ≤ H B) → A ⊆ D → MeasurableSet A → F A ≤ H A
+@P21481.section_limit_local_order : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {D K A : Set E} {u : E → ℝ}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {S : ℕ → Set E} {v : ℕ → E → ℝ} {α β : MeasureTheory.Measure E}
+  [MeasureTheory.IsLocallyFiniteMeasure α] [MeasureTheory.IsLocallyFiniteMeasure β],
+  IsOpen D →
+    ConvexOn ℝ D u →
+      (∀ (i : ℕ), IsOpen (S i)) →
+        (∀ (i : ℕ), ConvexOn ℝ (S i) (v i)) →
+          (∀ L ⊆ D, IsCompact L → (∀ᶠ (i : ℕ) in Filter.atTop, L ⊆ S i) ∧ TendstoUniformlyOn v u Filter.atTop L) →
+            (∀ (i : ℕ),
+                ∀ B ⊆ S i,
+                  MeasurableSet B →
+                    α B ≤ μ (P21481.slopeImage (S i) (v i) B) ∧ μ (P21481.slopeImage (S i) (v i) B) ≤ β B) →
+              K ⊆ D →
+                IsCompact K →
+                  A ⊆ K → MeasurableSet A → α A ≤ μ (P21481.slopeImage D u A) ∧ μ (P21481.slopeImage D u A) ≤ β A
+@P21481.section_limit_order : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {D A : Set E} {u : E → ℝ}
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {S : ℕ → Set E} {v : ℕ → E → ℝ} {α β : MeasureTheory.Measure E}
+  [MeasureTheory.IsLocallyFiniteMeasure α] [MeasureTheory.IsLocallyFiniteMeasure β],
+  IsOpen D →
+    ConvexOn ℝ D u →
+      (∀ (i : ℕ), IsOpen (S i)) →
+        (∀ (i : ℕ), ConvexOn ℝ (S i) (v i)) →
+          (∀ L ⊆ D, IsCompact L → (∀ᶠ (i : ℕ) in Filter.atTop, L ⊆ S i) ∧ TendstoUniformlyOn v u Filter.atTop L) →
+            (∀ (i : ℕ),
+                ∀ B ⊆ S i,
+                  MeasurableSet B →
+                    α B ≤ μ (P21481.slopeImage (S i) (v i) B) ∧ μ (P21481.slopeImage (S i) (v i) B) ≤ β B) →
+              A ⊆ D → MeasurableSet A → α A ≤ μ (P21481.slopeImage D u A) ∧ μ (P21481.slopeImage D u A) ≤ β A
+@P21481.section_density_order : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : MeasurableSpace E] {D A : Set E} {u : E → ℝ} (μ : MeasureTheory.Measure E) {a b : ℝ} {f : E → ℝ},
+  (∀ x ∈ D, a ≤ f x ∧ f x ≤ b) →
+    A ⊆ D →
+      MeasurableSet A →
+        μ (P21481.slopeImage D u A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ →
+          (a.toNNReal • μ) A ≤ μ (P21481.slopeImage D u A) ∧ μ (P21481.slopeImage D u A) ≤ (b.toNNReal • μ) A
+@P21481.section_compactness_mass : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {r R : ℝ} [FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] {a b : ℝ},
+  0 < a →
+    0 < R →
+      ∀ (z : E) (S : ℕ → Set E) (v f : ℕ → E → ℝ),
+        (∀ (i : ℕ), IsOpen (S i)) →
+          (∀ (i : ℕ), Metric.ball z r ⊆ S i) →
+            (∀ (i : ℕ), S i ⊆ Metric.ball z R) →
+              (∀ (i : ℕ), P21481.ZeroBoundaryConvex (S i) (v i)) →
+                (∀ (i : ℕ), ∀ y ∈ S i, a ≤ f i y ∧ f i y ≤ b) →
+                  (∀ (i : ℕ),
+                      ∀ A ⊆ S i,
+                        MeasurableSet A →
+                          μ (P21481.slopeImage (S i) (v i) A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f i y) ∂μ) →
+                    ∃ φ,
+                      StrictMono φ ∧
+                        ∃ G,
+                          Continuous G ∧
+                            TendstoLocallyUniformly (fun i x => -(S (φ i)).indicator (v (φ i)) x) G Filter.atTop ∧
+                              IsOpen {x | 0 < G x} ∧
+                                Metric.ball z r ⊆ {x | 0 < G x} ∧
+                                  {x | 0 < G x} ⊆ Metric.ball z R ∧
+                                    (P21481.ZeroBoundaryConvex {x | 0 < G x} fun x => -G x) ∧
+                                      ∀ A ⊆ {x | 0 < G x},
+                                        MeasurableSet A →
+                                          ENNReal.ofReal a * μ A ≤
+                                              μ (P21481.slopeImage {x | 0 < G x} (fun x => -G x) A) ∧
+                                            μ (P21481.slopeImage {x | 0 < G x} (fun x => -G x) A) ≤
+                                              ENNReal.ofReal b * μ A

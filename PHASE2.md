@@ -59,7 +59,15 @@ If the solution were too deep, [minimizing its affine tilts](P21481/SectionDepth
 
 **Compactness on varying domains.** With a common center and fixed inner and outer radii, [a subsequence of the depths](P21481/SectionCompactness.lean) extended by zero converges locally uniformly to a continuous function $G$. Its positive set is an open convex domain with the same ball inclusions. On that domain $-G$ is convex with zero boundary values.
 
-The key boundary estimate is [a uniform interior radius](P21481/SectionDepthRadius.lean) wherever the depth exceeds a fixed positive threshold. The polar set contains a ball, and a long radius would force excessive slope mass. This gives [equicontinuity across the moving boundary](P21481/SectionExtensionAscoli.lean). Every [compact subset of the limit domain](P21481/SectionLimitCompact.lean) eventually lies in all domains along the subsequence, with uniform convergence of the original solutions there. Passing the density equation to the limit is a separate step.
+The key boundary estimate is [a uniform interior radius](P21481/SectionDepthRadius.lean) wherever the depth exceeds a fixed positive threshold. The polar set contains a ball, and a long radius would force excessive slope mass. This gives [equicontinuity across the moving boundary](P21481/SectionExtensionAscoli.lean). Every [compact subset of the limit domain](P21481/SectionLimitCompact.lean) eventually lies in all domains along the subsequence, with uniform convergence of the original solutions there.
+
+**Density bounds in the limit.** Write $D=\{G>0\}$ and $u=-G$. For every Borel set $A\subseteq D$, the [limit satisfies](P21481/SectionCompactnessMass.lean)
+
+$$
+a\,\mu(A)\le \mu\left(\bigcup_{x\in A}\partial u(x)\right)\le b\,\mu(A).
+$$
+
+On an interior compact set, [gradients of conjugates](P21481/SectionPushLimit.lean) represent the slope measures using a common bounded set of slopes. [Testing with continuous functions](P21481/SectionTestOrder.lean) preserves both inequalities. [Exhausting the domain](P21481/SectionLimitOrder.lean) then gives the bounds for arbitrary Borel subsets. Identifying a specific limiting density requires further information about the densities in the sequence.
 
 ## Schauder estimates
 
