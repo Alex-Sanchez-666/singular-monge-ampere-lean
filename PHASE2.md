@@ -24,7 +24,7 @@ The [source comparison](scripts/check_reductions.py) checks that deleting just t
 
 ## Work order
 
-1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Uniqueness is proved. Finite targets are covered. Next pass to the limit for arbitrary probability laws.
+1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Existence and uniqueness are proved for arbitrary target probability laws. All 18 transport applications now have versions starting directly from the law.
 2. **Comparison and measures.** Zero-boundary comparison is proved. The whole-space measure is constructed. Weak continuity on the whole space and fixed-measure stability on balls are proved. The Dirichlet existence input is still open.
 3. **Projected equation.** Second expansion is proved, including on subspaces. Open-set Brunn–Minkowski is proved for the stated containing set. Scalar Brascamp–Lieb remains. Reuse the existing vector and regularization results.
 4. **Regularity and growth.** Develop Dirichlet existence, interior estimates, both Schauder inputs and apply the proved spherical separation lemma. Check the planar regularity input separately. Preserve the threshold before the solution and the density scale.
@@ -60,7 +60,11 @@ Suppose two convex potentials $u,v$ vanish at zero and their gradients push the 
 
 **Arbitrary targets.** [Finite approximations](P21481/RankApproximation.lean) converge pointwise to the identity and have norm at most twice the input norm. Each approximating law has its own exact normalized potential. The bound need not be integrable.
 
-**Next step.** Prove local bounds for the potentials using tightness of the target laws. Extract a limit finite throughout the open ball and identify its gradient law. The transport hypothesis remains in the applications.
+**Passage to the limit.** Fix a smaller ball. If a slope at a point in it is large, [monotonicity](P21481/RankSlopePatch.lean) forces every slope on a nearby ball of fixed radius to have at least one third its norm. The rank law gives that ball a uniform positive mass. The [target tails](P21481/RankPatchTail.lean) are uniformly small outside a sufficiently large ball. This proves [local bounds on all slopes](P21481/RankUniformSlopes.lean).
+
+Normalization at zero and [local Lipschitz estimates](P21481/RankLocalLipschitz.lean) now give [a convergent subsequence](P21481/RankSubsequence.lean) on the open ball. At almost every rank, [every cluster point of the gradients](P21481/RankGradientLimit.lean) must equal the gradient of the limiting potential. [Bounded continuous tests](P21481/RankLimitLaw.lean) identify the pushforward without a moment bound. The [combined theorem](P21481/RankTransportExistence.lean) includes uniqueness on the open ball.
+
+**Applications.** For absolutely continuous targets, the [two gradient maps](P21481/RankPotentialLaw.lean) are inverse almost everywhere. This file also proves the three region and median laws. The 15 density applications start from a probability law and its density in [median estimates](P21481/MedianFromLaw.lean), [full support](P21481/FullSupportFromLaw.lean), [range and contours](P21481/RangeFromLaw.lean) and [tangent laws](P21481/TangentFromLaw.lean). The last four retain their analytic assumptions. In the small oscillation theorem both constants precede the choice of probability law. The [index checker](scripts/correspondence.py) compares the 15 statements with the earlier versions after substituting the constructed potential. These changes overlap the 32 earlier reductions.
 
 ## Baseline inventory
 

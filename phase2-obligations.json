@@ -67,9 +67,10 @@
     },
     {
       "id": "TransportData",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
-        "FiniteTransportApproximation"
+        "FiniteTransportApproximation",
+        "TransportUniqueness"
       ]
     },
     {
@@ -137,21 +138,21 @@
     },
     {
       "id": "apply.median_scale_local_density",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "TransportData"
       ]
     },
     {
       "id": "apply.median_scale_convex_support",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "TransportData"
       ]
     },
     {
       "id": "apply.full_support_homeomorphism",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "OffOrigin",
         "TransportData"
@@ -159,7 +160,7 @@
     },
     {
       "id": "apply.distribution_range",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum",
         "TransportData"
@@ -167,7 +168,7 @@
     },
     {
       "id": "apply.low_dimension_full_range",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum",
         "TransportData"
@@ -175,21 +176,21 @@
     },
     {
       "id": "apply.gradient_region_inverse",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "TransportData"
       ]
     },
     {
       "id": "apply.gradient_region_law",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "TransportData"
       ]
     },
     {
       "id": "apply.median_null",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "TransportData"
       ]
@@ -321,7 +322,7 @@
     },
     {
       "id": "apply.contact_rigidity",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum",
         "TransportData"
@@ -329,7 +330,7 @@
     },
     {
       "id": "apply.quantile_contour_properties",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum",
         "TransportData"
@@ -337,7 +338,7 @@
     },
     {
       "id": "apply.boundary_contours",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum",
         "TransportData"
@@ -345,7 +346,7 @@
     },
     {
       "id": "apply.inverse_rank_scale",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum",
         "TransportData"
@@ -353,7 +354,7 @@
     },
     {
       "id": "apply.support_flatness",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum",
         "TransportData"
@@ -361,7 +362,7 @@
     },
     {
       "id": "apply.quadratic_separation_interior",
-      "status": "pending",
+      "status": "resolved",
       "dependencies": [
         "ContactSum",
         "TransportData"

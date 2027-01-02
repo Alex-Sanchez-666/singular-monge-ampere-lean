@@ -2223,3 +2223,17 @@ import P21481.SiteStationary
 import P21481.SitePushforward
 import P21481.FiniteRankTransport
 import P21481.RankApproximation
+import P21481.RankSlopePatch
+import P21481.RankPatchTail
+import P21481.RankBallAscoli
+import P21481.RankGradientLimit
+import P21481.RankUniformSlopes
+import P21481.RankLocalLipschitz
+import P21481.RankSubsequence
+import P21481.RankLimitLaw
+import P21481.RankTransportExistence
+import P21481.RankPotentialLaw
+import P21481.MedianFromLaw
+import P21481.FullSupportFromLaw
+import P21481.RangeFromLaw
+import P21481.TangentFromLaw

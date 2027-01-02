@@ -4,7 +4,7 @@
 
 [Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 2 is in progress.** [32 statements](CORRESPONDENCE.md) have proofs with fewer assumptions. We also proved [uniqueness of the normalized transport potential](PHASE2.md#transport-uniqueness) on the open unit ball for any target probability law, without moment assumptions. We now have an [exact construction for finite targets](PHASE2.md#transport-existence) and [finite approximations for arbitrary laws](P21481/RankApproximation.lean). Existence for arbitrary laws remains open.
+**Phase 2 is in progress.** [Existence and uniqueness](P21481/RankTransportExistence.lean) of the normalized transport potential now hold for every target probability law, without moment assumptions. The [paper index](CORRESPONDENCE.md) links all 18 applications to proofs starting from the law. The [remaining assumptions](PHASE2.md#work-order) concern regularity, Dirichlet existence and the scalar Brascamp–Lieb inequality.
 
 [What has been proved](PHASE2.md#what-has-changed) · [Second differentiability](P21481/ExpansionProof.lean) · [Weak continuity](P21481/EntireWeakLimit.lean) · [Stability on balls](P21481/BallStabilityProof.lean) · [Comparison](P21481/ZeroComparisonProof.lean#L81) · [Slope decomposition](P21481/ContactSumProof.lean#L73)
 
@@ -28,12 +28,12 @@ Every slope at zero belongs to every one of these sets. The upper bound forces a
 |---|---|---|
 | [1.1 · Local regularity](REVIEW.md#the-four-theorems-in-the-introduction) | Counting the long axes of sections gives the sharp diameter estimate. | [Statement](P21481/Reduction.lean#L20) · [Proof](P21481/LongAxes.lean#L71) |
 | [1.2 · Growth and rigidity](ANALYSIS.md#which-growth-rates-are-possible) | Entire solutions obey a radial estimate or grow faster along a limiting plane. The profile convergence statement concerns the exact equation. | [Alternatives](P21481/NormalizedAlternatives.lean#L12) · [Reduced hypotheses](P21481/GrowthSpherical.lean) |
-| [1.3 · The median and its scale](CORRESPONDENCE.md#main-theorems) | Local density control transfers the estimate to transport. The median is unique and central regions have diameter of order $r^{1/d}$. | [Statement](P21481/MedianScale.lean#L9) · [Scale](P21481/MedianRates.lean#L12) · [Full support](P21481/FullSupportClosed.lean#L10) |
-| [1.4 · Range of the distribution function](GUIDE.md#a-short-proof-tour) | At a boundary median, the missing ranks are the intersection of the open unit ball and the outer normal cone. | [Topology](P21481/RangeTopology.lean#L14) · [Given transport](P21481/RangeClosed.lean#L22) |
+| [1.3 · The median and its scale](CORRESPONDENCE.md#main-theorems) | Local density control transfers the estimate to transport. The median is unique and central regions have diameter of order $r^{1/d}$. | [Statement](P21481/MedianScale.lean#L9) · [Scale](P21481/MedianFromLaw.lean#L11) · [Full support](P21481/FullSupportFromLaw.lean#L11) |
+| [1.4 · Range of the distribution function](GUIDE.md#a-short-proof-tour) | At a boundary median, the missing ranks are the intersection of the open unit ball and the outer normal cone. | [Topology](P21481/RangeTopology.lean#L14) · [From the law](P21481/RangeFromLaw.lean#L13) |
 
 ### How to read Theorem 1.4
 
-Start with the [new statement](P21481/RangeClosed.lean#L22). The convex potential and its gradient pushforward law are given. The [original argument](P21481/DistributionRange.lean#L15) needs a way to split a supporting slope at a boundary point. The [separation proof](P21481/ContactSumProof.lean) now supplies that step. Constructing the transport from the law alone remains a separate task.
+Start with the [probability law and density](P21481/RangeFromLaw.lean#L13). The [transport construction](PHASE2.md#transport-existence) gives the normalized potential. The [separation proof](P21481/ContactSumProof.lean) splits a supporting slope at a boundary point. Together these supply the inputs of the [range argument](P21481/DistributionRange.lean#L15).
 
 ### Two scales at infinity
 
@@ -50,7 +50,7 @@ Start with the [new statement](P21481/RangeClosed.lean#L22). The convex potentia
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, nine increments](PHASE2.md) | 89 new modules and root against verified phase 1 objects | [3,029](verification/phase2-axioms.txt) | [71 unchanged and 194 new signatures](verification/phase2-types.txt) |
+| [Phase 2, ten increments](PHASE2.md) | 103 new modules and root against verified phase 1 objects | [3,060](verification/phase2-axioms.txt) | [71 unchanged and 225 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 

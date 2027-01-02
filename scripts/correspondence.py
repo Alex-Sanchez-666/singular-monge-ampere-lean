@@ -128,6 +128,44 @@ def paper_numbers(paper):
     return numbers
 
 
+def law_versions(decl, report):
+    """Compare each density application with its last checked transport version."""
+    types = {m[1]: i for i, line in enumerate(report, 1)
+             if (m := re.match(r"^@?P21481\.([\w.]+)", line))}
+    result = {"gradient_region_inverse": "rankPotential_region_inverse",
+              "gradient_region_law": "rankPotential_region_law",
+              "median_null": "rankPotential_median_null"}
+
+    def signature(n):
+        path, row = decl["P21481." + n]
+        s = "\n".join(path.read_text().splitlines()[row-1:])
+        return s.split(":= by", 1)[0].removeprefix("theorem " + n)
+
+    for n in types:
+        if not n.endswith("_from_law"):
+            continue
+        base = n.removesuffix("_from_law")
+        prev = next(base+s for s in ("_spherical", "_proved", "") if base+s in types)
+        old = signature(prev)
+        if base == "median_contrast":
+            old = old.replace("∀ (u p : E → ℝ) (X : Set E),\n      ConvexOn ℝ (ball (0:E) 1) u →",
+                              "∀ (P : Measure E) [IsProbabilityMeasure P] (p : E → ℝ) (X : Set E),")
+        else:
+            old = old.replace("{u p : E → ℝ}", "{p : E → ℝ}").replace(
+                "(hc : ConvexOn ℝ (ball (0:E) 1) u)", "(P : Measure E) [IsProbabilityMeasure P]")
+        old = old.replace("(rankLaw μ).map (gradient u)", "P")
+        expected = re.sub(r"\bu\b", "(rankPotential μ P)", old)
+        require(expected.split() == signature(n).split(), "changed law application " + n)
+        result[base] = n
+    inventory_rows = Path("PHASE2.md").read_text().splitlines()
+    expected_names = {line.split("]")[0][3:] for line in inventory_rows
+                      if line.startswith("| [") and "verification/phase1-types.txt" in line
+                      and "TransportData" in line}
+    require(len(result) == 18 and set(result) == expected_names and
+            all(n in types for n in result.values()), "incomplete transport applications")
+    return {base: (n, types[n]) for base, n in result.items()}
+
+
 def render(paper):
     paths = [Path("P21481.lean"), *sorted(Path("P21481").rglob("*.lean"))]
     _, decl = inventory(paths)
@@ -172,23 +210,29 @@ def render(paper):
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 265 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 296 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
+    laws = law_versions(decl, new_lines)
     starts = dict(lines)
     out = ["# From the paper to Lean", "",
            "[arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Overview](README.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Detailed notes](Claims.md)", "",
            " · ".join(f"[{g}](#{g.lower().replace(' ', '-')})" for g in GROUPS.values()), "",
-           "Numbers follow the shared theorem counter in the arXiv source. **Stronger proof** links to a [phase 2 reduction](PHASE2.md). Follow **proof** to the declaration or **type** to its full Lean signature. Multiple entries in a row cover different parts of one result.",
+           "Numbers follow the shared theorem counter in the arXiv source. **From the law** constructs the transport from the probability measure. **Stronger proof** links to a [phase 2 reduction](PHASE2.md). Follow **proof** to the declaration or **type** to its full Lean signature. Multiple entries in a row cover different parts of one result.",
            "", "[Continuation remark and thin cylinders](#beyond-the-39-results) · [How to verify this index](#reproducing-the-index)"]
     def pair(name):
         path, line = decl["P21481." + name]
         old = f"[proof]({path}#L{line}) · [type]({types}#L{starts[name]})"
+        if name in laws:
+            n, idx = laws[name]
+            file, loc = decl["P21481." + n]
+            old = f"**[from the law]({file}#L{loc})** · [type]({newer}#L{idx}) · original {old}"
         if name not in updated:
             return old
         current, start = updated[name]
         src, row = decl["P21481." + current]
         return (f"**[stronger proof]({src}#L{row})** · [type]({newer}#L{start})"
-                f" · original {old}")
+                f" · {old}" if name in laws else
+                f"**[stronger proof]({src}#L{row})** · [type]({newer}#L{start}) · original {old}")
     hashes = [f"{sha256(manifest.encode()).hexdigest()}  Lean source manifest ({len(paths)} files)"]
     for row, entry, topic in zip(rows, ENTRIES, TOPICS):
         _, loc, kind, label, prefix, *_ = map(str.strip, row.split("|"))
@@ -213,12 +257,12 @@ def render(paper):
             "changed transport statement")
     proof, num = decl["P21481.rank_data_unique"]
     typ = next(i for i, line in enumerate(new_lines, 1) if line.startswith("@P21481.rank_data_unique "))
-    approx, start = decl["P21481.rank_transport_approximation"]
+    approx, start = decl["P21481.rank_transport_exists_unique"]
     sig = next(i for i, line in enumerate(new_lines, 1)
-               if line.startswith("@P21481.rank_transport_approximation "))
+               if line.startswith("@P21481.rank_transport_exists_unique "))
     out += ["", "## Beyond the 39 results", "",
             f"**Transport uniqueness** · `introduction.tex` lines 319–323 · [Proof]({proof}#L{num}) · [Type](verification/phase2-types.txt#L{typ}) · [Argument](PHASE2.md#transport-uniqueness).", "",
-            f"**Transport existence** · Same passage · [Finite targets](P21481/FiniteRankTransport.lean) · [Approximation]({approx}#L{start}) · [Type](verification/phase2-types.txt#L{sig}). Passing to the limit remains open.", "",
+            f"**Transport existence** · Same passage · [Finite targets](P21481/FiniteRankTransport.lean) · [Arbitrary laws]({approx}#L{start}) · [Type](verification/phase2-types.txt#L{sig}). [Inverse maps under absolute continuity](P21481/RankPotentialLaw.lean).", "",
             f"[Remark {numbers['range.tex 149']} · Continuation of the potential](REVIEW.md#continuation-of-the-potential) appears in `range.tex` at line 149 (`rem:extension`).", "",
             *[f"- `{name}` · {pair(name)}" for name in EXTRAS], "",
             "The [thin-cylinder example](REVIEW.md#why-does-doubling-fail) in `scale.tex` is proved in [ThinExample](P21481/ThinExample.lean#L12).", "",
