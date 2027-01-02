@@ -58,7 +58,7 @@ From the project root run `python3 scripts/correspondence.py /path/to/unpacked-p
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
-b4f502a73adebecfff161296cc06de074dc5e85e606dae6e0515c995315df533  Lean source manifest (2132 files)
+de1c14540e2e333fb0cfee81e2de1df7363941f5037babecad326ec269c7e786  Lean source manifest (2137 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville

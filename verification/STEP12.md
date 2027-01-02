@@ -1,8 +1,12 @@
 # Rebuild and statement review
 
+**Phase 1 complete.** The final five modules cover the original ray, the penalty, its Hessian, exterior mass and the combined statement. This brings the independent build to 2,136 modules plus the root. We checked the hashes of earlier sources and compiled modules before rebuilding the root. The [2,835 theorem and lemma reports](phase1-axioms.txt) contain only standard axioms. The [71 signatures](phase1-types.txt) reproduce all 66 entries below byte for byte and add five statements from the continuation remark. [Current checksums](phase1.sha256) cover all Lean sources, the toolchain, dependency configuration and both final reports.
+
+## Earlier checkpoints
+
 **Continuation update.** Two further modules bring the count to 2,131. The extended root and [2,827 declaration reports](remark-axioms.txt) passed. See the [checksums](remark.sha256) and [mathematical argument](../REVIEW.md#continuation-of-the-potential).
 
-**Thin-cylinder update.** Six new modules were compiled against the verified build below. After rechecking the original source and object hashes, the extended root passed with 2,129 modules and [2,823 axiom reports](thin-axioms.txt). See the [then-current checksums](thin.sha256) and [proof outline](../REVIEW.md#why-does-doubling-fail). The remaining item is the continuation remark.
+**Thin-cylinder update.** Six new modules were compiled against the verified build below. After rechecking the original source and object hashes, the extended root passed with 2,129 modules and [2,823 axiom reports](thin-axioms.txt). See the [then-current checksums](thin.sha256) and [proof outline](../REVIEW.md#why-does-doubling-fail).
 
 [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Mathematical comparison](../REVIEW.md) · [Statement index](../CORRESPONDENCE.md)
 
@@ -27,7 +31,7 @@ After 1,905 modules the two new files and their root imports were added. All pre
 From a fresh checkout with the pinned toolchain, run the following commands. The final two expect an unpacked arXiv source tree containing main.tex and sections/.
 
 ```sh
-sha256sum -c verification/step12.sha256
+sha256sum -c verification/phase1.sha256
 lake exe cache get
 python3 scripts/audit.py
 python3 scripts/correspondence.py /path/to/paper
@@ -45,6 +49,9 @@ print("import P21481")
 for row in c.ENTRIES:
     for name in row.split()[1:]:
         print("#check @P21481." + name)
+for name in ("normalized_cut_mass", "cut_density_mass", "exposed_cut_growth",
+             "exterior_hessian", "ray_continuation"):
+    print("#check @P21481." + name)
 PY
 ```
 

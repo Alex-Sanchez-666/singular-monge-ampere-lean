@@ -4,7 +4,7 @@
 
 [Main results](#follow-the-argument) · [Proof guide](GUIDE.md) · [39 results](CORRESPONDENCE.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Verification](#checking-the-proofs)
 
-**Lean 4 progress.** Steps 1–11 of the [12-step plan](PROOF_PLAN.md) cover all 39 theorems, propositions, lemmas and corollaries, assuming the cited literature. The [thin-cylinder example](REVIEW.md#additional-arguments) is proved. The [normalization and divergence of cuts](REVIEW.md#continuation-of-the-potential) are proved. Applying them to the modified ray example remains open. See the [mathematical comparison](REVIEW.md) and [proof notes](Claims.md).
+**Phase 1 complete.** Lean checks the paper’s new arguments with [earlier results stated as hypotheses](GUIDE.md#what-is-assumed). The [statement index](CORRESPONDENCE.md) links all 39 theorems, propositions, lemmas and corollaries to their proofs. The [mathematical review](REVIEW.md) also covers the [thin-cylinder example](REVIEW.md#why-does-doubling-fail) and the [continuation remark](REVIEW.md#continuation-of-the-potential).
 
 ## Why is the median a single point?
 
@@ -42,6 +42,8 @@ The paper also studies entire solutions and asks what the quantile map reveals a
 
 ## Checking the proofs
 
+[Verification report](verification/STEP12.md) · [12-step plan](PROOF_PLAN.md) · [Proof notes](Claims.md)
+
 The project pins [Lean 4.34.1](lean-toolchain) and [Mathlib](lakefile.toml). With Lean installed, run the following in the repository root.
 
 ```sh
@@ -49,7 +51,7 @@ lake exe cache get
 lake build
 ```
 
-[Root imports](P21481.lean) · [Axiom report](verification/remark-axioms.txt) · [Source checksums](verification/remark.sha256) · [Verification history](ROADMAP.md)
+[Root imports](P21481.lean) · [Axiom report](verification/phase1-axioms.txt) · [Source checksums](verification/phase1.sha256) · [Verification history](ROADMAP.md)
 
 The reports record dependencies of checked Lean declarations. The [statement inventory](Claims.md) tracks correspondence with the paper separately.
 

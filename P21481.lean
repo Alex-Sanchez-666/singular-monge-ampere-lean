@@ -2129,3 +2129,8 @@ import P21481.ThinHalf
 import P21481.ThinExample
 import P21481.CutNormalization
 import P21481.CutGrowth
+import P21481.ExteriorPenalty
+import P21481.ModifiedMass
+import P21481.OriginalRayData
+import P21481.RayContinuation
+import P21481.ExteriorHessian

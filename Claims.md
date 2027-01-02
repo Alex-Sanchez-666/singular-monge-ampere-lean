@@ -1,6 +1,6 @@
 # Statement inventory · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031)
 
-Each row tracks a complete statement. Partial results in HISTORY.md do not close a row. Unnumbered arguments and external inputs also require review.
+Each row tracks a complete statement. Partial results in HISTORY.md do not close a row. See the [additional arguments](REVIEW.md#additional-arguments) and [literature inputs](GUIDE.md#what-is-assumed).
 
 | Source | Kind | Label | Statement SHA-256 prefix | Status |
 |---|---|---|---|---|
@@ -1964,7 +1964,7 @@ Suppose the [rescaled quantile maps](P21481/MedianZoom.lean) converge locally un
 * A boundary median has an [outward normal ray](P21481/MedianEscape.lean) on which the quantile map is constant. Even [one sphere](P21481/MedianZoomInterior.lean) with error strictly less than $R$ rules this out. The median lies in the open support and the rank map covers the open unit ball.
 * The [rescaled central region](P21481/MedianZoomRegion.lean) is the image of the closed unit ball under the rescaled quantile map. Uniform convergence on this ball gives [Hausdorff convergence of the images](P21481/MedianImageLimit.lean). The [limiting image](P21481/MedianProfileBall.lean) is exactly the closed ball of radius $R$.
 
-The implication from density convergence to the quantile limit remains open.
+The [tangent theorem](P21481/MedianTangent.lean#L47) proves the forward implication from density convergence and combines it with the converse.
 
 ### The limiting conditional law
 

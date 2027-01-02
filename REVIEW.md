@@ -2,7 +2,7 @@
 
 [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [Statement links](CORRESPONDENCE.md) · [Literature inputs](GUIDE.md#what-is-assumed)
 
-This review is in progress. It records where to inspect quantifiers that are easy to miss in the main theorem files. The [index check](scripts/correspondence.py) verifies source identity and locations. The comparisons below involve mathematical judgment.
+This review records where to inspect quantifiers that are easy to miss in the main theorem files. The [index check](scripts/correspondence.py) verifies source identity and locations. The comparisons below involve mathematical judgment.
 
 ## The four theorems in the introduction
 
@@ -123,4 +123,8 @@ The slope map is $J^{2/d}L^{-T}$, whose absolute determinant is $J$. This works 
 
 The [cut theorem](P21481/CutGrowth.lean) fixes an exposed endpoint of a zero segment and a single tilt parameter $\delta$. Under local lower mass bounds around interior anchors, for every $M>0$ all sufficiently shallow cuts have normalized mass above $M$ for every chart with $|AS|\ge 1$. Packing more disjoint polar patches forces the average mass to grow.
 
-The remaining step in the continuation remark is to verify the hypotheses for the modified ray example and compare its exterior measure with that of the original potential.
+In the [bounded ray example](P21481/OriginalRayData.lean) the original extension $g$ is finite everywhere. Its zero set is the negative ray through $e$. Every slope over the complement of the open unit ball lies on the boundary of the convex support, which has volume zero. The contact-set identification uses the decomposition direction of [Rockafellar’s sum rule](P21481/ContactRigidity.lean).
+
+Add $P(x)=\max(\|x\|-1,0)^2/2$. Its [zero set](P21481/ExteriorPenalty.lean) is the closed unit ball. Its [Hessian](P21481/ExteriorHessian.lean) is positive definite outside. A quantitative support inequality gives a direct proof of [positive mass](P21481/ModifiedMass.lean) on every open ball centered outside, even when $g$ is nonsmooth.
+
+The [combined theorem](P21481/RayContinuation.lean) treats $d=a+3$ with $a$ a positive integer. The zero set of $g+P$ ends at $-e$. On interior balls the old slopes are still supporting slopes, so the local lower mass bounds persist. The cut theorem now gives divergence at $-e$ for every choice of enclosing radius. See the final five statements in the [type report](verification/phase1-types.txt).
