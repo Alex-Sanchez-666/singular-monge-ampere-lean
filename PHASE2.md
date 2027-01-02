@@ -24,7 +24,7 @@ The [source comparison](scripts/check_reductions.py) checks that deleting just t
 
 ## Work order
 
-1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Uniqueness is proved. Next construct a transport for each probability law.
+1. **Convex analysis and transport.** The first batch covers the slope decomposition, range and full-support regularity. Uniqueness is proved. Finite targets are covered. Next pass to the limit for arbitrary probability laws.
 2. **Comparison and measures.** Zero-boundary comparison is proved. The whole-space measure is constructed. Weak continuity on the whole space and fixed-measure stability on balls are proved. The Dirichlet existence input is still open.
 3. **Projected equation.** Second expansion is proved, including on subspaces. Open-set Brunn–Minkowski is proved for the stated containing set. Scalar Brascamp–Lieb remains. Reuse the existing vector and regularization results.
 4. **Regularity and growth.** Develop Dirichlet existence, interior estimates, both Schauder inputs and apply the proved spherical separation lemma. Check the planar regularity input separately. Preserve the threshold before the solution and the density scale.
@@ -50,7 +50,17 @@ Suppose two convex potentials $u,v$ vanish at zero and their gradients push the 
 2. On each smaller closed ball, [compactness of bounded slopes](P21481/CommonSlopeClosure.lean) extends the common slope property from a dense set to every point.
 3. [Divide the segment](P21481/CommonSlopeMesh.lean) from zero to $x$ into $n$ equal parts. Supporting inequalities bound $n|u(x)-v(x)|$ by the difference of the endpoint slopes paired with $x$. Letting $n$ grow gives [pointwise equality](P21481/RankPotentialUnique.lean).
 
-**Next step.** Construct potentials for finitely supported targets, then pass to general probability laws. The limit must remain finite on the entire open ball and realize the prescribed gradient law. The transport hypothesis remains in the applications until existence is proved.
+## Transport existence
+
+**Finite targets.** For any probability law on a finite index set and any choice of sites, [the construction](P21481/FiniteRankTransport.lean) gives a convex potential on the whole space, normalized at zero. Its gradient sends the rank law to the prescribed distribution of sites. Sites may coincide and some masses may vanish.
+
+1. Take the [maximum of affine functions](P21481/SiteEnvelope.lean) with slopes equal to the sites. Minimize the mean value of this maximum under the rank law minus the mass-weighted mean height.
+2. After subtracting the largest height, [raise the lowest planes](P21481/SiteClip.lean) to twice the negative of the maximum site norm. The envelope on the ball stays unchanged and the cost cannot increase. [Continuity](P21481/SiteIntegral.lean) gives [a minimum](P21481/SiteMinimum.lean) on this compact box.
+3. [Perturb each height](P21481/SiteTilt.lean) by a test function evaluated at its site. At almost every rank all maximizing planes have the same slope. The difference quotient is bounded by one for tests bounded by one, so [dominated convergence](P21481/SiteDerivative.lean) gives the derivative. [Stationarity](P21481/SiteStationary.lean) for indicators of Borel sets gives [equality of the laws](P21481/SitePushforward.lean).
+
+**Arbitrary targets.** [Finite approximations](P21481/RankApproximation.lean) converge pointwise to the identity and have norm at most twice the input norm. Each approximating law has its own exact normalized potential. The bound need not be integrable.
+
+**Next step.** Prove local bounds for the potentials using tightness of the target laws. Extract a limit finite throughout the open ball and identify its gradient law. The transport hypothesis remains in the applications.
 
 ## Baseline inventory
 

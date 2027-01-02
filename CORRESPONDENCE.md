@@ -79,7 +79,9 @@ Numbers follow the shared theorem counter in the arXiv source. **Stronger proof*
 
 ## Beyond the 39 results
 
-**Transport uniqueness** · `introduction.tex` lines 319–323 · [Proof](P21481/RankDataUnique.lean#L13) · [Type](verification/phase2-types.txt#L4501) · [Argument](PHASE2.md#transport-uniqueness). Existence remains open.
+**Transport uniqueness** · `introduction.tex` lines 319–323 · [Proof](P21481/RankDataUnique.lean#L13) · [Type](verification/phase2-types.txt#L4501) · [Argument](PHASE2.md#transport-uniqueness).
+
+**Transport existence** · Same passage · [Finite targets](P21481/FiniteRankTransport.lean) · [Approximation](P21481/RankApproximation.lean#L12) · [Type](verification/phase2-types.txt#L4594). Passing to the limit remains open.
 
 [Remark 7.3 · Continuation of the potential](REVIEW.md#continuation-of-the-potential) appears in `range.tex` at line 149 (`rem:extension`).
 
@@ -99,7 +101,7 @@ From the project root run `python3 scripts/correspondence.py /path/to/unpacked-p
 
 ```text
 fac64af1e24f0e0d77958502d7d7fe548ec058771789a0a5d0fa69042333de9a  main.tex
-0378fdd421e663e9dc5d0f103545be7197b9564fe2e1948e768b83a19dc76cb7  Lean source manifest (2216 files)
+1ff201188652eca09ff261ce907906a9333376c2d29a2773606afb6410926380  Lean source manifest (2226 files)
 10b5f6546e9b9652ef163e6d42130256b7b7efc3aafa5a1bb4db7075e7536e3c  th:local
 4fe7a3a95755649957f8f777b95653258098fdc6cbe78c6a6c0aebee24f987d9  P21481/LongAxes.lean:71
 b8c43880d81e882d0dfb774769767939ca0e5cbe12ba0a539c3c53b59a38eebd  th:liouville

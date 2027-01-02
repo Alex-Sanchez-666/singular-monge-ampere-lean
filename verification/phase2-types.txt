@@ -4512,3 +4512,94 @@ P21481.ring_bump_one : ↑P21481.ringBump 1 = 1
                   Set.EqOn (P21481.slopes (Metric.ball 0 1) u) (P21481.slopes (Metric.ball 0 1) v) (Metric.ball 0 1) ∧
                     P21481.dualBall u = P21481.dualBall v ∧
                       ∀ᵐ (x : E) ∂μ, x ∈ Metric.ball 0 1 → gradient u x = gradient v x
+@P21481.site_le_envelope : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {ι : Type u_2} [Fintype ι] (p : ι → E) (w : ι → ℝ) (x : E) (i : ι), inner ℝ (p i) x + w i ≤ P21481.siteEnvelope p w x
+@P21481.site_active : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ) (x : E), ∃ i, P21481.siteEnvelope p w x = inner ℝ (p i) x + w i
+@P21481.site_convex : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ) {D : Set E}, Convex ℝ D → ConvexOn ℝ D (P21481.siteEnvelope p w)
+@P21481.site_gradient : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] (p : ι → E) (w : ι → ℝ) [inst_3 : FiniteDimensional ℝ E] {x : E},
+  x ∈ Metric.ball 0 1 →
+    DifferentiableAt ℝ (P21481.siteEnvelope p w) x →
+      ∀ {i : ι}, P21481.siteEnvelope p w x = inner ℝ (p i) x + w i → gradient (P21481.siteEnvelope p w) x = p i
+@P21481.site_clip : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [inst_2 : Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ),
+  ∃ v c,
+    (v ∈ Set.Icc (fun x => -2 * ‖p‖) fun x => 0) ∧
+      (∀ (i : ι), w i - c ≤ v i) ∧ ∀ x ∈ Metric.ball 0 1, P21481.siteEnvelope p v x = P21481.siteEnvelope p w x - c
+@P21481.site_height_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {ι : Type u_2} [inst_2 : Fintype ι] [Nonempty ι] (p : ι → E) (w v : ι → ℝ) (x : E),
+  P21481.siteEnvelope p w x ≤ P21481.siteEnvelope p v x + ‖w - v‖
+@P21481.site_continuous : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ) [FiniteDimensional ℝ E], Continuous (P21481.siteEnvelope p w)
+@P21481.site_integrable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ) [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] [Nontrivial E],
+  MeasureTheory.Integrable (P21481.siteEnvelope p w) (P21481.rankLaw μ)
+@P21481.site_integral_continuous : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {ι : Type u_2} [Fintype ι] [Nonempty ι] (p : ι → E) [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E]
+  [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] [Nontrivial E],
+  Continuous fun v => ∫ (x : E), P21481.siteEnvelope p v x ∂P21481.rankLaw μ
+@P21481.site_minimum : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [inst_2 : Fintype ι] [Nonempty ι] (p : ι → E) [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] [Nontrivial E] (a : ι → ℝ),
+  (∀ (i : ι), 0 ≤ a i) → ∑ i, a i = 1 → ∃ v, ∀ (z : ι → ℝ), P21481.siteCost p μ a v ≤ P21481.siteCost p μ a z
+@P21481.site_tilt_bounds : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {ι : Type u_2} [Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ) (f : E → ℝ),
+  (∀ (y : E), |f y| ≤ 1) →
+    ∀ (x : E) (t : ℝ), ‖(P21481.siteEnvelope p (P21481.siteTilt p w f t) x - P21481.siteEnvelope p w x) / t‖ ≤ 1
+@P21481.site_tilt_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ) (f : E → ℝ) [inst_4 : FiniteDimensional ℝ E] {x : E},
+  x ∈ Metric.ball 0 1 →
+    DifferentiableAt ℝ (P21481.siteEnvelope p w) x →
+      Filter.Tendsto (fun t => (P21481.siteEnvelope p (P21481.siteTilt p w f t) x - P21481.siteEnvelope p w x) / t)
+        (nhdsWithin 0 {0}ᶜ) (nhds (f (gradient (P21481.siteEnvelope p w) x)))
+@P21481.site_integral_derivative : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {ι : Type u_2} [Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ) [inst_4 : FiniteDimensional ℝ E]
+  [inst_5 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] [Nontrivial E]
+  (f : E → ℝ),
+  (∀ (y : E), |f y| ≤ 1) →
+    HasDerivAt (fun t => ∫ (x : E), P21481.siteEnvelope p (P21481.siteTilt p w f t) x ∂P21481.rankLaw μ)
+      (∫ (x : E), f (gradient (P21481.siteEnvelope p w) x) ∂P21481.rankLaw μ) 0
+@P21481.site_stationary : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2}
+  [inst_2 : Fintype ι] [Nonempty ι] (p : ι → E) (w : ι → ℝ) [inst_4 : FiniteDimensional ℝ E]
+  [inst_5 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] [Nontrivial E]
+  (a : ι → ℝ),
+  (∀ (z : ι → ℝ), P21481.siteCost p μ a w ≤ P21481.siteCost p μ a z) →
+    ∀ (f : E → ℝ),
+      (∀ (y : E), |f y| ≤ 1) →
+        ∫ (x : E), f (gradient (P21481.siteEnvelope p w) x) ∂P21481.rankLaw μ = ∑ i, a i * f (p i)
+@P21481.site_pushforward : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {ι : Type u_2} [Fintype ι] [Nonempty ι] (p : ι → E) [inst_4 : FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E]
+  [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] [Nontrivial E] [inst_9 : MeasurableSpace ι]
+  [MeasurableSingletonClass ι] (ν : MeasureTheory.Measure ι) [MeasureTheory.IsProbabilityMeasure ν],
+  ∃ v, MeasureTheory.Measure.map (gradient (P21481.siteEnvelope p v)) (P21481.rankLaw μ) = MeasureTheory.Measure.map p ν
+@P21481.finite_rank_transport : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {ι : Type u_2} [Fintype ι] [Nonempty ι] (p : ι → E) [inst_4 : FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E]
+  [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] [Nontrivial E] [inst_9 : MeasurableSpace ι]
+  [MeasurableSingletonClass ι] (ν : MeasureTheory.Measure ι) [MeasureTheory.IsProbabilityMeasure ν],
+  ∃ u,
+    ConvexOn ℝ Set.univ u ∧
+      u 0 = 0 ∧ MeasureTheory.Measure.map (gradient u) (P21481.rankLaw μ) = MeasureTheory.Measure.map p ν
+@P21481.finite_range_transport : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] [Nontrivial E] {Ω : Type u_2} [inst_7 : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure ν] (q : Ω → E),
+  Measurable q →
+    (Set.range q).Finite →
+      ∃ u,
+        ConvexOn ℝ Set.univ u ∧
+          u 0 = 0 ∧ MeasureTheory.Measure.map (gradient u) (P21481.rankLaw μ) = MeasureTheory.Measure.map q ν
+@P21481.rank_transport_approximation : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] [Nontrivial E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (P : MeasureTheory.Measure E)
+  [MeasureTheory.IsProbabilityMeasure P],
+  ∃ q u,
+    (∀ (n : ℕ),
+        Measurable (q n) ∧
+          (Set.range (q n)).Finite ∧
+            ConvexOn ℝ Set.univ (u n) ∧
+              u n 0 = 0 ∧
+                MeasureTheory.Measure.map (gradient (u n)) (P21481.rankLaw μ) = MeasureTheory.Measure.map (q n) P) ∧
+      (∀ (y : E), Filter.Tendsto (fun n => q n y) Filter.atTop (nhds y)) ∧ ∀ (y : E) (n : ℕ), ‖q n y‖ ≤ ‖y‖ + ‖y‖

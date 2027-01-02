@@ -55,6 +55,8 @@ def run(paper):
            "P21481.bm_combine :", "P21481.missing :", "incomplete phase 2 signature report")
     reject("missing transport uniqueness", Path("verification/phase2-types.txt"),
            "@P21481.rank_data_unique", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing transport approximation", Path("verification/phase2-types.txt"),
+           "@P21481.rank_transport_approximation", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"
