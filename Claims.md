@@ -23,7 +23,7 @@ Each row tracks a complete statement. Partial results in HISTORY.md do not close
 | variance.tex 53 | lemma | lem:ball | ef9a6dae3611b329 | [proved from Alexandrov and scalar Brascamp–Lieb](P21481/BallLemma.lean) |
 | gap.tex 18 | lemma | lem:propagation | 91f5c7a65d2b5cd6 | [proved in phase 1](P21481/PropagationInHeight.lean) with the three subspace inputs of the plateau lemma |
 | linear-stability.tex 8 | lemma | lem:replacement | fa813feb2cdfc747 | [proved in phase 1](P21481/ReplacementSupremum.lean) with [four literature inputs](#derivative-estimates) |
-| linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | [proved in phase 1](P21481/ModesLemma.lean) for classical polar solutions using spherical harmonic separation |
+| linear-stability.tex 63 | lemma | lem:modes | cba5737b869dde9d | [proved in phase 1](P21481/ModesLemma.lean) for classical polar solutions using spherical harmonic separation. [Global conclusion including zero](P21481/ModesGlobal.lean) |
 | linear-stability.tex 130 | corollary | cor:preliminary | 94b4b15a6b0d8343 | [proved in phase 1](P21481/PreliminaryRigidity.lean) by preliminary_rigidity and exact_critical_rigidity. See [inputs and normalization](#preliminary-rigidity) |
 | cone-reflection.tex 24 | lemma | lem:reflection | ba3e3df0f71cf215 | [proved in phase 1](P21481/ConeReflection.lean) by cone_reflection |
 | spectrum.tex 43 | lemma | lem:least | 047954623f8c54ed | [proved in phase 1](P21481/LeastDimension.lean) by least_dimension. See [the proof and inputs](#least-dimension) |

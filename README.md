@@ -2,9 +2,9 @@
 
 **Qihang Wang and Weiye Li** · [arXiv:2612.45031](https://arxiv.org/abs/2612.45031) · [arXiv PDF](https://arxiv.org/pdf/2612.45031)
 
-[Main results](#follow-the-argument) · [Proof guide](GUIDE.md) · [39 statements](CORRESPONDENCE.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Verification](#checking-the-proofs)
+[Main results](#follow-the-argument) · [Proof guide](GUIDE.md) · [39 results](CORRESPONDENCE.md) · [Assumptions](GUIDE.md#what-is-assumed) · [Verification](#checking-the-proofs)
 
-**Lean 4 progress.** Steps 1–11 of the [12-step plan](PROOF_PLAN.md) cover all 39 numbered statements, assuming the cited literature. Step 12 is in progress. We are [comparing the Lean statements with the paper](REVIEW.md) and rebuilding every module from pinned sources. See the [detailed proof notes](Claims.md) for intermediate lemmas.
+**Lean 4 progress.** Steps 1–11 of the [12-step plan](PROOF_PLAN.md) cover all 39 theorems, propositions, lemmas and corollaries, assuming the cited literature. Step 12 includes a [separate numbered remark and further examples](REVIEW.md#additional-arguments). We are [comparing the Lean statements with the paper](REVIEW.md) and rebuilding every module from pinned sources. See the [detailed proof notes](Claims.md) for intermediate lemmas.
 
 ## Why is the median a single point?
 

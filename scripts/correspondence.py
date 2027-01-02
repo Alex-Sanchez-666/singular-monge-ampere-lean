@@ -6,7 +6,7 @@ import re
 from audit import inventory, require
 
 ENTRIES = """th:local local_regularity
-th:liouville liouville realize_radial realize_fast_density
+th:liouville liouville realize_radial realize_fast_density growth_in_dimension_three
 th:unique median_scale_local_density median_scale_convex_support full_support_homeomorphism
 th:range distribution_range low_dimension_full_range realize_normal_dimension
 lem:regions unitBall_regions unitBall_regions_inter gradient_region_inverse gradient_region_law median_null
@@ -24,8 +24,8 @@ lem:bl vector_variance_lemma
 lem:ball ball_lemma
 lem:propagation propagation_in_height
 lem:replacement replacement_supremum
-lem:modes modes_lemma
-cor:preliminary preliminary_rigidity
+lem:modes modes_global modes_lemma
+cor:preliminary preliminary_rigidity exact_critical_rigidity
 lem:reflection cone_reflection
 lem:least least_dimension
 pr:split axis_splitting
@@ -67,7 +67,15 @@ def render(paper):
     paths = [Path("P21481.lean"), *sorted(Path("P21481").rglob("*.lean"))]
     _, decl = inventory(paths)
     manifest = "".join(f"{sha256(path.read_bytes()).hexdigest()}  {path}\n" for path in paths)
-    found = extract(paper / "sections")
+    sections = paper / "sections"
+    files = sorted(sections.glob("*.tex"))
+    includes = re.findall(r"\\input\{sections/([^}]+)\}", (paper / "main.tex").read_text())
+    require(sorted(includes) == sorted(p.stem for p in files), "missing or extra section")
+    other = [(p.name, i, line) for p in files for i, line in enumerate(p.read_text().splitlines(), 1)
+             if re.search(r"\\begin\{(?:example|remark)\}", line)]
+    require(len(other) == 1 and other[0][:2] == ("range.tex", 149)
+            and r"\label{rem:extension}" in other[0][2], "review additional numbered environments")
+    found = extract(sections)
     rows = [line for line in Path("Claims.md").read_text().splitlines()
             if re.match(r"^\| [^ |]+\.tex \d+ \|", line)]
     require(len(rows) == len(found) == len(ENTRIES) == 39, "statement count changed")
@@ -91,7 +99,12 @@ def render(paper):
             hashes.append(f"{sha256(path.read_bytes()).hexdigest()}  {path}:{line}")
         out.append(f"| {label} | {loc} | {' · '.join(links)} |")
     require(not found, "unlisted statements")
-    out += ["", "## Reproducing the index", "",
+    hashes.extend(f"{sha256(p.read_bytes()).hexdigest()}  sections/{p.name}" for p in files)
+    out += ["", "## Beyond the 39 results", "",
+            "The paper also numbers a remark on the continuation of the potential "
+            "(`rem:extension` in `range.tex`, line 149). "
+            "See [additional arguments](REVIEW.md#additional-arguments) for its status and the thin-cylinder example.", "",
+            "## Reproducing the index", "",
             "From the project root run `python3 scripts/correspondence.py /path/to/unpacked-paper` "
             "with the source tree containing `main.tex` and `sections/`. "
             "Run `python3 scripts/test_correspondence.py /path/to/unpacked-paper` to test rejection of changed sources. The index checks locations and hashes across the entire Lean project. It cannot decide whether two statements have the same mathematical meaning.", "",
@@ -111,4 +124,4 @@ if __name__ == "__main__":
         with REPORT.open("x", encoding="utf8") as stream:
             stream.write(result)
     require(REPORT.read_text(encoding="utf8") == result, "index mismatch")
-    print("39 statements matched")
+    print("39 results matched, one additional numbered remark located")

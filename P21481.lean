@@ -2119,3 +2119,5 @@ import P21481.OscillationZoom
 import P21481.OscillationSelect
 import P21481.OscillationTests
 import P21481.MedianOscillation
+import P21481.ModesGlobal
+import P21481.GrowthThree

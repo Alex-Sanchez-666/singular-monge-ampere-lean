@@ -18,6 +18,8 @@ This review is in progress. It records where to inspect quantifiers that are eas
 
 **Range.** [RangeTopology](P21481/RangeTopology.lean#L14) distinguishes the fiber of the median from the ranks missing in the boundary case. The [range theorem](P21481/DistributionRange.lean#L15) uses the subgradient sum rule and includes existence for every $j$ satisfying $2j<d-1$, including zero. [Dimensions two and three](P21481/RangeDimension.lean#L35) yield an interior median and full range.
 
+**Example in dimension three.** For the exact equation the [three-dimensional corollary](P21481/GrowthThree.lean) specializes the general result at arbitrary positive density. Growth exponent $4/3$ gives the radial solution, $3/2$ gives a planar profile with a compact convex transverse interval, and $2$ gives the normalized quadratic profile on a line.
+
 ## Which normal cones occur?
 
 In the [ray example](RAY.md), $a=d-3>0$ covers every $d\ge4$. For the [prescribed cone](P21481/PrescribedCone.lean), $j=1+\dim V\ge2$. In dimension one the section in $V$ is an interval. In higher dimensions the [curvature condition](P21481/SectionGeometry.lean#L11) uses a smooth local defining function with positive second derivative in every nonzero tangent direction. The [polar](P21481/SectionCone.lean#L17) has coordinates $te+\xi$ with $t+\langle\xi,w\rangle\le0$ for every $w\in W$. In both constructions [RealizedTransport](P21481/InverseConstruction.lean#L18) includes the probability law, the singleton median at zero and the inverse map on the support.
@@ -64,3 +66,38 @@ For [flatness](P21481/SupportFlatness.lean) a single constant works at **every s
 [Vector variance](P21481/VectorVarianceLemma.lean) assumes scalar Brascamp–Lieb and records the positive definite second expansion almost everywhere. Extending the weight by zero outside the open set lets Lean use a measure on the whole space. The [ball lemma](P21481/BallLemma.lean) allows zero on the boundary of the body. Its conclusion includes both equality of the dimensions and a centered ball of positive radius.
 
 The [plateau criterion](P21481/PlateauLemma.lean) tests $2^n$ for every **integer** $n$. The conclusions are locally uniform convergence of the bodies on positive heights, convergence of the functional at the base height, and locally uniform convergence of the rescaled potentials in space. For [propagation](P21481/PropagationInHeight.lean), the constants are chosen after $0<\delta<1/2$ and before the potential, error and height. A low value gives decay at $At$. A high value gives growth at $t/A$.
+
+## Stability and splitting
+
+The [replacement estimate](P21481/ReplacementSupremum.lean) records boundedness of the error set explicitly because the real supremum in Lean is defined even on unbounded sets. The smallness condition controls its supremum divided by $r^2$ plus the density error. The derivative norms carry the factors $1,r,r^2$. Uniform ellipticity and the one-half Hölder bound use the Hessian after rescaling to unit coordinates.
+
+The [mode argument](P21481/ModesLemma.lean) treats the classical polar equation on the punctured space with spherical harmonic separation as an input. The [global statement](P21481/ModesGlobal.lean) uses the growth bound at zero to fix the missing value. The [preliminary alternative](P21481/PreliminaryRigidity.lean#L13) chooses the loss exponent before the density and solution. [Exact critical rigidity](P21481/PreliminaryRigidity.lean#L51) needs a growth bound only for sufficiently large radii.
+
+[Cone reflection](P21481/ConeReflection.lean) uses positive dilations of the closure and a positive concavity exponent from the projected law. It concludes that the open set fills the space. The [least-dimension lemma](P21481/LeastDimension.lean) applies to every minimizing member of the late family. The radius is $\tfrac12 v^{1/(k+1)}$ and the volume ratio is $v^{k/(k+1)}$.
+
+The [splitting threshold](P21481/AxisSplitting.lean) is chosen for a fixed positive loss exponent. Taking the dimensional exponent supplied by preliminary rigidity makes that threshold dimensional. [Splitting](P21481/IterateSplitting.lean) uses zero-based indices. All axes with index below $k$ have the diameter lower bound. Index $k$ is the first short axis. The conclusion includes the projected ball and convergence in norm of orthogonal projections.
+
+## The transverse plane and exact profiles
+
+[Short-plane estimates](P21481/ShortPlane.lean) distinguish the central section from the projection. The central section has doubling ratio tending to one for every positive rank. Uniform boundedness of the transverse projection requires $k\ge2$.
+
+The [two-scale limit](P21481/CylinderOfLiouville.lean) takes the plane, sphere growth, normalized profile and closed slope image supplied by the exact fast branch. The [rescaled arguments](P21481/CylinderPotential.lean) are the two orthogonal components of one vector. The [coefficient](P21481/CylinderLimitUnique.lean) retains the angular moment, volume of the unit ball of the plane and transverse volume. The [realization theorem](P21481/RealizeFast.lean) allows any prescribed proper plane, including a line. Only ranks at least two give the global comparison with $1+\lVert x\rVert^{1+1/k}+\lVert z\rVert$.
+
+## The plane and the moving density
+
+The [Green identity](P21481/PlaneChartGreen.lean) includes integrability of the source and the zero integral with the difference of kernels at $P$ and $1$. The [theorem](P21481/PlaneGreen.lean) supplies an aligned frame and works in both orientations for every $P>1$. The interior regularity input is [StrictInteriorTwo](P21481/StrictInteriorTwo.lean).
+
+[Nonradiality](P21481/PlaneLogAsymptotic.lean) means two points of equal norm have different values. The [transverse corollary](P21481/PlaneTransverseCorollary.lean) uses the same unit direction and positive coefficient $c$ for the locally uniform limit and the diameter constant $4\sqrt{2c}$. It gives two-sided bounds of order $(\log t)^2$ for the slice length and unboundedness of the transverse projection of the dual domain.
+
+[Weak-star convergence](P21481/MedianRelativeTests.lean) tests every compactly supported integrable function. The density uses its zero extension off the support. [The tangent theorem](P21481/MedianTangent.lean) permits any positive sequence tending to zero. The profile takes value zero at zero, and the relative Lebesgue value gives the full one-sided limit. Convergence of the conditional laws is tested against bounded continuous functions.
+
+For [small contrast](P21481/MedianContrast.lean), both constants precede the potential, density, support, neighbourhood, reference value and allowed error. The bound includes zero contrast. In [vanishing lower mean oscillation](P21481/MedianOscillation.lean), the infimum over all real constants is inside the lower limit over radii. No common approximating constant is assumed.
+
+## Additional arguments
+
+Two items remain under review outside the list of 39 theorems, propositions, lemmas and corollaries.
+
+- The thin cylinder in scale.tex (lines 9–18) illustrates failure of doubling, including logarithmic divergence in the plane.
+- The numbered remark rem:extension in range.tex (line 149) explains how modifying a potential changes the exterior measure and the mass of normalized cuts.
+
+The index checks all 30 included section files and locates the remark separately. Neither item is counted as a proved theorem in the table.
