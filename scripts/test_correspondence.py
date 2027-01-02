@@ -85,6 +85,10 @@ def run(paper):
            "@P21481.schauder_estimates_of_kernel", "@P21481.missing", "incomplete phase 2 signature report")
     reject("missing oscillation argument", Path("verification/phase2-types.txt"),
            "@P21481.schauder_pair_absorb", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing frozen metric", Path("verification/phase2-types.txt"),
+           "@P21481.schMetric_exists", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing trace identity", Path("verification/phase2-types.txt"),
+           "@P21481.schMatrix_trace", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

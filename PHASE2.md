@@ -63,6 +63,19 @@ $$
 
 on a closed ball around $x$. At a positive maximum the distance must be small. Choosing the averaging radius to be a sufficiently large multiple of this distance gives a contradiction. This avoids assuming in advance that the Hölder seminorm is finite.
 
+### The frozen metric
+
+Fix a point and write $L$ for its coefficient functional. The [symmetric matrix](P21481/SchauderMatrix.lean) $A$ satisfies $\langle Av,v\rangle=L(v\otimes v)$. This uses only the rank-one tests in the equation. The [inverse](P21481/SchauderMatrixBound.lean) $B$ satisfies $\|Bv\|\leq \|v\|/a$. Expanding $B$ in an orthonormal basis in both orders gives the [trace identity](P21481/SchauderMatrixTrace.lean) $L(B)=d$, even when $L$ has a skew part.
+
+The [metric bounds](P21481/SchauderMetric.lean) explain how to localize the kernel. If $\|L\|\leq K$, then
+
+$$
+\|v\|^2 \leq q(v)=\frac{K^2}{a}\langle Bv,v\rangle
+\leq \frac{K^2}{a^2}\|v\|^2.
+$$
+
+Thus the region $q(v)<1$ lies inside the unit ball and contains the ball of radius $a/K$. Changing the coefficient by $\delta$ in operator norm changes the inverse by at most $\delta/a^2$. Normalization, comparison of the resulting averages and the integration by parts estimates remain open.
+
 ## Dirichlet existence
 
 The [original statement](P21481/ZeroBoundaryConvex.lean#L31) prescribes the slope image measure of a convex function defined on a neighborhood of the closed domain. The [source measure](P21481/DirSourceMeasure.lean) is finite on the domain, even if the boundary has flat faces. The [reduction](P21481/DirEulerEquation.lean) keeps the same Haar measure and works on any nonempty bounded open convex domain $S$.

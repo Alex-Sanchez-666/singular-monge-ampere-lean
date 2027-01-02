@@ -2317,3 +2317,7 @@ import P21481.SchauderAverages
 import P21481.SchauderScaleError
 import P21481.SchauderKernel
 import P21481.SchauderKernelReduction
+import P21481.SchauderMatrix
+import P21481.SchauderMatrixBound
+import P21481.SchauderMatrixTrace
+import P21481.SchauderMetric

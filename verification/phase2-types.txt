@@ -7752,3 +7752,68 @@ P21481.pl_power_limit : ∀ (x : ℝ), Filter.Tendsto (fun n => P21481.plPower n
 @P21481.schauder_estimates_of_kernel : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E),
   P21481.SchauderKernelEstimates μ → P21481.InteriorSchauderHalf E ∧ P21481.InteriorSchauderModulus E
+@P21481.schRank_apply : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (v w x : E),
+  (P21481.schRank v w) x = inner ℝ v x • w
+@P21481.schRank_norm : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (v w : E),
+  ‖P21481.schRank v w‖ ≤ ‖v‖ * ‖w‖
+@P21481.schRow_apply : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L : (E →L[ℝ] E) →L[ℝ] ℝ) (v w : E),
+  (P21481.schRow L v) w = (L (P21481.schRank v w) + L (P21481.schRank w v)) / 2
+@P21481.schRow_symm : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L : (E →L[ℝ] E) →L[ℝ] ℝ) (v w : E), (P21481.schRow L v) w = (P21481.schRow L w) v
+@P21481.schMatrix_inner : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L : (E →L[ℝ] E) →L[ℝ] ℝ) (v w : E),
+  inner ℝ ((P21481.schMatrix L) v) w = (L (P21481.schRank v w) + L (P21481.schRank w v)) / 2
+@P21481.schMatrix_symm : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L : (E →L[ℝ] E) →L[ℝ] ℝ) (v w : E),
+  inner ℝ ((P21481.schMatrix L) v) w = inner ℝ v ((P21481.schMatrix L) w)
+@P21481.schMatrix_diag : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L : (E →L[ℝ] E) →L[ℝ] ℝ) (v : E),
+  inner ℝ ((P21481.schMatrix L) v) v = L (P21481.schRank v v)
+@P21481.schMatrix_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L : (E →L[ℝ] E) →L[ℝ] ℝ) (v : E), ‖(P21481.schMatrix L) v‖ ≤ ‖L‖ * ‖v‖
+@P21481.schMatrix_sub : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L M : (E →L[ℝ] E) →L[ℝ] ℝ) (v : E),
+  (P21481.schMatrix (L - M)) v = (P21481.schMatrix L) v - (P21481.schMatrix M) v
+@P21481.schMatrix_inverse : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L : (E →L[ℝ] E) →L[ℝ] ℝ) {a : ℝ},
+  0 < a →
+    (∀ (v : E), a * ‖v‖ ^ 2 ≤ L (P21481.schRank v v)) →
+      ∃ B,
+        (∀ (v : E), (P21481.schMatrix L) (B v) = v) ∧
+          (∀ (v : E), B ((P21481.schMatrix L) v) = v) ∧
+            (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) ∧ ∀ (v : E), ‖B v‖ ≤ ‖v‖ / a
+@P21481.schMatrix_trace : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (L : (E →L[ℝ] E) →L[ℝ] ℝ) (B : E →L[ℝ] E),
+  (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) →
+    (∀ (v : E), (P21481.schMatrix L) (B v) = v) → L B = ↑(Module.finrank ℝ E)
+@P21481.schMetric_change : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {L M : (E →L[ℝ] E) →L[ℝ] ℝ} {B C : E →L[ℝ] E} {a : ℝ},
+  0 < a →
+    (∀ (v : E), B ((P21481.schMatrix L) v) = v) →
+      (∀ (v : E), (P21481.schMatrix M) (C v) = v) →
+        (∀ (v : E), ‖B v‖ ≤ ‖v‖ / a) → (∀ (v : E), ‖C v‖ ≤ ‖v‖ / a) → ∀ (v : E), ‖B v - C v‖ ≤ ‖M - L‖ * ‖v‖ / a ^ 2
+@P21481.schMetric_bounds : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {L : (E →L[ℝ] E) →L[ℝ] ℝ} {B : E →L[ℝ] E} {a K : ℝ},
+  0 < a →
+    0 < K →
+      ‖L‖ ≤ K →
+        (∀ (v : E), a * ‖v‖ ^ 2 ≤ L (P21481.schRank v v)) →
+          (∀ (v : E), (P21481.schMatrix L) (B v) = v) →
+            (∀ (v : E), ‖B v‖ ≤ ‖v‖ / a) →
+              ∀ (v : E), ‖v‖ ^ 2 ≤ K ^ 2 / a * inner ℝ (B v) v ∧ inner ℝ (B v) v ≤ ‖v‖ ^ 2 / a
+@P21481.schMetric_exists : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {L : (E →L[ℝ] E) →L[ℝ] ℝ} {a K : ℝ},
+  0 < a →
+    0 < K →
+      ‖L‖ ≤ K →
+        (∀ (v : E), a * ‖v‖ ^ 2 ≤ L (((innerSL ℝ) v).smulRight v)) →
+          ∃ B,
+            (∀ (v : E), (P21481.schMatrix L) (B v) = v) ∧
+              (∀ (v : E), B ((P21481.schMatrix L) v) = v) ∧
+                (∀ (v w : E), inner ℝ (B v) w = inner ℝ v (B w)) ∧
+                  (∀ (v : E), ‖B v‖ ≤ ‖v‖ / a) ∧
+                    L B = ↑(Module.finrank ℝ E) ∧
+                      ∀ (v : E),
+                        L (P21481.schRank (B v) (B v)) = inner ℝ (B v) v ∧
+                          ‖v‖ ^ 2 ≤ K ^ 2 / a * inner ℝ (B v) v ∧ inner ℝ (B v) v ≤ ‖v‖ ^ 2 / a

@@ -230,7 +230,7 @@ def render(paper):
                 "missing earlier applications")
     # Fully explicit declarations such as bm_combine print without a leading @.
     names = [m[1] for line in new_lines if (m := re.match(r"^@?P21481\.([\w.]+)", line))]
-    require(len(names) == len(set(names)) == 466 and all("P21481." + n in decl for n in names),
+    require(len(names) == len(set(names)) == 480 and all("P21481." + n in decl for n in names),
             "incomplete phase 2 signature report")
     laws = law_versions(decl, new_lines)
     starts = dict(lines)
@@ -253,6 +253,11 @@ def render(paper):
             idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
             old += (f"<br>[Reduction to averages]({path}#L{line}) · [type]({newer}#L{idx})"
                     " · [remaining estimates](PHASE2.md#averaging-the-hessian)")
+            key = "P21481.schMetric_exists"
+            path, line = decl[key]
+            idx = next(i for i, t in enumerate(new_lines, 1) if t.startswith("@" + key + " "))
+            old += (f"<br>[Frozen metric]({path}#L{line}) · [type]({newer}#L{idx})"
+                    " · [construction](PHASE2.md#the-frozen-metric)")
         if name == "realize_fast":
             key = "P21481.alexandrov_dirichlet_proved"
             path, line = decl[key]
