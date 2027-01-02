@@ -7639,3 +7639,116 @@ P21481.pl_power_limit : ∀ (x : ℝ), Filter.Tendsto (fun n => P21481.plPower n
                                                   Metric.sphere 0 1))
                                             (nhdsWithin 0 (Set.Ioi 0)) ≤
                                           C * δ
+@P21481.schauder_weighted_peak : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedAddCommGroup F] {H : E → F} [ProperSpace E],
+  ContinuousOn H (Metric.closedBall 0 (7 / 8)) →
+    ∃ x ∈ Metric.closedBall 0 (7 / 8),
+      (∀ y ∈ Metric.closedBall 0 (3 / 4), ‖H y‖ ≤ 64 * (7 / 8 - ‖x‖) ^ 2 * ‖H x‖) ∧
+        ∀ z ∈ Metric.closedBall x ((7 / 8 - ‖x‖) / 2), ‖H z‖ ≤ 4 * ‖H x‖
+@P21481.schauder_small_radius : ∀ {B : ℝ}, 0 < B → ∃ δ, 0 < δ ∧ δ ≤ 1 / 2 ∧ B * √δ ≤ 1 / 8
+@P21481.schauder_absorb_peak : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedAddCommGroup F] {H : E → F} {B J : ℝ} [ProperSpace E],
+  0 < B →
+    ContinuousOn H (Metric.closedBall 0 (7 / 8)) →
+      (∀ x ∈ Metric.ball 0 (7 / 8),
+          ∀ (r : ℝ),
+            0 < r →
+              r ≤ (7 / 8 - ‖x‖) / 2 →
+                ∀ M ≥ 0, (∀ z ∈ Metric.closedBall x r, ‖H z‖ ≤ M) → r ^ 2 * ‖H x‖ ≤ B * J + B * √r * r ^ 2 * M) →
+        ∀ {δ : ℝ},
+          0 < δ → δ ≤ 1 / 2 → B * √δ ≤ 1 / 8 → 0 ≤ J → ∀ y ∈ Metric.closedBall 0 (3 / 4), ‖H y‖ ≤ 128 * B / δ ^ 2 * J
+@P21481.schauder_gradient_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {x : E} {u : E → ℝ} {M J : ℝ},
+  0 ≤ M →
+    0 ≤ J →
+      (∀ y ∈ Metric.ball 0 1, ContDiffAt ℝ 2 u y ∧ |u y| ≤ J) →
+        (∀ y ∈ Metric.closedBall 0 (3 / 4), ‖fderiv ℝ (gradient u) y‖ ≤ M) →
+          x ∈ Metric.ball 0 (1 / 2) → ‖gradient u x‖ ≤ 16 * J + M
+@P21481.schauder_pair_constants : ∀ {B : ℝ},
+  0 < B →
+    ∃ q t C, 2 ≤ q ∧ 0 < t ∧ t ≤ 1 / 4 ∧ 0 < C ∧ 2 * B * q ≤ C ∧ 2 * q ≤ C * t ∧ B * (1 / q ^ 2 + t) * (2 * q) ≤ 1 / 2
+@P21481.schauder_pair_scale_choice : ∀ {q t C d : ℝ},
+  2 ≤ q →
+    0 < t →
+      t ≤ 1 / 4 →
+        2 * q ≤ C * t →
+          0 < d → C * √d < 2 → ∃ r, 0 < r ∧ r ≤ 1 / 8 ∧ d ≤ r / 2 ∧ √r = q * √d ∧ d / r = 1 / q ^ 2 ∧ √r ≤ t
+@P21481.schauder_pair_absorb : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedAddCommGroup F] {H : E → F} {x y : E} {B M : ℝ} [ProperSpace E],
+  0 < B →
+    0 ≤ M →
+      ContinuousOn H (Metric.closedBall 0 (3 / 4)) →
+        (∀ p ∈ Metric.closedBall 0 (3 / 4), ‖H p‖ ≤ M) →
+          (∀ p ∈ Metric.ball 0 (1 / 2),
+              ∀ (z : E) (r : ℝ),
+                0 < r →
+                  r ≤ 1 / 8 →
+                    ‖z - p‖ ≤ r / 2 →
+                      ∀ D ≥ 0,
+                        (∀ w ∈ Metric.closedBall p (2 * r), ‖H w - H p‖ ≤ D) →
+                          ‖H z - H p‖ ≤ B * √r * M + B * (‖z - p‖ / r + √r) * D) →
+            ∀ {q t C : ℝ},
+              2 ≤ q →
+                0 < t →
+                  t ≤ 1 / 4 →
+                    0 < C →
+                      2 * B * q ≤ C →
+                        2 * q ≤ C * t →
+                          B * (1 / q ^ 2 + t) * (2 * q) ≤ 1 / 2 →
+                            x ∈ Metric.ball 0 (1 / 2) → y ∈ Metric.ball 0 (1 / 2) → ‖H y - H x‖ ≤ C * M * √‖y - x‖
+@P21481.schauder_of_local : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {B : ℝ},
+  0 < B →
+    ∃ C > 0,
+      ∀ (u : E → ℝ) (J : ℝ),
+        0 ≤ J →
+          (∀ y ∈ Metric.ball 0 1, ContDiffAt ℝ 2 u y ∧ |u y| ≤ J) →
+            P21481.SchauderLocal (fderiv ℝ (gradient u)) B J →
+              ∀ y ∈ Metric.ball 0 (1 / 2),
+                ‖gradient u y‖ ≤ C * J ∧
+                  ‖fderiv ℝ (gradient u) y‖ ≤ C * J ∧
+                    ∀ z ∈ Metric.ball 0 (1 / 2), ‖fderiv ℝ (gradient u) y - fderiv ℝ (gradient u) z‖ ≤ C * J * √‖y - z‖
+@P21481.schauder_compare_weights : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [CompleteSpace F] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E) {H : E → F}
+  {f g : E → ℝ},
+  MeasureTheory.Integrable f μ →
+    MeasureTheory.Integrable g μ →
+      ∫ (w : E), f w ∂μ = ∫ (w : E), g w ∂μ →
+        MeasureTheory.Integrable (fun w => f w • H w) μ →
+          MeasureTheory.Integrable (fun w => g w • H w) μ →
+            ∀ (p : F) {D : ℝ},
+              (∀ (w : E), f w ≠ g w → ‖H w - p‖ ≤ D) →
+                ‖∫ (w : E), f w • H w ∂μ - ∫ (w : E), g w • H w ∂μ‖ ≤ (∫ (w : E), |f w - g w| ∂μ) * D
+@P21481.schauder_local_of_averages : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E) {H : E → E →L[ℝ] E} {B J : ℝ}
+  {k : E → ℝ → E → ℝ}, 0 < B → 0 ≤ J → P21481.SchauderAverages μ H B J k → P21481.SchauderLocal H (2 * B) J
+@P21481.schauder_shrink : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup F]
+  [inst_2 : NormedSpace ℝ F] [CompleteSpace F] [inst_4 : MeasurableSpace E] (μ : MeasureTheory.Measure E) {H : E → F}
+  {x : E} {k : ℝ → E → ℝ} {R : ℝ},
+  0 < R →
+    ContinuousAt H x →
+      (∀ r ∈ Set.Ioc 0 R,
+          MeasureTheory.Integrable (k r) μ ∧
+            ∫ (w : E), k r w ∂μ = 1 ∧
+              (∀ (w : E), 0 ≤ k r w) ∧
+                (∀ w ∉ Metric.closedBall x r, k r w = 0) ∧ MeasureTheory.Integrable (fun w => k r w • H w) μ) →
+        Filter.Tendsto (fun r => ∫ (w : E), k r w • H w ∂μ) (nhdsWithin 0 (Set.Ioi 0)) (nhds (H x))
+@P21481.schauder_scale_error : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] {A : ℝ → F}
+  {p : F} {r D : ℝ},
+  0 < r →
+    Filter.Tendsto A (nhdsWithin 0 (Set.Ioi 0)) (nhds p) →
+      (∀ t ∈ Set.Ioc 0 r, ∃ v, HasDerivAt A v t ∧ ‖v‖ ≤ D / √t) → ‖p - A r‖ ≤ 2 * D * √r
+@P21481.schauder_averages_of_kernel : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E) {H : E → E →L[ℝ] E} {B J : ℝ}
+  {k : E → ℝ → E → ℝ},
+  (∀ x ∈ Metric.ball 0 1, ContinuousAt H x) → P21481.SchauderKernel μ H B J k → P21481.SchauderAverages μ H B J k
+@P21481.schauder_frozen_error : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {x y : E} {L : E → (E →L[ℝ] E) →L[ℝ] ℝ} {H : E → E →L[ℝ] E} {N r M : ℝ},
+  0 ≤ N →
+    ‖L x - L y‖ ≤ N * √‖x - y‖ → (L y) (H y) = 0 → ‖H y‖ ≤ M → y ∈ Metric.closedBall x r → |(L x) (H y)| ≤ N * √r * M
+@P21481.schauder_unit_of_kernel : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E),
+  P21481.SchauderKernelEstimates μ → P21481.SchauderUnit E
+@P21481.schauder_estimates_of_kernel : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E),
+  P21481.SchauderKernelEstimates μ → P21481.InteriorSchauderHalf E ∧ P21481.InteriorSchauderModulus E

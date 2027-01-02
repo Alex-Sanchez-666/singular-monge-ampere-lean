@@ -81,6 +81,10 @@ def run(paper):
     reject("weakened Schauder threshold", Path("P21481/TangentSchauder.lean"),
            "∃ e > (0:ℝ), ∃ C > (0:ℝ)", "∃ e ≥ (0:ℝ), ∃ C > (0:ℝ)",
            "changed law application median_contrast_schauder_from_law")
+    reject("missing kernel reduction", Path("verification/phase2-types.txt"),
+           "@P21481.schauder_estimates_of_kernel", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing oscillation argument", Path("verification/phase2-types.txt"),
+           "@P21481.schauder_pair_absorb", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

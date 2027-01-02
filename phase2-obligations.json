@@ -57,14 +57,23 @@
       "dependencies": []
     },
     {
+      "id": "SchauderKernelReduction",
+      "status": "resolved",
+      "dependencies": []
+    },
+    {
       "id": "InteriorSchauderHalf",
       "status": "pending",
-      "dependencies": []
+      "dependencies": [
+        "SchauderKernelReduction"
+      ]
     },
     {
       "id": "InteriorSchauderModulus",
       "status": "pending",
-      "dependencies": []
+      "dependencies": [
+        "SchauderKernelReduction"
+      ]
     },
     {
       "id": "BallAlexandrovStability",

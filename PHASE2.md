@@ -43,6 +43,26 @@ For a ball of center $x$ and radius $s>0$, put $v(p)=u(x+sp)$. The [chain rule](
 
 Eleven statements and their four [versions starting from the law](P21481/TangentSchauder.lean) already included the modulus estimate. They now omit the half-ball hypothesis. The [replacement estimate](P21481/ReplacementDirichlet.lean) only assumed the half-ball bound, so it keeps that weaker hypothesis.
 
+### Averaging the Hessian
+
+For the unit ball write $H=D^2u$ and $J$ for a bound on $|u|$. The [new implication](P21481/SchauderKernelReduction.lean) reduces both Schauder estimates to [three bounds for a family of nonnegative averaging kernels](P21481/SchauderKernel.lean). Each kernel has mass one and is supported within distance $r$ of its center. Constants must be uniform over the solutions and coefficient fields in the unit estimate.
+
+**Still open.** Construct the kernels and check the following estimates. Write $A(x,r)$ for the weighted average of $H$ and let $M$ bound the norm of $H$ pointwise on the ball of integration.
+
+1. Bound $r^2 ‖A(x,r)‖$ by a constant times $J$.
+2. Bound the norm of the radius derivative of $A(x,r)$ by a constant times $M/\sqrt r$.
+3. For centers at distance $d≤r/2$, bound the integral of the absolute difference of the two kernels by a constant times $d/r+\sqrt r$.
+
+**Proved from these bounds.** [Changing the radius to the square of a parameter](P21481/SchauderScaleError.lean) gives an approximation error of order $M\sqrt r$. At a [maximum of the weighted Hessian norm](P21481/SchauderPeak.lean), the norm on a smaller ball is at most four times its value at the center. [Choosing the radius](P21481/SchauderAbsorb.lean) as a small fixed fraction of the remaining distance gives an interior Hessian bound. The [gradient bound](P21481/SchauderGradient.lean) follows by testing the linear approximation in the gradient direction.
+
+For the two-point estimate, [equal masses cancel the constant part](P21481/SchauderWeights.lean). The remaining integral is bounded by the oscillation times the integral of the absolute difference of the kernels. [Maximize the continuous difference](P21481/SchauderPairAbsorb.lean)
+
+$$
+‖H(y)-H(x)‖-CM\sqrt{‖y-x‖}
+$$
+
+on a closed ball around $x$. At a positive maximum the distance must be small. Choosing the averaging radius to be a sufficiently large multiple of this distance gives a contradiction. This avoids assuming in advance that the Hölder seminorm is finite.
+
 ## Dirichlet existence
 
 The [original statement](P21481/ZeroBoundaryConvex.lean#L31) prescribes the slope image measure of a convex function defined on a neighborhood of the closed domain. The [source measure](P21481/DirSourceMeasure.lean) is finite on the domain, even if the boundary has flat faces. The [reduction](P21481/DirEulerEquation.lean) keeps the same Haar measure and works on any nonempty bounded open convex domain $S$.

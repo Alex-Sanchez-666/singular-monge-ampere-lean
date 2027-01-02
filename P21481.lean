@@ -2306,3 +2306,14 @@ import P21481.GrowthSchauder
 import P21481.MedianSchauder
 import P21481.PlaneSchauder
 import P21481.TangentSchauder
+import P21481.SchauderPeak
+import P21481.SchauderAbsorb
+import P21481.SchauderGradient
+import P21481.SchauderPairConstants
+import P21481.SchauderPairAbsorb
+import P21481.SchauderLocal
+import P21481.SchauderWeights
+import P21481.SchauderAverages
+import P21481.SchauderScaleError
+import P21481.SchauderKernel
+import P21481.SchauderKernelReduction
