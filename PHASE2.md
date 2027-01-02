@@ -97,7 +97,21 @@ $$
 
 The constant is chosen before the coefficient field. [Rescale around $p$](P21481/SchauderScaledIntegral.lean). Both profiles vanish outside the ball of radius two. The first term measures the [translation](P21481/SchauderShiftDelta.lean) and the second bounds the [change of the quadratic form](P21481/SchauderQuadDelta.lean) by the coefficient modulus. [Normalization](P21481/SchauderNormalized.lean) costs at most a factor of two divided by the lower mass bound.
 
-The [reduction to a single frozen operator](P21481/SchauderFrozen.lean) leaves two estimates open. Bound the average of the Hessian in terms of the size of the solution, then bound the radius derivative of this average in terms of the frozen equation error.
+### Bounding the average Hessian
+
+For a smooth compactly supported kernel $k$, [two integrations by parts](P21481/SchauderLocalIBP.lean) give the [operator identity](P21481/SchauderHessianTransfer.lean)
+
+$$
+\int k D^2u\,d\mu=\int u D^2k\,d\mu.
+$$
+
+Only local second derivatives of $u$ on the supporting ball are needed. The [Hessian of the profile](P21481/SchauderFamilyBound.lean) varies continuously with both the inverse matrix and the point. Compactness gives a uniform bound. [Spatial scaling](P21481/SchauderPull.lean) contributes $r^{-2}$, and the volume factor cancels in the [normalized integral](P21481/SchauderWeighted.lean). Thus for $|u|\leq J$ on the ball,
+
+$$
+r^2\left\|\int k_{x,r} D^2u\,d\mu\right\|\leq C J.
+$$
+
+The [remaining step for both Schauder estimates](P21481/SchauderFrozenAverage.lean) is to bound the radius derivative of this average in terms of the frozen equation error. This step is open.
 
 ## Dirichlet existence
 

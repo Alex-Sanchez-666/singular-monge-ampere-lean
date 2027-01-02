@@ -81,13 +81,21 @@
       ]
     },
     {
+      "id": "SchauderFrozenAverage",
+      "status": "resolved",
+      "dependencies": [
+        "SchauderKernelMass"
+      ]
+    },
+    {
       "id": "InteriorSchauderHalf",
       "status": "pending",
       "dependencies": [
         "SchauderKernelReduction",
         "SchauderFrozenMetric",
         "SchauderKernelMass",
-        "SchauderKernelPair"
+        "SchauderKernelPair",
+        "SchauderFrozenAverage"
       ]
     },
     {
@@ -97,7 +105,8 @@
         "SchauderKernelReduction",
         "SchauderFrozenMetric",
         "SchauderKernelMass",
-        "SchauderKernelPair"
+        "SchauderKernelPair",
+        "SchauderFrozenAverage"
       ]
     },
     {

@@ -7995,3 +7995,116 @@ P21481.schCut_lip : ∃ T, 0 ≤ T ∧ ∀ (u v : ℝ), |↑P21481.schCut u - �
 @P21481.schKernel_of_frozen : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
   [μ.IsAddHaarMeasure], P21481.SchauderFrozenIBP μ → P21481.SchauderKernelEstimates μ
+@P21481.schLocal_product : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {x : E} {r : ℝ} {f g : E → ℝ},
+  Continuous f →
+    tsupport f ⊆ Metric.closedBall x r →
+      ContinuousOn g (Metric.closedBall x r) → MeasureTheory.Integrable (fun w => f w * g w) μ
+@P21481.schLocal_ibp : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {x : E} {r : ℝ} {f g : E → ℝ},
+  ContDiff ℝ 1 f →
+    tsupport f ⊆ Metric.closedBall x r →
+      (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 1 g w) →
+        ∀ (v : E), ∫ (w : E), f w * P21481.kernelD v g w ∂μ = -∫ (w : E), P21481.kernelD v f w * g w ∂μ
+@P21481.schLocal_twice : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {x : E} {r : ℝ} {f g : E → ℝ},
+  ContDiff ℝ 2 f →
+    tsupport f ⊆ Metric.closedBall x r →
+      (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 g w) →
+        ∀ (a b : E),
+          ∫ (w : E), f w * P21481.kernelD b (P21481.kernelD a g) w ∂μ =
+            ∫ (w : E), P21481.kernelD a (P21481.kernelD b f) w * g w ∂μ
+@P21481.schFamily_hessian : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {F : (E →L[ℝ] E) → E → ℝ},
+  ContDiff ℝ 2 (Function.uncurry F) → Continuous fun p => fderiv ℝ (gradient (F p.1)) p.2
+@P21481.schFamily_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {F : (E →L[ℝ] E) → E → ℝ},
+  ContDiff ℝ 2 (Function.uncurry F) →
+    ∀ (R : ℝ), ∃ M, 0 < M ∧ ∀ (B : E →L[ℝ] E), ‖B‖ ≤ R → ∀ (v : E), ‖v‖ ≤ 1 → ‖fderiv ℝ (gradient (F B)) v‖ ≤ M
+@P21481.schHessian_entry : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {x : E} {g : E → ℝ},
+  ContDiffAt ℝ 2 g x → ∀ (a b : E), inner ℝ a ((fderiv ℝ (gradient g) x) b) = P21481.kernelD b (P21481.kernelD a g) x
+@P21481.schHessian_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {f : E → ℝ}, ContDiff ℝ 2 f → ∀ {w : E}, w ∉ tsupport f → fderiv ℝ (gradient f) w = 0
+@P21481.schIntegral_entry : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E) {H : E → E →L[ℝ] E},
+  MeasureTheory.Integrable H μ → ∀ (a b : E), inner ℝ a ((∫ (w : E), H w ∂μ) b) = ∫ (w : E), inner ℝ a ((H w) b) ∂μ
+@P21481.schHessian_transfer : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {x : E} {r : ℝ} {f g : E → ℝ},
+  ContDiff ℝ 2 f →
+    tsupport f ⊆ Metric.closedBall x r →
+      (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 g w) →
+        ∫ (w : E), f w • fderiv ℝ (gradient g) w ∂μ = ∫ (w : E), g w • fderiv ℝ (gradient f) w ∂μ
+@P21481.schProfile_uniform : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (c R : ℝ),
+  ∃ M, 0 < M ∧ ∀ (B : E →L[ℝ] E), ‖B‖ ≤ R → ∀ (v : E), ‖v‖ ≤ 1 → ‖fderiv ℝ (gradient (P21481.schProfile c B)) v‖ ≤ M
+@P21481.schPull_hessian : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {f : E → ℝ},
+  ContDiff ℝ 2 f →
+    ∀ (x w : E) (r : ℝ),
+      fderiv ℝ (gradient fun z => f (r⁻¹ • (z - x))) w = r⁻¹ ^ 2 • fderiv ℝ (gradient f) (r⁻¹ • (w - x))
+@P21481.schPull_support : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {f : E → ℝ},
+  (∀ (v : E), 1 ≤ ‖v‖ → f v = 0) →
+    ∀ (x : E) {r : ℝ}, 0 < r → (tsupport fun z => f (r⁻¹ • (z - x))) ⊆ Metric.closedBall x r
+@P21481.schBall_integral : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {F : E → E →L[ℝ] E} {x : E} {r M : ℝ},
+  0 < r →
+    (∀ w ∉ Metric.closedBall x r, F w = 0) →
+      (∀ w ∈ Metric.closedBall x r, ‖F w‖ ≤ M) →
+        ‖∫ (w : E), F w ∂μ‖ ≤ r ^ Module.finrank ℝ E * (M * μ.real (Metric.closedBall 0 1))
+@P21481.schWeighted_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {f g : E → ℝ} {x : E} {r M J : ℝ},
+  0 < r →
+    0 ≤ J →
+      ContDiff ℝ 2 f →
+        (∀ (v : E), 1 ≤ ‖v‖ → f v = 0) →
+          (∀ (v : E), ‖v‖ ≤ 1 → ‖fderiv ℝ (gradient f) v‖ ≤ M) →
+            (∀ w ∈ Metric.closedBall x r, |g w| ≤ J) →
+              have k := fun w => f (r⁻¹ • (w - x));
+              ‖∫ (w : E), g w • fderiv ℝ (gradient k) w ∂μ‖ ≤
+                r ^ Module.finrank ℝ E * (J * (r⁻¹ ^ 2 * M) * μ.real (Metric.closedBall 0 1))
+@P21481.schAverage_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {f u : E → ℝ} {x : E} {r M J : ℝ},
+  0 < r →
+    0 ≤ J →
+      ContDiff ℝ 2 f →
+        (∀ (v : E), 1 ≤ ‖v‖ → f v = 0) →
+          (∀ (v : E), ‖v‖ ≤ 1 → ‖fderiv ℝ (gradient f) v‖ ≤ M) →
+            0 < ∫ (v : E), f v ∂μ →
+              (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 u w ∧ |u w| ≤ J) →
+                r ^ 2 * ‖∫ (w : E), P21481.schDilation μ f x r w • fderiv ℝ (gradient u) w ∂μ‖ ≤
+                  (M * μ.real (Metric.closedBall 0 1) / ∫ (v : E), f v ∂μ) * J
+@P21481.schFrozen_average : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] {a K : ℝ},
+  0 < a →
+    0 < K →
+      ∃ C > 0,
+        ∀ (B : E →L[ℝ] E),
+          (∀ (v : E), ‖B v‖ ≤ ‖v‖ / a) →
+            (∀ (v : E), ‖v‖ ^ 2 ≤ P21481.schQuad (K ^ 2 / a) B v) →
+              (∀ (v : E), inner ℝ (B v) v ≤ ‖v‖ ^ 2 / a) →
+                ∀ (x : E) (r : ℝ),
+                  0 < r →
+                    ∀ (u : E → ℝ) (J : ℝ),
+                      0 ≤ J →
+                        (∀ w ∈ Metric.closedBall x r, ContDiffAt ℝ 2 u w ∧ |u w| ≤ J) →
+                          r ^ 2 *
+                              ‖∫ (w : E),
+                                  P21481.schDilation μ (P21481.schProfile (K ^ 2 / a) B) x r w •
+                                    fderiv ℝ (gradient u) w ∂μ‖ ≤
+                            C * J
+@P21481.schFrozen_of_derivative : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure], P21481.SchauderFrozenDerivative μ → P21481.SchauderFrozenIBP μ
+@P21481.schEstimates_of_derivative : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure],
+  P21481.SchauderFrozenDerivative μ → P21481.InteriorSchauderHalf E ∧ P21481.InteriorSchauderModulus E
