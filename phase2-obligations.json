@@ -82,6 +82,13 @@
       ]
     },
     {
+      "id": "SectionNormalization",
+      "status": "resolved",
+      "dependencies": [
+        "SectionUniformCut"
+      ]
+    },
+    {
       "id": "AlexandrovInteriorHalf",
       "status": "pending",
       "dependencies": [
@@ -89,7 +96,8 @@
         "SectionCompactness",
         "SectionCompactnessMass",
         "SectionStrictCompactness",
-        "SectionUniformCut"
+        "SectionUniformCut",
+        "SectionNormalization"
       ]
     },
     {
@@ -217,7 +225,8 @@
         "SectionCompactness",
         "SectionCompactnessMass",
         "SectionStrictCompactness",
-        "SectionUniformCut"
+        "SectionUniformCut",
+        "SectionNormalization"
       ]
     },
     {

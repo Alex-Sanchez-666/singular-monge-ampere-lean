@@ -87,6 +87,14 @@ $$
 
 The [inner inclusion](P21481/SectionUniformInner.lean) uses bounds on the slopes at both endpoints. For the outer inclusion, [translate the contact point](P21481/SectionRecenter.lean) to zero and use compactness. A vanishing [midpoint gap](P21481/SectionUniformMidpoint.lean) on the sphere would contradict strict convexity of the limit. Convexity [extends the separation](P21481/SectionUniformSeparation.lean) beyond the sphere. The [tilted solution](P21481/SectionUniformCut.lean) has zero boundary values on the section and preserves the equation on every Borel subset.
 
+**Affine normalization and volume.** In dimension $d>0$, a [John chart](P21481/SectionJohnChart.lean) $T(y)=Ly+c$ sends a bounded open convex section into the closed ball of radius $d$ and its image contains the open unit ball. Scale the tilted solution by $t=|\det L|^{2/d}$. The [transformed equation](P21481/SectionChartDensity.lean) has density $f\circ T^{-1}$, since the slope and source volumes acquire the same factor. If the original section lies in a ball of radius $r$, the [half-Hölder constant](P21481/SectionChartHolder.lean) is at most $2H\sqrt r$.
+
+The [normalized minimum](P21481/SectionNormalization.lean) has depth bounded above and away from zero and stays a uniform distance from the boundary. This holds even when the minimum lies away from the center of the John ellipsoid. The [volume identity](P21481/SectionChartVolume.lean) gives the following [uniform estimate](P21481/SectionUniformVolume.lean) for every sufficiently small section based in the inner half-ball, for every supporting slope.
+
+$$
+c_0 h^{d/2}\le \mu(S_h)\le C_0 h^{d/2}.
+$$
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).

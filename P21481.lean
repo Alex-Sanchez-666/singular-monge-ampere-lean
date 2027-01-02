@@ -2397,3 +2397,12 @@ import P21481.SectionUniformSeparation
 import P21481.SectionGapDomain
 import P21481.SectionUniformCut
 import P21481.SectionUniformInner
+import P21481.SectionChartDensity
+import P21481.SectionJohnChart
+import P21481.SectionNormalMinimum
+import P21481.SectionNormalization
+import P21481.SectionChartVolume
+import P21481.SectionVolumeDepth
+import P21481.SectionChartContraction
+import P21481.SectionChartHolder
+import P21481.SectionUniformVolume
