@@ -4,7 +4,7 @@
 
 [Results by paper number](CORRESPONDENCE.md) · [Proof guide](GUIDE.md) · [Remaining assumptions](PHASE2.md) · [Verification](#verification)
 
-**Phase 2 is in progress.** Both [linear Schauder estimates](PHASE2.md#schauder-estimates) are proved and applied. Two nonlinear regularity inputs remain open, the [Alexandrov interior estimate](P21481/AlexandrovInteriorHalf.lean) and [interior C² regularity for strictly convex solutions](P21481/StrictInteriorTwo.lean). The [work plan](PHASE2.md#work-order) also tracks the final manuscript review and independent replay.
+**Phase 2 is in progress.** Both [linear Schauder estimates](PHASE2.md#schauder-estimates) are proved and applied. Two nonlinear regularity inputs remain open, the [Alexandrov interior estimate](P21481/AlexandrovInteriorHalf.lean) and [interior C² regularity for strictly convex solutions](P21481/StrictInteriorTwo.lean). A [local section construction](PHASE2.md#nonlinear-interior-regularity) gives a common sufficient estimate for both. The [work plan](PHASE2.md#work-order) also tracks the final manuscript review and independent replay.
 
 The [normalized transport potential](P21481/RankTransportExistence.lean) exists and is unique for every target probability law, without moment assumptions. The [paper index](CORRESPONDENCE.md) links all 18 applications to proofs starting from the law. Other completed inputs include [Dirichlet existence](PHASE2.md#dirichlet-existence) and the [scalar Brascamp–Lieb inequality](PHASE2.md#scalar-variance).
 
@@ -52,7 +52,7 @@ Start with the [probability law and density](P21481/RangeFromLaw.lean#L13). The 
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, twenty-two increments](PHASE2.md) | 224 new modules and root against verified phase 1 objects | [3,327](verification/phase2-axioms.txt) | [71 unchanged and 492 new signatures](verification/phase2-types.txt) |
+| [Phase 2, twenty-three increments](PHASE2.md) | 229 new modules and root against verified phase 1 objects | [3,338](verification/phase2-axioms.txt) | [71 unchanged and 503 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 

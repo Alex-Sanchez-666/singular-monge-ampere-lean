@@ -163,9 +163,16 @@
       "dependencies": []
     },
     {
+      "id": "StrictLocalSection",
+      "status": "resolved",
+      "dependencies": []
+    },
+    {
       "id": "StrictInteriorTwo",
       "status": "pending",
-      "dependencies": []
+      "dependencies": [
+        "StrictLocalSection"
+      ]
     },
     {
       "id": "apply.liouville",

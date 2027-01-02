@@ -8818,3 +8818,68 @@ P21481.interior_schauder_proved : ∀ (E : Type u_1) [inst : NormedAddCommGroup 
                                               sSup ((fun y => |(V - W) y|) '' D) + r * sSup ⋯ + r ^ 2 * sSup (⋯ '' D) ≤
                                                   C * (η + ε * r ^ 2) ∧
                                                 ∀ y ∈ Metric.ball 0 c, (∀ (v : E), ⋯ ∧ ⋯) ∧ ∀ (z : E), ⋯ → ⋯
+@P21481.sectionTilt_convex : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {u : E → ℝ}
+  {D : Set E}, ConvexOn ℝ D u → ∀ (p : E) (b : ℝ), ConvexOn ℝ D (P21481.sectionTilt u p b)
+@P21481.sectionTilt_strict : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {u : E → ℝ}
+  {D : Set E} {z p : E},
+  StrictConvexOn ℝ D u →
+    z ∈ D → p ∈ P21481.slopes D u z → ∀ {w : E}, w ∈ D → z ≠ w → u z - inner ℝ p z < u w - inner ℝ p w
+@P21481.sectionTilt_mass : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (D A : Set E)
+  (u : E → ℝ) (p : E) (b : ℝ), μ (P21481.slopeImage D (P21481.sectionTilt u p b) A) = μ (P21481.slopeImage D u A)
+@P21481.sectionTilt_restore : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u : E → ℝ} {z : E} (p : E) (b : ℝ), ContDiffAt ℝ 2 (P21481.sectionTilt u p b) z → ContDiffAt ℝ 2 u z
+@P21481.sectionTilt_radius : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {x z : E} {r : ℝ},
+  z ∈ Metric.ball x r → ∃ R, 0 < R ∧ R ≤ 1 / 2 ∧ Metric.closedBall z R ⊆ Metric.ball x r
+@P21481.sectionTilt_holder : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {ρ : E → ℝ}
+  {z : E} {R : ℝ} [FiniteDimensional ℝ E],
+  R ≤ 1 / 2 →
+    (∀ w ∈ Metric.closedBall z R, ContDiffAt ℝ 2 ρ w) →
+      ∃ H > 0, ∀ y ∈ Metric.closedBall z R, ∀ w ∈ Metric.closedBall z R, |ρ y - ρ w| ≤ H * √‖y - w‖
+@P21481.sectionTilt_level : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {u : E → ℝ}
+  {D : Set E} {z : E} {R : ℝ} [FiniteDimensional ℝ E],
+  IsOpen D →
+    StrictConvexOn ℝ D u →
+      0 < R →
+        Metric.closedBall z R ⊆ D →
+          ∃ p b, P21481.sectionTilt u p b z < 0 ∧ ∀ w ∈ Metric.sphere z R, 0 < P21481.sectionTilt u p b w
+@P21481.sectionTilt_domain : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {u : E → ℝ}
+  {D : Set E} {z : E} {R : ℝ} [FiniteDimensional ℝ E],
+  IsOpen D →
+    StrictConvexOn ℝ D u →
+      0 < R →
+        Metric.closedBall z R ⊆ D →
+          ∃ p b S,
+            IsOpen S ∧
+              z ∈ S ∧ closure S ⊆ Metric.closedBall z R ∧ P21481.ZeroBoundaryConvex S (P21481.sectionTilt u p b)
+@P21481.strict_local_section : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u ρ : E → ℝ} {x z : E} {r : ℝ} [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  z ∈ Metric.ball x r →
+    StrictConvexOn ℝ (Metric.ball x r) u →
+      (∀ w ∈ Metric.ball x r, ContDiffAt ℝ 2 ρ w) →
+        ∀ {a b : ℝ},
+          (∀ w ∈ Metric.ball x r, a ≤ ρ w ∧ ρ w ≤ b) →
+            (∀ A ⊆ Metric.ball x r,
+                MeasurableSet A →
+                  μ (P21481.slopeImage (Metric.ball x r) u A) = ∫⁻ (w : E) in A, ENNReal.ofReal (ρ w) ∂μ) →
+              ∃ S p t s H,
+                IsOpen S ∧
+                  0 < s ∧
+                    Metric.ball z s ⊆ S ∧
+                      closure S ⊆ Metric.ball x r ∧
+                        S ⊆ Metric.ball z 1 ∧
+                          P21481.ZeroBoundaryConvex S (P21481.sectionTilt u p t) ∧
+                            (∀ w ∈ S, a ≤ ρ w ∧ ρ w ≤ b) ∧
+                              0 < H ∧
+                                (∀ y ∈ S, ∀ w ∈ S, |ρ y - ρ w| ≤ H * √‖y - w‖) ∧
+                                  ∀ A ⊆ S,
+                                    MeasurableSet A →
+                                      μ (P21481.slopeImage S (P21481.sectionTilt u p t) A) =
+                                        ∫⁻ (w : E) in A, ENNReal.ofReal (ρ w) ∂μ
+@P21481.section_to_alexandrov : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E),
+  P21481.SectionInteriorEstimate μ → P21481.AlexandrovInteriorHalf μ
+@P21481.section_to_strict : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] (μ : MeasureTheory.Measure E) [BorelSpace E]
+  [μ.IsAddHaarMeasure], P21481.SectionInteriorEstimate μ → P21481.StrictInteriorTwo μ

@@ -35,6 +35,20 @@ The [source comparison](scripts/check_reductions.py) checks that deleting just t
 
 The order is a work plan. Independent inputs can proceed together. A new result counts only after its Lean proof and its application have been verified. Original theorem hypotheses on measures, dimensions and domains remain in force.
 
+## Nonlinear interior regularity
+
+**Open estimate.** Fix positive $a,b,H,s,T$. Let $D$ be an open convex domain with
+
+$$
+B_s(z)\subseteq D\subseteq B_T(z).
+$$
+
+For a convex Alexandrov solution with zero boundary values, density between $a$ and $b$ and half-Hölder constant at most $H$, seek a uniform bound on the Hessian and its half-Hölder seminorm in $B_{s/2}(z)$. The [Lean statement and both implications](P21481/InteriorSectionReduction.lean) fix the constant before the center, domain, solution and density. The original quantitative estimate follows by taking $z=0$, $s=1$ and $T=d+1$.
+
+**Proved localization.** For the qualitative result, prescribe an arbitrary interior point $z$ of a strictly convex solution. Subtract a [supporting affine function](P21481/InteriorSectionTilt.lean). Strict convexity gives a positive gap on a small sphere around $z$. Cutting at an intermediate level gives an [open section with zero boundary values](P21481/InteriorSectionDomain.lean). Its closure stays inside the original ball. The [density is half-Hölder](P21481/InteriorSectionDensity.lean) there, and the [same measure equation](P21481/InteriorSectionLocal.lean) holds on every Borel subset of the section. Restriction preserves interior slopes and the affine subtraction translates the slope image.
+
+The section contains a ball about the prescribed point, but its ratio of outer to inner radius need not satisfy the original dimension bound. Allowing independent radii avoids assuming that a normalization places the prescribed point in the central half-ball. Both original inputs remain open.
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).

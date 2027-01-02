@@ -2358,3 +2358,8 @@ import P21481.MedianLinearEstimates
 import P21481.PlaneLinearEstimates
 import P21481.TangentLinearEstimates
 import P21481.ReplacementLinearEstimates
+import P21481.InteriorSectionTilt
+import P21481.InteriorSectionDensity
+import P21481.InteriorSectionDomain
+import P21481.InteriorSectionLocal
+import P21481.InteriorSectionReduction

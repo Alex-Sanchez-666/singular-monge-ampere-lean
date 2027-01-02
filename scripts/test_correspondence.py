@@ -112,6 +112,10 @@ def run(paper):
     reject("weakened linear estimate application", Path("P21481/TangentLinearEstimates.lean"),
            "∃ e > (0:ℝ), ∃ C > (0:ℝ)", "∃ e ≥ (0:ℝ), ∃ C > (0:ℝ)",
            "changed law application median_contrast_linear_from_law")
+    reject("missing local section", Path("verification/phase2-types.txt"),
+           "@P21481.strict_local_section", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing strict reduction", Path("verification/phase2-types.txt"),
+           "@P21481.section_to_strict", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"
