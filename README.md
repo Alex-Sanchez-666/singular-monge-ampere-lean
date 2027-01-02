@@ -52,7 +52,7 @@ Start with the [probability law and density](P21481/RangeFromLaw.lean#L13). The 
 | Snapshot | Scope | Axiom reports | Lean signatures |
 |---|---|---|---|
 | [Phase 1](verification/STEP12.md) | Independent build of 2,136 modules and root | [2,835](verification/phase1-axioms.txt) | [71 paper entries](verification/phase1-types.txt) |
-| [Phase 2, thirty increments](PHASE2.md) | 280 new modules and root against verified phase 1 objects | [3,402](verification/phase2-axioms.txt) | [71 unchanged and 567 new signatures](verification/phase2-types.txt) |
+| [Phase 2, thirty-one increments](PHASE2.md) | 285 new modules and root against verified phase 1 objects | [3,409](verification/phase2-axioms.txt) | [71 unchanged and 574 new signatures](verification/phase2-types.txt) |
 
 All reported proofs use only standard Lean axioms. Literature assumptions appear as parameters. The [statement review](REVIEW.md) explains how the mathematical scope was checked. A clean rebuild of the entire second phase is pending.
 

@@ -130,6 +130,8 @@ def run(paper):
            "@P21481.section_uniform_volume", "@P21481.missing", "incomplete phase 2 signature report")
     reject("missing blow-up limit", Path("verification/phase2-types.txt"),
            "@P21481.section_constant_blowup", "@P21481.missing", "incomplete phase 2 signature report")
+    reject("missing successive replacements", Path("verification/phase2-types.txt"),
+           "@P21481.section_frozen_differences", "@P21481.missing", "incomplete phase 2 signature report")
     reject("altered continuation remark", paper / "sections/range.tex",
            "Why the continuation matters", "Changed remark", "index mismatch")
     name = "P21481.local_regularity"

@@ -96,6 +96,15 @@
       ]
     },
     {
+      "id": "SectionFrozenDifferences",
+      "status": "resolved",
+      "dependencies": [
+        "SectionNormalization",
+        "DirichletEulerReduction",
+        "AlexandrovZeroComparison"
+      ]
+    },
+    {
       "id": "AlexandrovInteriorHalf",
       "status": "pending",
       "dependencies": [
@@ -105,7 +114,8 @@
         "SectionStrictCompactness",
         "SectionUniformCut",
         "SectionNormalization",
-        "SectionConstantBlowup"
+        "SectionConstantBlowup",
+        "SectionFrozenDifferences"
       ]
     },
     {
@@ -235,7 +245,8 @@
         "SectionStrictCompactness",
         "SectionUniformCut",
         "SectionNormalization",
-        "SectionConstantBlowup"
+        "SectionConstantBlowup",
+        "SectionFrozenDifferences"
       ]
     },
     {

@@ -103,6 +103,21 @@ $$
 
 [Recenter each chart](P21481/SectionCenteredNormalization.lean) at $x$. The transformed densities approach $f(x)$ uniformly on the varying domains. The [blow-up theorem](P21481/SectionConstantBlowup.lean) gives a subsequence whose zero-extended depths converge locally uniformly. The negative of the limiting depth is strictly convex on its negative set, has minimum at the origin and satisfies the Alexandrov equation with density $f(x)$ on every Borel subset there. The [precise conclusion](P21481/SectionBlowupLimit.lean) records the charts and the subsequence explicitly. Interior second derivative estimates for these limits remain open.
 
+**Quantitative replacement at each scale.** Write $t_i=h\theta^i$ and let $V_i$ be the solution after subtracting the supporting plane and $t_i$. On the same section the [finite-measure Dirichlet construction](P21481/SectionFiniteDirichlet.lean) together with [strict convexity](P21481/SectionStrictSolution.lean) gives a strictly convex replacement $w_i$ with zero trace and constant density $f(x)$. If $a$ is the lower density bound and $H$ the half-Hölder constant, the [comparison estimate](P21481/SectionRelativeError.lean) gives, from a [uniform starting index](P21481/SectionFrozenSequence.lean) onward,
+
+$$
+|V_i-w_i|\le 2t_i\varepsilon_i,\qquad
+\varepsilon_i=\frac{H}{a}\sqrt{\frac{s}{4}2^{-i}}.
+$$
+
+The [errors are summable](P21481/SectionErrorSeries.lean). On the smaller section, [successive replacements](P21481/SectionFrozenDifferences.lean) satisfy
+
+$$
+|(w_i+t_i)-(w_{i+1}+t_{i+1})|\le t_i e_i,\qquad \sum_i e_i<\infty.
+$$
+
+The starting index and the sequence of bounds are uniform in the domain, solution, base point, supporting slope and starting height. Passing from this function estimate to estimates on Hessians remains open.
+
 ## Schauder estimates
 
 The [half-ball bound](P21481/InteriorSchauderHalf.lean) asks for a constant independent of the radius. The [modulus estimate](P21481/NormalizedSchauder.lean) allows dependence on the radius and also controls differences of Hessians. **[Both estimates are proved](P21481/SchauderProof.lean)** in any finite-dimensional real inner product space. The second implies the first and is equivalent to its [unit-ball case](P21481/SchauderUnit.lean).

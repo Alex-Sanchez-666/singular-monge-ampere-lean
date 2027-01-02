@@ -2414,3 +2414,8 @@ import P21481.SectionChartAtMinimum
 import P21481.SectionCenteredNormalization
 import P21481.SectionBlowupLimit
 import P21481.SectionConstantBlowup
+import P21481.SectionFiniteDirichlet
+import P21481.SectionRelativeError
+import P21481.SectionErrorSeries
+import P21481.SectionFrozenSequence
+import P21481.SectionFrozenDifferences
