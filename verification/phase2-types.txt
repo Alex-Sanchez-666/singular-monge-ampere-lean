@@ -10439,3 +10439,182 @@ P21481.section_quotient_summable : ∀ (C r : ℝ), Summable fun i => 4 * (C * �
                                                       (∀ y ∈ D, ∀ x ∈ D, |f y - f x| ≤ H * √‖y - x‖) →
                                                         ∀ x ∈ Metric.ball z (s / 2),
                                                           ∀ p ∈ P21481.slopes D u x, ∀ (h : ℝ), 0 < h → h ≤ δ → ∃ w, ⋯
+@P21481.section_match_height : ∀ {h θ c : ℝ},
+  0 < h →
+    0 < c →
+      0 < θ →
+        θ < 1 →
+          ∀ (N : ℕ), ∀ᶠ (y : ℝ) in nhds 0, 0 < y → ∃ i, N ≤ i ∧ y < c * √(h * θ ^ i) ∧ c ^ 2 * θ * (h * θ ^ i) ≤ y ^ 2
+@P21481.section_taylor_pull : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {u : E → ℝ} {x : E} (L : E ≃ₗ[ℝ] E) {t q B : ℝ},
+  0 < t →
+    (P21481.cutChart L (-L x)) x = 0 →
+      0 < q →
+        0 ≤ B →
+          P21481.SectionHessianControl (fun y => t * u ((P21481.cutChart L (-L x)).symm y)) B q →
+            ∀ (v : E),
+              ‖L v‖ = q →
+                |u (x + v) - u x - inner ℝ (gradient u x) v - inner ℝ ((fderiv ℝ (gradient u) x) v) v / 2| ≤
+                  t⁻¹ * (B * q ^ 3)
+@P21481.section_remove_linear : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {F : E → ℝ} {P : E →L[ℝ] E} {g v : E} {η α : ℝ},
+  0 < η →
+    0 < α →
+      α ≤ 1 →
+        α * ‖P‖ ≤ η →
+          (∀ (z : E), ‖z‖ ≤ ‖v‖ → 0 ≤ F z ∧ |F z - inner ℝ g z - inner ℝ (P z) z / 2| ≤ η * ‖z‖ ^ 2 + η * α * ‖v‖ ^ 2) →
+            |F v - inner ℝ (P v) v / 2| ≤ 5 * η * ‖v‖ ^ 2
+@P21481.section_taylor_rescale : ∀ {q t K B κ η y : ℝ},
+  0 < t →
+    0 < κ →
+      0 < K → 0 ≤ B → 0 ≤ q → q ≤ η * κ / ((B + 1) * K) → κ * q ^ 2 ≤ t * K * y ^ 2 → t⁻¹ * (B * q ^ 3) ≤ η * y ^ 2
+@P21481.section_taylor_radius : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {a : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    ∀ (b : ℝ),
+      ∃ r > 0,
+        ∀ (B : ℝ),
+          0 ≤ B →
+            P21481.FrozenOscillation μ a b r B →
+              ∀ (K : ℝ),
+                0 < K →
+                  ∀ (η : ℝ),
+                    0 < η →
+                      ∃ c > 0,
+                        ∀ (D : Set E) (u f : E → ℝ) (x p : E) (h : ℝ),
+                          p ∈ P21481.slopes D u x →
+                            0 < h →
+                              have S := P21481.interiorCut D u x p h;
+                              have V := P21481.sectionTilt u p (u x - inner ℝ p x + h);
+                              IsOpen S →
+                                Bornology.IsBounded S →
+                                  x ∈ S →
+                                    P21481.ZeroBoundaryConvex S V →
+                                      (∀ y ∈ S, a ≤ f y ∧ f y ≤ b) →
+                                        (∀ A ⊆ S,
+                                            MeasurableSet A →
+                                              μ (P21481.slopeImage S V A) = ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                          ∀ (w : E → ℝ),
+                                            P21481.FrozenSectionModel μ S w (f x) →
+                                              ‖fderiv ℝ (gradient w) x‖ ≤ K →
+                                                ∀ (v : E),
+                                                  ‖v‖ < c * √h →
+                                                    x + v ∈ S ∧
+                                                      |w (x + v) - w x - inner ℝ (gradient w x) v -
+                                                            inner ℝ ((fderiv ℝ (gradient w) x) v) v / 2| ≤
+                                                        η * ‖v‖ ^ 2
+@P21481.section_expansion_of_approx : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {u : E → ℝ} {x p : E} {h θ : ℝ} {P : E →L[ℝ] E},
+  0 < h →
+    0 < θ →
+      θ < 1 →
+        (↑P).IsSymmetric →
+          (∀ (η : ℝ),
+              0 < η →
+                ∃ c > 0,
+                  ∀ (δ : ℝ),
+                    0 < δ →
+                      ∀ᶠ (i : ℕ) in Filter.atTop,
+                        ∃ g,
+                          ∀ (z : E),
+                            ‖z‖ < c * √(h * θ ^ i) →
+                              0 ≤ u (x + z) - u x - inner ℝ p z ∧
+                                |u (x + z) - u x - inner ℝ p z - inner ℝ g z - inner ℝ (P z) z / 2| ≤
+                                  η * ‖z‖ ^ 2 + δ * (h * θ ^ i)) →
+            P21481.SecondExpansion u x p P
+@P21481.section_transfer_error : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ} {x p : E} {h : ℝ} {w : E → ℝ} {P : E →L[ℝ] E} {η δ : ℝ},
+  p ∈ P21481.slopes D u x →
+    x ∈ D →
+      0 < h →
+        (∀ y ∈ P21481.interiorCut D u x p h, |P21481.sectionTilt u p (u x - inner ℝ p x + h) y - w y| ≤ δ / 2 * h) →
+          ‖fderiv ℝ (gradient w) x - P‖ ≤ η →
+            ∀ (z : E),
+              x + z ∈ P21481.interiorCut D u x p h →
+                |w (x + z) - w x - inner ℝ (gradient w x) z - inner ℝ ((fderiv ℝ (gradient w) x) z) z / 2| ≤
+                    η / 2 * ‖z‖ ^ 2 →
+                  0 ≤ u (x + z) - u x - inner ℝ p z ∧
+                    |u (x + z) - u x - inner ℝ p z - inner ℝ (gradient w x) z - inner ℝ (P z) z / 2| ≤
+                      η * ‖z‖ ^ 2 + δ * h
+@P21481.section_identify_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {s R a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      0 < s →
+        0 < R →
+          ∃ θ δ ρ r,
+            0 < θ ∧
+              θ < 1 ∧
+                0 < δ ∧
+                  0 < ρ ∧
+                    0 < r ∧
+                      ∀ (B C : ℝ),
+                        0 ≤ B →
+                          0 ≤ C →
+                            P21481.FrozenOscillation μ a b ρ B →
+                              P21481.FrozenOscillation μ a b r C →
+                                ∀ (H : ℝ),
+                                  0 ≤ H →
+                                    ∃ N e,
+                                      Summable e ∧
+                                        ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                                          IsOpen D →
+                                            Metric.ball z s ⊆ D →
+                                              D ⊆ Metric.ball z R →
+                                                P21481.ZeroBoundaryConvex D u →
+                                                  (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                                                    (∀ A ⊆ D,
+                                                        MeasurableSet A →
+                                                          μ (P21481.slopeImage D u A) =
+                                                            ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                                      (∀ y ∈ D, ∀ x ∈ D, |f y - f x| ≤ H * √‖y - x‖) →
+                                                        ∀ x ∈ Metric.ball z (s / 2),
+                                                          ∀ p ∈ P21481.slopes D u x, ∀ (h : ℝ), 0 < h → h ≤ δ → ∃ w, ⋯
+@P21481.section_gradient_derivative : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {D : Set E} {u : E → ℝ} {x p : E} {U : Set E} {P : E →L[ℝ] E},
+  IsOpen D →
+    ConvexOn ℝ D u →
+      IsOpen U →
+        U ⊆ D →
+          (∀ y ∈ U, ∀ q ∈ P21481.slopes D u y, ∃ Q, P21481.SecondExpansion u y q Q) →
+            x ∈ U →
+              p ∈ P21481.slopes D u x →
+                P21481.SecondExpansion u x p P →
+                  DifferentiableAt ℝ u x ∧ gradient u x = p ∧ HasFDerivAt (gradient u) P x
+@P21481.section_hessian_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {s R a b : ℝ} [Nontrivial E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  0 < a →
+    0 < b →
+      0 < s →
+        0 < R →
+          ∃ θ δ ρ r,
+            0 < θ ∧
+              θ < 1 ∧
+                0 < δ ∧
+                  0 < ρ ∧
+                    0 < r ∧
+                      ∀ (B C : ℝ),
+                        0 ≤ B →
+                          0 ≤ C →
+                            P21481.FrozenOscillation μ a b ρ B →
+                              P21481.FrozenOscillation μ a b r C →
+                                ∀ (H : ℝ),
+                                  0 ≤ H →
+                                    ∃ N e,
+                                      Summable e ∧
+                                        ∀ (z : E) (D : Set E) (u f : E → ℝ),
+                                          IsOpen D →
+                                            Metric.ball z s ⊆ D →
+                                              D ⊆ Metric.ball z R →
+                                                P21481.ZeroBoundaryConvex D u →
+                                                  (∀ y ∈ D, a ≤ f y ∧ f y ≤ b) →
+                                                    (∀ A ⊆ D,
+                                                        MeasurableSet A →
+                                                          μ (P21481.slopeImage D u A) =
+                                                            ∫⁻ (y : E) in A, ENNReal.ofReal (f y) ∂μ) →
+                                                      (∀ y ∈ D, ∀ x ∈ D, |f y - f x| ≤ H * √‖y - x‖) →
+                                                        ∀ x ∈ Metric.ball z (s / 2),
+                                                          ∀ p ∈ P21481.slopes D u x, ∀ (h : ℝ), 0 < h → h ≤ δ → ∃ w, ⋯

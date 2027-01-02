@@ -152,7 +152,15 @@ $$
 B_{c\sqrt{h_i}}(x)\subset S_{h_i}(x,p)
 $$
 
-for all sufficiently large $i$. Here $c>0$ may depend on the sequence. The oscillation condition and identification of $P$ with the Hessian of the original solution remain open.
+for all sufficiently large $i$. Here $c>0$ may depend on the sequence.
+
+**Identifying the limit.** Under the same kind of constant-density oscillation estimates at two fixed radii, the [Taylor remainder in the original coordinates](P21481/SectionTaylorRadius.lean) is at most $\eta\|v\|^2$ on a ball of radius $c_\eta\sqrt{h_i}$. The [choice of height](P21481/SectionMatchHeight.lean) puts every sufficiently small nonzero displacement in one such ball with
+
+$$
+c_\eta^2\theta h_i\le \|v\|^2 < c_\eta^2 h_i.
+$$
+
+The support inequality at two opposite displacements [controls the linear term](P21481/SectionRemoveLinear.lean). This yields [the second expansion](P21481/SectionIdentifyLimit.lean) for every supporting slope and every point of the inner half-ball. The [derivative of the gradient](P21481/SectionHessianLimit.lean) exists there and equals the limiting matrix $P$. In particular $\det P=f(x)$. These implications still require [FrozenOscillation](P21481/SectionEllipticityOfOscillation.lean). Pointwise differentiability of the gradient leaves the uniform Hessian bound and the half-Hölder estimate to prove.
 
 ## Schauder estimates
 

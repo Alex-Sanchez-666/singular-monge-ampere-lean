@@ -2451,3 +2451,13 @@ import P21481.SectionEllipticLimit
 import P21481.SectionChartDistortion
 import P21481.SectionSquareRootInner
 import P21481.SectionScaledLimit
+import P21481.SectionMatchHeight
+import P21481.SectionTaylorPull
+import P21481.SectionRemoveLinear
+import P21481.SectionTaylorRescale
+import P21481.SectionTaylorRadius
+import P21481.SectionExpansionOfApprox
+import P21481.SectionTransferError
+import P21481.SectionIdentifyLimit
+import P21481.SectionGradientDerivative
+import P21481.SectionHessianLimit

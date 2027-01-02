@@ -125,6 +125,11 @@
       "dependencies": []
     },
     {
+      "id": "SectionExpansionOfApprox",
+      "status": "resolved",
+      "dependencies": []
+    },
+    {
       "id": "FrozenOscillation",
       "status": "pending",
       "dependencies": []
@@ -151,7 +156,8 @@
         "SectionNormalizedReplacements",
         "SectionSummableQuotients",
         "SectionRelativeConvergence",
-        "FrozenHessianBounds"
+        "FrozenHessianBounds",
+        "SectionExpansionOfApprox"
       ]
     },
     {
@@ -286,7 +292,8 @@
         "SectionNormalizedReplacements",
         "SectionSummableQuotients",
         "SectionRelativeConvergence",
-        "FrozenHessianBounds"
+        "FrozenHessianBounds",
+        "SectionExpansionOfApprox"
       ]
     },
     {
