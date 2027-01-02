@@ -526,7 +526,7 @@ Why does a moving kernel cause no loss? From any subsequence, extract a further 
 
 ### Step 6 · Concentration on a limiting line
 
-Suppose the invertible operators $D_i$ converge to a rank one map $Q$ in dimension at least two. Let $P_i$ be the image of the original radial law under $D_i$. [RankOneConcentration](P21481/RankOneConcentration.lean) proves that for every fixed positive distance from the line $\operatorname{im} Q$, the fraction of the mass of the open unit ball lying farther away than that distance tends to zero.
+Suppose the invertible operators $D_i$ converge to a rank one map $Q$ in dimension at least two. Let $P_i$ be the image of the original radial law under $D_i$. [RankOneConcentration](P21481/RankOneConcentration.lean) proves that for every fixed positive distance from the line $\mathrm{im} Q$, the fraction of the mass of the open unit ball lying farther away than that distance tends to zero.
 
 Choose $v$ with $|Qv|=1$. The [moving unit vectors](P21481/MovingPoleLimit.lean) in the directions of $D_i v$ have bounded inverse images. In contrast, a point with a substantial transverse coordinate must have a [large inverse image](P21481/MovingPoleTailBound.lean). This permits [packing arbitrarily many disjoint bands](P21481/MovingPolePacking.lean) in the unit ball. Each band retains a fixed fraction of the transverse mass. The [change to the limiting line](P21481/PoleLineDistance.lean) costs at most twice the distance between the two unit vectors.
 
@@ -536,9 +536,9 @@ Choose $v$ with $|Qv|=1$. The [moving unit vectors](P21481/MovingPoleLimit.lean)
 
 [RankOneProjectedLimit](P21481/RankOneProjectedLimit.lean) treats a sequence of invertible operators converging to rank one in ambient dimension at least two. Assume the paired coordinate identity, a vanishing relative error in the two-sided mass comparison, and convergence of the normalized masses to $m>0$. For a unit vector $e$ spanning the limiting image, the limit acts on every continuous, compactly supported, nonnegative test $f$ by
 
-$$
+```math
 \frac{m}{2}\int_0^\infty \bigl(f(re)+f(-re)\bigr)\,dr.
-$$
+```
 
 The [unit ball normalization](P21481/UnitProjection.lean) makes the radial coordinate have [ordinary length measure](P21481/UnitRadialTest.lean). For even tests, [uniform continuity](P21481/EvenPoleUniform.lean) controls the error near the limiting line and [concentration](P21481/UnitPoleConcentration.lean) controls its complement. [Central symmetry](P21481/UnitEvenIdentity.lean) then gives equal weights. [Dilation](P21481/TwoPoleTestLimit.lean) handles arbitrary support radii and [the two-sided comparison](P21481/UnitLimitTransfer.lean) restores the original mass law.
 
@@ -550,7 +550,7 @@ The [unit ball normalization](P21481/UnitProjection.lean) makes the radial coord
 
 ### Step 6 · The radial law on the image space
 
-[IntrinsicViewLaw](P21481/IntrinsicViewLaw.lean) identifies the higher rank limit as a finite positive multiple of a linear image of the radial law on $W=\operatorname{im}Q$. In the self-adjoint case, including the principal coordinates of the paper, the linear map is the restriction of $Q$ to $W$. For a general operator, [IntrinsicRadialMap](P21481/IntrinsicRadialMap.lean) first identifies $W$ isometrically with the orthogonal complement of the kernel.
+[IntrinsicViewLaw](P21481/IntrinsicViewLaw.lean) identifies the higher rank limit as a finite positive multiple of a linear image of the radial law on $W=\mathrm{im} Q$. In the self-adjoint case, including the principal coordinates of the paper, the linear map is the restriction of $Q$ to $W$. For a general operator, [IntrinsicRadialMap](P21481/IntrinsicRadialMap.lean) first identifies $W$ isometrically with the orthogonal complement of the kernel.
 
 The proof uses [orthogonal product integration](P21481/OrthogonalHaarIntegral.lean). At a nonzero projected point of length $r$, scaling the fiber variables by $r$ contributes $r^{d-k}$ to the volume element. The density contributes $r^{1-d}$. Their [product](P21481/OrthogonalFiberIntegral.lean) gives $r^{1-k}$, the correct density for the $k$-dimensional image. The [cylinder estimate](P21481/OrthogonalCylinderMass.lean) shows that the [proportionality factor](P21481/OrthogonalRadialMap.lean) is finite and positive for $k\ge 2$.
 
@@ -586,7 +586,7 @@ The [nested limiting sections](P21481/NestedLimitSections.lean) satisfy $B(v)=\b
 
 Under the two regional measure inequalities in [the section formula](P21481/CutoffSectionPush.lean), testing by the norm gives the [exact identity](P21481/CutoffSecondMoment.lean)
 
-$$\int R(v,\theta)^2\,d\alpha(\theta)=2\int_{B(v)}\|G(y)\|\,dy.$$
+$$\int R(v,\theta)^2 d\alpha(\theta)=2\int_{B(v)}\|G(y)\| dy.$$
 
 This identity allows infinite values. The application still needs the regional bounds for the inverse gradient and an upper bound on its integral.
 
@@ -654,11 +654,11 @@ The angular integrand factors as $R(z-1)^2(z+1)/z^2$. It is bounded above by $Rz
 
 At height $v>0$ the [right secants](P21481/PolarSecantBound.lean) of $t/H(t,\theta)$ are nonnegative and bounded by $1/H(v,\theta)$ almost everywhere. This bound is integrable by finiteness of the polar mass. [Dominated convergence](P21481/IntegralRightDerivative.lean) gives the [right derivative of the polar integral](P21481/PolarMassRight.lean). The [derivative of the volume primitive](P21481/CumulativeRight.lean) follows by squeezing its right secants between the two endpoint volumes.
 
-The [angular expansion](P21481/HeightLossExpand.lean) and the identities $\gamma=1-\beta$ and $(1+2d)\beta=1+\gamma$ give the [right derivative](P21481/HeightDissipationRight.lean). Lean records the ordinary height derivative, so multiplying it by $v/(1+\gamma)$ gives the logarithmic version in the manuscript. Local absolute continuity identifies the [ordinary derivative almost everywhere](P21481/HeightDissipationAE.lean). The remaining sign question is whether $A(v)\le (1+2d)\int_0^v M(w)\,dw$.
+The [angular expansion](P21481/HeightLossExpand.lean) and the identities $\gamma=1-\beta$ and $(1+2d)\beta=1+\gamma$ give the [right derivative](P21481/HeightDissipationRight.lean). Lean records the ordinary height derivative, so multiplying it by $v/(1+\gamma)$ gives the logarithmic version in the manuscript. Local absolute continuity identifies the [ordinary derivative almost everywhere](P21481/HeightDissipationAE.lean). The remaining sign question is whether $A(v)\le (1+2d)\int_0^v M(w) dw$.
 
 ### Reduction to the height moment inequality
 
-The missing estimate is $A(v)\le (1+2d)\int_0^v M(w)\,dw$ for every positive height. The Lean predicate [HeightMomentBound](P21481/HeightAntitoneOfMoment.lean) records this open obligation from the paper. Under that condition the dissipation identity gives monotonicity by absolute continuity. On a constant interval the right derivative vanishes, so [the angular ratio is one](P21481/HeightRatioOfStationary.lean) almost everywhere at each height short of the right endpoint.
+The missing estimate is $A(v)\le (1+2d)\int_0^v M(w) dw$ for every positive height. The Lean predicate [HeightMomentBound](P21481/HeightAntitoneOfMoment.lean) records this open obligation from the paper. Under that condition the dissipation identity gives monotonicity by absolute continuity. On a constant interval the right derivative vanishes, so [the angular ratio is one](P21481/HeightRatioOfStationary.lean) almost everywhere at each height short of the right endpoint.
 
 The exceptional directions may depend on height. Fix two heights first. Concavity [bounds the secant](P21481/HeightSecantBracket.lean) between the two right derivatives. After substitution of the ratio identity both bounds depend continuously on direction. Full angular support extends them to all unit directions in the limiting subspace. Squeezing the right derivative and [integrating the resulting power law](P21481/PowerRatioConstant.lean) gives equality of normalized support functions. [Separation in the subspace](P21481/ScaledProjectionSubset.lean) gives equality of the projections.
 
@@ -666,7 +666,7 @@ The exceptional directions may depend on height. Fix two heights first. Concavit
 
 Let $p=\nabla\Psi(y)$, and let $X(t)$ be the integral on $B(t)$ of the positive part of $h_{B(t)}(p)-y\cdot p$. On $B(s)$ with $0<s<t$, concavity and the cutoff integral bound the [increase of the support function](P21481/OldSectionIncrement.lean) by $(t-s)M(s)/2$ after integration. On the [new layer](P21481/SupportGapLayer.lean), a supporting plane gives a pointwise bound of $t-s$.
 
-Summing over a uniform partition leaves a total layer error at most the mesh size times $M(v)$. Sending the mesh size to zero gives [the support gap estimate](P21481/GapMassBound.lean), $X(v)\le\frac12\int_0^v M(w)\,dw$. The radial inner product still requires a separate estimate.
+Summing over a uniform partition leaves a total layer error at most the mesh size times $M(v)$. Sending the mesh size to zero gives [the support gap estimate](P21481/GapMassBound.lean), $X(v)\le\frac12\int_0^v M(w) dw$. The radial inner product still requires a separate estimate.
 
 ### Monotonicity in the limit
 

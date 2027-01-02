@@ -176,9 +176,9 @@ this limit for an explicit [normalized bump](P21481/UnitMollifier.lean).
 For a continuous potential $V$ on a finite-dimensional real inner product
 space, write
 
-$$
+```math
 V_t(x) = \int \rho(u) V(x+tu)\,du.
-$$
+```
 
 At any point $x$ of second-order expansion with matrix $C$, the classical
 Hessians satisfy $D^2V_t(x)v \to Cv$ for every $v$ as $t$ decreases to zero.
@@ -532,9 +532,9 @@ of $V$ back to slopes of $v$ has absolute determinant $t^d/|\det T|$,
 which equals $|\det T|$. The [measure transformation](P21481/BalancedMass.lean)
 therefore gives, for every measurable subset $A$ of the normalized domain,
 
-$$
+```math
 \mathrm{MA}_V(A)=\int_A \rho(F(z))\,dz.
-$$
+```
 
 The [normalized replacement equation](P21481/NormalizedReplacementEquation.lean)
 includes both this identity and the uniform density estimates.
@@ -604,9 +604,9 @@ a common positive lower bound $mI$, norm bound $R$ and scaled
 half-Hölder estimates. It produces a linear functional on operators
 at each point. Suppressing the point, the formula is
 
-$$
+```math
 L(H)=\int_0^1 D\det(A+t(B-A))[H]\,dt.
-$$
+```
 
 The [fundamental theorem of calculus](P21481/MeanDifferential.lean)
 gives $L(B-A)=0$. For a segment member $T$ and $v=Ty$,
@@ -822,11 +822,11 @@ The next argument constructs the limit family and allows the long dimension to v
 
 ### Late section limits
 
-For each index $i$, let $U_i$ specify the admissible potentials, so rotated representatives can be included. For a potential $f$ and a positive height $t$, write $K_t$ for its conjugate section. The [physical chart](P21481/PhysicalChart.lean) sends $v$ to $K_{tv}/\operatorname{diam} K_t$. In Lean the parameter $v$ ranges over the positive reals.
+For each index $i$, let $U_i$ specify the admissible potentials, so rotated representatives can be included. For a potential $f$ and a positive height $t$, write $K_t$ for its conjugate section. The [physical chart](P21481/PhysicalChart.lean) sends $v$ to $K_{tv}/\mathrm{diam} K_t$. In Lean the parameter $v$ ranges over the positive reals.
 
 The [limit family](P21481/LateFamily.lean) is the intersection over $n$ of the closures of the charts with $i\ge n$ and $t/s_i\ge n$. A [diagonal selection](P21481/TailDiagonal.lean) gives the equivalent description by sequences with both quantities diverging. Normalizing the potential reduces the [subsequence argument](P21481/PhysicalChartSubseq.lean) to the existing compactness theorem for height sections. Thus the family is [compact](P21481/LateFamilyCompact.lean), each section contains zero and [the diameter at height one is one](P21481/LateFamilyUnitDiameter.lean).
 
-For any fixed $h>0$ with positive limiting diameter, replace $t$ by $th$ in the original sequence. The height ratio still diverges. The [finite formula](P21481/PhysicalChartRebase.lean) passes to the limit, so $v\mapsto C(hv)/\operatorname{diam} C(h)$ [belongs to the same family](P21481/LateFamilyRebase.lean).
+For any fixed $h>0$ with positive limiting diameter, replace $t$ by $th$ in the original sequence. The height ratio still diverges. The [finite formula](P21481/PhysicalChartRebase.lean) passes to the limit, so $v\mapsto C(hv)/\mathrm{diam} C(h)$ [belongs to the same family](P21481/LateFamilyRebase.lean).
 
 [The dimension argument](P21481/LeastDimensionFillsSpace.lean) permits other family members to have more long axes. The minimal closed domain lies inside the chosen one. Once reflection identifies it with its long space, inclusion and the lower bound on dimension force equality. The construction below supplies the projected data for every member.
 
@@ -836,7 +836,7 @@ Define the [long dimension](P21481/LongDimension.lean) by the rank of the linear
 
 ### Dimension drop
 
-Write $V=|K_t|$, $a=\operatorname{diam} K_t$ and $\gamma=d/(d+1)$. The [mass estimate](P21481/DiamVolumeLower.lean) gives $t/a\le 2V$. Under the strict power loss, [choose thresholds](P21481/LossThreshold.lean) so that $V\le \delta_i t^\gamma$ above the threshold, with $\delta_i=1/(i+1)$. [Rotations](P21481/RotatedInputs.lean) preserve both inequalities. The cancellation $\gamma(d+1)=d$ gives
+Write $V=|K_t|$, $a=\mathrm{diam} K_t$ and $\gamma=d/(d+1)$. The [mass estimate](P21481/DiamVolumeLower.lean) gives $t/a\le 2V$. Under the strict power loss, [choose thresholds](P21481/LossThreshold.lean) so that $V\le \delta_i t^\gamma$ above the threshold, with $\delta_i=1/(i+1)$. [Rotations](P21481/RotatedInputs.lean) preserve both inequalities. The cancellation $\gamma(d+1)=d$ gives
 
 $$
 \frac{V}{a^d}\le 2^d\frac{V^{d+1}}{t^d}\le 2^d\delta_i^{d+1}.
@@ -854,9 +854,9 @@ Assume the pinching errors tend to zero and are at most one half. Under the stri
 
 With Haar measure $\nu$ on $W$ and projected sections $K(v)$, we obtain
 
-$$
+```math
 |B(v)|=c\,\nu(K(v)),\qquad c\,\nu(\partial F(S))=d_0\,\mu_{\mathrm{rad}}(S)
-$$
+```
 
 for every positive height and measurable $S$, with finite positive $c,d_0$. The next argument uses this equation directly.
 
@@ -874,10 +874,10 @@ This route avoids an independent growth estimate.
 
 [Theorem `least_dimension`](P21481/LeastDimension.lean) chooses thresholds for a sequence of normalized solutions with vanishing pinching errors bounded by one half and a common positive power loss. It gives a nonempty family, a positive minimum dimension $k<d$ and the following identities for **every** minimizing limit and **every** associated affine view at positive heights.
 
-$$
+```math
 C(v)=\overline B_W\!\left(0,\tfrac12 v^{1/(k+1)}\right),
 \qquad \frac{|B(v)|}{|B(1)|}=v^{k/(k+1)}.
-$$
+```
 
 Here $W$ is the long space, $C$ denotes the physical limit and $B$ the affine limit. The [affine projection theorem](P21481/AffineProjectedMember.lean) supplies the relation between the two. The literature inputs are open-set Brunn–Minkowski on ambient subspaces and, on subspaces of the long space, the same three inputs as for the plateau argument (Alexandrov expansion, scalar Brascamp–Lieb and open-set Brunn–Minkowski).
 
@@ -897,9 +897,9 @@ The next two sections address plane convergence and the centered projection boun
 
 Suppose the first $k$ lengths at height $s$ are at least $c$ times the longest one. Let $P_s$ project onto their span. For every $s\le r\le Hs$, [the rotation estimate](P21481/SectionPlaneRotation.lean) gives
 
-$$
+```math
 \|P_s-P_r\|\le \frac{2HB^2}{c}\,\rho(s).
-$$
+```
 
 The proof [bounds each projection on the other plane’s orthogonal complement](P21481/PlaneCrossEstimate.lean) using the two section inclusions and [combines the bounds](P21481/ProjectionGapBound.lean). It does not require continuous choices of individual axes.
 
@@ -926,9 +926,9 @@ Here $a(t)$ is the diameter and $k$ is the minimum dimension. The estimate allow
 
 Let $A$ be a section divided by its diameter and let $K$ lie in a $k$-plane. For any admissible frame with outer radius $B$, the [axis estimate](P21481/AxisRatioDistance.lean) gives
 
-$$
+```math
 \frac{\ell_{k+1}}{\ell_1}\le 4B\,d_H(A,K).
-$$
+```
 
 Choose a [unit vector](P21481/TransverseAxis.lean) among the first $k+1$ principal directions whose image is perpendicular to the plane. Two points of the inner ball separated by that vector give a transverse segment. After normalization, [each endpoint](P21481/NormalDistanceBound.lean) lies within $d_H(A,K)$ of the plane. The [outer diameter bound](P21481/AxisOuterDiameter.lean) converts this to the displayed estimate.
 
@@ -1063,7 +1063,7 @@ The slice contains zero. Its diameter therefore controls the norm of this combin
 
 ## The dual cylinder
 
-Assume the normalized potential satisfies the pinching and splitting hypotheses of the short-plane lemma, with $2\le k<d$. Let $V$ be the limiting long plane, $F=V^\perp$ and $D=\mathrm{dom}\,U^*$. The [cylinder identity](P21481/DualCylinder.lean) gives
+Assume the normalized potential satisfies the pinching and splitting hypotheses of the short-plane lemma, with $2\le k<d$. Let $V$ be the limiting long plane, $F=V^\perp$ and $D=\mathrm{dom} U^*$. The [cylinder identity](P21481/DualCylinder.lean) gives
 
 $$
 J=\overline{P_F D}=\overline D\cap F,\qquad
@@ -1115,7 +1115,7 @@ $$
 H(x+z)=H(x)+H(z)=c\lVert x\rVert^{1+1/k}+h_J(z).
 $$
 
-**How the lower bound works.** Put $D=\mathrm{dom}\,H^*$ and $G(p)=\sup_{y\in V}(\langle y,p\rangle-H(y))$. [Power growth](P21481/FiniteConjugatePower.lean) makes $G$ finite everywhere.
+**How the lower bound works.** Put $D=\mathrm{dom} H^*$ and $G(p)=\sup_{y\in V}(\langle y,p\rangle-H(y))$. [Power growth](P21481/FiniteConjugatePower.lean) makes $G$ finite everywhere.
 
 1. [Density](P21481/SlopesDenseCarrier.lean). Some positive sublevel of the conjugate has positive volume, hence interior. Enlarge it to contain any prescribed point of $D$. Interior points are attained slopes. Every open ball in the interior has positive volume, so it meets the slopes attained on $V$.
 2. [Restricted conjugacy](P21481/CarrierConjugate.lean). For a slope $p$ attained on $V$, one has $\langle y,p\rangle-H(y)\le G(p)$ for all $y$. Continuity of the finite convex function $G$ extends this to $\overline D$.
@@ -1144,7 +1144,7 @@ Use Euclidean volume and the probability measure on the unit sphere. Let $k=\dim
 
 **Compute one mass in two ways.** Take the punctured unit ball in $V$, viewed as a subset of the ambient space.
 
-* By the projected equation, its mass is $D m_{d,k}$. The [removed point has zero mass](P21481/ProjectedPuncturedMass.lean). [Polar integration](P21481/ProjectedBallMoment.lean) gives $m_{d,k}=\int\lVert P_V\theta\rVert^{-1}\,d\sigma(\theta)$, since a ray stays in the projected unit ball for that length. The kernel directions have zero spherical measure.
+* By the projected equation, its mass is $D m_{d,k}$. The [removed point has zero mass](P21481/ProjectedPuncturedMass.lean). [Polar integration](P21481/ProjectedBallMoment.lean) gives $m_{d,k}=\int\lVert P_V\theta\rVert^{-1} d\sigma(\theta)$, since a ray stays in the projected unit ball for that length. The kernel directions have zero spherical measure.
 * By [additive splitting](P21481/CylinderExactSplit.lean), the [slope image factors](P21481/SplitSlopeImage.lean). Its short factor is [exactly $J$](P21481/BaseSupportSlopes.lean). The [long factor](P21481/PowerSlopeMass.lean) has volume $\omega_k(c(1+1/k))^k$. The [orthogonal product](P21481/OrthogonalRectangleVolume.lean) preserves Euclidean volume, so there is no additional Haar normalization constant.
 
 [Equating the masses](P21481/CylinderCoefficient.lean) gives
@@ -1173,15 +1173,15 @@ The [conjugacy argument](#two-scales-from-round-sections) supplies this law in t
 
 ## Compactness for split solutions
 
-Assume the normalized measure bounds with error $1/2$, John frames for the sections $K_t$, and axis splitting with $k\ge 2$. Write $a(t)=\operatorname{diam} K_t$ and let $D_t$ be the absolute determinant of the frame map. We prove
+Assume the normalized measure bounds with error $1/2$, John frames for the sections $K_t$, and axis splitting with $k\ge 2$. Write $a(t)=\mathrm{diam} K_t$ and let $D_t$ be the absolute determinant of the frame map. We prove
 
-$$
+```math
 b\,a(t)^k\le D_t\le A\,t/a(t)
-$$
+```
 
 for all sufficiently large $t$, with $b,A>0$ independent of height.
 
-* **Lower bound.** The first $k$ axes each have length at least $c\,a(t)$. Nesting with $K_1$ bounds each remaining length away from zero. [Multiply the axis lengths.](P21481/SplitVolumeLower.lean)
+* **Lower bound.** The first $k$ axes each have length at least $c a(t)$. Nesting with $K_1$ bounds each remaining length away from zero. [Multiply the axis lengths.](P21481/SplitVolumeLower.lean)
 * **Upper bound.** Rotate the input of the normalized adjoint to align the long directions with a fixed plane. The preimage of the unit ball lies in the cylinder over that plane’s unit ball. Its radial mass is finite for $k\ge 2$. This [uniform angular moment estimate](P21481/LongMomentUpper.lean) and the normalized mass comparison give the [diameter estimate](P21481/SplitDiameterPowerUpper.lean).
 
 For a slope $y$ at $z$, put $r=\lVert z\rVert\lVert y\rVert$. Then $u(z)\le r$ and $0,y\in K_r$. For large $r$ we obtain $r^k\le C\lVert z\rVert^{k+1}$. At $z=t^{k/(k+1)}x$ this [bounds the quotient](P21481/PowerDiameterBound.lean) by a constant depending on $x$. Bounded $r$ is immediate as $t\to\infty$.
@@ -1190,12 +1190,12 @@ Thus [every sequence of heights tending to infinity has a locally uniformly conv
 
 ## Round sections at infinity
 
-For the exact normalized equation, take a split solution with $k\ge 2$ and limiting long plane $V$. Write $a(t)=\operatorname{diam} K_t$. The [section limit theorem](P21481/SplitChartLimit.lean) proves the first displayed limit in the paper’s subsection *The limiting profile*.
+For the exact normalized equation, take a split solution with $k\ge 2$ and limiting long plane $V$. Write $a(t)=\mathrm{diam} K_t$. The [section limit theorem](P21481/SplitChartLimit.lean) proves the first displayed limit in the paper’s subsection *The limiting profile*.
 
-$$
+```math
 a(t)^{-1} K_{tv}\longrightarrow
 \left\{y\in V:\lVert y\rVert\le \tfrac12 v^{1/(k+1)}\right\}.
-$$
+```
 
 The statement covers every sequence of positive heights tending to infinity. Convergence is in the Hausdorff metric, locally uniform for $v>0$.
 
@@ -1209,21 +1209,21 @@ We now pass from the limiting sections to the potential.
 
 [Theorem in Lean](P21481/CylinderCorollary.lean) · [Long profile](P21481/SplitLongProfiles.lean) · [Exact coefficient](#the-two-scale-coefficient)
 
-**Scope.** Start with the exact equation with density $D>0$ for Euclidean volume. Normalize by dividing the potential by $D^{1/d}$. Suppose the normalized sections have John frames satisfying [axis splitting](P21481/IterateSplitting.lean) with $2\le k<d$. The theorem produces the limiting long plane $V$, the compact convex body $J$ with nonempty interior in $V^\perp$, the identity $\overline{\operatorname{dom}U^*}=V+J$, and the locally uniform limit
+**Scope.** Start with the exact equation with density $D>0$ for Euclidean volume. Normalize by dividing the potential by $D^{1/d}$. Suppose the normalized sections have John frames satisfying [axis splitting](P21481/IterateSplitting.lean) with $2\le k<d$. The theorem produces the limiting long plane $V$, the compact convex body $J$ with nonempty interior in $V^\perp$, the identity $\overline{\mathrm{dom} U^*}=V+J$, and the locally uniform limit
 
-$$
+```math
 \frac{U(t^{k/(k+1)}x+tz)}t\longrightarrow
-\frac{1}{1+1/k}\left(\frac{D m_{d,k}}{\omega_k\,\operatorname{vol}_{d-k}(J)}\right)^{1/k}
+\frac{1}{1+1/k}\left(\frac{D m_{d,k}}{\omega_k\,\mathrm{vol}_{d-k}(J)}\right)^{1/k}
 \lVert x\rVert^{1+1/k}+h_J(z).
-$$
+```
 
 Here $x\in V$ and $z\in V^\perp$. Lean uses the ambient coordinate $x+z$ via [orthogonal projection](P21481/CylinderPotential.lean). The proof uses the literature inputs for [round sections](#round-sections-at-infinity) and Alexandrov weak continuity. The [classification argument](#the-liouville-branch-and-the-cylinder) below identifies the plane intrinsically.
 
 **Passing through the supremum.** Work first with the normalized potential $u$. Along a subsequence take a two-scale limit $H$ and a [limit](P21481/DiameterScaleSubseq.lean) $q$ of $a(t)t^{k/(k+1)}/t$. For each $x\in V$, [convex conjugacy](P21481/ChartConjugateLimit.lean) and the [support of a ball](P21481/PlaneBallGain.lean) give
 
-$$
+```math
 H(x)=\sup_{v>0}\left\{\tfrac12 q\,v^{1/(k+1)}\lVert x\rVert-v\right\}.
-$$
+```
 
 The lower bound uses [each fixed section](P21481/ChartSupportBounds.lean). For the upper bound choose a slope $y$ at $w=t^{k/(k+1)}x$. Its [contact height](P21481/SlopeContactHeight.lean) satisfies $0\le \langle y,w\rangle-u(w)\le u(2w)$. After division by $t$ these heights stay bounded. Take a convergent subsequence and test any fixed height just above its limit. This also covers a limiting contact height of zero.
 
@@ -1323,9 +1323,9 @@ $$
 
 For the normalized even solution with boundary height $H$, let $K_h$ be the closed section at height $h$ and $S$ its strict sublevel in the open domain. The [product theorem](P21481/FastSectionProduct.lean) gives explicit constants for
 
-$$
+```math
 c_d h^d\le |K_h|\,\mathcal U(K_h)\le C_d h^d,\qquad 0<h\le H.
-$$
+```
 
 **Which points contribute?** [Convexity along rays](P21481/StrictSectionClosure.lean) gives $\overline S=K_h$, including at $h=H$. The boundary of $S$ has zero volume and zero singular mass. We apply the equation only on $S$ and its half-dilate, so no boundary subgradient measure enters.
 
@@ -1336,7 +1336,7 @@ TB_{1/(4d)}\subseteq\partial u(S),\qquad
 \partial u(\tfrac12 S)\subseteq TB_2.
 $$
 
-The [determinant product and radial scaling](P21481/PairedSetVolume.lean) give $|\det L|\,|\det T|=h^d$ and $\mathcal U(\tfrac12 S)=\mathcal U(S)/2$. [Multiplication](P21481/SymmetricSectionProduct.lean) gives the lower constant $|B_1|\,|B_{1/(4d)}|$ and the upper constant $2|B_{2d}|\,|B_2|$.
+The [determinant product and radial scaling](P21481/PairedSetVolume.lean) give $|\det L| |\det T|=h^d$ and $\mathcal U(\tfrac12 S)=\mathcal U(S)/2$. [Multiplication](P21481/SymmetricSectionProduct.lean) gives the lower constant $|B_1| |B_{1/(4d)}|$ and the upper constant $2|B_{2d}| |B_2|$.
 
 ## Uniform section contraction
 
@@ -1461,9 +1461,9 @@ The Green identity in the planar argument compares two smoothing scales. The Lea
 
 The [weighted convolution estimate](P21481/PlaneKernelWeighted.lean) gives the spatial decay missing from the uniform bound. For widths $0<r\le L$, the error is at most
 
-$$
+```math
 808\,\frac{Lr}{(L+|p|)^3}.
-$$
+```
 
 The proof splits translations at $(L+|p|)/2$. [Small translations](P21481/PlaneKernelNear.lean) use a local derivative bound. For [large translations](P21481/PlaneKernelFar.lean) one kernel is small while the other has mass one. [Integration](P21481/PlaneKernelIntegrate.lean) then uses the first absolute moment. The same argument works for the [logarithmic width derivative](P21481/PlaneKernelHeight.lean).
 
@@ -1476,9 +1476,9 @@ With $L=2\sqrt{cy}$, write $K=\Phi_P-\Phi_1$. The [differentiation under the int
 
 Write $f=\mathsf P_L$ and let $E(p)$ denote the derivative of $f*\mathsf P_r-f$ for $0<r\le L$. The [derivative estimate](P21481/PlaneKernelDerivativeError.lean) is
 
-$$
+```math
 |E(p)|\le 4848\,\frac{Lr}{(L+|p|)^4}.
-$$
+```
 
 The proof estimates the two summands of $(L+|p|)|E(p)|$ separately.
 
@@ -1491,9 +1491,9 @@ The [paired derivative](P21481/PlanePhiUpperDP.lean) therefore decays to fourth 
 
 Let $H$ be the partial Legendre transform in the horizontal variable. With $B(p,y)=(H(p,y)+H(p,-y))/2-H(p,0)$ and $K=\Phi_P-\Phi_1$, define
 
-$$
+```math
 G(y)=\int_{\mathbb R}(K B_y-K_y B)(p,y)\,dp .
-$$
+```
 
 [Both limits of $G$ are zero](P21481/PlaneFluxLimits.lean). This step takes vertical differentiability, continuity of $H_y$ at zero, measurability of the horizontal slices and the [growth estimate](P21481/PlaneAverageBound.lean) for $H_y$ as hypotheses. It uses exponent $1/2$ in the growth estimate, with the height scaled by $2\sqrt c$.
 
@@ -1506,9 +1506,9 @@ $$
 
 [Green cancellation under explicit inputs](P21481/PlaneGreenOfEquation.lean) uses the vertical equation $B_{yy}=-c Q_p$. In the paper, $Q$ is the average of the two inverse hyperbolic sine terms and $F=Q-B_p/y$. With $K=\Phi_P-\Phi_1$, the [divergence calculation](P21481/PlaneDivergence.lean) gives
 
-$$
+```math
 \partial_y(KB_y-K_yB)+c\,\partial_p(KQ-K_p B/y)=cK_p F .
-$$
+```
 
 The [homogeneous equation for the test function](P21481/PlaneTestPartials.lean) cancels the terms containing $B$ without differentiating $B_p$ a second time. This matters because the boundary trace in $B$ need not have a classical second derivative.
 
@@ -1526,9 +1526,9 @@ Fix a height $y$. To exchange the horizontal position $x$ for the slope $p$, sol
 * **Uniqueness and continuity.** [Strict increase](P21481/PlaneHorizontalStrict.lean) gives uniqueness. [Trapping the inverse between nearby points](P21481/PlaneInverseContinuous.lean) gives joint continuity even at $y=0$.
 * **Differentiation.** The [envelope identities](P21481/PlaneEnvelope.lean) for $H(p,y)=pT(p,y)-U(T(p,y),y)$ give $H_p=T$ and $H_y=-U_y(T,y)$. Away from the axis the [inverse derivatives](P21481/PlaneInverse.lean) and [Schur complement](P21481/PlaneSchur.lean) yield
 
-$$
-H_{yy}=-\frac{\det D^2 U}{U_{xx}}=-c\,\partial_p\operatorname{arsinh}\left(\frac{T}{|y|}\right).
-$$
+```math
+H_{yy}=-\frac{\det D^2 U}{U_{xx}}=-c\,\partial_p\mathrm{arsinh}\left(\frac{T}{|y|}\right).
+```
 
 [Averaging the equation](P21481/PlaneTransformedEquation.lean) at opposite heights gives the equation used in the [strip calculation](#the-green-identity-on-a-strip).
 
@@ -1552,16 +1552,16 @@ The difficulty at $y=0$ is the difference quotient $(T(p,y)-T(p,0))/y$ in the no
 
 For $0<s\le L$, bound $|T(q,0)|$ by $N$ for $|q|\le 2L$ and $|U_y(T(q,t),t)|$ by $M$ for $|q|\le 2L$, $|t|\le s^2$. The [pointwise comparison](P21481/PlaneSecantBound.lean) and [integration of the shifted trace](P21481/PlaneShiftFTC.lean) give
 
-$$
+```math
 \int_{-L}^L |T(p,\pm y)-T(p,0)|\,dp \le 4\sqrt y\,(N+LM).
-$$
+```
 
 The [Lipschitz estimate for inverse hyperbolic sine](P21481/PlaneNearError.lean) then yields the [integrated approximation](P21481/PlaneNearL1.lean)
 
-$$
-\int_{-L}^L |F(p,y)-\operatorname{arsinh}(T(p,0)/y)|\,dp
+```math
+\int_{-L}^L |F(p,y)-\mathrm{arsinh}(T(p,0)/y)|\,dp
 \le \frac{8(N+LM)}{\sqrt y}.
-$$
+```
 
 For fixed $L$, compactness supplies uniform $M,N$ up to height $L^2$. A [square root bound](P21481/PlaneArsinhRoot.lean) controls the remaining term. Since the [kernel derivative is uniformly bounded](P21481/PlanePhiUniformDP.lean), [absolute integrability of the paired source](P21481/PlaneSourceNear.lean) follows on $(0,L^2]\times[-L,L]$ in $(y,p)$ coordinates. The constants depend on $L$. The next section tracks this dependence. For the horizontal tails, we have [fourth-order decay](P21481/PlanePhiSmallDecay.lean) of the kernel derivative when $\sqrt{4cy}\le r$.
 
@@ -1624,9 +1624,9 @@ Write $B$ for the unit ball and $\mu$ for Haar measure. For the exact planar equ
 
 For a strictly convex solution, [interior regularity](P21481/StrictInteriorTwo.lean) supplies $C^2$ regularity on that ball. This is the explicit literature input. The [Jacobian argument](P21481/HessianAbsDetOfDensity.lean) then gives the [pointwise formula](P21481/PlaneInteriorDet.lean)
 
-$$
+```math
 \left|\det D^2 U(z)\right|=\frac{D}{2\mu(B)\,\|z\|}.
-$$
+```
 
 The absolute value matters. Convexity recovers the sign and strict positivity in the longitudinal direction as follows.
 
@@ -1640,26 +1640,26 @@ The absolute value matters. Convexity recovers the sign and strict positivity in
 
 $$
 F(p,y)=\frac12\sum_{\sigma=\pm1}\left[
-\operatorname{arsinh}\frac{T(p,\sigma y)}{y}
+\mathrm{arsinh}\frac{T(p,\sigma y)}{y}
 -\frac{T(p,\sigma y)-T(p,0)}{y}\right].
 $$
 
 The [kernel](P21481/PlaneKernel.lean) takes the square of the scale as its first argument. Thus [the convolution](P21481/PlanePhi.lean) uses $4cy$ and $P^2$. The [conclusion](P21481/PlaneChartGreen.lean) gives absolute integrability of the paired source and
 
-$$
+```math
 \int_0^\infty\!\int_{\mathbb R}\partial_p(\Phi_P-\Phi_1)\,F\,dp\,dy=0.
-$$
+```
 
 The [Green reduction](P21481/PlaneGreenReduction.lean) uses the same limiting line for the growth bounds and the integration argument.
 
 ## Where the logarithm enters
 
-In the low part of the Green integral one wants to replace the nonlinear flux by $\operatorname{arsinh}(q/y)$ with $q=h'(p)$. For every real $q$ and $Y>0$, [the height integral](P21481/PlaneArsinhIntegral.lean) is absolutely convergent and equals
+In the low part of the Green integral one wants to replace the nonlinear flux by $\mathrm{arsinh}(q/y)$ with $q=h'(p)$. For every real $q$ and $Y>0$, [the height integral](P21481/PlaneArsinhIntegral.lean) is absolutely convergent and equals
 
-$$
-\int_0^Y\operatorname{arsinh}(q/y)\,dy
-=Y\operatorname{arsinh}(q/Y)+q\operatorname{arsinh}(Y/|q|).
-$$
+```math
+\int_0^Y\mathrm{arsinh}(q/y)\,dy
+=Y\mathrm{arsinh}(q/Y)+q\mathrm{arsinh}(Y/|q|).
+```
 
 At $q=0$ the value is zero. The [primitive](P21481/PlaneHeightPrimitive.lean) extends [continuously to height zero](P21481/PlaneHeightEndpoint.lean). Subtracting $q\log(Y/|q|)$ leaves an error bounded in absolute value by
 
@@ -1672,18 +1672,18 @@ The following argument integrates these estimates against the kernel derivative.
 
 The goal is to extract a logarithm whose argument is independent of the horizontal coordinate. For a measurable function $q$ write
 
-$$
+```math
 A(P)=-\int_{\mathbb R}\mathsf P_P'(p)q(p)\,dp,\qquad B=P A(P),\qquad t=1+|p|/P.
-$$
+```
 
 Suppose $P>0$, $0<B\le Y$ and $|q(p)|/B\le C t^{3/2}$ with $C\ge1$. The [model estimate](P21481/PlaneLowModel.lean) proves absolute integrability and
 
-$$
+```math
 \left|-\int_0^Y\!\int_{\mathbb R}\mathsf P_P'(p)
-\operatorname{arsinh}(q(p)/y)\,dp\,dy
+\mathrm{arsinh}(q(p)/y)\,dp\,dy
 -A(P)\log(Y/B)\right|
 \le 96(1+C(C+8))A(P).
-$$
+```
 
 The bound has no extra logarithmic factor. Three steps explain why.
 
@@ -1703,11 +1703,11 @@ The [pointwise error](P21481/PlaneLowPoint.lean) is bounded by a product of $y^{
 
 [The low-height theorem](P21481/PlaneNearFluxBalance.lean) uses the actual averaged flux $F$ and the convolved kernel of the Green identity. Write $H$ for the splitting height, $q(p)=T(p,0)$ and $A=A(P)$. The conclusion is absolute integrability and
 
-$$
+```math
 \left|-\int_0^H\!\int_{\mathbb R}\partial_p\Phi_P\, F\,dp\,dy
 -A\log\frac{H}{PA}\right|
 \le \big(96(1+C(C+8))+44939136C\big)A.
-$$
+```
 
 Here $c,P,A>0$, $C\ge1$, $PA\le H$, $\sqrt H\le P$ and $2\sqrt{cH}\le P$. In addition to the partial Legendre coordinates, the proof needs two estimates.
 
@@ -1744,9 +1744,9 @@ $$
 
 The [inverse is strictly increasing](P21481/PlaneAxisIntegrable.lean) because it is monotone and applying the horizontal derivative recovers $p$. The quadratic bound on $T$ makes the defining integral for $A(P)$ absolutely convergent. [Reflecting the integration variable](P21481/PlaneMomentPair.lean) gives
 
-$$
+```math
 2A(P)=\int_{\mathbb R}-\mathsf P_P'(p)\big(q(p)-q(-p)\big)\,dp.
-$$
+```
 
 The integrand is nonnegative everywhere. Restrict to $[P,2P]$, where [the kernel derivative](P21481/PlaneKernelBandLower.lean) satisfies $-\mathsf P_P'(p)\ge 1/(162P^2)$. Monotonicity bounds the other factor below by $q(P)-q(-P)$. No symmetry of the potential is needed.
 
@@ -1767,18 +1767,18 @@ The other part of the balance involves the integral above the splitting height. 
 
 For $q(p)=T(p,0)$ define the [smoothed moment](P21481/PlaneSmoothedMoment.lean) by
 
-$$
+```math
 A_P(y)=-\int_{\mathbb R}\partial_p\Phi_P(p,y)\,q(p)\,dp,
 \qquad s=2\sqrt{cy}.
-$$
+```
 
 The [two-scale theorem](P21481/PlaneMomentScales.lean) uses the monotonicity, continuity and [two ray estimates](P21481/PlaneAxisRays.lean) of the inverse slope. For sufficiently large $P$ and $s\le P$ it gives
 
-$$
+```math
 |A_P(y)-A(P)|\le K A(P)\,s/P.
-$$
+```
 
-For sufficiently large $s$ and every $0<r\le s$ it gives $|A_r(y)-A(s)|\le K A(s)\,r/s$. The same [kernel error estimate](P21481/PlaneMomentKernelError.lean) applies in both orders of the convolution.
+For sufficiently large $s$ and every $0<r\le s$ it gives $|A_r(y)-A(s)|\le K A(s) r/s$. The same [kernel error estimate](P21481/PlaneMomentKernelError.lean) applies in both orders of the convolution.
 
 For $s\ge P$ the [growth bound](P21481/PlaneMomentGrowth.lean) gives $A(s)\le K A(P)\sqrt{s/P}$. Applying the comparison at $r=P$ and $r=1$ yields [the tail estimate](P21481/PlaneMomentTail.lean)
 
@@ -1792,19 +1792,19 @@ The right side decays like $y^{-1/4}$ for fixed $P$.
 
 Put $H=P\sqrt P$ and $b=P^2/(4c)$, with $c>0$ fixed. Denote the [low-height contribution](#the-low-height-term-from-the-profile) by $N(P)$. The [middle interval](P21481/PlaneMiddleIntegral.lean) and [tail](P21481/PlaneTailIntegral.lean) satisfy
 
-$$
+```math
 \int_0^b |A_P(y)-A(P)|\,\frac{dy}{y}
 +\int_b^\infty |A_P(y)-A_1(y)|\,\frac{dy}{y}
 \lesssim A(P).
-$$
+```
 
 After division by $y$, the respective bounds are proportional to $y^{-1/2}$ near zero and $y^{-5/4}$ at infinity. [Integrating the constant moment](P21481/PlaneLogInterval.lean) over $(H,b]$ and adding $N(P)$ now gives the [combined estimate](P21481/PlaneCombinedHeight.lean)
 
-$$
+```math
 N(P)+\int_H^b A_P(y)\,\frac{dy}{y}
 +\int_b^\infty (A_P(y)-A_1(y))\,\frac{dy}{y}
 =A(P)\log\frac{P}{A(P)}+O(A(P)).
-$$
+```
 
 The [logarithm calculation](P21481/PlaneHeightSum.lean) absorbs the fixed factor $4c$ in the error.
 
@@ -1812,10 +1812,10 @@ The [logarithm calculation](P21481/PlaneHeightSum.lean) absorbs the fixed factor
 
 For fixed $c>0$, write $b_R=R^2/(4c)$ and $s=\sqrt{4cy}$. The [fixed-scale theorem](P21481/PlaneFixedBalance.lean) gives, for sufficiently large $P$,
 
-$$
+```math
 \left|\int_1^{b_P} A_1(y)\,\frac{dy}{y}
 -2\int_1^P A(s)\,\frac{ds}{s}\right|\le K.
-$$
+```
 
 The constant may depend on the profile and $c$. To see why it is independent of $P$, fix a sufficiently large $R$ with $b_R\ge1$. For $y\ge b_R$ the [pointwise error](P21481/PlaneFixedPoint.lean) is at most $D A(R)(b_R/y)^{1/4}$. Its [absolute integral](P21481/PlaneFixedIntegral.lean) against $dy/y$ is at most $4D A(R)$. The [change of variables](P21481/PlaneFixedChange.lean) takes $b_R,b_P$ to $R,P$ exactly. The two [compact integrals](P21481/PlaneFixedCompact.lean) starting at one are constants.
 
@@ -1826,7 +1826,7 @@ The constant may depend on the profile and $c$. To see why it is independent of 
 The [scalar estimate](P21481/PlaneFluxRemainder.lean)
 
 $$
-|\operatorname{arsinh} x-x|\le |x|^{3/2}
+|\mathrm{arsinh} x-x|\le |x|^{3/2}
 $$
 
 applies separately at $y$ and $-y$. Subtracting $T(p,0)/y$ from the flux cancels the remaining linear terms. For a kernel derivative $k$ and a length $L>0$, suppose
@@ -1848,10 +1848,10 @@ $$
 
 For $y\ge P\sqrt P$ and $P\ge 1$ we have $L\le (1+2\sqrt c)y^{2/3}$. Thus the [horizontal integral estimate](P21481/PlaneHighSlice.lean) and [exponent calculation](P21481/PlaneHighCost.lean) give
 
-$$
+```math
 \int_{\mathbb R} |\partial_p\Phi_P(p,y)|\,|F(y,p)-T(p,0)/y|\,dp
 \lesssim L^{11/16}y^{-3/2}\lesssim y^{-25/24}.
-$$
+```
 
 The [product integral](P21481/PlaneHighIntegral.lean) converges absolutely. The [profile theorem](P21481/PlaneHighProfile.lean) bounds it by a single constant for every $P\ge 1$ under the planar growth and coordinate hypotheses. It therefore covers both nonlinear errors above their respective splitting heights. The pairing is given below.
 
@@ -1865,7 +1865,7 @@ Write $G_P(y,p)=\partial_p\Phi_P(p,y)F(y,p)$. The [Green difference](P21481/Plan
 
 The [entire-solution theorem](P21481/PlaneEntireLogBalance.lean) starts with a two-dimensional nonradial entire potential with exact singular radial measure and the explicit phase 1 literature hypotheses. It applies [the planar Green theorem](P21481/PlaneGreen.lean) in each orthonormal frame aligned with the limiting line.
 
-To see the cancellation, let $g_P(y)=\int_{\mathbb R} G_P(y,p)\,dp$ and $a_P(y)=A_P(y)/y$. Since the moment includes a minus sign, the high-height error is $g_P+a_P$. Its [absolute integral is bounded](P21481/PlaneFluxFubini.lean) using [the linear term](P21481/PlaneLinearSlice.lean). Write $E_P=\int_H^\infty (g_P+a_P)$ and $E_1=\int_1^\infty (g_1+a_1)$.
+To see the cancellation, let $g_P(y)=\int_{\mathbb R} G_P(y,p) dp$ and $a_P(y)=A_P(y)/y$. Since the moment includes a minus sign, the high-height error is $g_P+a_P$. Its [absolute integral is bounded](P21481/PlaneFluxFubini.lean) using [the linear term](P21481/PlaneLinearSlice.lean). Write $E_P=\int_H^\infty (g_P+a_P)$ and $E_1=\int_1^\infty (g_1+a_1)$.
 
 The [Green difference integrates to zero](P21481/PlaneRowFubini.lean). [Splitting at the common height](P21481/PlaneCutGreen.lean) $b=P^2/(4c)$ gives the exact identity
 
@@ -1886,9 +1886,9 @@ This is an intermediate equation in the proof of the planar theorem. The moment 
 
 Put $q(P)=T(P,0)$ and suppose $P\le Bq(P)\log P$ for all sufficiently large $P$. The [moment lower bound](P21481/PlaneMomentFloor.lean) gives $A(P)\log P\ge c>0$. By [continuity of the moment](P21481/PlaneMomentContinuous.lean), the [primitive](P21481/PlaneLogPrimitive.lean)
 
-$$
+```math
 J(t)=\int_1^{e^t} A(s)\,\frac{ds}{s}
-$$
+```
 
 has derivative $a(t)=A(e^t)$ for $t>0$. The lower bound gives [divergence of the primitive](P21481/PlaneOdeDivergence.lean) by comparison with $c\log t$.
 
@@ -1902,12 +1902,12 @@ Adding and subtracting $K(1+\log t)/t$ makes $\log J(t)-2\log t$ [monotone in op
 
 ### The axial lower bound from sections
 
-Write $K_t=\{f^*\le t\}$ and $q(P)=T(P,0)$. For a nonradial entire solution in the plane the [splitting estimate](P21481/PlaneLogDiameter.lean), with [density normalization](P21481/PlaneEntireDiameter.lean), gives $\operatorname{diam}(K_t)^2\le Ct\log t$ for large $t$.
+Write $K_t=\{f^*\le t\}$ and $q(P)=T(P,0)$. For a nonradial entire solution in the plane the [splitting estimate](P21481/PlaneLogDiameter.lean), with [density normalization](P21481/PlaneEntireDiameter.lean), gives $\mathrm{diam}(K_t)^2\le Ct\log t$ for large $t$.
 
 Use the particular height $t=Pq(P)$. At $x=q(P)e$ the gradient $z$ has axial component $P$. The support inequality gives $f^*(z)=\langle z,x\rangle-f(x)\le Pq(P)$. Since $0\in K_t$, [both points in the section](P21481/PlaneAxialSection.lean) give
 
 $$
-P^2\le\operatorname{diam}(K_t)^2\le C Pq(P)\log(Pq(P)).
+P^2\le\mathrm{diam}(K_t)^2\le C Pq(P)\log(Pq(P)).
 $$
 
 The ray exponent yields $\log q(P)\le 2\log P$ eventually. Cancelling $P$ proves the [required bound](P21481/PlaneDiameterFloor.lean) $P\le3Cq(P)\log P$. Thus the [entire moment theorem](P21481/PlaneEntireMomentLimit.lean) derives the positive finite limit from the planar equation with the same phase 1 literature hypotheses as the Green theorem.
@@ -1924,10 +1924,10 @@ $$
 
 The [two ray bounds](P21481/PlaneMomentDomination.lean) give $|q(Pu)/R|\le8(1+|u|)^2$ for all $u$ and all sufficiently large $R$. [Dilating the kernel](P21481/PlaneMomentDilation.lean) and applying [dominated convergence](P21481/PlaneMomentDct.lean) yields
 
-$$
+```math
 \frac{P}{R}A(P)\longrightarrow d
 =-\int_{\mathbb R}\mathsf{P}_1'(u)\frac u2\,du>0.
-$$
+```
 
 [Positivity](P21481/PlaneMomentPositiveModel.lean) suffices here. Dividing by $A(P)/\log R\to2b$ gives the [scalar normalization](P21481/PlaneScalarTransfer.lean) $M_U(R)\log R/R^2\to d/(2b)$. The [profile transfer](P21481/PlaneProfileTransfer.lean) multiplies this scalar limit by the locally uniform normalized profile. The [rank-one projection formula](P21481/PlaneLineProjection.lean) gives the claimed square of the inner product.
 
@@ -1943,7 +1943,7 @@ For the reverse bound, take $x=ae$ and $x=-ae$. On either ray, $F_t(sx)\to s^2$.
 
 The [planar result](P21481/PlaneEntireUnbounded.lean) holds for the orthogonal complement of every line, in particular for the one perpendicular to the limiting axis. Here is a proof independent of the estimate for transverse length.
 
-Write $d_t=\operatorname{diam} K_t$. A bounded projection would place every $K_t$ in a strip of fixed width, so the [cylinder estimate](P21481/CylinderSectionVolume.lean) would give $\mu(K_t)\le A d_t$. Slopes above the open ball of radius $t/d_t$ lie in $K_t$. The exact equation therefore gives the [lower bound](P21481/PlaneExactVolumeFloor.lean) $\mu(K_t)\ge Dt/d_t$ in the normalization of the radial measure. Together these estimates force $D\le A d_t^2/t$, [contradicting the diameter asymptotic](P21481/PlaneLogObstruction.lean).
+Write $d_t=\mathrm{diam} K_t$. A bounded projection would place every $K_t$ in a strip of fixed width, so the [cylinder estimate](P21481/CylinderSectionVolume.lean) would give $\mu(K_t)\le A d_t$. Slopes above the open ball of radius $t/d_t$ lie in $K_t$. The exact equation therefore gives the [lower bound](P21481/PlaneExactVolumeFloor.lean) $\mu(K_t)\ge Dt/d_t$ in the normalization of the radial measure. Together these estimates force $D\le A d_t^2/t$, [contradicting the diameter asymptotic](P21481/PlaneLogObstruction.lean).
 
 ### The logarithmic contribution to planar section volume
 
@@ -1978,10 +1978,10 @@ For radius one the limit map inverts $y\mapsto\|y\|^{d-1}y$. The [unit law](P214
 
 Write $m=Q(0)$ and let $R$ be the coefficient of the radial quantile limit. For every continuous compactly supported test $g$, the [rescaled target measure](P21481/MedianVagueLimit.lean) satisfies
 
-$$
+```math
 \frac{1}{a}\int g\left(\frac{y-m}{a^{1/d}}\right)\,dP(y)
 \longrightarrow \frac{1}{R^d\omega_d}\int g\,d\mu .
-$$
+```
 
 Choose $s$ so that the support of $g$ lies strictly inside the ball of radius $Rs$. The radial component of the quantile is [monotone along each ray](P21481/MedianRayMonotone.lean). Testing on the sphere of radius $as^d$ therefore [localizes all contributing ranks](P21481/MedianPullback.lean) inside that sphere. [Rescaling the rank integral](P21481/MedianLocalRankTest.lean) reduces the limit to [integration on a fixed ball](P21481/MedianDilatedTest.lean). Its volume cancels the auxiliary scale $s$.
 
@@ -1989,10 +1989,10 @@ Choose $s$ so that the support of $g$ lies strictly inside the ball of radius $R
 
 The [converse direction of the tangent theorem](P21481/MedianTangentConverse.lean) starts with the radial quantile limit of coefficient $R=(b\omega_d)^{-1/d}$. It gives $m\in X$ and, for every compactly supported $f\in L^1(\mu)$,
 
-$$
+```math
 \int \left(p(m+sx)-b\,\mathbf{1}_X(m+sx)\right) f(x)\,d\mu(x)\longrightarrow 0,
 \qquad s=a^{1/d}.
-$$
+```
 
 The [change of variables](P21481/MedianDensityChange.lean) converts the observation measure limit to the density pairing for continuous tests. The [local density bound](P21481/MedianLocalBound.lean) supplies a single constant on a fixed neighborhood of the median. For each compact support the rescaled points eventually enter this neighborhood. This order of quantifiers makes the [approximation error](P21481/MedianPairError.lean) uniform even as the support of the continuous approximant changes. The [extension to integrable tests](P21481/MedianWeakTests.lean) and [support indicator](P21481/MedianDensityTests.lean) give the stated limit.
 
@@ -2024,9 +2024,9 @@ $$
 
 For a compact rank set $A$, write $E_s=\partial u_s(A)$. The [slope transformation](P21481/MedianSlopePreimage.lean) gives $m+sE_s=\partial u(aA)$. For sufficiently small $s$, [compactness](P21481/MedianCompactImage.lean) and [change of variables](P21481/MedianScaledIntegral.lean) give the [exact transport identity](P21481/MedianScaledTransport.lean)
 
-$$
+```math
 \int_{E_s}p(m+sy)\,dy=\frac{P(\partial u(aA))}{s^d}=\frac{\nu(aA)}{a}=\nu(A),
-$$
+```
 
 where $\nu$ is the singular radial measure. This argument does not require an interior median.
 

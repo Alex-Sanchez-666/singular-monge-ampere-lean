@@ -101,13 +101,13 @@ For $0<s<1/8$, put $A_s=(0,1/2)\times sB^{d-1}$. Its [half-sized copy](P21481/Th
 
 The smaller cylinder stays away from the singularity. On the original cylinder, restricting to $s<t<1/2$ gives the extra factor
 
-$$
+```math
 \int_s^{1/2} t^{1-d}\,dt =
 \begin{cases}
 \log(1/(2s)), & d=2,\\
 (s^{2-d}-2^{d-2})/(d-2), & d>2.
 \end{cases}
-$$
+```
 
 The [integral computation](P21481/ThinAxial.lean) gives at least logarithmic divergence in every dimension. [Cancelling the transverse volume](P21481/ThinRatio.lean) proves the [example in orthogonal coordinates](P21481/ThinExample.lean). For each fixed $M\ge0$, the original mass eventually exceeds $M$ times the mass of the half-sized copy.
 
@@ -115,9 +115,9 @@ The [integral computation](P21481/ThinAxial.lean) gives at least logarithmic div
 
 Why does a small upper bound on the mass of a section fail to control its normalized mass? Write $A(x)=Lx+b$ and $J=|\det L|$. For $\tilde w=J^{2/d} w\circ A^{-1}$ the [change of variables](P21481/CutNormalization.lean) gives
 
-$$
+```math
 \mathrm{MA}_{\tilde w}(AS)=J\,\mathrm{MA}_w(S).
-$$
+```
 
 The slope map is $J^{2/d}L^{-T}$, whose absolute determinant is $J$. This works for singular measures too. If $|AS|=1$, the normalized mass is the average mass per unit volume on $S$.
 

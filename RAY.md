@@ -9,7 +9,7 @@ Choose a vertical unit vector $e$ and put $b=\langle e,y\rangle$. In Lean, $a=d-
 | Assertion | How it appears in Lean |
 |---|---|
 | The support is cut out by the gradient norm. | [rayH_deriv and rayF_deriv](P21481/RayJacobian.lean#L14) identify the gradient and its derivative. [rayDomain](P21481/RayDomain.lean#L8) requires $b>0$ and $\lVert\nabla H\rVert<1$. |
-| The density has the stated determinant factor. | [inverseDensity](P21481/RadialImageChange.lean#L13) uses the absolute determinant and $c_d=(d\,\mu(B))^{-1}$. [ray_density_formula](P21481/RayDensity.lean#L14) removes the absolute value by positivity using [rayJ_det](P21481/RayDeterminant.lean#L27). |
+| The density has the stated determinant factor. | [inverseDensity](P21481/RadialImageChange.lean#L13) uses the absolute determinant and $c_d=(d \mu(B))^{-1}$. [ray_density_formula](P21481/RayDensity.lean#L14) removes the absolute value by positivity using [rayJ_det](P21481/RayDeterminant.lean#L27). |
 | The density is smooth and uniformly bounded above and below by positive constants. | [Smoothness](P21481/RayDensitySmooth.lean) and [bounds](P21481/RayDensityBounds.lean) hold on the whole positive half-space. |
 | The support is open, bounded and strictly convex. | [ray_realization](P21481/RayRealization.lean#L17) includes strict convexity of its closure. [rayDomain_frontier](P21481/RayFrontier.lean) places zero on the boundary. |
 | The law is a probability and the median is zero. | Unfold [RealizedTransport](P21481/InverseConstruction.lean#L18). The density is restricted to the support by its indicator. The statement includes both the singleton slope at zero and the value of the gradient. |

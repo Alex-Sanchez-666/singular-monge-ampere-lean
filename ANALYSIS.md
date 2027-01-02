@@ -42,9 +42,9 @@ The limiting subspace is a line. Choose $x$ along that line and $y$ perpendicula
 
 **[Planar Green identity](Claims.md#the-planar-green-identity).** For every $P>1$, the difference of the two kernel derivatives pairs to zero with the nonlinear remainder $F$.
 
-$$
+```math
 \int_0^\infty\!\int_{\mathbb R}(\Phi_P'-\Phi_1')F\,dp\,dy=0.
-$$
+```
 
 ### Where does the logarithm come from?
 
@@ -60,11 +60,11 @@ The two logarithms add, so $H$ drops out. The [combined estimate](Claims.md#addi
 
 ### Why does the balance contain a factor of two?
 
-The reference kernel has parameter one. To subtract its contribution, set $s=2\sqrt{cy}$. Then $dy/y=2\,ds/s$. The [fixed-scale estimate](Claims.md#subtracting-the-reference-kernel) shows that this substitution costs only a bounded error. After subtraction the [moment calculation](P21481/PlaneMomentBalance.lean) gives
+The reference kernel has parameter one. To subtract its contribution, set $s=2\sqrt{cy}$. Then $dy/y=2 ds/s$. The [fixed-scale estimate](Claims.md#subtracting-the-reference-kernel) shows that this substitution costs only a bounded error. After subtraction the [moment calculation](P21481/PlaneMomentBalance.lean) gives
 
-$$
+```math
 A(P)\log\frac{P}{A(P)}-2\int_1^P A(s)\,\frac{ds}{s}+O(1+A(P)).
-$$
+```
 
 ### Does the nonlinear error accumulate?
 
@@ -96,14 +96,14 @@ To [return to the potential](Claims.md#the-planar-logarithmic-asymptotic), choos
 
 For the dual section $K_t=\{p:U^*(p)\le t\}$ the diameter and the length of the perpendicular slice grow at different rates. The [change of scale](P21481/PlaneSectionProfile.lean) gives the locally uniform limit
 
-$$
+```math
 \frac{U(\sqrt{t\log t}\,x)}{t}\longrightarrow 2c_U\langle x,e\rangle^2.
-$$
+```
 
 The [dual length scale](P21481/PlaneSectionScale.lean) is $\sqrt{t/\log t}$. The [diameter theorem](P21481/PlaneEntireExactDiameter.lean) gives the first conclusion of the transverse corollary with the same constant as in the planar theorem,
 
 $$
-\frac{\operatorname{diam} K_t}{\sqrt{t/\log t}}\longrightarrow 4\sqrt{2c_U}.
+\frac{\mathrm{diam} K_t}{\sqrt{t/\log t}}\longrightarrow 4\sqrt{2c_U}.
 $$
 
 [Why the factor four?](Claims.md#diameter-of-planar-dual-sections) The [projection of the dual domain](Claims.md#why-no-projection-is-bounded) onto any line is unbounded.
@@ -122,9 +122,9 @@ Let $m=Q(0)$, $s=a^{1/d}$ and $\omega_d$ be the volume of the unit ball. Extend 
 
 **Density.** Against every compactly supported $L^1$ test function,
 
-$$
+```math
 p(m+s\,\cdot)-b\,\mathbf{1}_{(X-m)/s}\longrightarrow 0.
-$$
+```
 
 **Quantiles.** Uniformly on compact sets, with value zero at the origin,
 
@@ -152,9 +152,9 @@ The [proof](Claims.md#small-density-contrast) allows oscillation at every scale.
 
 **Can the full range follow from good scales alone?** Yes. The [oscillation corollary](P21481/MedianOscillation.lean) gives $F(X)=B$ when
 
-$$
+```math
 \liminf_{r\downarrow0}\ \inf_{b\in\mathbb R}
 \frac{\int_{X\cap B_r(m)} |p(y)-b|\,dy}{|X\cap B_r(m)|}=0.
-$$
+```
 
 The best constant may vary with the radius. [Selecting a common limiting value](Claims.md#vanishing-lower-mean-oscillation) makes it possible to apply the tangent theorem along one sequence.

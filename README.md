@@ -10,11 +10,11 @@
 
 The center-outward median consists of the supporting slopes of a convex transport potential at the origin. Even for a distribution with convex support, the median can meet the boundary of that support. What prevents it from containing a whole segment?
 
-The key is the rate at which the set of slopes shrinks. In dimension $d\ge 2$, suppose the Monge–Ampère measure of $u$ is comparable to $|x|^{1-d}\,dx$ near the origin. For all sufficiently small $r>0$,
+The key is the rate at which the set of slopes shrinks. In dimension $d\ge 2$, suppose the Monge–Ampère measure of $u$ is comparable to $|x|^{1-d} dx$ near the origin. For all sufficiently small $r>0$,
 
-$$
-c\,r^{1/d} \leq \operatorname{diam}\!\left(\bigcup_{x\in \overline B_r(0)} \partial u(x)\right) \leq C\,r^{1/d}.
-$$
+```math
+c\,r^{1/d} \leq \mathrm{diam}\!\left(\bigcup_{x\in \overline B_r(0)} \partial u(x)\right) \leq C\,r^{1/d}.
+```
 
 Every slope at zero belongs to every one of these sets. The upper bound forces all such slopes to coincide. The lower bound shows the exponent is sharp.
 
